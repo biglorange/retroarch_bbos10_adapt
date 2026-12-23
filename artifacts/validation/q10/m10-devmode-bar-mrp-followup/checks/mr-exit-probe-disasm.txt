@@ -1,0 +1,33 @@
+== source runtime cfunction.ext sha256 ==
+8f85e3cf8f0ed4a8e09eb658f9daba566989fbc06c510e4e76cd474dd275cad5  /home/orange/Work/00_Code/01_BB10/ra136-adapt/runtime/cfunction.ext
+a7685e3a2a1776af4ba7b9fdb1c0fc6aa9f3c284f5b12cbaffb89944c3ec3221  /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/fixtures/m10_mr_exit_probe_cfunction.ext
+== source entry ==
+
+00080008 <.data+0x8>:
+   80008:	e92d4038 	push	{r3, r4, r5, lr}
+   8000c:	e59f410c 	ldr	r4, [pc, #268]	; 0x80120
+   80010:	e08f4004 	add	r4, pc, r4
+== fixture patch at 0x80008 ==
+
+00080008 <.data+0x8>:
+   80008:	ea014451 	b	0xd1154
+   8000c:	e59f410c 	ldr	r4, [pc, #268]	; 0x80120
+== fixture stub ==
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/fixtures/m10_mr_exit_probe_cfunction.ext:     file format binary
+
+
+Disassembly of section .data:
+
+000d1154 <.data+0x51154>:
+   d1154:	e92d503f 	push	{r0, r1, r2, r3, r4, r5, ip, lr}
+   d1158:	e59f001c 	ldr	r0, [pc, #28]	; 0xd117c
+   d115c:	e5900000 	ldr	r0, [r0]
+   d1160:	e59010d8 	ldr	r1, [r0, #216]	; 0xd8
+   d1164:	e12fff31 	blx	r1
+   d1168:	e3500000 	cmp	r0, #0
+   d116c:	1a000003 	bne	0xd1180
+   d1170:	e8bd503f 	pop	{r0, r1, r2, r3, r4, r5, ip, lr}
+   d1174:	e92d4038 	push	{r3, r4, r5, lr}
+   d1178:	eafebba3 	b	0x8000c
+   d117c:	00080000 	andeq	r0, r8, r0
+   d1180:	e7f000f0 	udf	#0

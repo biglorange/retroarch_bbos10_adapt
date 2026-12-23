@@ -1,0 +1,51 @@
+# BB10 RetroArch 1.3.6.3-ES2 / MRP / Java ME / NanoCoat project root
+
+Root management repository for the BB10 / Q10 port project. Future GitHub URL:
+`https://github.com/biglorange/retroarch_bbos10_adapt`.
+
+## Current final baseline
+
+- Status: **`PROJECT-CLOSED / MAINTENANCE-ONLY`**; M11 **`FROZEN / COMPLETED`**; project consolidation complete (`ROOT-REPOSITORY-CONSOLIDATED / INDEPENDENT-PROJECTS / TOOLCHAINS-LOCKED / ONE-COMMAND-BUILD / RECOVERABLE`).
+- Official BAR (local only, never committed): `out/releases/m11-20261223/RetroArch.bar`, 84,046,266 B, SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf` (`com.RetroArch`, version `1.3.6.3`, device app id `gYABgCVlRf6IPt9rEjoC-3ISxas`).
+- Release mode: unsigned release-mode sideload validated on Q10. Official BlackBerry signing is permanently unavailable (`OFFICIAL_SIGNING_UNAVAILABLE_PERMANENTLY`); not a project blocker.
+- M11 verified sources: RetroArch `244c8a9ced5f22af911df64dbeb5809280172e4a`; Java `308dc496ddfda5f1d2504b807ab922289d5aa47a`; MRP `72124d92d3be2abb53f1d9ff253959f347c0da34`.
+
+## Repository architecture
+
+- This root repository owns project documentation, project registry (`projects/repositories.json`), shared `modules/midi-synth`, `tools/`, `docs/`, `config/`, `artifacts/` (long-term validation evidence/cores) and build orchestration.
+- Every source project under `projects/` keeps its own `.git`, branches, history and future remote: `projects/retroarch`, `projects/java`, `projects/mrp`, `projects/nanocoat`. The root repository does **not** track project sources, does not use gitlinks/submodules, and does not pin subproject commits.
+- All BAR files are local build outputs under `out/` (git-ignored). Nothing under `out/`, `.venv/`, `toolchain/` or protected `q10-root/` is committed.
+
+## Quick start (one command)
+
+```sh
+./build.sh check     # environment + project registry checks
+./build.sh setup     # verify/create locked FreeType venv and Java/QNX profiles
+./build.sh build     # build RetroArch + MRP MIDI/no-MIDI + Java + BAR into out/
+./build.sh all       # setup + build
+# equivalent: make check-env / make setup / make build / make all
+```
+
+Locked toolchains:
+- QNX/BBNDK 10.3.1 (`qcc` 4.6.3 `gcc_ntoarmv7le`, GNU ld 2.24) via `QNX_SDP_ROOT` (local default `toolchain/bbndk`).
+- FreeType/font Python venv: `.venv/freetype` (CPython 3.14.10, Pillow 13.0.0, bundled FreeType 2.14.3). Created/checked by `tools/build/setup-freetype-env.sh` / `check-freetype-env.sh`; no manual `activate`.
+- Java host profile: OpenJDK 17.0.21.1+2 (`JAVA_HOME=/usr/lib/jvm/java-17-openjdk`) for host fixtures and BBNDK Java tools; legacy Java 8 only for the optional TLSv1 BarDeploy sideload helper.
+- BAR packaging: `tools/build/repack-bar-136.py` / `repack-bar-frontend.py` + BBNDK `blackberry-barchecker`.
+- Docker GCC 9 = **`ABANDONED_UNAVAILABLE`** (disabled, not checked, never retried). XIAZY Clang 19 / LLD 19 Docker image is `RESEARCH_ONLY` (not in default build).
+
+## Docs, evidence and recovery
+
+- Documentation index: [`docs/INDEX.md`](docs/INDEX.md)
+- Project structure: [`docs/PROJECT-STRUCTURE.md`](docs/PROJECT-STRUCTURE.md)
+- Build and validation: [`docs/BUILD-AND-VALIDATION.md`](docs/BUILD-AND-VALIDATION.md)
+- Build environment / toolchain reference: [`docs/BUILD-ENVIRONMENT.md`](docs/BUILD-ENVIRONMENT.md), [`docs/TOOLCHAIN-REFERENCE.md`](docs/TOOLCHAIN-REFERENCE.md)
+- Repository management / recovery: [`docs/REPOSITORY-MANAGEMENT.md`](docs/REPOSITORY-MANAGEMENT.md), [`docs/RECOVERY.md`](docs/RECOVERY.md)
+- Final closeout report: [`docs/PROJECT-CLOSEOUT.md`](docs/PROJECT-CLOSEOUT.md); authoritative state: [`PROJECT-STATE.md`](PROJECT-STATE.md); handoff: [`TASK_STATE.md`](TASK_STATE.md)
+- Validation evidence: `artifacts/validation/` (M8–M11); validated cores: `artifacts/cores/`.
+- Recovery script: `tools/recovery/clone-projects.sh` (never guesses missing remote URLs; marks them `REMOTE_PENDING`).
+- No remote is configured for this root repository yet; no push was performed. Independent projects with configured remotes remain independent and each pushes separately in the future.
+
+## Historical notes
+
+- Official BAR / historical RC BARs are preserved locally under `out/releases/` with SHA256 manifest in `out/manifests/bars.json`.
+- Protected paths `q10-root/`, `Games/`, `.upstream-git/`, `.opencode/` and `ra136-adapt/docs/research/java-font-display/stage-d/` were not modified or migrated.

@@ -1,0 +1,13 @@
+display[0] ptr=10db3050 id=1 720x720 attached=1
+display[1] ptr=10db3064 id=4 0x0 attached=0
+chosen display[0]
+CMD sleep 100
+CMD joy -300 0 0
+CMD sleep 200
+CMD joy 300 0 0
+CMD sleep 200
+CMD joy 0 -300 0
+CMD sleep 200
+CMD joy 0 300 0
+CMD sleep 300
+SEQ_DONE

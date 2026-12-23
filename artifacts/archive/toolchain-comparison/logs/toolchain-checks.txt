@@ -1,0 +1,23 @@
+date=2026-12-17T18:32:28+08:00
+git_head=1cec70b06a8b40e4f3d41d1cd91e216eba04d13f branch=master
+-- qcc target list
+cc: targets available in /home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/etc/qcc:
+	4.6.3,gcc_ntoarmv7le	
+	4.6.3,gcc_ntoarmv7le_cpp-ne	
+	4.6.3,gcc_ntoarmv7le_cpp	
+-- arm gcc
+arm-unknown-nto-qnx8.0.0eabi-gcc (GCC) 4.6.3
+-- ld/as
+GNU ld (GNU Binutils) 2.24
+GNU assembler (GNU Binutils) 2.24
+-- docker/podman
+docker: not found
+podman: not found
+-- dockerhub query
+hub.docker.com & auth.docker.io TLS/timeout from this host (2026-12-17)
+-- ghcr manifest amd64 digest
+[('amd64', 'sha256:66e1ff0f8d994bf560ba7dd180c2bef9e595b3fde2a97dd45e6f809ee1ee5feb')]
+-- xiazy image created
+2026-10-11T02:04:39.73498816Z amd64 linux
+-- ghcr/lfs speed probe
+ghcr layer range 5MiB timed out at 479232 bytes in ~15s; github LFS range 5MiB timed out at 700416 bytes in ~25s

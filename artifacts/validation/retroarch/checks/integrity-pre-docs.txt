@@ -1,0 +1,93 @@
+=== root management repo ===
+branch=master head=738cda076c730873ed54744e4413adf3d53ff90d
+staged=0 unstaged=63 untracked_top=24
+index_sha256=9c83566f6807220474abb23041244bb7998042d80db0ac27df65dd1efe98cd8d config_sha256=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe head_file_sha256=f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10
+=== formal repos ===
+projects/retroarch branch=bb10-lfs64 head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 dirty=0 staged=0
+projects/java branch=bb10 head=9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e dirty=0 staged=0
+projects/mrp branch=bb10 head=fd7d7949999ef942efcd668c05797536e1a4b8e4 dirty=5 staged=0
+mrp_diff_files:
+BB10-ADAPTATION.md
+Makefile.libretro
+Makefile.qnx
+Makefile.qnx.native
+frontends/libretro/libretro.c
+mrp_diff_sha256=6db93416c8e3ca983f38e53be898adcc50308b764452b5fcc22c354ea5d7ab8c
+java_index_sha=0e3dcea20e4fe7dc0af3115ee5c884ee9d1f0be6ae7a7bfcb6386d4916b8e5ee java_header_sha=54aabf8664b98ce424fa3ae118cf40461c819e73b748e9cccd07ced0325f7e2f
+retroarch_index_sha=f1a8f4a99d64a181bd5acf79094f097f4722e16bd806165c140f7a53600f6678 retroarch_config_sha=2c6a90ac9e4a6e0d364fb893893eb9942f19d3297a2bef716422d0e400f610ce retroarch_head_ref=93adc9c27a333cbacbe120d8de4f9c6a2012e164
+=== clean worktrees ===
+java-bb10-clean branch=bb10-clean head=16221d753b63a95883bc1190f79a69f948594a97 dirty=0
+mrp-bb10-clean branch=bb10-clean head=25dd5762ac8fc41c37d3da5d1531fcccd468f7fe dirty=0
+=== retroarch refs/remotes ===
+REF 93adc9c27a333cbacbe120d8de4f9c6a2012e164 refs/heads/bb10-lfs64
+REF f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d refs/heads/master
+REF 9e8edbef3db95885574eed245fb696ecbaba5698 refs/remotes/origin/bb10-lfs64
+REF f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d refs/remotes/origin/master
+REF d170d3865b68be1fc9862157b87abaefa5e102b2 refs/tags/1.0.0.3-beta
+REF 5c3991e44cca81b5b4278d00285fbff0e548f010 refs/tags/v0.2
+REF 43dc30c3a5e593dd1ca822b91382a92e87a46f40 refs/tags/v0.2.1
+REF ad9a08aea68f8dfa120d3700e9a011a44fa960b9 refs/tags/v0.2.2
+REF 0735398e64639341f275c23e326f3d827d9c667d refs/tags/v0.3
+REF 336adb9f85b2d3911f329d2e67fafe443e37682b refs/tags/v0.3.1
+REF 844a5237061669f60bef2595e313cdaf63064ec9 refs/tags/v0.4
+REF a4c901df57f4d00ccb1d094f55edd5e76b9301bf refs/tags/v0.4-final
+REF d679f8b24f26c4e1aef4318a20e5c46f4d90e94b refs/tags/v0.4.1
+REF d304960c21c3fea7052a4a20bef17e6babe91059 refs/tags/v0.4.1-beta
+REF 2166db91e262570459a5876c229cdf06abe4165c refs/tags/v0.5-final
+REF 5bc9ca216e7d49048fdf4702cbdf9308c68c1b48 refs/tags/v0.5.1
+REF 44c52ca4f82b9f8533762b2c4387c46c78679bc3 refs/tags/v0.5.1-rc1
+REF f79eafe449c3db18aff48b9357afb195cef310cf refs/tags/v0.5.2
+REF d7441678658010ef3d44266e49dd21dbaee987d0 refs/tags/v0.5.2-beta1
+REF db3e1ae0535ed705d4f05f6be605aa1ff43c9a92 refs/tags/v0.6
+REF 089b4fbba074c064443b0d38863bf9df29d66d30 refs/tags/v0.6.1
+REF ab601ee3dc8ae78b5e3613e9a54aa6bc4db2e111 refs/tags/v0.6.2
+REF d2b06a92c5630968aef65d1181aedbfceb9e6592 refs/tags/v0.7
+REF bce679df78ff72ba4de7a47dc941bc6ac4aa0897 refs/tags/v0.7-fix
+REF 7c17ede1eff6158de3c4d54403b6b9c73fccb7ed refs/tags/v0.7beta1
+REF ec7dab05e83ec9642bc5bc9e467e13283a01f66f refs/tags/v0.8
+REF 9ca5e4e4707d63169d1e67bed7d084a3df8bfa69 refs/tags/v0.8.1
+REF 8ea5ba171a6a067f95b7d090bc169f65a5b0d4a2 refs/tags/v0.8.2
+REF 70e9f084b7935a658e8ad9dc48490d1f988e6594 refs/tags/v0.9
+REF bc999e72fa42c9c60388ceaa0af6e3d3eaed8798 refs/tags/v0.9-rc1
+REF 15e0b721e612e544486578d45d2c41d42e47a331 refs/tags/v0.9-rc2
+REF 5ae0cb182160ea6d027a0412a95e678c96c4f5ed refs/tags/v0.9-rc3
+REF a48dc55c4108d36406ad1f10542a63fe729dc487 refs/tags/v0.9.1
+REF 2476e3dee3e09265aea1fb75053ffb1147370c2f refs/tags/v0.9.2
+REF 331f46fb245dabc47959c665e5f5fe10f42d7720 refs/tags/v0.9.3
+REF d109c22b49fa6ce21440e49edc2fa5e398ec5f40 refs/tags/v0.9.4
+REF 737448012626c5430c3adbd25fbc8169627411f0 refs/tags/v0.9.4.1
+REF debba76dc442ca40bb7e84868775df79e25764bd refs/tags/v0.9.5
+REF bc5d73dbdd92c18c5fd86cb15c0594d7d3543e47 refs/tags/v0.9.6
+REF 2c9eb8e840135296ac3cf8db7c779ba763fdf988 refs/tags/v0.9.6-beta1
+REF 068b3b90f559d9ff50c146e870d1a83619b59729 refs/tags/v0.9.6-rc1
+REF b3d1845b1819efe53e4c2d3269e2939e22d429b2 refs/tags/v0.9.7
+REF b3d1845b1819efe53e4c2d3269e2939e22d429b2 refs/tags/v0.9.7-consoles
+REF 9f452def9c96d8f5457706e1cc96458982adbc6a refs/tags/v0.9.7-rc1
+REF 9f75454391f962051c462b341fba01ed2f5264d5 refs/tags/v0.9.7-rc2
+REF 05c6f79a6a0bd475f38c2ead4bea69b912f4bab3 refs/tags/v0.9.8
+REF d7c7ad279e18a19397e41e1d74ec120230b74e05 refs/tags/v0.9.8-beta1
+REF 64d9a6fbdacd4d77191f07677d10c623125175fe refs/tags/v0.9.8-beta2
+REF e8cddd9191648463dcab2c37ceea8022895a3b7d refs/tags/v0.9.9
+REF 45357cabdf3c66c187e93a517abf0a5069b5702b refs/tags/v0.9.9-wip1
+REF 12bb089f63a70e960a83997fcac33c2c68f29782 refs/tags/v0.9.9-wip2
+REF ad713d3bb1601ae9041c7839b1da2c4fd05026d0 refs/tags/v0.9.9-wip3
+REF 19f22e7dc8696eb3f749faaf1291853820eaa73e refs/tags/v1.2
+REF b3a66c9e7f732c1b77faf488e8234e4e905aec2a refs/tags/v1.2.1
+REF 589b92cc9932ae4bc8b669bbb4d5a6aa647de345 refs/tags/v1.2.2
+REF 3d74e7bda9108fb371bcd8cc427a9e628f15e996 refs/tags/v1.3
+REF f44e0db97c82288219476f9b7c3b16ffe4cb8c8f refs/tags/v1.3.1
+REF 6690711ace3fe146d720d8755528bee8d8d87dd8 refs/tags/v1.3.4
+REF 53a0d6a5b74fcdd83164dca2b9c0d011e601d004 refs/tags/v1.3.5
+REF 218d6f52620d6cbf76bf503f1d417644a83372a3 refs/tags/v1.3.6
+=== midi module ===
+midi_git=no
+midi_tree_manifest_sha256=c1d78f530407e2fb49f53cd2dd60f3e2d2b1dea223ba037ad5c63577f274afb0
+=== historical release-lfs64 artifacts unchanged ===
+0aac90904aceed22c72de88cddb7675a34eff081ca03eb23dac0e90b779ac18f  ra136-adapt/work/build/release-lfs64/RetroArch
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+e36399075ce48e0fce7cf2ad08eb959a170f022ec58d320363cda4f7dc5c015f  ra136-adapt/work/build/release-lfs64/BUILD-INFO.txt
+=== protected stat compare (M5 baseline) ===
+protected_changed=0
+=== build output locations ===
+63M	/tmp/bb10-retroarch-validation
+2.5M	artifacts/validation/retroarch

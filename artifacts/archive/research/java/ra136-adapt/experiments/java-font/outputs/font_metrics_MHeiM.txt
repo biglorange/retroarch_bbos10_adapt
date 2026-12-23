@@ -1,0 +1,74 @@
+== BUILTIN ==
+FACE builtin-SMALL-plain: height=13 ascent=10 descent=3 leading=0 glyph_w=6 glyph_h=13 bitmap_cov=2 cov=2 prop=0
+  U+0041 fixed w=6 h=13 adv=6 cov=2
+  U+0067 fixed w=6 h=13 adv=6 cov=2
+  U+0031 fixed w=6 h=13 adv=6 cov=2
+  U+0057 fixed w=6 h=13 adv=6 cov=2
+  U+0069 fixed w=6 h=13 adv=6 cov=2
+  U+4E2D lookup w=12 h=16 adv=12 glyph_ascent=12 provider_cov=2
+  U+FF0C lookup w=12 h=16 adv=12 glyph_ascent=12 provider_cov=2
+  U+002E fixed w=6 h=13 adv=6 cov=2
+FACE builtin-MEDIUM-plain: height=16 ascent=12 descent=4 leading=0 glyph_w=8 glyph_h=16 bitmap_cov=2 cov=2 prop=0
+  U+0041 fixed w=8 h=16 adv=8 cov=2
+  U+0067 fixed w=8 h=16 adv=8 cov=2
+  U+0031 fixed w=8 h=16 adv=8 cov=2
+  U+0057 fixed w=8 h=16 adv=8 cov=2
+  U+0069 fixed w=8 h=16 adv=8 cov=2
+  U+4E2D lookup w=12 h=16 adv=12 glyph_ascent=12 provider_cov=2
+  U+FF0C lookup w=12 h=16 adv=12 glyph_ascent=12 provider_cov=2
+  U+002E fixed w=8 h=16 adv=8 cov=2
+FACE builtin-LARGE-plain: height=20 ascent=16 descent=4 leading=0 glyph_w=12 glyph_h=20 bitmap_cov=2 cov=2 prop=0
+  U+0041 fixed w=12 h=20 adv=12 cov=2
+  U+0067 fixed w=12 h=20 adv=12 cov=2
+  U+0031 fixed w=12 h=20 adv=12 cov=2
+  U+0057 fixed w=12 h=20 adv=12 cov=2
+  U+0069 fixed w=12 h=20 adv=12 cov=2
+  U+4E2D lookup w=16 h=20 adv=16 glyph_ascent=16 provider_cov=2
+  U+FF0C lookup w=16 h=20 adv=16 glyph_ascent=16 provider_cov=2
+  U+002E fixed w=12 h=20 adv=12 cov=2
+== TTF native header probe (ra136-adapt/baseline-20261207/MHeiM.ttf, 7673868 bytes) ==
+  em=8 height=10 ascent=8 descent=2 leading=0 default_adv=4
+  em=9 height=12 ascent=9 descent=3 leading=0 default_adv=5
+  em=10 height=13 ascent=10 descent=3 leading=0 default_adv=5
+  em=11 height=14 ascent=11 descent=3 leading=0 default_adv=6
+  em=12 height=15 ascent=12 descent=3 leading=0 default_adv=6
+  em=13 height=17 ascent=13 descent=4 leading=0 default_adv=7
+  em=14 height=18 ascent=14 descent=4 leading=0 default_adv=7
+  em=15 height=19 ascent=15 descent=4 leading=0 default_adv=8
+  em=16 height=20 ascent=16 descent=4 leading=0 default_adv=8
+  em=17 height=21 ascent=17 descent=4 leading=0 default_adv=9
+  em=18 height=23 ascent=18 descent=5 leading=0 default_adv=9
+  em=19 height=24 ascent=19 descent=5 leading=0 default_adv=10
+  em=20 height=25 ascent=20 descent=5 leading=0 default_adv=10
+  em=21 height=25 ascent=20 descent=5 leading=0 default_adv=11
+  em=22 height=27 ascent=21 descent=6 leading=0 default_adv=11
+  em=23 height=28 ascent=22 descent=6 leading=0 default_adv=12
+  em=24 height=29 ascent=23 descent=6 leading=0 default_adv=12
+== TTF FONTSET (em fitted to builtin boxes) ==
+FACE ttf-SMALL-plain: height=13 ascent=10 descent=3 leading=0 glyph_w=5 glyph_h=13 bitmap_cov=0 cov=1 prop=1
+  U+0041 lookup w=6 h=13 adv=6 glyph_ascent=10 provider_cov=1
+  U+0067 lookup w=5 h=13 adv=5 glyph_ascent=10 provider_cov=1
+  U+0031 lookup w=5 h=13 adv=5 glyph_ascent=10 provider_cov=1
+  U+0057 lookup w=9 h=13 adv=8 glyph_ascent=10 provider_cov=1
+  U+0069 lookup w=2 h=13 adv=2 glyph_ascent=10 provider_cov=1
+  U+4E2D lookup w=9 h=13 adv=9 glyph_ascent=10 provider_cov=1
+  U+FF0C lookup w=9 h=13 adv=9 glyph_ascent=10 provider_cov=1
+  U+002E lookup w=3 h=13 adv=3 glyph_ascent=10 provider_cov=1
+FACE ttf-MEDIUM-plain: height=16 ascent=12 descent=3 leading=0 glyph_w=6 glyph_h=15 bitmap_cov=0 cov=1 prop=1
+  U+0041 lookup w=8 h=15 adv=7 glyph_ascent=12 provider_cov=1
+  U+0067 lookup w=6 h=15 adv=6 glyph_ascent=12 provider_cov=1
+  U+0031 lookup w=6 h=15 adv=6 glyph_ascent=12 provider_cov=1
+  U+0057 lookup w=11 h=15 adv=10 glyph_ascent=12 provider_cov=1
+  U+0069 lookup w=2 h=15 adv=2 glyph_ascent=12 provider_cov=1
+  U+4E2D lookup w=11 h=15 adv=11 glyph_ascent=12 provider_cov=1
+  U+FF0C lookup w=11 h=15 adv=11 glyph_ascent=12 provider_cov=1
+  U+002E lookup w=3 h=15 adv=3 glyph_ascent=12 provider_cov=1
+FACE ttf-LARGE-plain: height=20 ascent=16 descent=4 leading=0 glyph_w=8 glyph_h=20 bitmap_cov=0 cov=1 prop=1
+  U+0041 lookup w=10 h=20 adv=10 glyph_ascent=16 provider_cov=1
+  U+0067 lookup w=8 h=20 adv=8 glyph_ascent=16 provider_cov=1
+  U+0031 lookup w=8 h=20 adv=8 glyph_ascent=16 provider_cov=1
+  U+0057 lookup w=14 h=20 adv=14 glyph_ascent=16 provider_cov=1
+  U+0069 lookup w=3 h=20 adv=3 glyph_ascent=16 provider_cov=1
+  U+4E2D lookup w=14 h=20 adv=14 glyph_ascent=16 provider_cov=1
+  U+FF0C lookup w=14 h=20 adv=14 glyph_ascent=16 provider_cov=1
+  U+002E lookup w=4 h=20 adv=4 glyph_ascent=16 provider_cov=1

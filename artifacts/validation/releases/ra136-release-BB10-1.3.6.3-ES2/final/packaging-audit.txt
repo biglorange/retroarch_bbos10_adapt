@@ -1,0 +1,93 @@
+P2 packaging audit - 2026-12-07
+Connection: LAN 192.168.123.108 (auto-probe: USB failed twice, LAN selected)
+
+Release cores on device:
+- VMRP: cksum 2524938555, 306639 bytes
+- nano: cksum 2370928065, 2895899 bytes
+
+Hotkeys / soft keys:
+- input_toggle_fast_forward = "g", input_slowmotion = "b"; one definition each
+- VMRP keyboard E/Q soft-key aliases removed; Y/B and Q/X joypad
+  mappings remain; E/Y/Q/W tests PASS
+- Java Space attack PASS; Java G fast-forward unsupported (JAVA-FF-001)
+- Java Backspace -> SOFTRIGHT recorded as JAVA-KEY-001, no change
+
+Save directories:
+- saves/nano_j2me: apps:10188, 2775
+- saves/vmrp: apps:10188, 2775
+
+Diagnostic residue:
+- input_probe core/info/per-core/content: absent
+- rms-diag.log / vmrp_audio.log: absent
+- content_history.lpl probe entries: removed after stopping RA; verify again
+  before packaging (RA rewrites history on exit)
+- deploy backup still contains the old probe per-core cfg (historical backup only)
+
+Known issues (non-blocking):
+- MRP-EXIT-001 (MRP exit black screen, Close Content works)
+- MRP-AUDIO-001 (about 1s old BGM tail on no-BGM scene switch)
+- MRP-AUDIO-002 (mj_stop hard kill, attribution deferred)
+- JAVA-TIME-001 (currentTimeMillis behaves like uptime)
+- JAVA-FF-001 (Java G fast-forward unsupported; user accepted as ignored)
+- H is RA reset; noted, no change requested
+
+Hotkey verification:
+- MRP E/G/B: PASS
+- Java Space/B: PASS
+- Java G: unsupported, ignored
+- pause/resume: no stuck or double trigger
+
+Remaining before P2 PASS:
+- Round B repeated start/exit, repeated save overwrite, reboot persistence
+- final BAR build/install acceptance
+
+Final BAR install (2026-12-07):
+- Release-mode BAR installed with blackberry-deploy (Java 8 + TLSv1 override).
+- First attempt with Application-Development-Mode:true failed:
+  550 ApplicationModeMismatchError.
+- Release-mode manifest (false) installed successfully.
+- Clean uninstall followed by clean install: result::success.
+- Post-install deploy restored config/cores/hotkeys/save perms.
+- App bundle verified: VMRP 2524938555, nano 2370928065,
+  MHeiM font 7673868 bytes, vmrp/nano/fceu_next/snes9x_next infos.
+- Backup: /accounts/1000/shared/downloads/ra136-backup-20261207-2330.tar
+  (local: backup/ra136-backup-20261207-2330.tar,
+  sha256 b7ecb3bf7cbd3a0c79a6613804240f3b5b810137d2d18ef61eae25e553f12a9c).
+- Final BAR: dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+  sha256 73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3
+
+VMRP MRP loading root cause (2026-12-08):
+- GET_SAVE_DIRECTORY is empty on this RA. VMRP uses system/vmrp as its
+  runtime and actual save directory, not saves/vmrp.
+- Clean install changed app gid 10188 -> 10190; system/vmrp kept the old
+  gid/permissions and prepare_runtime failed.
+- Fixed system/vmrp to 89:10190, dirs 2775, files 0664; deploy now applies
+  the same fix to saves/* and system/vmrp.
+- Diagnostic core L1-L9 succeeded:
+  L3 runtime=/.../system/vmrp, L4 prepare OK, L5 chdir OK,
+  L7 have_game=1, L8 startVmrp rc=0, L9 loaded OK.
+- xingchenbian.mrp ran successfully.
+- Release VMRP 2524938555 restored; release-core retest pending.
+
+Final clean-install attempt (2026-12-08):
+- Fresh backup created: ra136-backup-20261208-0120.tar (31,600,640 B).
+  local sha256 013296c4fcfaf183a7799f9c5819f0fef02f66d1681f457837237e14270c01ba.
+- uninstall/install blocked: device is not in Development Mode.
+  Existing app remains installed and was not modified.
+- Re-enable Development Mode (and device password) to finish the final clean install.
+
+Final clean-install regression (2026-12-08, second attempt):
+- Clean uninstall: result::success.
+- Final release BAR install: result::success.
+- First launch created appdata; app gid is now 10192.
+- deploy-136.sh: app ids 89:10192; saves/nano_j2me, saves/vmrp,
+  system/vmrp all chown 89:10192; dirs 2775/files 0664.
+- Cores: VMRP 2524938555/306639; nano 2370928065/2895899.
+- Hotkeys: G fast-forward, B slow motion.
+- Final user smoke test pending: Java/MRP content, saves, audio, B.
+
+FINAL RESULT (2026-12-08):
+- P2 PASS; RC ACCEPTED; release frozen.
+- Final dry smoke: Java/MRP 星辰变 start, save/load, audio, B slow motion,
+  MRP re-entry all passed.
+- GID 10192 detected and applied to saves/* + system/vmrp.

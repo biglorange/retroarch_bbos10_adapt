@@ -1,0 +1,4 @@
+FRONTEND_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/Mrp/wavtest_mixed2.mrp frames=60 ff_supported=1 state_test=0
+VMRP: MIDI synth enabled
+
+INIT api=1 name=VMRP version=1.0 av=320x320 fps=60.00 rate=44100.00

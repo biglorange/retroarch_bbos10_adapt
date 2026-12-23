@@ -1,0 +1,52 @@
+== M10 host integrity (pre-commit) ==
+2026-12-23T11:09:33+08:00
+root_branch=master
+root_head=16c6d08a212a7a4b4c533abd618e6c7347ba155f
+root_tree=948f3c17412383603bf4b6e97ca9260c36d226de
+root_staged=0
+root_modified=61
+root_untracked=1155
+root_index_sha=76154930b1963f0b09706ff2fae16ce2e1ee4efa457feb6e1090f7492c04d05d
+root_config_sha=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe
+== worktrees ==
+-- retroarch-fixes --
+branch=fix/bb10-retroarch-qnx-hardening
+head=244c8a9ced5f22af911df64dbeb5809280172e4a
+tree=66e02ff2051337892780928b37f97e50666afdaf
+status_lines=0
+-- mrp-fixes --
+branch=fix/bb10-mrp-qnx-pic
+head=5b0918963a262da80d63433f3cbdbd585e79d5c9
+tree=27dca3d2705375800b44229aec31549ee03c25ad
+status_lines=0
+-- java-fixes --
+branch=fix/bb10-java-libretro-environment
+head=308dc496ddfda5f1d2504b807ab922289d5aa47a
+tree=8a17ee8dde6b7b72a2ad597102bfb7840d969fc9
+status_lines=0
+== M9 evidence ==
+m9_sha256sums_sha=c4813f72fb8a7691c2180673552ca50e280f97650231b209ab84d25cee274af8
+m9_sha256_ok=120 total=120
+m8_sha256sums_sha=aba05e0050f77e463365981c50e945bd5783988d1e1e2319bc60539e91632904
+m8_sha256_ok=83 total=83
+== M9 candidates ==
+d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987  artifacts/validation/q10/m9-mrp-fix/candidates/vmrp_libretro_qnx.so
+53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555  artifacts/validation/q10/m9-mrp-fix/candidates/vmrp_libretro_qnx_nomidi.so
+== M9 test BAR ==
+84093936 /home/orange/Work/m9-bar-work/RetroArch-BB10-M9-MRP-TEST-20261223.bar
+fe07cdde2708ea365ecc479c08d7bf392a988e12ef113a1b7685516e67a75a03  /home/orange/Work/m9-bar-work/RetroArch-BB10-M9-MRP-TEST-20261223.bar
+== historical/formal BARs ==
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== M7 finalized ==
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so
+d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa  artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so
+== deployData ==
+size_mtime=30 1797953214
+sha256=ce673593b59acb5cc0425a5b99bf6bd4cfe6ac238257af4822d32a3716ebacaa
+== protected newer since M10 start (10:11) ==
+protected_newer_count=0
+== git remote actions ==
+no push/fetch/merge/rebase/cherry-pick/tag executed

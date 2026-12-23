@@ -1,0 +1,9 @@
+== paths ==
+-rwxr-x---   1 root      nto           60296 Feb 22  2018 /base/bin/screencapture
+-rwxr-xr-x   1 root      nto            6080 Feb 22  2018 /base/bin/screeninfo
+-rwxr-x---   1 root      nto           60296 Feb 22  2018 /bin/screencapture
+-rwxr-x---   1 root      nto           35116 Feb 22  2018 /usr/bin/snapshot
+== screencapture help ==
+screencapture: illegal option -- h
+Invalid usage.  See use message for help
+== snapshot help ==

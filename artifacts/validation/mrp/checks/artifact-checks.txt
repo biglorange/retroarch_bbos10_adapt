@@ -1,0 +1,204 @@
+=== artifacts ===
+--- /tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so ---
+/tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=193d45d843b12f4cd977be19a2f68ef6, with debug_info, not stripped
+-rwxr-xr-x 1 orange wheel 306695 Dec 22 22:37 /tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so
+35993172f3c021a1f412792d6be5acb1491ba60f17282e150ea4f86701889d14  /tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so
+2276587060 306695 /tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x5518
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000016 (TEXTREL)                    0x0
+--- /tmp/bb10-mrp-validation/qnx-native-nomidi/vmrp_libretro_qnx.so ---
+/tmp/bb10-mrp-validation/qnx-native-nomidi/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=bf1ed9d98059393d74cf16e51e861b09, with debug_info, not stripped
+-rwxr-xr-x 1 orange wheel 274572 Dec 22 22:39 /tmp/bb10-mrp-validation/qnx-native-nomidi/vmrp_libretro_qnx.so
+ba08e3e7718f46d471933e5d3aa5abe00aed152cf944a45387acafdc6c555193  /tmp/bb10-mrp-validation/qnx-native-nomidi/vmrp_libretro_qnx.so
+3354401814 274572 /tmp/bb10-mrp-validation/qnx-native-nomidi/vmrp_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x4e30
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000016 (TEXTREL)                    0x0
+=== retro symbols new ===
+0000ccd1 T retro_set_environment
+0000cd19 T retro_set_video_refresh
+0000cd29 T retro_set_audio_sample
+0000cd2d T retro_set_audio_sample_batch
+0000cd3d T retro_set_input_poll
+0000cd4d T retro_set_input_state
+0000cd5d T retro_api_version
+0000cd61 T retro_init
+0000cdc5 T retro_get_system_info
+0000cdf9 T retro_get_system_av_info
+0000ce39 T retro_set_controller_port_device
+0000ce3d T retro_reset
+0000ce41 T retro_run
+0000d3ad T retro_serialize_size
+0000d3b1 T retro_serialize
+0000d3b5 T retro_unserialize
+0000d3b9 T retro_cheat_reset
+0000d3bd T retro_cheat_set
+0000d3c1 T retro_load_game
+0000dbc1 T retro_load_game_special
+0000dbc5 T retro_unload_game
+0000dc25 T retro_deinit
+0000dc59 T retro_get_region
+0000dc5d T retro_get_memory_data
+0000dc61 T retro_get_memory_size
+retro_export_count=25
+=== midi symbols in full core ===
+0000df21 T mj_error
+0000df45 T mj_create
+0000dff9 T mj_destroy
+0000e011 T mj_load
+0000e601 T mj_start
+0000e621 T mj_stop
+0000e665 T mj_unload
+0000e681 T mj_resume
+0000e691 T mj_playing
+0000e6b1 T mj_active
+0000e6dd T mj_score_samples
+0000e6ed T mj_score_ms
+0000e739 T mj_get_info
+0000e769 T mj_render
+midi_export_count=14
+=== dynarmic symbols in full core ===
+dynarmic_export_count=0
+=== undefined symbols ===
+         U access
+         U __aeabi_ldiv0
+         U __aeabi_uidiv
+         U atoi
+         U calloc
+         U chdir
+         U clock_gettime
+         U close
+         U closedir
+         U connect@libsocket.so.2
+         U _Ctype
+         U exit
+         U fclose
+         U fflush
+         U _Files
+         U floor
+         U fopen
+         U fprintf
+         U fputc
+         U fread
+         U free
+         U freeaddrinfo@libsocket.so.2
+         U fseek
+         U ftell
+         U fwrite
+         U getaddrinfo@libsocket.so.2
+         U getcwd
+         U getenv
+         U __get_errno_ptr
+         U gettimeofday
+         U __gnu_uldivmod_helper
+         U inet_ntoa@libsocket.so.2
+         U _LDclass
+         U llround
+         U localtime
+         U lseek
+         U malloc
+         U memcmp
+         U memcpy
+         U memmove
+         U memset
+         U mkdir
+         U mmap
+         U msync
+         U _Multi_threaded
+         U munmap
+         U open
+         U opendir
+         U perror
+         U pow
+         U printf
+         U pthread_create
+         U pthread_spin_init
+         U puts
+         U qsort
+         U rand
+         U read
+         U readdir
+         U realloc
+         U recvfrom@libsocket.so.2
+         U recv@libsocket.so.2
+         U remove
+         U rename
+         U rmdir
+         U select
+         U send@libsocket.so.2
+         U sendto@libsocket.so.2
+         U _setjmp
+         U shutdown@libsocket.so.2
+         U sigaction
+         U sigemptyset
+         U __sigjmp_prolog
+         U siglongjmp
+         U _Sin
+         U snprintf
+         U socket@libsocket.so.2
+         U _spin_lock_v
+         U _spin_unlock_v
+         U sprintf
+         U srand
+         U sscanf
+         U __stack_chk_fail
+         U __stack_chk_guard
+         U stat
+         U _Stderr
+         U _Stdout
+         U strchr
+         U strcmp
+         U strcpy
+         U strlen
+         U strncasecmp
+         U strncmp
+         U strncpy
+         U strrchr
+         U strstr
+         U strtod
+         U tanh
+         U time
+         U _Tolotab
+         U unlink
+         U usleep
+         U vfprintf
+         U vsnprintf
+         U write
+         w __cxa_finalize
+         w __deregister_frame_info
+         w _Jv_RegisterClasses
+         w __register_frame_info
+=== historical production core ===
+$PROJECT_ROOT/ra136-adapt/cores/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=09431c7671905cb061972c3967d6fdfe, with debug_info, not stripped
+-rwxr-xr-x 1 orange wheel 306639 Dec  7 21:19 $PROJECT_ROOT/ra136-adapt/cores/vmrp_libretro_qnx.so
+93f7635a868e3140d3186c1bae3af724d558b8e58ec90970836faba22eab82b4  $PROJECT_ROOT/ra136-adapt/cores/vmrp_libretro_qnx.so
+2524938555 306639 $PROJECT_ROOT/ra136-adapt/cores/vmrp_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000016 (TEXTREL)                    0x0
+historical_retro_export_count=25
+=== textrel reloc offsets ===
+EXEC_RELOC 0000dcb8  00000017 R_ARM_RELATIVE section .text
+EXEC_RELOC 0000dcbc  00017202 R_ARM_ABS32            0004b468   active_backend section .text
+=== build warnings/errors ===
+full_core_warnings=116 errors=0
+nomidi_warnings=117 errors=0
+link_textrel_warning=1

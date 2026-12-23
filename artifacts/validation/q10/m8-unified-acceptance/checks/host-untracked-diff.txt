@@ -1,0 +1,62 @@
+== M8 root untracked file diff (pre-test snapshot vs final pre-commit working tree) ==
+pre_untracked=1104 current_untracked=1155 new=51 removed=0
+
+== new untracked entries ==
+artifacts/validation/q10/m8-unified-acceptance/M8-REVIEWER-RESULT.md
+artifacts/validation/q10/m8-unified-acceptance/M8-UNIFIED-Q10-ACCEPTANCE-REPORT.md
+artifacts/validation/q10/m8-unified-acceptance/SHA256SUMS.txt
+artifacts/validation/q10/m8-unified-acceptance/bar-auth/BAR-AUTH-DIAGNOSIS.txt
+artifacts/validation/q10/m8-unified-acceptance/checks/host-integrity.txt
+artifacts/validation/q10/m8-unified-acceptance/checks/host-untracked-diff.txt
+artifacts/validation/q10/m8-unified-acceptance/checks/m8-matrix.json
+artifacts/validation/q10/m8-unified-acceptance/checks/m8-matrix.md
+artifacts/validation/q10/m8-unified-acceptance/checks/m8-pre-state-summary.txt
+artifacts/validation/q10/m8-unified-acceptance/checks/manifest-verification.txt
+artifacts/validation/q10/m8-unified-acceptance/device-post/environment-post.txt
+artifacts/validation/q10/m8-unified-acceptance/device-post/manifest-diff.txt
+artifacts/validation/q10/m8-unified-acceptance/device-post/post-manifest.txt
+artifacts/validation/q10/m8-unified-acceptance/device-pre/M8-DEVICE-ENVIRONMENT.md
+artifacts/validation/q10/m8-unified-acceptance/device-pre/environment-extra.txt
+artifacts/validation/q10/m8-unified-acceptance/device-pre/pre-manifest.txt
+artifacts/validation/q10/m8-unified-acceptance/device-pre/testroot-pre-cleanup.txt
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-ff_supported.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-ff_unsupported.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-geometry.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-input.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-probe1.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-ra-xcb.log.meta
+artifacts/validation/q10/m8-unified-acceptance/java/logs/java-state.stdout
+artifacts/validation/q10/m8-unified-acceptance/java/logs/return-codes.txt
+artifacts/validation/q10/m8-unified-acceptance/java/logs/seq_java_input.txt
+artifacts/validation/q10/m8-unified-acceptance/lfs64/SPARSE-ATTEMPT-NOTE.txt
+artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-gxcb-probe.stdout
+artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-nomidi.stdout
+artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-ra-gxcb.log.meta
+artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-wavtest.stdout
+artifacts/validation/q10/m8-unified-acceptance/mrp/root-cause-static.txt
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_full-seq.log.launch
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_full-seq.log.nav
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_multi-seq.log.launch
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_multi-seq.log.nav
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_single-seq.log.launch
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-touch_single-seq.log.nav
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-trackpad-seq.log.launch
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/input-trackpad-seq.log.nav
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/seq_touch_full.txt
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/seq_touch_multi.txt
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/seq_touch_single.txt
+artifacts/validation/q10/m8-unified-acceptance/retroarch/logs/seq_trackpad.txt
+artifacts/validation/q10/m8-unified-acceptance/tools/m8_input_seq.c
+artifacts/validation/q10/m8-unified-acceptance/tools/m8_lfs64_check.c
+artifacts/validation/q10/m8-unified-acceptance/tools/m8_libretro_probe.c
+artifacts/validation/q10/m8-unified-acceptance/tools/m8_probe_core.c
+artifacts/validation/q10/m8-unified-acceptance/tools/run_input_case.sh
+artifacts/validation/q10/m8-unified-acceptance/tools/run_ra_timed.sh
+artifacts/validation/q10/m8-unified-acceptance/tools/testroot_m8_exit.cfg
+
+== removed untracked entries ==
+
+== classification ==
+new_outside_M8_evidence_dir=0
+
+ignored_evidence_note: additional M8 evidence files ending in .log match root .gitignore `*.log`; they are all under artifacts/validation/q10/m8-unified-acceptance/ and are covered by SHA256SUMS.txt and intended for explicit `git add -f` staging (like M7 finalized logs).

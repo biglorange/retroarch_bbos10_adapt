@@ -1,0 +1,35 @@
+P2 Round 6 - RA hotkey conflicts
+Date: 2026-12-07
+
+Reported conflicts:
+- MRP: E triggered both RA slow motion and the game right soft key.
+  VMRP maps RETROK_e -> MR_KEY_SOFTRIGHT.
+- Java: Space triggered the game's normal attack.
+  nano maps RETROK_SPACE -> NJ_KEY_FIRE.
+
+Fix:
+- Do not change core game mappings.
+- RA fast forward: Space -> G.
+- RA slow motion: E -> B.
+- input_toggle_fast_forward_btn = nul
+- input_slowmotion_btn = nul
+- deploy-136.sh manages these keys and writes them idempotently.
+- Applied on device via auto-probe: USB failed twice, LAN 192.168.123.108
+  selected; config hotkeys verified (G/B, btn=nul, one definition each).
+- Second apply reported "config unchanged".
+
+Verification required:
+- [x] MRP: E only triggers right soft key; no slow motion.
+- [x] MRP: G fast-forwards; B slows down; release restores.
+- [x] Java: Space only attacks; no fast forward.
+- [x] Java: G fast-forward: NOT SUPPORTED; user accepted as ignored
+      (recorded as JAVA-FF-001, not a blocker).
+- [x] Java: B slows down; release restores.
+- [x] Pause/resume then keys: no stuck/double trigger.
+- [x] Config has one effective definition per hotkey; repeated apply unchanged.
+- [x] Cold restart keeps the new hotkeys (final config check).
+- [x] H is RA reset; noted, no change requested.
+
+Result:
+- Hotkey conflict fix: PASS for the requested E/Space/B behavior.
+- Java G fast-forward: known limitation, ignored by user for now.

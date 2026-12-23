@@ -1,0 +1,45 @@
+== M10 br_mr_exit direct fixture ==
+fixture_source=ra136-adapt/runtime/cfunction.ext
+fixture_source_sha256=8f85e3cf8f0ed4a8e09eb658f9daba566989fbc06c510e4e76cd474dd275cad5
+fixture_source_size=332116
+fixture_sha256=a7685e3a2a1776af4ba7b9fdb1c0fc6aa9f3c284f5b12cbaffb89944c3ec3221
+fixture_size=332164
+fixture_build_reproducible=REBUILD_IDENTICAL
+debug_core_path=tools/m9_debug_vmrp.so
+debug_core_sha256=d1a3ebebbc01ada3085a0c9b8913047ab05de1793a2440585a39e4cf071fb121
+debug_core_size=307335
+debug_core_source=M9 MRP source worktree 5b0918963a262da80d63433f3cbdbd585e79d5c9 (-DDEBUG build; M9 evidence logs/m9-debug-core-build.log)
+candidate_core_sha256=d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987
+== debug-core run (wavtest_love.mrp, fixture) ==
+core_sha_device=d1a3ebebbc01ada3085a0c9b8913047ab05de1793a2440585a39e4cf071fb121
+fixture_sha_device=a7685e3a2a1776af4ba7b9fdb1c0fc6aa9f3c284f5b12cbaffb89944c3ec3221
+probe_log=logs/mr-exit-probe.log
+probe_stdout=logs/mr-exit-probe.stdout
+probe_key_lines:
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.stdout:48:   -> bridge: ext call mr_exit()
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.stdout:49:mythroad exit.
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:5:VMRP: game exit requested
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:9:LOADED
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:10:VIDEO_FIRST frame=1 width=320 height=320 pitch=640
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:11:VMRP: game ended; frontend shutdown suppressed
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:13:RUN_END frames=120 ff_calls=0 frame_hash=15016676677191369603 audio_nonzero=0 audio_frames=88200 video_frames=120 video_first=320x320 pitch=640 input_hits=0
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-probe.log:14:FRONTEND_DONE
+probe_rc=M10_RC=0
+== production M9 MIDI candidate run (gxcb_n.mrp, fixture) ==
+probe_log=logs/mr-exit-prod.log
+probe_stdout=logs/mr-exit-prod.stdout
+probe_key_lines:
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:5:VMRP: game exit requested
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:9:LOADED
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:10:VIDEO_FIRST frame=1 width=320 height=320 pitch=640
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:11:VMRP: game ended; frontend shutdown suppressed
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:13:RUN_END frames=120 ff_calls=0 frame_hash=15016676677191369603 audio_nonzero=0 audio_frames=88200 video_frames=120 video_first=320x320 pitch=640 input_hits=0
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/logs/mr-exit-prod.log:14:FRONTEND_DONE
+probe_rc=M10_RC=0
+device_hash_prod:
+d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987  core (device and host match)
+a7685e3a2a1776af4ba7b9fdb1c0fc6aa9f3c284f5b12cbaffb89944c3ec3221  fixture cfunction.ext (device and host match)
+0347f9ddfa564d06f331ee65d638113e873e432235139bdc348585989802ea60  content/Mrp/gxcb_n.mrp (device and host match)
+== fixture behavior ==
+At CODE_ADDRESS+8 entry: call mr_table[0xD8]; if R0 != MR_SUCCESS(0) execute udf #0; else restore regs and resume original loader at 0x8000c.
+No production source/bridge.c/content/BAR modified; fixture exists only in M10 isolated testroot and is archived under fixtures/.

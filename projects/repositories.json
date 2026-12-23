@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "note": "Root repository registers independent project repositories. observed_head is audit-only and is NOT a build/checkout pin.",
+  "root": {
+    "name": "bb10-project-root",
+    "path": ".",
+    "independent_git": true,
+    "remote_configured": false,
+    "status": "REMOTE_PENDING",
+    "observed_branch": "master",
+    "observed_head": "402b681",
+    "note": "observed_head is audit-only; root registry commit follows this observation."
+  },
+  "projects": [
+    {
+      "name": "retroarch",
+      "path": "projects/retroarch",
+      "independent_git": true,
+      "remote_configured": true,
+      "remotes": {
+        "origin": "https://github.com/biglorange/RetroArchBBOS10.git"
+      },
+      "observed_branch": "bb10-adapt",
+      "observed_head": "f64c2feb9",
+      "verified_branch": "fix/bb10-retroarch-qnx-hardening",
+      "verified_head": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "status": "M11_VERIFIED_BASELINE_PRESERVED"
+    },
+    {
+      "name": "java",
+      "path": "projects/java",
+      "independent_git": true,
+      "remote_configured": true,
+      "remotes": {
+        "origin": "https://github.com/biglorange/nano-j2me-bb10.git",
+        "upstream": "https://github.com/lucinhu/nano_j2me.git"
+      },
+      "observed_branch": "bb10-adapt",
+      "observed_head": "6283d07a",
+      "verified_branch": "fix/bb10-java-libretro-environment",
+      "verified_head": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "status": "M11_VERIFIED_BASELINE_PRESERVED"
+    },
+    {
+      "name": "mrp",
+      "path": "projects/mrp",
+      "independent_git": true,
+      "remote_configured": true,
+      "remotes": {
+        "origin": "https://github.com/biglorange/vmrp-bb10.git",
+        "upstream": "https://github.com/aweigit/vmrp-handheld.git"
+      },
+      "observed_branch": "bb10-adapt",
+      "observed_head": "1317241",
+      "verified_branch": "fix/bb10-mrp-qnx-pic",
+      "verified_head": "72124d92d3be2abb53f1d9ff253959f347c0da34",
+      "d1_branch": "bb10-d1-midi-decoupling",
+      "d1_head": "5805881",
+      "status": "M11_VERIFIED_BASELINE_PRESERVED",
+      "d1_commit": "580588121b3d3624a1b0d8d2c8c4e9b37a56c18d",
+      "bb10_baseline_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4"
+    },
+    {
+      "name": "nanocoat",
+      "path": "projects/nanocoat",
+      "independent_git": true,
+      "remote_configured": false,
+      "remote_url": null,
+      "observed_branch": "main",
+      "observed_head": "7b2aaa7",
+      "status": "REMOTE_PENDING",
+      "notes": "Real project name is NanoCoat (SquirrelJME NanoCoat BB10 port). No independent bb10-nanocat directory existed."
+    }
+  ]
+}

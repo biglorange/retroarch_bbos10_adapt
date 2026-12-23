@@ -1,0 +1,9 @@
+sleep 100
+joy -300 0 0
+sleep 200
+joy 300 0 0
+sleep 200
+joy 0 -300 0
+sleep 200
+joy 0 300 0
+sleep 300

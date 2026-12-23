@@ -1,0 +1,2 @@
+blackberry-barchecker -platformArchitecture armle-v7 <candidate BAR> rc=0
+stdout/stderr: empty

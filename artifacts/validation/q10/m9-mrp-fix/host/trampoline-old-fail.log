@@ -1,0 +1,14 @@
+QNX_HOST=/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86
+QNX_TARGET=/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6
+== build ARM native trampoline test ==
+asm=/tmp/opencode/m9-old-backend_native_arm.S
+build=/tmp/opencode/mrp-trampoline-old-review
+qcc=/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/usr/bin/qcc
+ld.lld=/usr/bin/ld.lld
+qemu-arm-static=/usr/bin/qemu-arm-static
+qemu_version=qemu-arm version 11.2.0
+host=Linux archlinux 7.3.8-arch1-1 #1 SMP PREEMPT_DYNAMIC Sun, 06 Dec 2026 12:15:27 +0000 x86_64 GNU/Linux
+/tmp/opencode/mrp-trampoline-old-review/arm_native_trampoline_test: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, not stripped
+== run under qemu-arm-static ==
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/tests/run_arm_trampoline_test.sh: line 79: 1351947 Segmentation fault         (core dumped) qemu-arm-static "$BUILD/arm_native_trampoline_test"
+ARM_NATIVE_TRAMPOLINE_TEST_FAIL rc=139

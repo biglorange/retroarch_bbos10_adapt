@@ -1,0 +1,7 @@
+===SEARCH_ACCOUNTS
+/accounts/1000/shared/downloads/LocalSend/RetroArch-1_3_6_3-ES2.bar
+/accounts/1000/shared/downloads/barinstaller/BarInstaller.bar
+/accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+===SEARCH_APPS
+===SEARCH_TMP
+===SEARCH_MEDIA

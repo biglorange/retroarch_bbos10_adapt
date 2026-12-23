@@ -1,0 +1,19 @@
+-- The C compiler identification is GNU 16.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: /usr/bin/python3.14 (found suitable version "3.14.10", minimum required is "3.8") found components: Interpreter
+-- Found ZLIB: /usr/lib/libz.so (found version "1.4")
+-- Looking for zlib.h
+-- Looking for zlib.h - found
+-- POSIX network: enabled (8.24.0)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- fixture generator python: /usr/bin/python3.14 (Pillow found)
+-- nano_j2me 0.6.1: JPEG=1 PNG=1 pixfmt=NJ_PIXFMT_RGB565 tests=ON
+-- Configuring done (0.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/bb10-code-fixes/java/host

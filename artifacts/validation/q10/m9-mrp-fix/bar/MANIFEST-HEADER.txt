@@ -1,0 +1,40 @@
+Archive-Manifest-Version: 1.5
+Archive-Created-By: BlackBerry Elf BAR Packager 1.11
+
+Package-Type: application
+Package-Author: Team Libretro
+Package-Author-Id: testVGVhbSBMaWJyZXRybyAgICA
+Package-Name: com.RetroArch.m9test
+Package-Id: testDev_Arch_m9teste9b1b405
+Package-Version: 1.3.6.9
+Package-Version-Id: testMS4zLjYuOSAgICAgICAgICA
+Package-Architecture: armle-v7
+
+Application-Name: RetroArch M9 Test
+Application-Id: testDev_Arch_m9teste9b1b405
+Application-Description: M9 MRP fix test package (not formal release)
+Application-Version: 1.3.6.9
+Application-Version-Id: testMS4zLjYuOSAgICAgICAgICA
+Application-Category: core.games
+Application-Requires-System: BlackBerry 10/10.0.9.0
+Application-Development-Mode: true
+
+Entry-Point-Name: RetroArch M9 Test
+Entry-Point-Key: e1
+Entry-Point: LD_LIBRARY_PATH=app/native/lib app/native/RetroArch
+Entry-Point-Type: Qnx/Elf
+Entry-Point-Icon: native/retroarch-96x96.png
+Entry-Point-Splash-Screen: {960x720}native/canvas.png
+Entry-Point-Orientation: auto
+Entry-Point-User-Actions: use_gamepad,access_shared,access_internet
+Entry-Point-System-Actions: run_native
+
+Archive-Asset-Name: native/bar-descriptor.xml
+Archive-Asset-SHA-512-Digest: qfZUKCVPGuPBzbSG5dMrQeoI6QoKGI_JiP8K9HS8uy8-ai4hgDenlpoihVYSkqOhlEIn8uBJw_rnwLvSmV3RUg
+
+Archive-Asset-Name: native/assets/cores/.empty
+Archive-Asset-SHA-512-Digest: z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg_SpIdNs6c5H0NE8XYXysP-DGNKHfuwvY7kxvUdBeoGlODJ6-SfaPg
+
+Archive-Asset-Name: native/assets/cores/4do_libretro_qnx.so
+Archive-Asset-SHA-512-Digest: vCowM8abhGuDianiXocWCjKKMp9e8gIDTHHqV8XDH1YlCyOPpByCO7Tmx4HqdlNor33-8VVMSgmi9Y8AKVs_2g
+Archive-Asset-Type: Qnx/Elf

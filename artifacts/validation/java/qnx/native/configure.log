@@ -1,0 +1,13 @@
+-- The C compiler identification is QCC 4.6.3
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY) (found version "1.2.8")
+-- Looking for zlib.h
+-- Looking for zlib.h - found
+-- nano_j2me 0.6.1: JPEG=1 PNG=1 pixfmt=NJ_PIXFMT_RGB565 tests=OFF
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/bb10-java-validation/native-qnx

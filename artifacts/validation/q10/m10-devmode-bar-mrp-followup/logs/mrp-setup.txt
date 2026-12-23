@@ -1,0 +1,12 @@
+== device candidate sha ==
+d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987  /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/cores/vmrp_libretro_qnx.so
+53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555  /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/cores/vmrp_libretro_qnx_nomidi.so
+8f85e3cf8f0ed4a8e09eb658f9daba566989fbc06c510e4e76cd474dd275cad5  /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/system/cfunction.ext
+0347f9ddfa564d06f331ee65d638113e873e432235139bdc348585989802ea60  /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/content/Mrp/gxcb_n.mrp
+8b5148bba2f892e341feabdb69dd3bb356347529cd2320fff186bb0fd597a5d8  /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/content/Mrp/wavtest_love.mrp
+== cksum ==
+1882925971     332116 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/system/cfunction.ext
+2794840396    1179630 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/system/mythroad/system/gb12.uc2
+2541087860    2097152 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/system/mythroad/system/gb16.uc2
+2798663399     394612 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/content/Mrp/gxcb_n.mrp
+ 175444991     309344 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/content/Mrp/wavtest_love.mrp

@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /tmp/bb10-code-fixes/java/host
+Test project /tmp/bb10-code-fixes/java/host
+    Start 162: test_libretro_frontend
+1/5 Test #162: test_libretro_frontend .............   Passed    6.82 sec
+    Start 164: test_libretro_bluez
+2/5 Test #164: test_libretro_bluez ................   Passed    0.01 sec
+    Start 169: check_libretro_submission_bundle
+3/5 Test #169: check_libretro_submission_bundle ...   Passed    0.04 sec
+    Start 170: check_libretro_bundle_clones
+4/5 Test #170: check_libretro_bundle_clones .......   Passed    0.15 sec
+    Start 171: check_libretro_option_docs
+5/5 Test #171: check_libretro_option_docs .........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   7.08 sec

@@ -1,0 +1,232 @@
+== time ==
+Wed Dec 23 10:27:10 HKT 2026
+== procs ==
+ 8208511   1 ator/app/navigator  14r CONDVAR     (0x10d62554)                
+ 8208511   2 ator/app/navigator  13r CONDVAR     (0x10d3eda0)                
+ 8208511   3 ator/app/navigator  14r REPLY       3592240                     
+ 8208511   4 ator/app/navigator  13r RECEIVE     2                           
+ 8208511   5 ator/app/navigator  14r RECEIVE     5                           
+ 8208511   6 ator/app/navigator  34r CONDVAR     (0x10ebb994)                
+ 8208511   7 ator/app/navigator  34r CONDVAR     (0x10ee13a4)                
+ 8208511   8 ator/app/navigator  13r CONDVAR     (0x10d3aca8)                
+ 8208511   9 ator/app/navigator  14r CONDVAR     (0x10d67868)                
+== navigator state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== appdirs ==
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+== appcontrol? ==
+-rwxrwxr-x   1 apps      dev7        1847285 Dec 23 10:21 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/RetroArch
+== slog2 buffers ==
+Error with argument 'l'
+
+slog2info [options]
+
+If no options are specified then all the logs are displayed.
+
+Options:
+
+-w / -W             Wait mode, listens for new prints. Ctrl-C to stop.
+                    [-w] Prints all available older logs prior to live
+                         streaming.
+                    [-W] Ignores all older logs and starts live streaming
+                         from the current moment.
+
+-l filename         Specify a specific buffer_set file to parse.  This allows
+                    selection of PID-specific buffer_set.  Choose one of the
+                    files under /dev/shmem/slogger2/.
+
+-b bset1,bset2,...  Only parse logs with that match one of the list of buffer
+                    set names.
+                    Alternative permitted usage: -b bset1 -b bset2 -b ...
+
+-i                  Display information about a buffer_set file specified by -l
+
+-r [resetfilename]  Display logs preserved through the most recent reset.
+                    Optionally, specify a reset file to display logs from
+                    another reset.
+
+-c                  Clears the live slog2 buffers. Can be used with -b to
+                    clear target buffer sets.
+
+-s / -S             [-s] Show the numeric severity level for each log line.
+                    [-S] Show the severity level for each log line as one of:
+                    SLOG2_[SHUTDOWN|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG1
+                    |DEBUG2]
+
+-e code1,code2,...  Only parse logs that match one of the specified event
+                    code names.
+
+-t                  Display thread id.
+
+-n                  Newline '\n' characters will be discarded from logs and
+                    each log line in a multiline log will appear as a
+                    separate log line in the output.
+
+-a                  Highlight logs with ANSI terminal color-codes.  Logs of
+                    different severity levels are shown with different
+                    text/background colors for readability.  Note - this
+                    may not format correctly on all terminals/emulators.
+
+-p pluginpath[:arg] Load a compatible parsing plugin. Optionally supply
+                    an argument that will get passed to the plugin when
+                    first loaded.
+
+-d path             Directory containing slogger2 buffer sets. This is only
+                    for static snapshots.
+
+-v                  Parse buffers that were registered with the
+                    SLOG2_HINT_SKIP_BUFFER_x series of flags.
+
+-h                  This help menu
+
+Examples:
+
+Dump all logs for a live system:
+    slog2info
+
+Dump the logs only from a given buffer_set file:
+    slog2info -l /dev/shmem/slogger2/my_test_buff.86749364
+
+Dump the logs from all buffer_sets with a matching name:
+    slog2info -b my_test_buff
+
+Dump all logs from the latest reset:
+    slog2info -r
+
+Dump the logs from all buffer_sets with a matching name
+from the latest reset:
+    slog2info -r -b my_test_buff
+
+Dump information pertaining to a given buffer_set_file:
+    slog2info -i -l <buffer_set_filename>
+
+Dump all logs from a live system and wait:
+    slog2info -w
+
+
+== slog recent m9test/RetroArch ==
+Dec 23 10:14:47.025              navigator.8208511              general  18800  send to sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:14:47.027              navigator.8208511              general  18800  send to sys.airservices - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:14:47.027              navigator.8208511              general  18800  send to sys.dialogservice - msg:windowActive dat::mainWindow-8364166-CFAB4F583C346A65-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:47.130              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::visible id: [appcontrol.cpp:2248]
+Dec 23 10:14:48.619              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::hidden id: [appcontrol.cpp:2248]
+Dec 23 10:14:48.619              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::thumbnail,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:48.619              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::thumbnail,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:49.158              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::thumbnail,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:49.164              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowActive dat::mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:49.242              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::invisible,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:49.340              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::invisible,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:49.374              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::fullscreen,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:51.773              navigator.8208511              general  18800  msg:swipeAway res: err: id: dat: [appcontrol.cpp:158]
+Dec 23 10:14:51.773              navigator.8208511              general  18800  received from sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w (pid:8679562) [appcontrol.cpp:173]
+Dec 23 10:14:51.773              navigator.8208511              general  18800  taking over UIB input [appcontrol.cpp:687]
+Dec 23 10:14:51.798              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::thumbnail,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:51.799              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::thumbnail,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:51.891              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::thumbnail,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:52.042              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::invisible,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:52.043              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowInactive dat::mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:14:52.391              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::invisible,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.245              navigator.8208511              general  18800  send to sys.dialogservice - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.245              navigator.8208511              general  18800  send to sys.keyboard - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.245              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.247              navigator.8208511              general  18800  send to sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.248              navigator.8208511              general  18800  send to sys.airservices - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.248              navigator.8208511              general  18800  send to sys.dialogservice - msg:windowInactive dat::mainWindow-8364166-CFAB4F583C346A65-0 id: [appcontrol.cpp:2248]
+Dec 23 10:18:12.381              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::invisible,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:20:10.102                  sud.218177786                 slow      1  __init__:quincy:1:INFO: <Application "com.RetroArch.m9test.testDev_Arch_m9teste9b1b405" {Package-Id='testDev_Arch_m9teste9b1b405', Package-Name='com.RetroArch.m9test'}, fingerprint=None, extras=, installed=False, _gid=None, _ggid=None, _devmode=False, _caps=[]>
+Dec 23 10:20:10.458                  sud.218177786                 slow      0  navcat:main:1:WARNING: native/retroarch-96x96.png: invalid icon
+Dec 23 10:20:10.494                  sud.218177786                 slow      0  application:main:1:INFO: staging com.RetroArch.m9test version 1.3.6.9
+Dec 23 10:20:10.498                  sud.218177786                 slow      0  base:main:1:INFO: removing /apps/.new.com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:47.781                  sud.218177786                 slow      1  __init__:quincy:1:INFO: Application "com.RetroArch.m9test.testDev_Arch_m9teste9b1b405" size=111378872
+Dec 23 10:21:47.903                  sud.218177786                 slow      0  application:main:1:INFO: installing com.RetroArch.m9test version 1.3.6.9
+Dec 23 10:21:47.904                  sud.218177786                 slow      0  base:main:1:INFO: removing /apps/.old.com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:47.908              navigator.8208511              general  18800  received from [218177786] msg:disableAppIcon res: err: id: dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [navcontrol.cpp:128]
+Dec 23 10:21:47.918              navigator.8208511              general  18800  received from [218177786] msg:terminateDname res: err: id: dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [navcontrol.cpp:128]
+Dec 23 10:21:47.930                  sud.218177786                 slow      0  base:main:1:INFO: removing /apps/.new.com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:47.932                  sud.218177786                 slow      0  base:main:1:INFO: removing /apps/.old.com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:47.935              navigator.8208511              general  18800  received from [218177786] msg:enableAppIcon res: err: id: dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [navcontrol.cpp:128]
+Dec 23 10:21:49.735                  sud.218177786                 slow      0  basecat:main:1:INFO: Detailcat registering for dname: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:49.815                  sud.218177786                 slow      0  basecat:main:1:INFO: Navcat registering for dname: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:49.831              navigator.8208511              general  18800  apps_install com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apps.cpp:1519]
+Dec 23 10:21:49.846              navigator.8208511              general  18800  No icon position for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apps_install_event:apps.cpp:1484]
+Dec 23 10:21:49.846              navigator.8208511              general  18800  notify app install - com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [notifyApplicationInstalled:Headless.cpp:412]
+Dec 23 10:21:49.992                  sud.218177786                 slow      0  basecat:main:1:INFO: Invokecat registering for dname: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:50.140                  sud.218177786                 slow      0  basecat:main:1:INFO: Registercat registering for dname: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+Dec 23 10:21:50.187                 search.8724629            SEARCH_LR  10018  I: Notified of 'install': 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'
+Dec 23 10:21:50.199                  sud.218177786                 slow      1  __init__:quincy:1:INFO: <Application "com.RetroArch.m9test.testDev_Arch_m9teste9b1b405" {Application-Category='core.games', Application-Description='M9 MRP fix test package (not formal release)', Application-Development-Mode='true', Application-Id='testDev_Arch_m9teste9b1b405', Application-Name='RetroArch M9 Test', Application-Requires-System='BlackBerry 10/10.0.9.0', Application-Version='1.3.6.9', Application-Version-Id='testMS4zLjYuOSAgICAgICAgICA', Archive-Asset-Name='nati
+Dec 23 10:21:50.199                  sud.218177786                 slow      1  + ve/assets/.assets.index', Archive-Asset-SHA-512-Digest='FgjVuRa_21u3FY9I2Cot_C1C2gvYF7vrtte31XUWDfFRsJldMFFP9SsLQdMwsiu7bR1eT61u492yf_cX5ZiyAQ', Archive-Created-By='BlackBerry Elf BAR Packager 1.11', Archive-Manifest-Version='1.5', Entry-Point='LD_LIBRARY_PATH=app/native/lib app/native/RetroArch', Entry-Point-Icon='native/retroarch-96x96.png', Entry-Point-Key='e1', Entry-Point-Name='RetroArch M9 Test', Entry-Point-Orientation='auto', Entry-Point-Splash-Screen='native/canvas.p
+Dec 23 10:21:50.199                  sud.218177786                 slow      1  + ng', Entry-Point-System-Actions='run_native', Entry-Point-Type='Qnx/Elf', Entry-Point-User-Actions='use_gamepad,access_shared,access_internet', Package-Architecture='armle-v7', Package-Author='Team Libretro', Package-Author-Id='testVGVhbSBMaWJyZXRybyAgICA', Package-Id='testDev_Arch_m9teste9b1b405', Package-Name='com.RetroArch.m9test', Package-Type='application', Package-Version='1.3.6.9', Package-Version-Id='testMS4zLjYuOSAgICAgICAgICA', RESOURCE-LIST=['native/retroarch-96x96
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.dialogservice - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.keyboard - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.airservices - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.191              navigator.8208511              general  18800  send to sys.dialogservice - msg:windowActive dat::mainWindow-8364166-CFAB4F583C346A65-0 id: [appcontrol.cpp:2248]
+Dec 23 10:21:52.264              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::visible id: [appcontrol.cpp:2248]
+ [appcontrol_send_buffer:appcontrol.cpp:2773]
+ [appcontrol_send_buffer:appcontrol.cpp:2773]
+Dec 23 10:22:05.223                 search.8724629            SEARCH_LR  10018  I: 0 -> 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'
+Dec 23 10:22:05.225              navigator.8208511              general  18800  appassets: Received message get_pkg_data (src: 8724629,@assets.19722498547861 dat: '{"data_types":["icon","label","perimeter","visibility"],"pkg_dnames":["com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"]}', id: 'get_pkg_data') [appassets.cpp:130]
+Dec 23 10:22:05.226              navigator.8208511              general  18800  appassets: Replying: total_size: 317 msg: 'get_pkg_data', id: 'get_pkg_data', err: '', dat: 'dat:json:{"pkg_data":{"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405":{"icon_path":"/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/public/native/retroarch-96x96.png","label":"RetroArch M9 Test","perim":"personal","visible":true}},"has_more":false}
+Dec 23 10:22:06.993              navigator.8208511              general  18800  send to sys.dialogservice - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:22:06.993              navigator.8208511              general  18800  send to sys.keyboard - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:22:06.993              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:22:06.996              navigator.8208511              general  18800  send to sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:22:06.997              navigator.8208511              general  18800  send to sys.airservices - msg:systemState dat::sleep id: [appcontrol.cpp:2248]
+Dec 23 10:22:07.004              navigator.8208511              general  18800  send to sys.dialogservice - msg:windowInactive dat::mainWindow-8364166-CFAB4F583C346A65-0 id: [appcontrol.cpp:2248]
+Dec 23 10:22:07.146              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::hidden id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.597              navigator.8208511              general  18800  send to sys.dialogservice - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.598              navigator.8208511              general  18800  send to sys.keyboard - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.598              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.598              navigator.8208511              general  18800  send to sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.598              navigator.8208511              general  18800  send to sys.airservices - msg:systemState dat::wake id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.598              navigator.8208511              general  18800  send to sys.dialogservice - msg:windowActive dat::mainWindow-8364166-CFAB4F583C346A65-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:30.687              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::visible id: [appcontrol.cpp:2248]
+Dec 23 10:24:31.867              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:notifyBarVisible dat::hidden id: [appcontrol.cpp:2248]
+Dec 23 10:24:32.401              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::thumbnail,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:32.474              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::thumbnail,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:33.007              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::thumbnail,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:33.011              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowActive dat::mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:33.088              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::invisible,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:33.188              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::invisible,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:33.239              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::fullscreen,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:34.396              navigator.8208511              general  18800  msg:swipeAway res: err: id: dat: [appcontrol.cpp:158]
+Dec 23 10:24:34.396              navigator.8208511              general  18800  received from sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w (pid:8679562) [appcontrol.cpp:173]
+Dec 23 10:24:34.396              navigator.8208511              general  18800  taking over UIB input [appcontrol.cpp:687]
+Dec 23 10:24:34.436              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::thumbnail,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:34.456              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::thumbnail,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:34.507              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::thumbnail,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:34.640              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowState dat::invisible,mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:24:34.642              navigator.8208511              general  18800  send to sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w - msg:windowInactive dat::mainWindow-8679562-3F65328DEE691D9C-0 id: [appcontrol.cpp:2248]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  received from [219627768] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:25:56.609              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash thread (splash-9) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+    applicationName: RetroArch M9 Test
+Dec 23 10:25:57.026              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_open_app_window:apphandler.cpp:726]~RTT
+Dec 23 10:25:57.221              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::invisible,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::invisible,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  apphandler_open_done: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:885]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:0 [appcontrol.cpp:2495]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:26:35.300              navigator.8208511              general  18800  received from [219885816] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:26:35.300              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+res::launchApp

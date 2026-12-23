@@ -1,0 +1,86 @@
+=== frozen at ===
+2026-12-22T23:21:04+08:00
+=== toolchain ===
+QNX_HOST=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86
+QNX_TARGET=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6
+qcc=	4.6.3,gcc_ntoarmv7le	
+cmake=cmake version 3.31.6
+ninja=1.13.2
+=== repos ===
+projects/java branch=bb10 head=9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e tree=cbc014cd5a058cbfa9349f2809357c5471e361f2 dirty=0
+projects/mrp branch=bb10 head=fd7d7949999ef942efcd668c05797536e1a4b8e4 tree=9252e76d7fa946a506d12be36b0f0c37b9905800 dirty=5
+projects/retroarch branch=bb10-lfs64 head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3 dirty=0
+java-bb10-clean branch=bb10-clean head=16221d753b63a95883bc1190f79a69f948594a97 tree=1f429738664ff087ab7b6c9b61ce733ca7fe7b15 dirty=0
+mrp-bb10-clean branch=bb10-clean head=25dd5762ac8fc41c37d3da5d1531fcccd468f7fe tree=f408a1e5b4df4daa365131d44db8e56b111afbeb dirty=0
+mrp_original_diff:
+BB10-ADAPTATION.md
+Makefile.libretro
+Makefile.qnx
+Makefile.qnx.native
+frontends/libretro/libretro.c
+mrp_original_diff_sha256=6db93416c8e3ca983f38e53be898adcc50308b764452b5fcc22c354ea5d7ab8c
+=== candidate artifact stat/hash ===
+artifacts/validation/java/qnx/native/nj2me|2950777|2026-12-22 22:23:34.936964520 +0800
+31f18717328724fc14010b6a24dad9b70738f31d267674ff3f09dad5422bdd40  artifacts/validation/java/qnx/native/nj2me
+artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so|2961811|2026-12-22 22:23:59.901288709 +0800
+5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85  artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so
+artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so|306695|2026-12-22 22:37:29.270108713 +0800
+35993172f3c021a1f412792d6be5acb1491ba60f17282e150ea4f86701889d14  artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so
+artifacts/validation/mrp/qnx-native-nomidi/vmrp_libretro_qnx.so|274572|2026-12-22 22:39:40.251368146 +0800
+ba08e3e7718f46d471933e5d3aa5abe00aed152cf944a45387acafdc6c555193  artifacts/validation/mrp/qnx-native-nomidi/vmrp_libretro_qnx.so
+artifacts/validation/retroarch/qnx-release-lfs64/RetroArch|1846769|2026-12-22 22:55:36.557711242 +0800
+239c49dfac160764a9278c884a68d176187b2d38d2dbb7f3e5680c2377342548  artifacts/validation/retroarch/qnx-release-lfs64/RetroArch
+=== key logs stat ===
+artifacts/validation/java/qnx/native/build.log|15094|2026-12-22 22:23:34.938089360 +0800
+artifacts/validation/java/qnx/libretro/build.log|15151|2026-12-22 22:23:59.902288722 +0800
+artifacts/validation/java/qnx/native/configure.log|651|2026-12-22 22:23:21.428858730 +0800
+artifacts/validation/java/qnx/libretro/configure.log|772|2026-12-22 22:23:46.911634219 +0800
+artifacts/validation/mrp/qnx-native/build.log|19933|2026-12-22 22:37:29.270718903 +0800
+artifacts/validation/mrp/qnx-native-nomidi-build.log|18742|2026-12-22 22:39:40.252839338 +0800
+artifacts/validation/retroarch/qnx-release-lfs64/build.log|0|2026-12-22 22:55:16.935604109 +0800
+artifacts/validation/retroarch/checks/build-rc.txt|2|2026-12-22 22:55:36.560016752 +0800
+artifacts/validation/java/checks/native-build-rc.txt|40|2026-12-22 22:28:01.516206400 +0800
+artifacts/validation/java/checks/libretro-build-rc.txt|42|2026-12-22 22:28:01.530206560 +0800
+artifacts/validation/mrp/qnx-native/rc.txt|22|2026-12-22 22:37:29.272108732 +0800
+=== warning/error counts ===
+artifacts/validation/java/qnx/native/build.log warnings=36 errors=0
+artifacts/validation/java/qnx/libretro/build.log warnings=36 errors=0
+artifacts/validation/mrp/qnx-native/build.log warnings=116 errors=0
+artifacts/validation/mrp/qnx-native-nomidi-build.log warnings=117 errors=0
+artifacts/validation/retroarch/qnx-release-lfs64/build.log warnings=0 errors=0
+=== existing device precheck ===
+== deploy-136 check 2026-12-22 23:18:29 host=192.168.123.108
+--- app ---
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+--- current config ---
+-rw-rw-rw-   1       100       900     51508 Dec 21 01:01 /accounts/1000/shared/misc/retroarch/retroarch.cfg
+config_save_on_exit = "true"
+libretro_info_path = "~/info"
+video_aspect_ratio = "1.000000"
+input_driver = "qnx_input"
+input_player1_start_btn = "226"
+core_specific_config = "true"
+libretro_directory = "~/cores"
+assets_directory = "~/assets"
+xmb_font = "~/assets/fonts/MHeiM.ttf"
+video_font_path = "~/assets/fonts/MHeiM.ttf"
+input_overlay_enable = "false"
+input_joypad_driver = "qnx"
+--- current cores ---
+-rwxr-xr-x   1 apps      10192       2895899 Dec 21 15:30 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so
+-rwxr-xr-x   1 apps      10192        306639 Dec 08 01:53 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so
+--- current info ---
+-rw-r--r--   1 apps      10192          1645 Dec 08 01:53 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/nano_j2me_libretro.info
+-rw-r--r--   1 apps      10192           171 Dec 08 01:53 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/vmrp_libretro.info
+--- per-core configs ---
+-rw-rw-rw-   1       100       900       606 Dec 07 03:04 /accounts/1000/shared/misc/retroarch/fceumm_libretro_qnx.so.cfg
+-rw-rw-rw-   1       100       900       506 Dec 07 03:04 /accounts/1000/shared/misc/retroarch/nano_j2me_libretro_qnx.so.cfg
+-rw-rw-rw-   1       100       900       506 Dec 07 03:04 /accounts/1000/shared/misc/retroarch/vmrp_libretro_qnx.so.cfg
+--- VMRP runtime (system dir) ---
+system: /accounts/1000/shared/misc/retroarch/system
+drwxrwsrwx   5 101861000 10186          4096 Dec 08 01:59 /accounts/1000/shared/misc/retroarch/system
+-rw-r--r--   1 apps      10192        332116 Dec 07 00:04 /accounts/1000/shared/misc/retroarch/system/cfunction.ext
+drwxr-sr-x   6 apps      10192          4096 Dec 08 01:59 /accounts/1000/shared/misc/retroarch/system/mythroad
+--- Chinese font sources ---
+ls: No such file or directory (/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/assets/fonts/FZPingXYSJW.TTF)
+-rw-r--r--   1 apps      10192       7673868 Dec 08 01:52 /accounts/1000/shared/misc/retroarch/system/nano_j2me/font.ttf

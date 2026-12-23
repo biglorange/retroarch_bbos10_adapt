@@ -1,0 +1,18 @@
+TIME
+Wed Dec 23 10:42:59 HKT 2026
+APPS
+m9test_app_ABSENT
+m9test_appdata_ABSENT
+PROCS
+NAV
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::224592116
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+FORMAL
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+STORAGE
+/dev/emmc/user0              13G      5.8G      7.3G      45%  /               

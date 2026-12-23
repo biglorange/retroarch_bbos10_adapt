@@ -1,0 +1,51 @@
+{
+  "q10_panel": {
+    "resolution": [720, 720],
+    "resolution_evidence": "ra136-adapt/KNOWN-ISSUES.md section 7; bb10-mrp/docs/NANO_J2ME_PORT.md; ../../../docs/archive/management/MIGRATION_HANDOFF.md line 278",
+    "dpi_baseline": 345,
+    "dpi_evidence": "ra136-adapt/patches/retroarch-136-es2/0002-qnx-platform-parity.patch: SCREEN_PROPERTY_DPI query, shipped fallback 345 when unavailable; actual device-reported DPI not recorded in project docs",
+    "physical_side_mm_derived_at_345dpi": 53.0,
+    "mm_per_logical_pixel_derived_at_345dpi": 0.1657
+  },
+  "core": {
+    "source": "ra136-adapt/work/src/nano-j2me-src (same gfx/midp source as bb10-mrp/third_party/nano-j2me-src)",
+    "q10_binary": "ra136-adapt/cores/nano_j2me_libretro_qnx.so (identical to ra136-adapt/work/build/nano-letterbox/libretro/nano_j2me_libretro.so)",
+    "macros": {"NJ_ENABLE_TTF": 1, "NJ_ENABLE_FONT_CJK": 1, "NJ_ENABLE_FONT_CJK_AA": 1, "NJ_LIBRETRO_LETTERBOX": "enabled"},
+    "logical_canvas": [240, 320],
+    "pixel_format": "RGB565",
+    "libretro_output": [320, 320],
+    "game_rect_in_output": [40, 0, 240, 320],
+    "letterbox_copy": "1:1 memcpy, no scaling"
+  },
+  "frontend": {
+    "retroarch_version": "1.3.6.3-ES2 (GLES2, gl driver)",
+    "video_smooth": false,
+    "filter": "GL_NEAREST",
+    "video_scale_integer": false,
+    "aspect_ratio_index": 4,
+    "aspect_ratio_lut_value": 1.0,
+    "aspect_ratio": "1:1 viewport fills 720x720 panel",
+    "shader_enable": false,
+    "shader_backend": "stock GLSL single pass, no FBO, pass filter UNSPEC -> settings->video.smooth",
+    "texture_size": [512, 512],
+    "uv_extent": [0.625, 0.625],
+    "scale_720_to_320": 2.25,
+    "gl_nearest_run_lengths_320_to_720": {"2": 240, "3": 80}
+  },
+  "fonts": {
+    "device_font_ttf": "system/nano_j2me/font.ttf: 7,673,868 bytes, cksum 545619318 = ra136-adapt/baseline-20261207/MHeiM.ttf",
+    "ttf_em_fitted_to_builtin_box": {"SMALL": 10, "MEDIUM": 12, "LARGE": 16},
+    "builtin_cells": {"SMALL_latin": [6, 13], "MEDIUM_latin": [8, 16], "LARGE_latin": [12, 20], "SMALL_MEDIUM_CJK": [12, 16], "LARGE_CJK": [16, 20]},
+    "glyph_coverage": {"builtin_aa": "2bpp 4-level (0/85/170/255)", "builtin_mono": "1bpp", "ttf": "8bpp 0..255, unhinted, 16 sub-scanlines"}
+  },
+  "fixture_rois_logical_240x320": {
+    "small_dark": [6, 8, 120, 24],
+    "small_line2": [6, 25, 120, 42],
+    "med_dark": [6, 48, 130, 68],
+    "med_line2": [6, 68, 130, 88],
+    "large_dark": [6, 94, 170, 118],
+    "large_line2": [6, 118, 170, 142],
+    "small_light": [6, 156, 120, 173],
+    "med_light": [6, 173, 130, 192]
+  }
+}

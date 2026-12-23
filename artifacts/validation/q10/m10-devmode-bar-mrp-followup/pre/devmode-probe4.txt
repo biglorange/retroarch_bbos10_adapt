@@ -1,0 +1,91 @@
+== DIR /pps/services/device-publisher ==
+total 12
+drwxrwx---   3 devicepublisher devicepublisher         5 Dec 22 18:11 aap
+drwxrwx---   3 devicepublisher devicepublisher         7 Dec 22 18:11 audio
+drwxrwx---   3 devicepublisher devicepublisher        15 Dec 22 18:11 block_devices
+drwxrwx---   8 devicepublisher devicepublisher         9 Dec 22 18:11 devices
+drwxrwx---   3 devicepublisher devicepublisher         9 Dec 22 18:11 display
+drwxrwx---   3 devicepublisher devicepublisher         5 Dec 22 18:11 hid
+drwxrwx---   3 devicepublisher devicepublisher        12 Dec 22 18:11 networking
+drwxrwx---   3 devicepublisher devicepublisher         9 Dec 22 18:11 printer
+drwxrwx---   3 devicepublisher devicepublisher         8 Dec 22 18:11 serial
+drwxrwx---   3 devicepublisher devicepublisher        13 Dec 22 18:11 smart_docks
+drwxrwx---   3 devicepublisher devicepublisher         9 Dec 22 18:11 unknown
+drwxrwx---   3 devicepublisher devicepublisher         8 Dec 22 18:11 vendor
+== DIR /pps/services/devmon ==
+total 4
+-rw-rw----+  1 100891000 10089             7 Dec 22 18:11 query
+-rw-rw----   1 100891000 10089            61 Dec 23 10:13 settings.network
+-rw-rw----+  1 apps      sysmon           53 Dec 22 18:14 settings.restricted
+-rw-rw----+  1 100891000 10089             8 Dec 22 18:11 status
+== DIR /pps/services/secconfmgr ==
+total 5
+-rw-rw----+  1 secconfmgr secconfmgr        12 Dec 22 18:13 control
+-rw-rw----+  1 secconfmgr secconfmgr        19 Dec 22 18:11 control_public
+-rw-r-----+  1 secconfmgr secconfmgr      1454 Dec 22 18:11 status
+== DIR /pps/services/credmgr ==
+total 2
+drwxrwx---   2 root      credmgr           6 Dec 22 18:11 auth
+-rw-rw-rw-   1 credmgr   credmgr          12 Dec 22 18:13 control
+== DIR /pps/services/certmgr_server ==
+total 5
+-rw-rw----+  1 certmgr   certmgr           9 Dec 23 09:13 control
+-rw-rw-rw-   1 certmgr   certmgr          16 Dec 22 18:11 control_public
+-rw-rw----   1 certmgr   certmgr          21 Dec 23 10:13 control_third_party
+-rw-r-----   1 certmgr   certmgr         142 Dec 22 18:11 migration_status
+-rw-r--r--   1 certmgr   certmgr          26 Dec 23 10:13 status
+== DIR /pps/services/sysintegrity ==
+total 2
+-rw-rw----   1 apps      sysintegrity        12 Dec 22 18:13 control
+drwxrwx---   2 root      sysintegrity        11 Dec 22 18:11 packaging
+== FILE /pps/services/device-publisher/status ==
+
+== FILE /pps/services/device-publisher/control ==
+
+== FILE /pps/services/devmon/status ==
+
+== FILE /pps/services/devmon/query ==
+
+== FILE /pps/services/devmon/settings.restricted ==
+@settings.restricted
+billing::
+limit:n:0
+warning:n:0
+
+== FILE /pps/services/certmgr/status ==
+
+== FILE /pps/services/certmgr/migration_status ==
+
+== FILE /pps/services/authentication/control ==
+
+== ls /var/etc /var/service ==
+default_kids
+default_order_kids
+default_order_kids1by1
+default_order_kids_4x5
+default_order_personal
+default_order_personal1by1
+default_order_personal_4x5
+default_order_work
+default_order_work1by1
+default_personal
+default_work
+dhclient.conf
+dhcpd_urndis.leases
+dhcpd_usbdnet.leases
+hostapd.deny
+id
+iked.conf
+netsecure
+nfc
+ondevice_diag
+p2p
+rumvpn.cfg
+secconfmgr
+ssh
+system
+tethering
+vpn_pps_enterprise.conf
+wpa_pps_enterprise.conf
+== time ==
+Wed Dec 23 10:16:32 HKT 2026

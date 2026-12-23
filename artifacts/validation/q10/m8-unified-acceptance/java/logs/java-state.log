@@ -1,0 +1,32 @@
+FRONTEND_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/nano_j2me_libretro_qnx.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/Java/Xcb_49tj.jar frames=180 ff_supported=1 state_test=1
+[nano_j2me] nano_j2me 0.6.1 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+
+INIT api=1 name=nano_j2me version=0.6.1 av=240x320 fps=60.00 rate=44100.00
+[nano_j2me] heap: automatic, 32 MB for this host
+
+[nano_j2me] frame rate limit: 60 fps
+
+[nano_j2me] font: loaded /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/system/nano_j2me/font.ttf (crc 6bcea77f)
+
+[nano_j2me] running X (heap 32 MB, device generic)
+
+LOADED
+STATE_SIZE 44347456
+ENV_SYSTEM_AV_INFO base=640x640 max=640x640 fps=60.00 rate=44100.00
+VIDEO_FIRST frame=1 width=640 height=640 pitch=1280
+STATE_SAVE ok=1 size=44347456 ms=35.25 hash=2686912815713344354 frame_hash=15554868207285007907
+STATE_FILE /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/saves/java-state.state size=44347456
+STATE_AFTER_CHANGE frame_hash=15554868207285007907
+[nano_j2me] resumed from a save state
+
+STATE_LOAD ok=1 size=44347456 ms=286.04
+STATE_RESTORED_FRAME frame_hash=15554868207285007907
+STATE_SAVE_2 size=44347456 hash=7187904854717036635
+[nano_j2me] resumed from a save state
+
+STATE_LOAD_2 ok=1 frame_hash=15554868207285007907
+STATE_SIZE_2 44347456
+RUN_END frames=124 ff_calls=124 frame_hash=15554868207285007907 audio_nonzero=0 audio_frames=50845 video_frames=124 video_first=640x640 pitch=1280 input_hits=0
+[nano_j2me] run ended: the frontend unloaded the core
+
+FRONTEND_DONE

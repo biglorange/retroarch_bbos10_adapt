@@ -1,0 +1,19 @@
+# Experimental CMake toolchain file for the sw7ft/bb10-gcc9 container
+# (GCC 9.3.0, Binutils 2.35, QNX800 layout). Source env.sh first.
+set(CMAKE_SYSTEM_NAME QNX)
+set(CMAKE_SYSTEM_VERSION 7.1)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+
+set(CMAKE_C_COMPILER /root/qnx800/bin/arm-blackberry-qnx8eabi-gcc)
+set(CMAKE_ASM_COMPILER /root/qnx800/bin/arm-blackberry-qnx8eabi-gcc)
+set(CMAKE_C_FLAGS_INIT "-D_QNX_SOURCE")
+set(CMAKE_ASM_FLAGS_INIT "-D_QNX_SOURCE")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "")
+set(CMAKE_SHARED_LINKER_FLAGS_INIT "")
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+set(CMAKE_FIND_ROOT_PATH "/root/qnx800" "/root/bbndk/target_10_3_1_995/qnx6")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)

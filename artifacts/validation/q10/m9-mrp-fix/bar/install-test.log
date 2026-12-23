@@ -1,0 +1,9 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=/home/orange/Work/00_Code/01_BB10/ra136-adapt/scripts/java8-legacy.security -Djdk.tls.client.protocols=TLSv1 -Dhttps.protocols=TLSv1
+M9_DEPLOY_PASSWORD_ENV=supplied
+M9_DEPLOY_STEP_BEGIN=install
+Info: Failed to obtain QConn connection, sync disabled
+Info: Sending request: INSTALL
+Error: Device is not in the Development Mode. Switch to Development Mode from Security settings on the device.
+M9_DEPLOY_STEP_RC=install:1
+M9_DEPLOY_STEP_ERROR=install:DeployException
+M9_DEPLOY_DONE=0

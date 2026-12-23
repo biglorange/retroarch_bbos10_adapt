@@ -1,0 +1,12 @@
+qnx_java warnings=36 errors=0
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x0000000e (SONAME)                     Library soname: [nano_j2me_libretro.so]
+textrel_count=0
+retro_exports=25
+d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa  /home/orange/Work/00_Code/01_BB10-m7-finalize/java/qnx-libretro/libretro/nano_j2me_libretro.so
+2957635 /home/orange/Work/00_Code/01_BB10-m7-finalize/java/qnx-libretro/libretro/nano_j2me_libretro.so

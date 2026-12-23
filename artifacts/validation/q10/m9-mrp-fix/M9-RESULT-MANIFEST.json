@@ -1,0 +1,165 @@
+{
+  "schema": "bb10-m9-result-manifest-v1",
+  "date": "2026-12-23",
+  "mrp_status": "M9_MRP_FIXED_Q10_PARTIAL",
+  "bar_status": "TEST_BAR_INSTALL_BLOCKED",
+  "formal_bar_released": false,
+  "baseline": {
+    "m8_evidence_commit": "26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197",
+    "root_head": "26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197",
+    "root_tree": "824c17bd6ffb4136351b534589838858738a685e",
+    "mrp_base_commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+    "mrp_fix_commit": "3bbc842f92bcf2d98d31d701e295b884296b3804",
+    "mrp_fix_tree": "3dacd57a2becba2e6bb35c4f8c2542785579995d",
+    "retroarch_commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+    "java_commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+    "mrp_final_head": "5b0918963a262da80d63433f3cbdbd585e79d5c9",
+    "mrp_final_tree": "27dca3d2705375800b44229aec31549ee03c25ad",
+    "mrp_test_hardening_commit": "5b0918963a262da80d63433f3cbdbd585e79d5c9"
+  },
+  "candidates": {
+    "mrp_midi": {
+      "path": "candidates/vmrp_libretro_qnx.so",
+      "size": 306731,
+      "sha256": "d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987"
+    },
+    "mrp_nomidi": {
+      "path": "candidates/vmrp_libretro_qnx_nomidi.so",
+      "size": 274603,
+      "sha256": "53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555"
+    }
+  },
+  "host_tests": {
+    "trampoline_old": {
+      "result": "FAIL",
+      "rc": 139,
+      "evidence": "host/trampoline-old-fail.log"
+    },
+    "trampoline_new": {
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "host/trampoline-new-pass.log"
+    },
+    "lowpage": {
+      "result": "PASS",
+      "checks": 33,
+      "evidence": "host/lowpage-test.log"
+    },
+    "lowpage_asan": {
+      "result": "PASS",
+      "evidence": "host/lowpage-asan-test.log"
+    },
+    "runner_guard": {
+      "result": "PASS_REFUSES_NONEMPTY",
+      "rc": 2,
+      "evidence": "host/trampoline-runner-guard.log"
+    }
+  },
+  "q10_tests": {
+    "device_sha_match": true,
+    "midi_gxcb_300": {
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "q10/logs/gxcb-probe.log"
+    },
+    "nomidi_gxcb_300": {
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "q10/logs/nomidi-gxcb.log"
+    },
+    "wavtest_contents": {
+      "result": "PASS",
+      "contents": [
+        "wavtest_love",
+        "wavtest_mixed1",
+        "wavtest_mixed2"
+      ],
+      "frames": [
+        360,
+        600
+      ]
+    },
+    "midi_pcm": {
+      "result": "PASS",
+      "wav_bytes": 764444,
+      "audible_verified": false,
+      "evidence": "q10/logs/midi-probe.log"
+    },
+    "exit_br_exit": {
+      "result": "PASS",
+      "evidence": "q10/logs/exit-love.log"
+    },
+    "exit_br_mr_exit_direct": {
+      "result": "NOT_TESTED"
+    },
+    "retroarch_frontend_mrp": {
+      "result": "PASS_SMOKE",
+      "alive_after_s": 8,
+      "terminated_by_test": true,
+      "rc": 137,
+      "evidence": "q10/logs/ra-mrp-gxcb.log"
+    },
+    "lifecycle_separate_process": {
+      "result": "PASS",
+      "cycles": 3,
+      "evidence": "q10/logs/lifecycle-sep1.log"
+    },
+    "lifecycle_same_process": {
+      "result": "FAIL",
+      "failure": "bridge_insert() failed 0x280004 exists.",
+      "cycle": 2,
+      "scope": "pre-existing bridgeHashTable cleanup, out of M9 source scope",
+      "evidence": "q10/logs/lifecycle-midi.log"
+    },
+    "wavtest_mahjong": {
+      "result": "FAIL",
+      "failure": "content-specific native ARM fault pc=002BB542 address=08410859",
+      "evidence": "q10/logs/p-wavtest_mahjong.stdout"
+    }
+  },
+  "bar": {
+    "status": "TEST_BAR_INSTALL_BLOCKED",
+    "name": "RetroArch-BB10-M9-MRP-TEST-20261223.bar",
+    "size": 84093936,
+    "sha256": "fe07cdde2708ea365ecc479c08d7bf392a988e12ef113a1b7685516e67a75a03",
+    "package_name": "com.RetroArch.m9test",
+    "package_id": "testDev_Arch_m9teste9b1b405",
+    "application_id": "testDev_Arch_m9teste9b1b405",
+    "version": "1.3.6.9",
+    "development_mode": true,
+    "signed": false,
+    "barchecker_rc": 0,
+    "install_attempted": true,
+    "credential_supplied": true,
+    "auth_passed": true,
+    "install_error": "Device is not in the Development Mode. Switch to Development Mode from Security settings on the device.",
+    "installed": false,
+    "retry_attempted": false,
+    "device_settings_changed": false,
+    "deployData_unchanged": true,
+    "password_persisted": false,
+    "not_for_release": true
+  },
+  "integrity": {
+    "testroot": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737",
+    "testroot_cleaned": true,
+    "pre_post_manifest_lines": 484,
+    "checksum_lines_identical": 378,
+    "user_data_preserved": true,
+    "installed_app_unchanged": true,
+    "historical_bars_unchanged": true,
+    "m8_evidence_unchanged": true,
+    "protected_paths_newer_count": 0,
+    "large_file_tests": "DEFERRED_BY_USER"
+  },
+  "reviewer": {
+    "verdict": "PASS_WITH_NOTES",
+    "must_fix_resolved": [
+      "test runner arbitrary rm -rf caller path fixed by MRP commit 5b0918963a262da80d63433f3cbdbd585e79d5c9"
+    ],
+    "should_fix_resolved": [
+      "M9-REVIEWER-RESULT.md filled after verdict; reviewer field updated"
+    ],
+    "evidence": "M9-REVIEWER-RESULT.md"
+  }
+}

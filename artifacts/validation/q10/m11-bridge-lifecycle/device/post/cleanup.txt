@@ -1,0 +1,34 @@
+testroot_after=ABSENT
+no_m11_testroots
+NO_TEST_PROCS
+== app ==
+-r-xr-xr-x   1 apps      10192       1847285 Dec 23 11:56 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+1976603840    1847285 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== appdata cores ==
+2095846700     307122 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so
+1050676609    2957635 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so
+== installed assets ==
+2095846700     307122 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/assets/cores/vmrp_libretro_qnx.so
+1050676609    2957635 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/assets/cores/nano_j2me_libretro_qnx.so
+== historical bar ==
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+3095863513   83994399 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== config ==
+3989371612      51517 /accounts/1000/shared/misc/retroarch/retroarch.cfg
+2923845768       2959 /accounts/1000/shared/misc/retroarch/retroarch-core-options.cfg
+== backup dirs ==
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-131827-346813
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-165911-362116
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-202833-376016
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-203253-377119
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-212003-380649
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-232027-400750
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261207-232735-401923
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-001507-404015
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-001653-404864
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-002047-405946
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-012336-411124
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-015356-413752
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-015429-413881
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261208-015746-414169
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364

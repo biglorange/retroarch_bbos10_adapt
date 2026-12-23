@@ -1,0 +1,16 @@
+RETROARCH_BUILD_OK size=1847219 warnings=0 errors=0
+/tmp/bb10-code-fixes/retroarch/qnx-release-lfs64-m6/RetroArch 1847219
+/tmp/bb10-code-fixes/retroarch/qnx-release-lfs64-m6/griffin.o 2330828
+ 0x00000001 (NEEDED)                     Shared library: [libbps.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libpackageinfo.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libasound.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libOpenAL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libscreen.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libEGL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libGLESv2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]

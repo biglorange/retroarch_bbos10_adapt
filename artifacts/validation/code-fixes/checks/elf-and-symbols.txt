@@ -1,0 +1,39 @@
+=== RetroArch ===
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libbps.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libpackageinfo.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libasound.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libOpenAL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libscreen.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libEGL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libGLESv2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+=== MRP MIDI ===
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+text_relocs=0
+active_backend_relocs=00013394  00017215 R_ARM_GLOB_DAT    0004b470   active_backend
+00014688  00017202 R_ARM_ABS32       0004b470   active_backend
+retro_exports=25
+mj_exports=14
+nomidi_mj_exports=0
+=== Java QNX libretro ===
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x0000000e (SONAME)                     Library soname: [nano_j2me_libretro.so]
+retro_exports=25

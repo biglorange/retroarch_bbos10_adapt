@@ -1,0 +1,157 @@
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+VMRP: start_dsm returned 0x0
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+VMRP: start_dsm returned 0x0
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+VMRP: start_dsm returned 0x0
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0xA4178 len:20
+-----> r9:0x280400
+ARM runtime initialized at PC=0x90DC8
+my_initNetwork(0xa656c, 'cmwap')
+my_initNetworkAsync(): 0
+bridge_dsm_mr_start_dsm('wavtest_love.mrp','start.mr','NULL'): 0x0
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0xA4178 len:20
+-----> r9:0x280400
+ARM runtime initialized at PC=0x90DC8
+my_initNetwork(0xa656c, 'cmwap')
+my_initNetworkAsync(): 0
+bridge_dsm_mr_start_dsm('wavtest_love.mrp','start.mr','NULL'): 0x0
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0xA4178 len:20
+-----> r9:0x280400
+ARM runtime initialized at PC=0x90DC8
+my_initNetwork(0xa656c, 'cmwap')
+my_initNetworkAsync(): 0
+bridge_dsm_mr_start_dsm('wavtest_love.mrp','start.mr','NULL'): 0x0
+M11_midi_RC=0

@@ -1,0 +1,9 @@
+L1 retro_load_game enter path=/accounts/1000/shared/misc/retroarch/content/Mrp/xingchenbian.mrp data=108a4020 size=392157
+L2 system=/accounts/1000/shared/misc/retroarch/system save=
+L3 runtime=/accounts/1000/shared/misc/retroarch/system/vmrp
+L4 prepare_runtime OK
+L5 chdir runtime OK path=/accounts/1000/shared/misc/retroarch/system/vmrp
+L6 game_name=xingchenbian.mrp input=/accounts/1000/shared/misc/retroarch/content/Mrp/xingchenbian.mrp
+L7 have_game=1 game_path=/accounts/1000/shared/misc/retroarch/system/vmrp/xingchenbian.mrp
+L8 startVmrp rc=0
+L9 loaded OK

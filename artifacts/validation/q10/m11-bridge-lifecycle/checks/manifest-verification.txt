@@ -1,0 +1,27 @@
+== M11 pre/post manifest verification ==
+pre_manifest_lines=2113 post_manifest_lines=2320
+-- pre vs post (complete sections; pre CONTENT/SHARED_TOP/STORAGE truncated by earlier timeout) --
+IDENT: pre=3 post=3 removed=0 added=0
+APP: pre=2 post=2 removed=2 added=2
+CFG: pre=5 post=5 removed=1 added=1
+CORES: pre=21 post=21 removed=2 added=2
+INFO: pre=132 post=132 removed=0 added=0
+SAVES: pre=219 post=219 removed=0 added=0
+STATES: pre=1 post=1 removed=0 added=0
+SAVEDIRS: pre=71 post=71 removed=0 added=0
+CONTENT: pre=1658 post=1848 removed=0 added=190
+-- M10 post baseline cksum lines vs M11 post cksum lines --
+APP: M10=1 M11=1 removed=0 added=0
+CFG: M10=5 M11=5 removed=0 added=0
+CORES: M10=20 M11=21 removed=0 added=1
+  + 4294967295          0 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/.empty
+INFO: M10=132 M11=132 removed=0 added=0
+SAVES: M10=219 M11=219 removed=0 added=0
+STATES: M10=1 M11=1 removed=0 added=0
+-- content/saves/states recent-mtime check (checks/content-saves-check.txt) --
+no content/saves/states files modified in last 90 min: confirmed (empty find results)
+-- conclusion --
+SAVES/STATES/SAVEDIRS/INFO unchanged vs pre-M11 and M10 post baseline (except .empty core file listing).
+APP/CORES changed only to M11 formal BAR payload; CFG changed only retroarch.cfg (deploy managed-key merge + normal app save on exit; backup retained).
+-- note on pre CONTENT truncation --
+The pre-M11 manifest command timed out at 60s while enumerating CONTENT, so the pre file has 2123 lines and lacks 190 content entries plus SHARED_TOP/STORAGE; post has 2332 lines. All 1658 pre-captured content cksum lines remain present unchanged (removed=0); the 190 added lines are older content files that were missed by the truncated pre run, not new/modified files. checks/content-saves-check.txt independently confirms no content/saves/states file was modified in the last 90 minutes.

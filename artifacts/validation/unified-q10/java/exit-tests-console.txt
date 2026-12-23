@@ -1,0 +1,221 @@
+=== BEFORE PIDS ===
+71196923   1 1222/bin/RetroArch  10r CONDVAR     (0x117830f8)                
+71196923   2 1222/bin/RetroArch  10r CONDVAR     (0x1171ff80)                
+71196923   3 1222/bin/RetroArch  10r RUNNING                                 
+71196923   4 1222/bin/RetroArch  10r REPLY       3592240                     
+71196923   5 1222/bin/RetroArch  19r REPLY       3592240                     
+71196923   6 1222/bin/RetroArch  10r REPLY       3489838                     
+71196923   7 1222/bin/RetroArch  10r REPLY       7454828                     
+71196923   8 1222/bin/RetroArch  10r RECEIVE     7                           
+PID 71196923
+   pgrp name  utime  stime
+71180531 accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/bin/RetroArch  52.711  2.033
+as_stats.map_size=0x805b (128.355MB)
+as_stats.map_phys=0x12c2 (18.757MB)
+as_stats.map_shared=0x12cb (18.792MB)
+as_stats.map_private=0x6d90 (109.562MB)
+as_stats.flt_exec=631
+TWO_PLAYER_LAUNCHED=71663867
+=== TWO_PLAYER ALIVE ===
+71663867   1 1222/bin/RetroArch  10r CONDVAR                                 
+71663867   2 1222/bin/RetroArch  10r CONDVAR     (0x1143ff80)                
+71663867   3 1222/bin/RetroArch  10r RUNNING                                 
+71663867   4 1222/bin/RetroArch  10r REPLY       3592240                     
+71663867   5 1222/bin/RetroArch  19r REPLY       3592240                     
+71663867   6 1222/bin/RetroArch  10r REPLY       3489838                     
+71663867   7 1222/bin/RetroArch  10r REPLY       7454828                     
+71663867   8 1222/bin/RetroArch  10r RECEIVE     7                           
+=== TWO_PLAYER LOG KEY ===
+5:RetroArch [INFO] :: Version: 1.4.0
+10:RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so"
+11:RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/nano_j2me.cfg.
+12:RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/two_player_closed.cfg.
+14:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/two_player_closed.cgp.
+15:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/two_player_closed.glslp.
+16:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.cgp.
+17:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.glslp.
+43:RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/two_player_closed.rmp.
+44:RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/nano_j2me.rmp.
+48:RetroArch [INFO] :: Content loading skipped. Implementation will load it on its own.
+49:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_device:
+51:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rotation:
+53:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_screen:
+55:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_locale:
+57:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_heap:
+59:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_font:
+61:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_letterbox:
+63:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sound:
+65:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_pointer:
+67:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sleep:
+69:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fastload:
+71:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_a:
+73:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_b:
+75:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_x:
+77:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_y:
+79:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l:
+81:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r:
+83:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_select:
+85:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_start:
+87:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l3:
+89:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r3:
+91:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l2:
+93:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r2:
+96:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rumble:
+98:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_deterministic:
+100:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fps:
+102:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sensors:
+116:RetroArch [INFO] :: Video @ 1920x1920
+124:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+128:RetroArch [WARN] :: [GL]: Stock GLSL shaders will be used.
+201:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+212:RetroArch [INFO] :: Video @ 1920x1920
+220:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+224:RetroArch [WARN] :: [GL]: Stock GLSL shaders will be used.
+297:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+=== TWO_PLAYER TAIL ===
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+KILL 71663867
+BENCH_LAUNCHED=71774459
+=== BENCH ALIVE ===
+71774459   1 1222/bin/RetroArch  10r REPLY       733212                      
+71774459   2 1222/bin/RetroArch  10r CONDVAR     (0x11de3f80)                
+71774459   3 1222/bin/RetroArch  10r MUTEX       (0x297dbd50) 71774459-01 #1 
+71774459   4 1222/bin/RetroArch  10r REPLY       3592240                     
+71774459   5 1222/bin/RetroArch  19r REPLY       3592240                     
+71774459   6 1222/bin/RetroArch  10r REPLY       3489838                     
+71774459   7 1222/bin/RetroArch  10r REPLY       7454828                     
+71774459   8 1222/bin/RetroArch  10r RECEIVE     7                           
+=== BENCH LOG KEY ===
+1:RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/bench.srm".
+5:RetroArch [INFO] :: Version: 1.4.0
+10:RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so"
+11:RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/nano_j2me.cfg.
+12:RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/bench.cfg.
+14:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/bench.cgp.
+15:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/bench.glslp.
+16:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.cgp.
+17:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.glslp.
+43:RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/bench.rmp.
+44:RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/nano_j2me.rmp.
+45:RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/saves/bench.srm".
+46:RetroArch [INFO] :: Redirecting savestate to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/states/bench.state".
+48:RetroArch [INFO] :: Content loading skipped. Implementation will load it on its own.
+49:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_device:
+51:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rotation:
+53:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_screen:
+55:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_locale:
+57:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_heap:
+59:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_font:
+61:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_letterbox:
+63:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sound:
+65:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_pointer:
+67:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sleep:
+69:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fastload:
+71:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_a:
+73:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_b:
+75:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_x:
+77:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_y:
+79:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l:
+81:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r:
+83:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_select:
+85:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_start:
+87:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l3:
+89:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r3:
+91:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l2:
+93:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r2:
+96:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rumble:
+98:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_deterministic:
+100:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fps:
+102:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sensors:
+116:RetroArch [INFO] :: Video @ 1920x1920
+124:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+128:RetroArch [WARN] :: [GL]: Stock GLSL shaders will be used.
+201:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+212:RetroArch [INFO] :: Video @ 1920x1920
+220:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+224:RetroArch [WARN] :: [GL]: Stock GLSL shaders will be used.
+297:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+=== BENCH TAIL ===
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+KILL 71774459
+=== FINAL PROCS ===

@@ -1,0 +1,31 @@
+== M9 device pre/post manifest verification ==
+pre_lines=484 post_lines=484
+pre_checksum_lines=378 post_checksum_lines=378 identical_checksum_lines=378
+diff_lines=6
+diff:
+--- pre
++++ post
+@@ -3,7 +3,7 @@
+ ---os.version
+ 10.3.3.3216
+ ===DATE
+-Wed Dec 23 08:36:30 HKT 2026
++Wed Dec 23 09:46:33 HKT 2026
+ time_epoch=%s
+ ===APP
+ -r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+@@ -462,7 +462,7 @@
+ /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/rezjjs
+ /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/system
+ ===CONTENT
+-sh: <stdin>[25]: head: cannot execute - No such file or directory
++/bin/sh: <stdin>[25]: head: cannot execute - No such file or directory
+ ===SHARED_TOP
+ total 104
+ drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .
+@@ -481,4 +481,4 @@
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 videos
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 voice
+ ===STORAGE
+-/dev/emmc/user0              13G      5.7G      7.4G      44%  /               
++/dev/emmc/user0              13G      5.8G      7.3G      45%  /               

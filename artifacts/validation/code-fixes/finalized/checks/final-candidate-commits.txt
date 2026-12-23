@@ -1,0 +1,39 @@
+# M7 finalized candidate commits
+
+- RetroArch
+  - worktree: /home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes
+  - branch: fix/bb10-retroarch-qnx-hardening
+  - base_head: 93adc9c27a333cbacbe120d8de4f9c6a2012e164
+  - commit: 244c8a9ced5f22af911df64dbeb5809280172e4a
+  - tree: 66e02ff2051337892780928b37f97e50666afdaf
+  - parent: 93adc9c27a333cbacbe120d8de4f9c6a2012e164
+  - pre_commit_diff_sha256: 9914c5a3ff2aa1cb880c47ddd4c80a763c19fd791079cb4ce1cb88f953b60ca6
+  - committed_files: 24 (4 source + 20 tests/qnx)
+
+- MRP
+  - worktree: /home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes
+  - branch: fix/bb10-mrp-qnx-pic
+  - base_head: 25dd5762ac8fc41c37d3da5d1531fcccd468f7fe
+  - commit: f9a96f1e8e7bfa2b7696d61e9687e519defd7924
+  - tree: a7623baf1b18eced04cca84a48a4aeaac30bb6ee
+  - parent: 25dd5762ac8fc41c37d3da5d1531fcccd468f7fe
+  - pre_commit_diff_sha256: 3d84c074fda0604a386a353d0ae15a670e307fd08c4bcb9800d5b3592cbab133
+  - committed_files: 3
+
+- Java
+  - worktree: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes
+  - branch: fix/bb10-java-libretro-environment
+  - base_head: 16221d753b63a95883bc1190f79a69f948594a97
+  - commit: 308dc496ddfda5f1d2504b807ab922289d5aa47a
+  - tree: 8a17ee8dde6b7b72a2ad597102bfb7840d969fc9
+  - parent: 16221d753b63a95883bc1190f79a69f948594a97
+  - pre_commit_diff_sha256: 6a40f0bce63a480ceacfc348b4dc59dcabda0a6049e5533fa321d8b1ffbc8a94
+  - committed_files: 4
+
+- Root tooling
+  - branch: master
+  - base_head: 738cda076c730873ed54744e4413adf3d53ff90d
+  - commit: 8220879b253e79abc66f5c045d8dd7372cf5148e
+  - tree: 6fe768e15bfdee5e41249679a63db6e92db97a0a
+  - files: ra136-adapt/scripts/build-retroarch-136.sh, ra136-adapt/tests/code-fixes/test-build-retroarch-136.sh
+  - pre_commit_diff_sha256: cb43597885f6d2d992cb25730430ac2baafdd4849304a55c7c973dcdcfe6b644

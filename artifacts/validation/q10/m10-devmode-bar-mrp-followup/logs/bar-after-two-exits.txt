@@ -1,0 +1,158 @@
+== time ==
+Wed Dec 23 10:42:18 HKT 2026
+== nav state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::224592116
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== procs ==
+== appdata test ==
+drwxr-x---   6 apps      dev7           4096 Dec 23 10:37 /accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+-rw-rw----   1 apps      dev7           5262 Dec 23 10:42 /accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/logs/log
+== app log tail ==
+RetroArch [INFO] :: 	Button Count: 0
+RetroArch [INFO] :: 	Analog Count: 0
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+RetroArch [INFO] :: Found menu display driver: "menu_display_gl".
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: SRAM will not be saved.
+RetroArch [INFO] :: 正在读取历史文件: [/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/content_history.lpl].
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: 已保存新配置到 "/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/shared/misc/retroarch/retroarch.
+RetroArch [INFO] :: Resetting undo buffers.
+RetroArch [INFO] :: Trying to write to playlist file: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/content_history.lpl
+RetroArch [INFO] :: Does not have enough samples for monitor refresh rate estimation. Requires to run for at least 4096 frames.
+RetroArch [INFO] :: Does not have enough samples for monitor refresh rate estimation. Requires to run for at least 4096 frames.
+== formal app/data ==
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+drwxr-x---   6 apps      10192          4096 Dec 08 01:55 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas
+== recent nav m9test launch/stop ==
+Dec 23 10:38:35.816              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:appState dat::background id: [appcontrol.cpp:2248]
+Dec 23 10:40:15.350              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowState dat::thumbnail, id: [appcontrol.cpp:2248]
+Dec 23 10:40:18.675              navigator.8208511              general  18800  Touch DOWN on close on com.RetroArch.m9test.testDev_Arch_m9teste9b1b405(2); starting longpress timer [apphandler.cpp:354]
+Dec 23 10:40:18.748              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 window closed by user [apphandler.cpp:412]
+Dec 23 10:40:18.951              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowState dat::invisible, id: [appcontrol.cpp:2248]
+Dec 23 10:40:18.951              navigator.8208511              general  18800  (2): com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_remove_window:apphandler.cpp:2459]
+Dec 23 10:40:19.018              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:exit dat:: id: [appcontrol.cpp:2248]
+Dec 23 10:40:19.335              navigator.8208511              general  18800  received window close event: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (win-31) id:  [screen.cpp:1020]
+Dec 23 10:40:19.376              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 disconnected from navigator [core.cpp:3027]
+Dec 23 10:40:19.406              navigator.8208511              general  18800  msg:stopped dat:223400180 [launcher.cpp:62]
+Dec 23 10:40:19.406              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 stopped [core.cpp:3214]
+Dec 23 10:40:19.406              navigator.8208511              general  18800  DUR com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [Lockscreen.cpp:1820]
+Dec 23 10:40:19.407              navigator.8208511              general  18800  PpsObject::removeHandler, path: /pps/services/navigator/rundata_com.RetroArch.m9test.testDev_Arch_m9teste9b1b405?, fd:133, deleting handler index 0. [PpsObject.cpp:120]
+Dec 23 10:40:19.407              navigator.8208511              general  18800  PpsObject::closeFile, closing path: /pps/services/navigator/rundata_com.RetroArch.m9test.testDev_Arch_m9teste9b1b405?, fd: 133, isHandlerInUse: false, handler count: 0 [PpsObject.cpp:216]
+Dec 23 10:40:20.474              navigator.8208511              general  18800  found : com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [activate:UIIcon.cpp:284]
+Dec 23 10:40:20.474              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:40:20.474              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:40:20.476              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:40:20.478              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:40:20.480              navigator.8208511              general  18800  splash thread (splash-10) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:40:20.480              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:40:20.480              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:40:20.480              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:40:20.480              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:40:20.516              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:40:20.549              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:40:20.583              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:40:20.583              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:40:20.583              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:40:20.583              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:40:20.655              navigator.8208511              general  18800  res:start dat:224239860,dev_mode [launcher.cpp:67]
+Dec 23 10:40:20.655              navigator.8208511              general  18800  enabling dev mode for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2540]
+Dec 23 10:40:20.656              navigator.8208511              general  18800  aps Moving AP com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (id: 224239860 pid: -1) to the foreground partition (was system) [partition.cpp:664]
+Dec 23 10:40:20.656              navigator.8208511              general  18800  app com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 has started with pid: 224239860, dev_mode: yes [core.cpp:2584]
+Dec 23 10:40:20.933              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_open_app_window:apphandler.cpp:726]~RTT
+Dec 23 10:40:21.019              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 connected to navigator [core.cpp:2948]
+Dec 23 10:40:21.019              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405:msg::windowCover
+Dec 23 10:40:21.019              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405:msg::windowCovers
+Dec 23 10:40:21.019              navigator.8208511              general  18800  send pending msg to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: msg::windowState
+Dec 23 10:40:21.020              navigator.8208511              general  18800  received from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (pid:224239860) [appcontrol.cpp:173]
+Dec 23 10:40:21.020              navigator.8208511              general  18800  unlocking rotation for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [appcontrol_unlock_rotation:appcontrol.cpp:977]
+Dec 23 10:40:21.133              navigator.8208511              general  18800  apphandler_open_done: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:885]
+Dec 23 10:40:21.134              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:0 [appcontrol.cpp:2495]
+Dec 23 10:40:21.136              navigator.8208511              general  18800  nav: [a11y] Showing accessible window 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'. [navigator.cpp:425]
+Dec 23 10:40:21.199              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowState dat::fullscreen,none id: [appcontrol.cpp:2248]
+Dec 23 10:40:22.440              navigator.8208511              general  18800  window posted from pid: 224239860 [screen.cpp:1309]
+Dec 23 10:40:22.441              navigator.8208511              general  18800  window created: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405(224239860) (id:none) [screen.cpp:1527]
+Dec 23 10:40:22.441              navigator.8208511              general  18800  window posted: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 id: group: [screen.cpp:1534]
+Dec 23 10:40:22.444              navigator.8208511              general  18800  apphandler_show_screen_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1631]
+Dec 23 10:40:22.444              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_real:apphandler.cpp:2011]
+Dec 23 10:40:22.444              navigator.8208511              general  18800  replacing splash screen for: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:2068]
+Dec 23 10:40:22.444              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:1 [appcontrol.cpp:2495]
+Dec 23 10:40:22.445              navigator.8208511              general  18800  pushing com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 to top of LRU queue (this is just tracking info folks - no, it does not mean the device is low on memory) [touchApp:MemoryMonitor.cpp:466]
+Dec 23 10:40:22.445              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowActive dat:: id: [appcontrol.cpp:2248]
+Dec 23 10:40:22.447              navigator.8208511              general  18800  Owner pid 224239860 for window win-33 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:40:22.464              navigator.8208511              general  18800  removing splash for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:318]
+Dec 23 10:40:22.568              navigator.8208511              general  18800  startapp:	0.0050		0.1078		0.0010		0.1823		1.9693		2.0932		com.RetroArch.m9test.testDev_Arch_m9teste9b1b405		App [startapplog.cpp:282]
+Dec 23 10:40:34.132              navigator.8208511              general  18800  Owner pid 224239860 for window win-33 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:40:34.133              navigator.8208511              general  18800  Owner pid 224239860 for window win-33 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:40:35.413              navigator.8208511              general  18800  nav: [a11y] Showing accessible window 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'. [navigator.cpp:425]
+Dec 23 10:41:55.528              navigator.8208511              general  18800  received window close event: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (win-33) id:  [screen.cpp:1020]
+Dec 23 10:41:55.528              navigator.8208511              general  18800  (2): com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_remove_window:apphandler.cpp:2459]
+Dec 23 10:41:55.530              navigator.8208511              general  18800  nav: [a11y] Hiding accessible window 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'. [navigator.cpp:457]
+Dec 23 10:41:55.533              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:exit dat:: id: [appcontrol.cpp:2248]
+Dec 23 10:41:55.658              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 disconnected from navigator [core.cpp:3027]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  msg:stopped dat:224239860 [launcher.cpp:62]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 stopped [core.cpp:3214]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  remove com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 from LRU queue, this app will not be terminated when the system is in a low memory condition unless it has remained pooled [removeApp:MemoryMonitor.cpp:482]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  DUR com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [Lockscreen.cpp:1820]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 stopped, applog: [core.cpp:3711]
+Dec 23 10:41:55.689              navigator.8208511              general  18800  Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [0x111b7a68]
+Dec 23 10:41:57.251              navigator.8208511              general  18800  found : com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [activate:UIIcon.cpp:284]
+Dec 23 10:41:57.252              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:41:57.252              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:41:57.255              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:41:57.257              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:41:57.257              navigator.8208511              general  18800  splash thread (splash-11) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:41:57.257              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:41:57.258              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:41:57.258              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:41:57.258              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:41:57.301              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:41:57.334              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:41:57.334              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:41:57.334              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:41:57.334              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:41:57.404              navigator.8208511              general  18800  enabling dev mode for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2540]
+Dec 23 10:41:57.405              navigator.8208511              general  18800  aps Moving AP com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (id: 224592116 pid: -1) to the foreground partition (was system) [partition.cpp:664]
+Dec 23 10:41:57.405              navigator.8208511              general  18800  app com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 has started with pid: 224592116, dev_mode: yes [core.cpp:2584]
+Dec 23 10:41:57.685              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_open_app_window:apphandler.cpp:726]~RTT
+Dec 23 10:41:57.774              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 connected to navigator [core.cpp:2948]
+Dec 23 10:41:57.774              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405:msg::windowCover
+Dec 23 10:41:57.774              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405:msg::windowCovers
+Dec 23 10:41:57.774              navigator.8208511              general  18800  send pending msg to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: msg::windowState
+Dec 23 10:41:57.775              navigator.8208511              general  18800  received from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (pid:224592116) [appcontrol.cpp:173]
+Dec 23 10:41:57.775              navigator.8208511              general  18800  unlocking rotation for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [appcontrol_unlock_rotation:appcontrol.cpp:977]
+Dec 23 10:41:57.885              navigator.8208511              general  18800  apphandler_open_done: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:885]
+Dec 23 10:41:57.886              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:0 [appcontrol.cpp:2495]
+Dec 23 10:41:57.887              navigator.8208511              general  18800  nav: [a11y] Showing accessible window 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'. [navigator.cpp:425]
+Dec 23 10:41:57.950              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowState dat::fullscreen,none id: [appcontrol.cpp:2248]
+Dec 23 10:41:59.185              navigator.8208511              general  18800  window created: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405(224592116) (id:none) [screen.cpp:1527]
+Dec 23 10:41:59.185              navigator.8208511              general  18800  window posted: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 id: group: [screen.cpp:1534]
+Dec 23 10:41:59.188              navigator.8208511              general  18800  apphandler_show_screen_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1631]
+Dec 23 10:41:59.188              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_real:apphandler.cpp:2011]
+Dec 23 10:41:59.188              navigator.8208511              general  18800  replacing splash screen for: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:2068]
+Dec 23 10:41:59.190              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:1 [appcontrol.cpp:2495]
+Dec 23 10:41:59.190              navigator.8208511              general  18800  pushing com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 to top of LRU queue (this is just tracking info folks - no, it does not mean the device is low on memory) [touchApp:MemoryMonitor.cpp:466]
+Dec 23 10:41:59.190              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:windowActive dat:: id: [appcontrol.cpp:2248]
+Dec 23 10:41:59.210              navigator.8208511              general  18800  removing splash for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:318]
+Dec 23 10:41:59.318              navigator.8208511              general  18800  startapp:	0.0050		0.0816		0.0030		0.1521		1.9357		2.0656		com.RetroArch.m9test.testDev_Arch_m9teste9b1b405		App [startapplog.cpp:282]
+Dec 23 10:42:04.402              navigator.8208511              general  18800  received window close event: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (win-26) id:  [screen.cpp:1020]
+Dec 23 10:42:04.402              navigator.8208511              general  18800  (2): com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_remove_window:apphandler.cpp:2459]
+Dec 23 10:42:04.404              navigator.8208511              general  18800  nav: [a11y] Hiding accessible window 'com.RetroArch.m9test.testDev_Arch_m9teste9b1b405'. [navigator.cpp:457]
+Dec 23 10:42:04.408              navigator.8208511              general  18800  send to com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - msg:exit dat:: id: [appcontrol.cpp:2248]
+Dec 23 10:42:04.516              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 disconnected from navigator [core.cpp:3027]
+Dec 23 10:42:04.553              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 stopped [core.cpp:3214]
+Dec 23 10:42:04.553              navigator.8208511              general  18800  remove com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 from LRU queue, this app will not be terminated when the system is in a low memory condition unless it has remained pooled [removeApp:MemoryMonitor.cpp:482]
+Dec 23 10:42:04.553              navigator.8208511              general  18800  DUR com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [Lockscreen.cpp:1820]
+Dec 23 10:42:04.553              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 stopped, applog: [core.cpp:3711]
+Dec 23 10:42:04.553              navigator.8208511              general  18800  Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [0x111b7c00]

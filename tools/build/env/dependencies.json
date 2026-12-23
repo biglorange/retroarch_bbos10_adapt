@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "native_dependencies": [
+    {"name": "midi-synth", "version": "local-v1 (bb10-mainline)", "source": "modules/midi-synth (root repo module)", "license": "see modules/midi-synth/LICENSE", "link_type": "static source compiled into MRP core", "used_by": ["mrp"], "scope": "QNX and host", "status": "LOCKED"},
+    {"name": "QNX system libraries", "version": "BBNDK 10.3.1.995 target sysroot", "source": "BlackBerry NDK sysroot", "license": "QNX proprietary", "link_type": "dynamic", "used_by": ["retroarch", "java", "mrp"], "scope": "QNX target only", "libraries": ["libc","libm","libsocket","libbps","libpackageinfo","libscreen","libEGL","libGLESv2","libfreetype","libpng","libz","libOpenAL","libasound"], "status": "LOCKED"},
+    {"name": "QNX freetype", "version": "2.5.3", "source": "BBNDK sysroot", "used_by": ["retroarch"], "scope": "QNX target only", "status": "LOCKED"},
+    {"name": "QNX zlib", "version": "1.2.8", "source": "BBNDK sysroot", "used_by": ["retroarch"], "scope": "QNX target only", "status": "LOCKED"},
+    {"name": "QNX libpng", "version": "1.6.2", "source": "BBNDK sysroot", "used_by": ["retroarch"], "scope": "QNX target only", "status": "LOCKED"},
+    {"name": "Pillow bundled FreeType", "version": "2.14.3", "source": "Pillow 13.0.0 wheel pillow.libs/libfreetype-57f805ba.so.6.20.6", "used_by": ["java host font tests"], "scope": "host validation only", "status": "LOCKED"},
+    {"name": "Unicorn 1.0.2 (upstream snapshot)", "version": "1.0.2 (upstream git history archived in protected .upstream-git and external backup)", "source": "historical bb10-mrp/third_party/unicorn-src", "used_by": ["mrp optional unicorn backend (not default production)"], "scope": "host/legacy", "status": "OPTIONAL"},
+    {"name": "Dynarmic", "version": "absent", "source": "projects/mrp/third_party/dynarmic (empty)", "used_by": ["mrp"], "scope": "none", "status": "UNAVAILABLE", "notes": "Source absent; not part of native ARM production build."}
+  ]
+}

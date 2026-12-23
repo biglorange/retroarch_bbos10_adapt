@@ -1,0 +1,290 @@
+== slog buffers matching app ==
+android_core.13590733
+android_core.13603034
+android_core.13631712
+android_core.13652193
+mercury_core_asic_AF.7848058
+pimcore.6152276
+pimcore.6152276..0
+qcore.417809
+videoCore_QC.7807099
+vpeCore_QC.7831677
+watchdog.938014
+watchdog.938014..0
+== slog window 10:25:50-10:26:10 ==
+      596 /dev/shmem/m10-slog-1025.txt
+== relevant filtered ==
+Dec 23 10:25:50.328                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:50.328             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:51.603                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:25:54.602                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:25:55.351                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:55.351             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:56.605              navigator.8208511              general  18800  received from [219627768] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  --- ready: 1 - called from core.cpp(1690): core_start_app [screen_disable_input_:screen.cpp:3510]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  (-1,300) [apphandler_scroll_to_thumbnail:apphandler.cpp:262]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  invalid thumbnail[-1], only 2 thumbnails exist in the grid [apphandler_scroll_to_thumbnail:apphandler.cpp:272]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:25:56.609              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash thread (splash-9) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:56.694      sys.dialogservice.8364166              default   1234  connecting peer:@system-control.121530398289975.n0.p3682359.u505.g0 pid:8208511
+Dec 23 10:25:56.695      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - Message: show Id: perms-1 Peer: @system-control.121530398289975
+Dec 23 10:25:56.696      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.708      sys.dialogservice.8364166              default   1234  winId perms-8d0bccb67580db6097df145779f33b07a2259407 = hash( @system-control.121530398289975.#.perms-1 )
+Dec 23 10:25:56.723              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:104 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":true} [services_pps:services.cpp:122]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  nid=perms-8d0bccb67580db6097df145779f33b07a2259407 group=007fa08644533c849e66a690db33823ec0a5ca7c pid=8208511 modal=1 priority=0 [services_create_notification:services.cpp:691]
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 104 Peer: @notifications
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.728              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:105 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":false} [services_pps:services.cpp:122]
+Dec 23 10:25:56.728      sys.dialogservice.8364166              default   1234  Total dialogs shown: 1
+Dec 23 10:25:56.728              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  showing dialog perms-8d0bccb67580db6097df145779f33b07a2259407 [services_open_notification:services.cpp:1708]~RTT
+Dec 23 10:25:56.728              navigator.8208511              general  18800  win:ModalLowDialog(Inactive) request Active/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  ModalLowDialog Active 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 105 Peer: @notifications
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesShowNotification Id: perms-8d0bccb67580db6097df145779f33b07a2259407 Peer: @notifications
+Dec 23 10:25:56.730   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Creating window ID perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  WindowGroup::setSize() 007fa08644533c849e66a690db33823ec0a5ca7c initialize orientation 0
+Dec 23 10:25:56.731      sys.dialogservice.8364166              default   1234  services-bkgd-007fa08644533c849e66a690db33823ec0a5ca7c Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.732      sys.dialogservice.8364166              default   1234  window z 52
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Populated properties for window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-8d0bccb67580db6097df145779f33b07a2259407 created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::New window created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.739      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered plug pid=8364166, chid=22, unique_id=window:354, accessible=42
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [156] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [156] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [156] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [156] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Starting key event processing with 0 buffered events.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [157] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [157] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [157] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [157] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.742   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Application window is visible, resuming rendering
+Dec 23 10:25:56.742      sys.dialogservice.8364166              default   1234  perms-8d0bccb67580db6097df145779f33b07a2259407 Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.757   sys.dialogservice.8364166..0        csuifw_server  15555  FrameDiscarderGL2::discard framebuffer extension NOT found
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 0.000000] size = [1.000000, 1.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 0.000000] size = [720.000000, 268.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [158] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [158] contained properties that were not changed - removing
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 1
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111d0d78
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:2): <screen_updater_destroy_surface_state:3507>: Destroyed surface state with UT_tid:19
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window size to width 720, height 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [158] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [158] was not an orientation change - completed.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.773      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered socket pid=8364166, chid=22, unique_id=window:356, accessible=43
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [159] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window visibility to 1
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [159] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [159] was not an orientation change - completed.
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::CANCEL:: FingerId: 4294967295
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  FingerIdAny
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  Done.
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  ServerContext::setKeyboardInputFocusForWindow - Child window with sequence id 354 gained focus.
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VKBEventSender::Ordering keyboard DOWN
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VisualNode:: [WindowControl 1114c990 ''] acquired focus.
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VKBEventSender::Ordering keyboard DOWN
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::CANCEL:: FingerId: 4294967295
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  FingerIdAny
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  Done.
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 0.000000] size = [720.000000, 268.000000]
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 199.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [160] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [160] contained properties that were not changed - removing
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 199
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.803      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111d0e88
+Dec 23 10:25:56.804      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:2): <screen_updater_destroy_surface_state:3507>: Destroyed surface state with UT_tid:19
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 199
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window size to width 720, height 663
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window position to x 0, y 199
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [160] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [160] was not an orientation change - completed.
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.805           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.808           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.825   sys.dialogservice.8364166..0        csuifw_server  15555  KastorImageProvider::Reusing a cached texture handle: 0x2
+Dec 23 10:25:56.826   sys.dialogservice.8364166..0        csuifw_server  15555  KastorImageProvider::Reusing a cached texture handle: 0xb
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 199.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 1.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [161] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [161] contained properties that were not changed - removing
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+== dialog pps ==
+total 2
+-rw-rw-rw-   1 apps      dialog_service        12 Dec 23 00:15 control
+-rw-rw----+  1 apps      nto              16 Dec 23 10:27 system-control
+== notifications? ==
+-rw-rw----+  1 apps      nto              18 Dec 23 10:28 /pps/system/navigator/notifications
+== current nav state ==
+[n]curr_window::com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+[n]ePage::RunningApps
+[n]fullscreen::0
+[n]idleMode::idleCharging
+[n]isDeviceLocked::screenLocked
+[n]windows_size:n:3
+== procs ==

@@ -1,0 +1,9 @@
+time=Wed Dec 23 09:44:57 HKT 2026
+== m9test existence ==
+m9test_appdata=ABSENT
+m9test_app=ABSENT
+== processes ==
+== formal app ==
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== m9test search anywhere appdata/apps ==

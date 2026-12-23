@@ -1,0 +1,110 @@
+== build bridge lifecycle test ==
+build=/tmp/opencode/m11-bridge-test-post
+cc=cc
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c: In function ‘br_mr_malloc’:
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c:181:15: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  181 |     SET_RET_V((uint32_t)NULL);
+      |               ^
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c:38:23: note: in definition of macro ‘SET_RET_V’
+   38 |         uint32_t _v = ret;                    \
+      |                       ^~~
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c: In function ‘br_readdir’:
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c:510:19: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+  510 |         SET_RET_V((uint32_t)NULL);
+      |                   ^
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c:38:23: note: in definition of macro ‘SET_RET_V’
+   38 |         uint32_t _v = ret;                    \
+      |                       ^~~
+== run bridge lifecycle test ==
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x7f4b7697e014
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=416 count=51
+hooks_init: malloc done ptr=0x7f4b7697e264
+hooks_init: add_code_hook start 0x280254-0x2803F4
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x560959702364
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=416 count=51
+hooks_init: malloc done ptr=0x5609597025b4
+hooks_init: add_code_hook start 0x280254-0x2803F4
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x560959702364
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=416 count=51
+hooks_init: malloc done ptr=0x5609597025b4
+hooks_init: add_code_hook start 0x280254-0x2803F4
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0x2C0000 len:20
+ok: cycle 1 bridge_init + dispatch + alloc (mr_c_function=0x2804B4)
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0x2C0000 len:20
+ok: cycle 2 bridge_init + dispatch + alloc (mr_c_function=0x2804B4)
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0x2C0000 len:20
+ok: cycle 3 bridge_init + dispatch + alloc (mr_c_function=0x2804B4)
+BRIDGE_LIFECYCLE_TEST_PASS cycles=3
+BRIDGE_LIFECYCLE_RUNNER_PASS

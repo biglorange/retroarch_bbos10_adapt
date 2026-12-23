@@ -1,0 +1,12 @@
+===PROCS
+===APP
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+===STORAGE
+/dev/emmc/user0              13G      5.7G      7.4G      44%  /               
+Wed Dec 23 08:36:43 HKT 2026
+BLACKBERRY-3959
+QNX BLACKBERRY-3959 8.0.0 2018/02/21-10:54:19EST MSM8960_V3.2.1.1_F_R084_Rev:12 armle
+===SHA_TOOLS
+cksum

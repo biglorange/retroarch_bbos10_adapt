@@ -1,0 +1,12 @@
+APP: pre=2 post=2 equal=True
+CFG: pre=5 post=5 equal=True
+CORES: pre=2 post=2 equal=True
+INFO: pre=2 post=2 equal=True
+SAVES: pre=219 post=219 equal=True
+STATES: pre=1 post=1 equal=True
+SAVEDIRS: pre=71 post=71 equal=True
+CONTENT_TOP: pre=4 post=4 equal=True
+pre_storage=['/dev/emmc/user0              13G      5.6G      7.5G      43%  /']
+post_storage=['/dev/emmc/user0              13G      5.6G      7.5G      43%  /']
+device_testroot_removed=YES
+device_retroarch_processes_after_cleanup=none

@@ -1,0 +1,32 @@
+== leftover snapshot/screencapture ==
+ 8536168   1 /bin/screencapture  10r SIGWAITINFO                             
+ 8536168   2 /bin/screencapture  10r REPLY       3489838                     
+== log tools ==
+RLogging
+analyzer_slog_manager
+login
+qct_mplogsvc
+qct_mplogsvc_clnt
+qxdmlogger-msm8960
+slog2helper
+slog2info
+sloginfo
+ulogread_asic_AF
+RLogging
+analyzer_slog_manager
+login
+qct_mplogsvc
+qct_mplogsvc_clnt
+qxdmlogger-msm8960
+slog2helper
+slog2info
+sloginfo
+ulogread_asic_AF
+== navigator state ==
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== appdata ==
+== processes ==

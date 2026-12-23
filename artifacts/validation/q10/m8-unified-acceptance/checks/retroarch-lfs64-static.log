@@ -1,0 +1,32 @@
+candidate=/home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+=== file ===
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/retroarch/RetroArch: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx.so.2, BuildID[md5/uuid]=572151959bf138eb06f1b879f9e178fa, not stripped
+=== sha256 ===
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+=== 64-bit file symbols (UND) ===
+   111: 00000000     0 FUNC    GLOBAL DEFAULT  UND stat64
+   121: 00000000     0 FUNC    GLOBAL DEFAULT  UND open64
+   189: 00000000     0 FUNC    GLOBAL DEFAULT  UND lstat64
+   199: 00000000     0 FUNC    GLOBAL DEFAULT  UND lseek64
+   301: 00000000     0 FUNC    GLOBAL DEFAULT  UND readdir64
+    39: 00000000     0 FUNC    GLOBAL DEFAULT  UND fopen64
+  5988: 00000000     0 FUNC    GLOBAL DEFAULT  UND fopen64
+  6490: 00000000     0 FUNC    GLOBAL DEFAULT  UND stat64
+  6540: 00000000     0 FUNC    GLOBAL DEFAULT  UND open64
+  7027: 00000000     0 FUNC    GLOBAL DEFAULT  UND lstat64
+  7134: 00000000     0 FUNC    GLOBAL DEFAULT  UND lseek64
+  7847: 00000000     0 FUNC    GLOBAL DEFAULT  UND readdir64
+=== TEXTREL ===
+ 0x00000001 (NEEDED)                     Shared library: [libbps.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libpackageinfo.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libasound.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libOpenAL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libscreen.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libEGL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libGLESv2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]

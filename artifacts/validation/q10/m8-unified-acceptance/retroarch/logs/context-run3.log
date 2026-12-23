@@ -1,0 +1,132 @@
+RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/m8_dummy.srm".
+RetroArch [INFO] :: === Build =======================================
+Capabilities: NEON 
+Built: Dec 23 2026
+RetroArch [INFO] :: Version: 1.4.0
+RetroArch [INFO] :: =================================================
+RetroArch [INFO] :: Config: loading config from: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/retroarch.cfg.
+RetroArch [INFO] :: Incompatible shader for backend gl, clearing...
+RetroArch [INFO] :: Resetting undo buffers.
+RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/m8_probe_libretro_qnx.so"
+RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/M8Probe/M8Probe.cfg.
+RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/M8Probe/m8_dummy.cfg.
+RetroArch [INFO] :: Shaders: preset directory: data/shaders_glsl/presets
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/M8Probe/m8_dummy.cgp.
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/M8Probe/m8_dummy.glslp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/M8Probe/M8Probe.cgp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/M8Probe/M8Probe.glslp.
+RetroArch [INFO] :: Environ SET_SUPPORT_NO_GAME: no.
+RetroArch [INFO] :: Environ SET_KEYBOARD_CALLBACK.
+RetroArch [INFO] :: Remaps: remap directory: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps
+RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps/M8Probe/m8_dummy.rmp.
+RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps/M8Probe/M8Probe.rmp.
+RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/saves/m8_dummy.srm".
+RetroArch [INFO] :: Redirecting savestate to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/states/m8_dummy.state".
+RetroArch [INFO] :: Content loading skipped. Implementation will load it on its own.
+RetroArch [INFO] :: CHEEVOS system RAM: 0 0
+RetroArch [INFO] :: CHEEVOS save RAM:   0 0
+RetroArch [INFO] :: CHEEVOS video RAM:  0 0
+RetroArch [INFO] :: CHEEVOS RTC:        0 0
+RetroArch [INFO] :: Skipping SRAM load..
+RetroArch [INFO] :: libretro API版本: 1
+RetroArch [INFO] :: Compiled against API: 1
+RetroArch [INFO] :: Set audio input rate to: 44085.30 Hz.
+RetroArch [INFO] :: Video @ 720x720
+RetroArch [WARN] :: 0RGB1555 pixel format is deprecated, and will be slower. For 15/16-bit, RGB565 format is preferred.
+RetroArch [INFO] :: Initializing screen context...
+RetroArch [INFO] :: [EGL]: EGL version: 1.4
+RetroArch [INFO] :: [EGL]: Current context: 105f2648.
+RetroArch [INFO] :: Found GL context: qnx
+RetroArch [INFO] :: Detecting screen resolution 720x720.
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: [GL]: Vendor: Qualcomm, Renderer: Adreno (TM) 225.
+RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+RetroArch [INFO] :: GL: Using resolution 720x720
+RetroArch [INFO] :: [GL]: Default shader backend found: glsl.
+RetroArch [INFO] :: [Shader driver]: Using GLSL shader backend.
+RetroArch [WARN] :: [GL]: Stock GLSL shaders will be used.
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: Found GLSL vertex shader.
+RetroArch [INFO] :: Found GLSL fragment shader.
+RetroArch [INFO] :: Linking GLSL program.
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: [GL]: Using 4 textures.
+RetroArch [INFO] :: [GL]: Loaded 1 program(s).
+RetroArch [INFO] :: Found joypad driver: "qnx".
+RetroArch [INFO] :: Keyboard Device Connected:
+RetroArch [INFO] :: 	ID: BB-VKB
+RetroArch [INFO] :: 	Vendor  ID: BlackBerry
+RetroArch [INFO] :: 	Product ID: BlackBerry VKB
+RetroArch [INFO] :: 	Button Count: 0
+RetroArch [INFO] :: 	Analog Count: 0
+RetroArch [INFO] :: Keyboard Device Connected:
+RetroArch [INFO] :: 	ID: qwerty:bb35
+RetroArch [INFO] :: 	Vendor  ID: RIM
+RetroArch [INFO] :: 	Product ID: BlackBerry keypad
+RetroArch [INFO] :: 	Button Count: 0
+RetroArch [INFO] :: 	Analog Count: 0
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+RetroArch [INFO] :: Found menu display driver: "menu_display_gl".
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: 正在读取历史文件: [/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content_history.lpl].
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: Environ SHUTDOWN.
+RetroArch [INFO] :: Resetting undo buffers.
+RetroArch [INFO] :: Trying to write to playlist file: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content_history.lpl
+RetroArch [INFO] :: Does not have enough samples for monitor refresh rate estimation. Requires to run for at least 4096 frames.
+RetroArch [INFO] :: Does not have enough samples for monitor refresh rate estimation. Requires to run for at least 4096 frames.
+RC=0

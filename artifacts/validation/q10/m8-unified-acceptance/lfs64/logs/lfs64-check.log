@@ -1,0 +1,7 @@
+sizeof(off_t)=8 sizeof(off_t)=8 sizeof(long)=4
+lseek_2gib=2147483649 errno=0
+lseek_rewind=0
+stat_size=5
+readdir_found=1
+LFS64_PROBE_DONE
+RC=0

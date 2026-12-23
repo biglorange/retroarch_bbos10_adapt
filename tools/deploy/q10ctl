@@ -1,0 +1,713 @@
+#!/usr/bin/env python3
+"""q10ctl - Phase 1 read-only capture controller for the BlackBerry Q10 / MRP rig.
+
+Commands (Phase 1 only):
+    q10ctl status --json
+    q10ctl capture --label <label> [--no-screenshot] [--json]
+    q10ctl collect-logs [--label <label>] [--json]
+
+Safety boundaries enforced by this tool:
+  * SSH uses plink/pscp with -batch and a pinned host key. Host key checking is
+    never disabled and unknown keys are never auto-accepted.
+  * Only read operations run on the device. The only device write is the
+    temporary capture directory /tmp/q10_capture (created if missing).
+  * The original logs, core, config, appdata and game files are never moved,
+    modified or deleted.
+  * No input injection, no launch, no kill/reboot, no core dump collection.
+  * Screenshots are only taken when a tool with a confirmed safe, file-writing
+    interface exists. As of Phase 1 no such tool is confirmed, so capture
+    records the blocker instead of guessing arguments (see README.md).
+
+Exit codes:
+    0  success
+    1  device unreachable / transport failure
+    2  usage error
+    3  capture finished but the screenshot tool is not safely usable
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import secrets
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+TOOL_VERSION = "1.0"
+SCHEMA = "q10ctl/phase1/1"
+
+# ---------------------------------------------------------------------------
+# Fixed rig constants (do not make these user-overridable: the pinned host key
+# and the address order are part of the test-rig contract).
+# ---------------------------------------------------------------------------
+HOSTKEY = "SHA256:OiFtjdurVikFuGGihdplNqdJhjxvKFQSNNigSVB0szU"
+ADDRESSES = ["192.168.123.108", "169.254.0.1", "100.74.248.99"]
+SSH_USER = "root"
+
+APP_ID = "com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA"
+APP_DIR = "/apps/" + APP_ID
+DATA_DIR = "/accounts/1000/appdata/" + APP_ID
+CORE_PATH = APP_DIR + "/native/lib/vmrp_libretro_qnx.so"
+CONFIG_PATH = DATA_DIR + "/data/retroarch.cfg"
+LOG_PATH = DATA_DIR + "/logs/log"
+DEVICE_TMP = "/tmp/q10_capture"
+
+EXPECTED_CORE_CKSUM = 2536367622
+EXPECTED_CORE_SIZE = 300204
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+MRP_DIR = SCRIPT_DIR.parent
+BB10_DIR = MRP_DIR.parent
+DEFAULT_KEY = BB10_DIR / "q10-root" / "keys" / "id_rsa.ppk"
+TEST_RUNS_DIR = BB10_DIR / "out" / "logs" / "test-runs"
+
+PLINK = os.environ.get("PLINK", "plink")
+PSCP = os.environ.get("PSCP", "pscp")
+
+# Cap for a collected device log.  The 1.3.6 rig produced an 11 MB
+# RetroArch log in one session, so 10 MB is too tight; keep head + tail and
+# record the original size instead of silently storing a huge file.
+MAX_LOG_BYTES = int(os.environ.get("Q10_MAX_LOG_BYTES", "33554432"))
+
+# Screenshot tool findings from Phase 1 inspection (see README.md). No entry is
+# "safe" yet, therefore capture never runs a screenshot command.
+SCREENSHOT_BLOCKER = {
+    "status": "blocked",
+    "reason": (
+        "No screenshot tool with a confirmed safe file-output interface was "
+        "found on the device. Phase 1 refuses to guess arguments."
+    ),
+    "evidence": [
+        "/base/usr/bin/snapshot: QNX OpenGL ES demo. Its own usage string is "
+        "'usage: snapshot [options]' with only -size=[w]x[h] and -format=[str]; "
+        "it opens a window and prints '<n> frames in <s> seconds = <fps> FPS'. "
+        "No output-file option exists.",
+        "/base/bin/screencapture: system service ('/base/bin/screencapture -U ... -vvvv') "
+        "driven over PPS by the screenshot gesture; it saves a photo through "
+        "camera_roll_set_path, not to a caller-supplied path.",
+        "/sbin/screen -h: 'bad command line' (QNX screen service client, not a "
+        "screenshot CLI).",
+        "libscreen screen_read_display capture is explicitly Phase 1.5 scope.",
+    ],
+}
+
+# Keys summarised from retroarch.cfg for the menu/input picture.
+MENU_KEYS = [
+    "menu_driver",
+    "input_menu_toggle",
+    "input_menu_toggle_btn",
+    "input_menu_toggle_axis",
+    "video_fullscreen",
+]
+
+# Remote probe: read-only, POSIX sh, no writes. Sent over stdin as `sh -s`.
+PROBE_SCRIPT = r'''
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+APP="@@APP@@"
+DATA="@@DATA@@"
+CORE="$APP/native/lib/vmrp_libretro_qnx.so"
+CFG="$DATA/data/retroarch.cfg"
+LOG="$DATA/logs/log"
+echo "Q10CTL_BEGIN"
+echo "HOSTNAME=$(uname -n)"
+if [ -f "$CORE" ]; then
+    echo "CORE_EXISTS=1"
+    cksum "$CORE" | awk '{print "CORE_CKSUM="$1" "$2}'
+else
+    echo "CORE_EXISTS=0"
+fi
+if [ -f "$CFG" ]; then
+    echo "CFG_EXISTS=1"
+    cksum "$CFG" | awk '{print "CFG_CKSUM="$1" "$2}'
+    if which sha256sum >/dev/null 2>&1; then
+        echo "CFG_SHA256=$(sha256sum "$CFG" | awk '{print $1}')"
+    else
+        echo "CFG_SHA256="
+    fi
+    grep -E '^(menu_driver|input_menu_toggle|input_menu_toggle_btn|input_menu_toggle_axis|video_fullscreen)[ ]*=' "$CFG" 2>/dev/null | while read -r line; do
+        echo "CFG_KEY=$line"
+    done
+else
+    echo "CFG_EXISTS=0"
+fi
+if [ -f "$LOG" ]; then
+    echo "LOG_EXISTS=1"
+    cksum "$LOG" | awk '{print "LOG_CKSUM="$1" "$2}'
+else
+    echo "LOG_EXISTS=0"
+fi
+pidin ar 2>/dev/null | awk '$2 ~ /RetroArch/ {print "RA_PROC="$1" "$2}'
+echo "Q10CTL_END"
+'''
+
+PROBE_OK = "Q10CTL_PROBE_OK"
+TRANSPORT_TIMEOUT = 25
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+def utc_now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def die(msg, code=1):
+    print("q10ctl: error: " + msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def run_plink(host, remote_cmd, stdin_data=None, timeout=TRANSPORT_TIMEOUT):
+    """Run a remote command via plink with the pinned host key."""
+    key = str(DEFAULT_KEY)
+    if not Path(key).is_file():
+        die("SSH key not found: " + key)
+    cmd = [
+        PLINK, "-ssh", "-batch",
+        "-hostkey", HOSTKEY,
+        "-i", key,
+        "%s@%s" % (SSH_USER, host),
+        remote_cmd,
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            input=stdin_data,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return 124, "", "timed out after %ss" % timeout
+    except FileNotFoundError:
+        die("plink not found (install PuTTY tools or set PLINK)")
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def probe_host(host, timeout=TRANSPORT_TIMEOUT):
+    rc, out, err = run_plink(
+        host, "echo %s; uname -n" % PROBE_OK, timeout=timeout
+    )
+    clean = out.replace("\r", "")
+    ok = (rc == 0) and (PROBE_OK in clean)
+    hostname = ""
+    if ok:
+        for line in clean.splitlines():
+            line = line.strip()
+            if line and line != PROBE_OK:
+                hostname = line
+                break
+    detail = (err or clean).strip()
+    return {
+        "host": host,
+        "ok": ok,
+        "exit": rc,
+        "hostname": hostname,
+        "detail": detail[-400:],
+    }
+
+
+def connect():
+    """Probe the fixed address list in order. Switch address only on failure."""
+    attempts = []
+    for addr in ADDRESSES:
+        print("q10ctl: probing %s ..." % addr, file=sys.stderr)
+        result = probe_host(addr)
+        attempts.append(result)
+        if result["ok"]:
+            return {
+                "success": True,
+                "host": addr,
+                "hostname": result["hostname"],
+                "hostkey": HOSTKEY,
+                "address_order": list(ADDRESSES),
+                "attempts": attempts,
+                "attempted_utc": utc_now(),
+            }, True
+    print(
+        "q10ctl: device unreachable on all addresses: %s" % ", ".join(ADDRESSES),
+        file=sys.stderr,
+    )
+    return {
+        "success": False,
+        "host": None,
+        "hostname": None,
+        "hostkey": HOSTKEY,
+        "address_order": list(ADDRESSES),
+        "attempts": attempts,
+        "attempted_utc": utc_now(),
+    }, False
+
+
+def parse_probe(stdout):
+    """Parse sentinel-delimited key/value output from the remote probe."""
+    fields = {}
+    cfg_keys = []
+    procs = []
+    inside = False
+    for line in stdout.replace("\r", "").splitlines():
+        line = line.strip()
+        if line == "Q10CTL_BEGIN":
+            inside = True
+            continue
+        if line == "Q10CTL_END":
+            inside = False
+            continue
+        if not inside or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        if key == "CFG_KEY":
+            cfg_keys.append(value)
+        elif key == "RA_PROC":
+            parts = value.split(None, 1)
+            if len(parts) == 2:
+                procs.append({"pid": int(parts[0]), "name": parts[1]})
+        else:
+            fields[key] = value
+    return fields, cfg_keys, procs
+
+
+def summarise_menu_keys(cfg_lines):
+    """Last assignment wins, matching RetroArch's config loader."""
+    summary = {}
+    occurrences = {}
+    for line in cfg_lines:
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
+            value = value[1:-1]
+        occurrences[key] = occurrences.get(key, 0) + 1
+        summary[key] = value
+    for key in MENU_KEYS:
+        summary.setdefault(key, None)
+    repeats = {k: n for k, n in occurrences.items() if n > 1}
+    if repeats:
+        summary["_repeat_counts"] = repeats
+    return summary
+
+
+def build_status(conn):
+    """Collect read-only device state over one SSH call."""
+    script = (
+        PROBE_SCRIPT.replace("@@APP@@", APP_DIR)
+        .replace("@@DATA@@", DATA_DIR)
+    )
+    rc, out, err = run_plink(conn["host"], "sh -s", stdin_data=script, timeout=30)
+    if "Q10CTL_BEGIN" not in out or "Q10CTL_END" not in out:
+        return {
+            "ok": False,
+            "error": "probe failed (exit %s): %s" % (rc, (err or out).strip()[:400]),
+            "generated_utc": utc_now(),
+        }
+
+    fields, cfg_lines, procs = parse_probe(out)
+
+    # --- core ---
+    core = {
+        "path": CORE_PATH,
+        "exists": fields.get("CORE_EXISTS") == "1",
+        "expected_cksum": EXPECTED_CORE_CKSUM,
+        "expected_size": EXPECTED_CORE_SIZE,
+    }
+    if "CORE_CKSUM" in fields:
+        parts = fields["CORE_CKSUM"].split()
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            core["cksum"] = int(parts[0])
+            core["size"] = int(parts[1])
+    core["match"] = (
+        core.get("cksum") == EXPECTED_CORE_CKSUM
+        and core.get("size") == EXPECTED_CORE_SIZE
+    )
+
+    # --- config ---
+    config = {
+        "path": CONFIG_PATH,
+        "exists": fields.get("CFG_EXISTS") == "1",
+        "digest_algo": "cksum",
+        "digest": None,
+        "size": None,
+        "sha256": fields.get("CFG_SHA256") or None,
+        "menu_keys": summarise_menu_keys(cfg_lines),
+    }
+    if "CFG_CKSUM" in fields:
+        parts = fields["CFG_CKSUM"].split()
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            config["digest"] = int(parts[0])
+            config["size"] = int(parts[1])
+    if config["sha256"]:
+        config["digest_algo"] = "sha256"
+
+    # --- logs ---
+    logs = {
+        "path": LOG_PATH,
+        "exists": fields.get("LOG_EXISTS") == "1",
+        "cksum": None,
+        "size": None,
+    }
+    if "LOG_CKSUM" in fields:
+        parts = fields["LOG_CKSUM"].split()
+        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            logs["cksum"] = int(parts[0])
+            logs["size"] = int(parts[1])
+
+    # --- RetroArch process ---
+    retroarch = {
+        "running": bool(procs),
+        "pid": procs[0]["pid"] if procs else None,
+        "name": procs[0]["name"] if procs else None,
+        "processes": procs,
+    }
+
+    checks = {
+        "ssh": "ok",
+        "core": "ok" if core["match"] else ("missing" if not core["exists"] else "mismatch"),
+        "config": "ok" if config["exists"] else "missing",
+        "retroarch": "running" if retroarch["running"] else "not_running",
+        "screenshot": "blocked",
+    }
+
+    return {
+        "ok": True,
+        "generated_utc": utc_now(),
+        "device": {"hostname": fields.get("HOSTNAME", conn.get("hostname") or "")},
+        "core": core,
+        "config": config,
+        "logs": logs,
+        "retroarch": retroarch,
+        "screenshot_tool": SCREENSHOT_BLOCKER,
+        "checks": checks,
+    }
+
+
+def full_status():
+    conn, reachable = connect()
+    if not reachable:
+        return {
+            "ok": False,
+            "phase": 1,
+            "generated_utc": utc_now(),
+            "connection": conn,
+            "device": {},
+            "core": {},
+            "config": {},
+            "logs": {},
+            "retroarch": {"running": None, "pid": None, "name": None, "processes": []},
+            "screenshot_tool": SCREENSHOT_BLOCKER,
+            "checks": {
+                "ssh": "fail",
+                "core": "unknown",
+                "config": "unknown",
+                "retroarch": "unknown",
+                "screenshot": "blocked",
+            },
+        }, False, conn
+    status = build_status(conn)
+    status["phase"] = 1
+    status["connection"] = conn
+    return status, True, conn
+
+
+# ---------------------------------------------------------------------------
+# Run archives
+# ---------------------------------------------------------------------------
+def ensure_test_runs():
+    TEST_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    gi = TEST_RUNS_DIR / ".gitignore"
+    if not gi.exists():
+        gi.write_text("*\n", encoding="utf-8")
+
+
+def slugify(label):
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    return (slug or "run")[:32]
+
+
+def make_run_id(label):
+    ensure_test_runs()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base = "%s-%s-%s" % (stamp, slugify(label), secrets.token_hex(3))
+    candidate = base
+    n = 2
+    while (TEST_RUNS_DIR / candidate).exists():
+        candidate = "%s-%d" % (base, n)
+        n += 1
+    return candidate
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def write_sha256sums(run_dir):
+    lines = []
+    for path in sorted(run_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name == "SHA256SUMS":
+            continue
+        rel = path.relative_to(run_dir).as_posix()
+        lines.append("%s  %s" % (sha256_file(path), rel))
+    (run_dir / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return lines
+
+
+def has_marker(path):
+    """Stream the file for the truncation marker without loading it whole."""
+    marker = b"[q10ctl: truncated "
+    keep = len(marker) - 1
+    tail = b""
+    with open(path, "rb") as fh:
+        while True:
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                return False
+            if marker in tail + chunk:
+                return True
+            tail = chunk[-keep:]
+
+
+def trim_log(path, limit):
+    """Keep the head and tail of an oversized log with a marker in between."""
+    size = path.stat().st_size
+    if has_marker(path):
+        return size
+    head = limit // 8
+    tail = limit - head
+    tmp = path.with_name(path.name + ".capped")
+    with open(path, "rb") as src, open(tmp, "wb") as dst:
+        dst.write(src.read(head))
+        dst.write(
+            (
+                "\n[q10ctl: truncated %d bytes -> %d; head %d + tail %d]\n"
+                % (size, limit, head, tail)
+            ).encode()
+        )
+        src.seek(-tail, os.SEEK_END)
+        dst.write(src.read())
+    os.replace(tmp, path)
+    return size
+
+
+def pull_log(host, run_dir):
+    """Copy logs/log to the run dir. Source is only read, never moved."""
+    logs_dir = run_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    dest = logs_dir / "log"
+    key = str(DEFAULT_KEY)
+    cmd = [
+        PSCP, "-batch",
+        "-hostkey", HOSTKEY,
+        "-i", key,
+        "%s@%s:%s" % (SSH_USER, host, LOG_PATH),
+        str(dest),
+    ]
+    try:
+        proc = subprocess.run(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, errors="replace", timeout=90,
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "pscp timed out", "local_path": "logs/log"}
+    if proc.returncode != 0 or not dest.is_file():
+        return {
+            "ok": False,
+            "error": (proc.stderr or proc.stdout).strip()[-400:],
+            "local_path": "logs/log",
+        }
+    bytes_original = dest.stat().st_size
+    trimmed = False
+    if MAX_LOG_BYTES > 0 and bytes_original > MAX_LOG_BYTES:
+        trim_log(dest, MAX_LOG_BYTES)
+        trimmed = True
+    return {
+        "ok": True,
+        "remote_path": LOG_PATH,
+        "local_path": "logs/log",
+        "sha256": sha256_file(dest),
+        "bytes": dest.stat().st_size,
+        "bytes_original": bytes_original if trimmed else None,
+        "trimmed": trimmed,
+    }
+
+
+def emit(result, as_json):
+    if as_json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print_human(result)
+
+
+def print_human(result):
+    if result.get("kind"):
+        print("run_id:  %s" % result.get("run_id"))
+        print("label:   %s" % result.get("label"))
+        print("run dir: %s" % result.get("run_dir"))
+        scr = result.get("screenshot") or {}
+        print("screenshot: %s" % scr.get("status"))
+        if scr.get("reason"):
+            print("  " + scr["reason"])
+        logs = result.get("logs") or {}
+        print("logs: %s (%s bytes)" % (logs.get("status"), logs.get("bytes")))
+        print("meta:    meta.json")
+        print("sums:    SHA256SUMS")
+        return
+    print_status_human(result)
+
+
+def print_status_human(result):
+    conn = result.get("connection") or {}
+    c = result.get("checks") or {}
+    print("ssh:        %s (%s)" % (c.get("ssh"), conn.get("host")))
+    core = result.get("core") or {}
+    if core:
+        print("core:       %s cksum=%s size=%s expected=%s/%s" % (
+            c.get("core"), core.get("cksum"), core.get("size"),
+            core.get("expected_cksum"), core.get("expected_size")))
+    cfg = result.get("config") or {}
+    if cfg:
+        digest = cfg.get("sha256") or cfg.get("digest")
+        print("config:     %s %s=%s size=%s" % (
+            c.get("config"), cfg.get("digest_algo"), digest, cfg.get("size")))
+        mk = cfg.get("menu_keys") or {}
+        print("menu keys:  menu_toggle=%r btn=%r axis=%r menu_driver=%r" % (
+            mk.get("input_menu_toggle"), mk.get("input_menu_toggle_btn"),
+            mk.get("input_menu_toggle_axis"), mk.get("menu_driver")))
+    ra = result.get("retroarch") or {}
+    print("retroarch:  %s pid=%s name=%s" % (
+        c.get("retroarch"), ra.get("pid"), ra.get("name")))
+    print("screenshot: %s (%s)" % (
+        c.get("screenshot"), (result.get("screenshot_tool") or {}).get("reason")))
+
+
+# ---------------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------------
+def cmd_status(args):
+    status, reachable, _conn = full_status()
+    emit(status, args.json)
+    return 0 if reachable else 1
+
+
+def _finish_run(run_dir, meta):
+    (run_dir / "meta.json").write_text(
+        json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    write_sha256sums(run_dir)
+    print("q10ctl: wrote %s" % run_dir, file=sys.stderr)
+
+
+def _archive(args, kind, take_screenshot):
+    status, reachable, conn = full_status()
+    if not reachable:
+        emit(
+            {
+                "ok": False,
+                "kind": kind,
+                "error": "device unreachable on all addresses",
+                "connection": conn,
+            },
+            args.json,
+        )
+        return 1
+
+    label = args.label or kind
+    run_id = make_run_id(label)
+    run_dir = TEST_RUNS_DIR / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+
+    screenshot = {"status": "skipped", "reason": "not requested"}
+    if take_screenshot:
+        screenshot = dict(SCREENSHOT_BLOCKER)
+        screenshot["attempted_utc"] = utc_now()
+        print(
+            "q10ctl: screenshot blocked: " + screenshot["reason"],
+            file=sys.stderr,
+        )
+
+    logs = pull_log(conn["host"], run_dir)
+    logs["status"] = "ok" if logs.get("ok") else "failed"
+
+    meta = {
+        "schema": SCHEMA,
+        "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+        "run_id": run_id,
+        "label": label,
+        "kind": kind,
+        "created_utc": utc_now(),
+        "run_dir": str(run_dir),
+        "connection": conn,
+        "status": status,
+        "screenshot": screenshot,
+        "logs": logs,
+    }
+    _finish_run(run_dir, meta)
+
+    result = {
+        "ok": logs.get("ok", False),
+        "kind": kind,
+        "run_id": run_id,
+        "label": label,
+        "run_dir": str(run_dir),
+        "screenshot": screenshot,
+        "logs": logs,
+    }
+    emit(result, args.json)
+    if take_screenshot and screenshot.get("status") == "blocked":
+        return 3
+    return 0 if logs.get("ok") else 1
+
+
+def cmd_capture(args):
+    return _archive(args, "capture", take_screenshot=not args.no_screenshot)
+
+
+def cmd_collect_logs(args):
+    if not args.label:
+        args.label = "collect-logs"
+    return _archive(args, "collect-logs", take_screenshot=False)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="q10ctl",
+        description="Phase 1 read-only capture controller for the Q10 MRP rig.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_status = sub.add_parser("status", help="read device state as JSON")
+    p_status.add_argument("--json", action="store_true", help="emit JSON")
+    p_status.set_defaults(func=cmd_status)
+
+    p_capture = sub.add_parser("capture", help="archive a labelled capture run")
+    p_capture.add_argument("--label", required=True, help="run label, e.g. 1b-qml-main")
+    p_capture.add_argument(
+        "--no-screenshot",
+        action="store_true",
+        help="skip the (currently blocked) screenshot and archive logs only",
+    )
+    p_capture.add_argument("--json", action="store_true", help="emit JSON")
+    p_capture.set_defaults(func=cmd_capture)
+
+    p_logs = sub.add_parser("collect-logs", help="archive logs/log into a new run")
+    p_logs.add_argument("--label", default=None, help="run label")
+    p_logs.add_argument("--json", action="store_true", help="emit JSON")
+    p_logs.set_defaults(func=cmd_collect_logs)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(130)

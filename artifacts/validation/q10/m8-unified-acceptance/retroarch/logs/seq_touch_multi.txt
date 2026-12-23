@@ -1,0 +1,25 @@
+sleep 100
+down 200 300 11
+sleep 120
+down 520 300 12
+sleep 120
+move 220 320 11
+sleep 120
+move 500 320 12
+sleep 200
+down 360 480 13
+sleep 200
+move 360 460 13
+sleep 250
+up 200 320 11
+sleep 250
+up 360 460 13
+sleep 250
+up 500 320 12
+sleep 250
+up 500 320 12
+sleep 250
+down 300 350 21
+sleep 200
+up 300 350 21
+sleep 200

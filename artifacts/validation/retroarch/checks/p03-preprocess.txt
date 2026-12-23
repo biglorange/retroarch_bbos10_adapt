@@ -1,0 +1,15 @@
+9958-      double *deviation, unsigned *sample_points);
+9959-# 469 "/tmp/bb10-retroarch-validation/src/gfx/drivers_context/../common/../video_driver.h"
+9960:_Bool video_monitor_get_fps(
+9961-      video_frame_info_t video_info,
+9962-      char *buf, size_t size,
+9963-      char *buf_fps, size_t size_fps);
+9964-
+--
+12404-   buf[0] = buf_fps[0] = '\0';
+12405-
+12406:   video_monitor_get_fps(video_info, buf, sizeof(buf),
+12407-         buf_fps, sizeof(buf_fps));
+12408-   if (video_info.fps_show)
+12409-      runloop_msg_queue_push(buf_fps, 1, 1, 0);
+12410-}

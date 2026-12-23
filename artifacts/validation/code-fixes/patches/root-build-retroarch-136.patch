@@ -1,0 +1,302 @@
+diff --git a/ra136-adapt/scripts/build-retroarch-136.sh b/ra136-adapt/scripts/build-retroarch-136.sh
+index b75dc8e..fc450d3 100755
+--- a/ra136-adapt/scripts/build-retroarch-136.sh
++++ b/ra136-adapt/scripts/build-retroarch-136.sh
+@@ -4,26 +4,32 @@
+ # Variants:
+ #   off32         - reproduce the shipped flags (QNX __OFF_BITS__=32, readdir)
+ #   off64         - legacy experimental alias: off32 flags + _FILE_OFFSET_BITS=64
+-#   release-lfs64 - formal 1.3.6.3-LFS64 build target: baseline 79bfcb19 + P03,
+-#                   same flags as off64. Device validation is a separate gate
+-#                   (status: LOCAL-BUILD-PASS / DEVICE-VALIDATION-PENDING).
++#   release-lfs64 - formal 1.3.6.3-LFS64 build target: baseline 79bfcb19 + P03
++#                   (clean formal tree, same tree on another commit, or legacy
++#                   79bfcb19 + P03), same flags as off64. Device validation is a
++#                   separate gate (status: LOCAL-BUILD-PASS /
++#                   DEVICE-VALIDATION-PENDING).
+ #   both          - off32 + off64 (legacy pair)
+ #
+ # The flag list is taken verbatim from the .GCC.command.line section of the
+ # shipped binary, so only the off_t width differs between the variants.
+ #
+ # Never writes into bb10-mrp/ or bb10-nanocoat/. Output stays under
+-# ra136-adapt/work/build/.
++# ra136-adapt/work/build/. Existing output directories (including historical
++# BARs) are never deleted or overwritten; a rerun uses a fresh timestamped dir.
+ #
+ # Usage:
+ #   scripts/build-retroarch-136.sh <off32|off64|release-lfs64|both> [--src DIR]
++#                                  [--check]
++# --check validates the release-lfs64 source without applying patches or
++# building; it is only accepted for release-lfs64.
+ # An explicit variant is required; running without arguments is an error.
+ set -e
+ 
+ # NOTE (O4): run this script with sh/bash, never from zsh. The compiler/linker
+ # invocations rely on POSIX word splitting of option variables; zsh does not
+-# split unquoted expansions and would pass them as single arguments. Destructive
+-# cleanup is guarded below (validated variant paths only, find -delete).
++# split unquoted expansions and would pass them as single arguments. Output
++# paths are fixed per variant and existing directories are never cleaned.
+ 
+ ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ WS=$(cd "$ROOT/.." && pwd)
+@@ -32,9 +38,10 @@ LEGACY_SRC="$ROOT/work/src/retroarch-136-es2"
+ BASELINE_SRC="$WS/projects/retroarch"
+ SRC=""
+ VARIANT=""
++CHECK_ONLY=0
+ 
+ usage() {
+-	echo "usage: $0 <off32|off64|release-lfs64|both> [--src DIR]" >&2
++	echo "usage: $0 <off32|off64|release-lfs64|both> [--src DIR] [--check]" >&2
+ }
+ 
+ if [ $# -eq 0 ]; then
+@@ -64,6 +71,10 @@ while [ $# -gt 0 ]; do
+ 			SRC="$2"
+ 			shift 2
+ 			;;
++		--check)
++			CHECK_ONLY=1
++			shift
++			;;
+ 		*)
+ 			usage
+ 			exit 2
+@@ -71,6 +82,11 @@ while [ $# -gt 0 ]; do
+ 	esac
+ done
+ 
++if [ "$CHECK_ONLY" = "1" ] && [ "$VARIANT" != "release-lfs64" ]; then
++	echo "!! --check is only supported for release-lfs64" >&2
++	exit 2
++fi
++
+ if [ -z "$SRC" ]; then
+ 	if [ "$VARIANT" = "release-lfs64" ]; then
+ 		SRC="$BASELINE_SRC"
+@@ -84,6 +100,7 @@ fi
+ # video_info argument) is the only source change; upstream basis is
+ # libretro/RetroArch@f628472 "Fix forgotten parameter of video_monitor_get_fps".
+ RA_LFS64_COMMIT=79bfcb19cef9a937dea337bc56dbf23a25bde2a2
++RA_LFS64_TREE=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+ P03_PATCH_SHA=f1bb1cb5823ac2b04b45be2f9dee01e9991f7293827d946d3130c505c83f9254
+ LFS64_PATCH_DIR="$ROOT/patches/retroarch-136-es2-79bfcb19"
+ 
+@@ -94,7 +111,20 @@ RA_COMMIT=f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d
+ if [ "$VARIANT" = "release-lfs64" ]; then
+ 	PATCH_DIR="$LFS64_PATCH_DIR"
+ 	FETCH_COMMIT="$RA_LFS64_COMMIT"
++	_p03_file="$LFS64_PATCH_DIR/0001-P03-qnx-ctx-video-monitor-get-fps.patch"
++	_p03_sha=$(sha256sum "$_p03_file" 2>/dev/null | cut -d' ' -f1)
++	if [ "$_p03_sha" != "$P03_PATCH_SHA" ]; then
++		echo "!! P03 patch sha256 mismatch: ${_p03_sha:-missing} != $P03_PATCH_SHA" >&2
++		exit 1
++	fi
++	# git diff includes an abbreviated index line; compare the patch content
++	# with that header normalized away.
++	_p03_diff_sha=$(sed '/^index /d' "$_p03_file" | sha256sum | cut -d' ' -f1)
+ 	if [ ! -f "$SRC/griffin/griffin.c" ]; then
++		if [ "$CHECK_ONLY" = "1" ]; then
++			echo "!! release-lfs64 source not found at $SRC" >&2
++			exit 1
++		fi
+ 		echo "== source not found at $SRC; fetching public baseline"
+ 		echo "   https://github.com/libretro/RetroArch.git @ $RA_LFS64_COMMIT"
+ 		mkdir -p -- "$SRC"
+@@ -105,26 +135,44 @@ if [ "$VARIANT" = "release-lfs64" ]; then
+ 		git -C "$SRC" update-ref refs/heads/baseline FETCH_HEAD
+ 		git -C "$SRC" symbolic-ref HEAD refs/heads/baseline
+ 	fi
+-	_src_head=$(git -C "$SRC" rev-parse HEAD 2>/dev/null || echo unknown)
+-	if [ "$_src_head" != "$RA_LFS64_COMMIT" ]; then
+-		echo "!! release-lfs64 source HEAD is $_src_head, expected $RA_LFS64_COMMIT" >&2
++	if ! git -C "$SRC" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
++		echo "!! release-lfs64 source is not a git worktree: $SRC" >&2
+ 		exit 1
+ 	fi
+-	if [ -n "$(git -C "$SRC" status --porcelain 2>/dev/null)" ]; then
+-		# Re-running is allowed only when the tree carries P03 and nothing else.
+-		_pre_sha=$(git -C "$SRC" diff | sha256sum | cut -d' ' -f1)
+-		_pre_count=$(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')
+-		if [ "$_pre_sha" != "$P03_PATCH_SHA" ] || [ "$_pre_count" != "1" ]; then
+-			echo "!! release-lfs64 source tree is not clean and not exactly P03" >&2
++	_src_head=$(git -C "$SRC" rev-parse HEAD 2>/dev/null || echo unknown)
++	_src_tree=$(git -C "$SRC" rev-parse HEAD^{tree} 2>/dev/null || echo unknown)
++	_src_status=$(git -C "$SRC" status --porcelain --ignored 2>/dev/null || true)
++	_lfs64_mode=""
++	if [ -z "$_src_status" ] && [ "$_src_tree" = "$RA_LFS64_TREE" ]; then
++		# Formal branch tree (P03 committed), or the same content tree on a
++		# different commit/DAG (e.g. an equivalent remote object).
++		_lfs64_mode=clean-expected
++	elif [ -z "$_src_status" ] && [ "$_src_head" = "$RA_LFS64_COMMIT" ]; then
++		# Legacy public baseline: P03 must apply cleanly later.
++		_lfs64_mode=legacy-clean
++		if ! patch -p1 -d "$SRC" --dry-run -f -s <"$_p03_file" >/dev/null 2>&1; then
++			echo "!! release-lfs64 legacy baseline cannot apply P03" >&2
+ 			exit 1
+ 		fi
+-	fi
+-	_p03_file="$LFS64_PATCH_DIR/0001-P03-qnx-ctx-video-monitor-get-fps.patch"
+-	_p03_sha=$(sha256sum "$_p03_file" 2>/dev/null | cut -d' ' -f1)
+-	if [ "$_p03_sha" != "$P03_PATCH_SHA" ]; then
+-		echo "!! P03 patch sha256 mismatch: ${_p03_sha:-missing} != $P03_PATCH_SHA" >&2
++	elif [ "$_src_head" = "$RA_LFS64_COMMIT" ]; then
++		# Legacy rerun: only an unstaged P03 change (and nothing staged or
++		# untracked) is accepted.
++		_pre_sha=$(git -C "$SRC" diff | sed '/^index /d' | sha256sum | cut -d' ' -f1)
++		_pre_staged=$(git -C "$SRC" diff --cached --name-only | wc -l | tr -d ' ')
++		if [ "$_src_status" = " M gfx/drivers_context/qnx_ctx.c" ] && \
++		   [ "$_pre_staged" = "0" ] && [ "$_pre_sha" = "$_p03_diff_sha" ]; then
++			_lfs64_mode=legacy-patched
++		else
++			echo "!! release-lfs64 legacy source has unexpected staged/unstaged changes" >&2
++			exit 1
++		fi
++	else
++		echo "!! release-lfs64 source is not the verified tree or legacy baseline:" >&2
++		echo "   HEAD $_src_head tree $_src_tree" >&2
++		echo "   expected clean tree $RA_LFS64_TREE or legacy baseline $RA_LFS64_COMMIT + P03" >&2
+ 		exit 1
+ 	fi
++	echo "== release-lfs64 source precheck: mode=$_lfs64_mode head=$_src_head tree=$_src_tree"
+ else
+ 	PATCH_DIR="$ROOT/patches/retroarch-136-es2"
+ 	FETCH_COMMIT="$RA_COMMIT"
+@@ -140,32 +188,58 @@ fi
+ 
+ # Build-enablement patches (QNX header incompatibilities, no behaviour change).
+ # SKIP_PATCHES=1 is for diagnostic trees that already carry extra edits.
+-for p in ${SKIP_PATCHES:+} "$PATCH_DIR"/*.patch; do
+-	[ "${SKIP_PATCHES:-0}" = "1" ] && break
+-	[ -f "$p" ] || continue
+-	if patch -p1 -d "$SRC" --dry-run --reverse -f -s <"$p" >/dev/null 2>&1; then
+-		echo "== patch already applied: $(basename "$p")"
+-	elif patch -p1 -d "$SRC" --dry-run -f -s <"$p" >/dev/null 2>&1; then
+-		patch -p1 -d "$SRC" -f -s <"$p"
+-		echo "== applied patch: $(basename "$p")"
++if [ "$CHECK_ONLY" = "1" ]; then
++	if [ "${_lfs64_mode:-}" = "legacy-clean" ]; then
++		echo "== check: legacy baseline + P03 would be applied"
+ 	else
+-		echo "!! patch does not apply: $(basename "$p")" >&2
+-		exit 1
++		echo "== check: P03 already verified"
+ 	fi
+-done
++else
++	for p in ${SKIP_PATCHES:+} "$PATCH_DIR"/*.patch; do
++		[ "${SKIP_PATCHES:-0}" = "1" ] && break
++		[ -f "$p" ] || continue
++		if patch -p1 -d "$SRC" --dry-run --reverse -f -s <"$p" >/dev/null 2>&1; then
++			echo "== patch already applied: $(basename "$p")"
++		elif patch -p1 -d "$SRC" --dry-run -f -s <"$p" >/dev/null 2>&1; then
++			patch -p1 -d "$SRC" -f -s <"$p"
++			echo "== applied patch: $(basename "$p")"
++		else
++			echo "!! patch does not apply: $(basename "$p")" >&2
++			exit 1
++		fi
++	done
++fi
+ 
+ if [ "$VARIANT" = "release-lfs64" ]; then
+-	_applied_sha=$(git -C "$SRC" diff | sha256sum | cut -d' ' -f1)
+-	if [ "$_applied_sha" != "$P03_PATCH_SHA" ]; then
+-		echo "!! applied tree diff sha256 mismatch: $_applied_sha != $P03_PATCH_SHA" >&2
+-		exit 1
+-	fi
+-	_status_count=$(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')
+-	if [ "$_status_count" != "1" ]; then
+-		echo "!! release-lfs64 expected exactly 1 modified file, got $_status_count" >&2
+-		exit 1
++	_post_head=$(git -C "$SRC" rev-parse HEAD 2>/dev/null || echo unknown)
++	_post_tree=$(git -C "$SRC" rev-parse HEAD^{tree} 2>/dev/null || echo unknown)
++	_post_status=$(git -C "$SRC" status --porcelain --ignored 2>/dev/null || true)
++	if [ "$_lfs64_mode" = "clean-expected" ]; then
++		if [ -n "$_post_status" ] || [ "$_post_tree" != "$RA_LFS64_TREE" ]; then
++			echo "!! release-lfs64 clean source changed unexpectedly" >&2
++			exit 1
++		fi
++		echo "== verified release-lfs64 source: clean tree $RA_LFS64_TREE (HEAD $_post_head)"
++	elif [ "$_lfs64_mode" = "legacy-clean" ] && [ "$CHECK_ONLY" = "1" ]; then
++		echo "== verified release-lfs64 source (check): $RA_LFS64_COMMIT + P03"
++	else
++		_applied_sha=$(git -C "$SRC" diff | sed '/^index /d' | sha256sum | cut -d' ' -f1)
++		_status_count=$(git -C "$SRC" status --porcelain | wc -l | tr -d ' ')
++		_staged_count=$(git -C "$SRC" diff --cached --name-only | wc -l | tr -d ' ')
++		if [ "$_post_head" != "$RA_LFS64_COMMIT" ] || \
++		   [ "$_applied_sha" != "$_p03_diff_sha" ] || \
++		   [ "$_status_count" != "1" ] || [ "$_staged_count" != "0" ]; then
++			echo "!! applied tree diff sha256 mismatch or unexpected status" >&2
++			echo "   sha=$_applied_sha status_count=$_status_count staged=$_staged_count" >&2
++			exit 1
++		fi
++		echo "== verified release-lfs64 source: $RA_LFS64_COMMIT + P03 ($_applied_sha)"
+ 	fi
+-	echo "== verified release-lfs64 source: $RA_LFS64_COMMIT + P03 ($_applied_sha)"
++fi
++
++if [ "$CHECK_ONLY" = "1" ]; then
++	echo "== check only: release-lfs64 source validation passed"
++	exit 0
+ fi
+ 
+ # shellcheck disable=SC1091
+@@ -213,14 +287,14 @@ build_one() {
+ 	_extra=""
+ 	case "$_variant" in
+ 		off32)
+-			_out="$ROOT/work/build/retroarch-136-off32"
++			_base_out="$ROOT/work/build/retroarch-136-off32"
+ 			;;
+ 		off64)
+-			_out="$ROOT/work/build/retroarch-136-off64"
++			_base_out="$ROOT/work/build/retroarch-136-off64"
+ 			_extra="-D_FILE_OFFSET_BITS=64"
+ 			;;
+ 		release-lfs64)
+-			_out="$ROOT/work/build/release-lfs64"
++			_base_out="$ROOT/work/build/release-lfs64"
+ 			_extra="-D_FILE_OFFSET_BITS=64"
+ 			;;
+ 		*)
+@@ -235,19 +309,30 @@ build_one() {
+ 		:
+ 	fi
+ 
+-	# Guarded cleanup: only validated variant output paths may be cleaned.
+-	# Rule (PROJECT-STATE O4): never rm -rf an unvalidated variable.
+-	case "$_out" in
++	# Output validation: only the three known variant locations are used as
++	# bases. Existing directories (historical builds/BARs) are never cleaned
++	# or overwritten; a rerun gets a fresh timestamped sibling.
++	case "$_base_out" in
+ 		"$ROOT/work/build/retroarch-136-off32"|"$ROOT/work/build/retroarch-136-off64"|"$ROOT/work/build/release-lfs64") ;;
+ 		*)
+-			echo "!! refusing to clean unexpected output path: $_out" >&2
++			echo "!! refusing unexpected output path: $_base_out" >&2
+ 			return 1
+ 			;;
+ 	esac
+-	if [ -d "$_out" ]; then
+-		find "$_out" -mindepth 1 -delete
++	if [ -e "$_base_out" ]; then
++		_out="${_base_out}-$(date +%Y%m%d-%H%M%S)-$$"
++	else
++		_out="$_base_out"
++	fi
++	if [ -e "$_out" ]; then
++		echo "!! refusing to overwrite existing output path: $_out" >&2
++		return 1
++	fi
++	mkdir -p "$(dirname "$_out")" || return 1
++	if ! mkdir "$_out"; then
++		echo "!! refusing to reuse existing output path: $_out" >&2
++		return 1
+ 	fi
+-	mkdir -p "$_out"
+ 	_log="$_out/build.log"
+ 
+ 	echo "== building $_variant -> $_out"

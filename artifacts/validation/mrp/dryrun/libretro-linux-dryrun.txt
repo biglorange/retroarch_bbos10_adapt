@@ -1,0 +1,31 @@
+make: Entering directory '$WORKTREES_ROOT/mrp-bb10-clean'
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c network.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/network.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c fileLib.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/fileLib.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c vmrp.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/vmrp.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c utils.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/utils.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c rbtree.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/rbtree.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c bridge.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/bridge.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c memory.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/memory.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c cJSON.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/cJSON.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c guest_memory.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/guest_memory.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c arm_runtime.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/arm_runtime.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c backend_unicorn.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/backend_unicorn.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/frontends/libretro/
+cc -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c frontends/libretro/libretro.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/frontends/libretro/libretro.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux/obj/
+cc -I$PROJECT_ROOT/modules/midi-synth/include -I./header -I./frontends/libretro -I../third_party/unicorn/include -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -c $PROJECT_ROOT/modules/midi-synth/src/midi_player.c -o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/midi_player.o
+mkdir -p /tmp/bb10-mrp-validation/dry-libretro-linux
+cc -O2 -g -Wall -Wextra -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -shared -L../third_party/unicorn/lib -Wl,-rpath,'$ORIGIN/../../third_party/unicorn/lib' -o /tmp/bb10-mrp-validation/dry-libretro-linux/vmrp_libretro.so /tmp/bb10-mrp-validation/dry-libretro-linux/obj/network.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/fileLib.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/vmrp.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/utils.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/rbtree.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/bridge.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/memory.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/cJSON.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/guest_memory.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/arm_runtime.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/backend_unicorn.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/frontends/libretro/libretro.o /tmp/bb10-mrp-validation/dry-libretro-linux/obj/midi_player.o -lunicorn -lpthread -lm
+make: Leaving directory '$WORKTREES_ROOT/mrp-bb10-clean'

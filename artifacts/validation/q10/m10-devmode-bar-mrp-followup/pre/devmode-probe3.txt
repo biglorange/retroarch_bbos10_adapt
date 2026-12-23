@@ -1,0 +1,32 @@
+== private deviceproperties ==
+[n]@deviceproperties
+IMEI::990002430410470
+MEID::99000243041047
+devicepin::0x33503959
+deviceserialnumber::0000000000086089557752
+drmhwfp::0x73910ED2894597AE4AEAF096271D322486546D5B
+== certmgr status/control ==
+== bbauth/authentication raw ==
+total 1
+drwxrwxr-x   2 bbauthengine bbauthengine         8 Dec 23 10:13 engine
+total 4
+drwxrwxr-x   2 root      nto               8 Dec 23 10:13 change
+-rw-rw----+  1 root      nto              12 Dec 23 10:13 control
+drwxr-xr-x   2 root      nto              18 Dec 23 10:13 parental-control
+drwxrwxr-x   2 root      nto              10 Dec 23 10:13 validate
+== devmon ==
+total 4
+-rw-rw----+  1 100891000 10089             7 Dec 22 18:11 query
+-rw-rw----   1 100891000 10089            61 Dec 23 10:13 settings.network
+-rw-rw----+  1 apps      sysmon           53 Dec 22 18:14 settings.restricted
+-rw-rw----+  1 100891000 10089             8 Dec 22 18:11 status
+== sysintegrity ==
+total 2
+-rw-rw----   1 apps      sysintegrity        12 Dec 22 18:13 control
+drwxrwx---   2 root      sysintegrity        11 Dec 22 18:11 packaging
+== usb ==
+total 4
+-rw-rw----+  1 usbmgr    usb              12 Dec 23 10:13 control
+-rw-rw----+  1 usbmgr    usb              62 Dec 23 10:13 escreens
+-rw-r-----+  1 usbmgr    usb             213 Dec 23 10:15 info.state
+-rw-rw----+  1 usbmgr    usb              18 Dec 23 10:13 status_public

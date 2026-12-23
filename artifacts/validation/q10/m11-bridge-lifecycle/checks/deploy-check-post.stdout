@@ -1,0 +1,9 @@
+  app        ok
+  config     ok
+  cores      ok (2)
+  info       ok (2)
+  per-core   ok (3)
+  runtime    ok
+  font       ok (7673868)
+deploy-136: check host=100.74.248.99 result=ok warnings=0
+  full log: /tmp/opencode/m11-formal-logs/deploy-check-post.log

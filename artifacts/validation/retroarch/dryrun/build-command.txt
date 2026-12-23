@@ -1,0 +1,11 @@
+# Formal BB10/QNX build (release-lfs64; equivalent to ra136-adapt/scripts/build-retroarch-136.sh release-lfs64)
+CC=qcc
+TARGET=-Vgcc_ntoarmv7le
+WARN=-Wall -Wno-switch -Wno-parentheses -Wno-unused
+INCLUDES=-I$QNX_TARGET/usr/include/freetype2 -I$QNX_TARGET/../target-override/usr/include -I$VAL/src/libretro-common/include
+DEFINES=-DHAVE_RPNG -DHAVE_LIBRETRODB -DHAVE_CHEEVOS -DHAVE_FREETYPE -DHAVE_NEON -DHAVE_NULLINPUT -DWANT_MINIZ -DHAVE_OPENGL -DUSING_GL20 -D__STDC_CONSTANT_MACROS -DHAVE_BB10 -DHAVE_EGL -DHAVE_RJPEG -DHAVE_RBMP -DHAVE_RTGA -DHAVE_DYLIB -DHAVE_ALSA -DRARCH_INTERNAL -DHAVE_XMB -DHAVE_SHADERPIPELINE -DHAVE_MATERIALUI -DHAVE_RGUI -DHAVE_MENU -DRARCH_MOBILE -DSINC_LOWER_QUALITY -DHAVE_FBO -DHAVE_GRIFFIN -DHAVE_LANGEXTRA -D__LIBRETRO__ -DHAVE_DYNAMIC -DHAVE_ZLIB -DHAVE_OPENGLES -DHAVE_OPENGLES2 -DHAVE_AL -DHAVE_THREADS -DHAVE_OVERLAY -DHAVE_GLSL -DHAVE_NETWORKING -D_FORTIFY_SOURCE=2
+CODEGEN=-O2 -fstack-protector-strong -mfloat-abi=softfp -mfpu=vfpv3-d16 -mthumb -mlittle-endian -fPIE -frecord-gcc-switches -marm -mcpu=cortex-a9 -mfpu=neon -std=gnu99
+EXTRA_CFLAGS=-D_FILE_OFFSET_BITS=64
+ASM_FILES=libretro-common/audio/conversion/float_to_s16_neon.S libretro-common/audio/conversion/s16_to_float_neon.S libretro-common/audio/resampler/drivers/sinc_resampler_neon.S
+ASM_FLAGS=-mcpu=cortex-a9 -marm -mfpu=neon -mfloat-abi=softfp
+LINK=$CC $TARGET -fPIE -pie -o $VAL/build-release-lfs64/RetroArch griffin.o float_to_s16_neon.o s16_to_float_neon.o sinc_resampler_neon.o -lbps -lpackageinfo -lsocket -lasound -lOpenAL -lpng -lc -lz -lscreen -lEGL -lGLESv2 -lfreetype -lm

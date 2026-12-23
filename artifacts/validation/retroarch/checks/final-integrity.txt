@@ -1,0 +1,68 @@
+=== final integrity (after docs updates) ===
+root_branch=master root_head=738cda076c730873ed54744e4413adf3d53ff90d
+root_staged=0 root_unstaged=63 root_untracked_top=24
+root_index_sha256=9c83566f6807220474abb23041244bb7998042d80db0ac27df65dd1efe98cd8d root_config_sha256=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe root_head_file_sha256=f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10
+projects/retroarch branch=bb10-lfs64 head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 dirty=0 staged=0
+projects/java branch=bb10 head=9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e dirty=0 staged=0
+projects/mrp branch=bb10 head=fd7d7949999ef942efcd668c05797536e1a4b8e4 dirty=5 staged=0
+retroarch_tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+retroarch_index_sha=f1a8f4a99d64a181bd5acf79094f097f4722e16bd806165c140f7a53600f6678 retroarch_config_sha=2c6a90ac9e4a6e0d364fb893893eb9942f19d3297a2bef716422d0e400f610ce
+retroarch_refs:
+93adc9c27a333cbacbe120d8de4f9c6a2012e164 refs/heads/bb10-lfs64
+f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d refs/heads/master
+9e8edbef3db95885574eed245fb696ecbaba5698 refs/remotes/origin/bb10-lfs64
+f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d refs/remotes/origin/master
+retroarch_remotes:
+origin	https://github.com/biglorange/RetroArchBBOS10.git (fetch)
+origin	https://github.com/biglorange/RetroArchBBOS10.git (push)
+mrp_diff_files:
+BB10-ADAPTATION.md
+Makefile.libretro
+Makefile.qnx
+Makefile.qnx.native
+frontends/libretro/libretro.c
+mrp_diff_sha256=6db93416c8e3ca983f38e53be898adcc50308b764452b5fcc22c354ea5d7ab8c
+java-bb10-clean branch=bb10-clean head=16221d753b63a95883bc1190f79a69f948594a97 dirty=0
+mrp-bb10-clean branch=bb10-clean head=25dd5762ac8fc41c37d3da5d1531fcccd468f7fe dirty=0
+midi_git=no
+historical_release_sha:
+0aac90904aceed22c72de88cddb7675a34eff081ca03eb23dac0e90b779ac18f  ra136-adapt/work/build/release-lfs64/RetroArch
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+release_script_sha=d7c4f710d35ce4ff427a578e3aeae4c828f69ad2c7553e526231e3a4ff002242
+protected_compare:
+protected_changed=0
+new validation paths (expected untracked):
+ M PROJECT-STATE.md
+ M TASK_STATE.md
+?? artifacts/validation/retroarch/
+?? docs/INDEX.md
+?? docs/validation/retroarch/
+validation_status_for_new_paths:
+?? artifacts/validation/retroarch/SHA256SUMS.txt
+?? artifacts/validation/retroarch/checks/REVIEWER-RESULT.md
+?? artifacts/validation/retroarch/checks/build-entry-review.txt
+?? artifacts/validation/retroarch/checks/build-rc.txt
+?? artifacts/validation/retroarch/checks/core-abi-and-elf.txt
+?? artifacts/validation/retroarch/checks/git-baseline-remote-dag.txt
+?? artifacts/validation/retroarch/checks/integrity-pre-docs.txt
+?? artifacts/validation/retroarch/checks/lfs64-evidence.txt
+?? artifacts/validation/retroarch/checks/offbits-probe-e.i
+?? artifacts/validation/retroarch/checks/offbits_probe.c
+?? artifacts/validation/retroarch/checks/p03-diff.txt
+?? artifacts/validation/retroarch/checks/p03-preprocess.txt
+?? artifacts/validation/retroarch/checks/p03-window-title-disassembly.txt
+?? artifacts/validation/retroarch/checks/qnx-toolchain-deps.txt
+?? artifacts/validation/retroarch/checks/release-lfs64-review.txt
+?? artifacts/validation/retroarch/checks/snapshot-files.txt
+?? artifacts/validation/retroarch/checks/snapshot-sha256.txt
+?? artifacts/validation/retroarch/checks/source-head.txt
+?? artifacts/validation/retroarch/checks/source-tree.txt
+?? artifacts/validation/retroarch/checks/static-review-evidence.txt
+?? artifacts/validation/retroarch/checks/toolchain-versions.txt
+?? artifacts/validation/retroarch/dryrun/build-command.txt
+?? artifacts/validation/retroarch/qnx-release-lfs64/RetroArch
+?? artifacts/validation/retroarch/qnx-release-lfs64/build-release-lfs64.sh
+?? docs/validation/retroarch/RETROARCH-INDEPENDENT-VALIDATION.md
+retroarch_repo_status=0
+java_repo_status=0
+mrp_repo_status=5

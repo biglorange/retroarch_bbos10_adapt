@@ -1,0 +1,29 @@
+display[0] ptr=10a46050 id=1 720x720 attached=1
+display[1] ptr=10a46064 id=4 0x0 attached=0
+chosen display[0]
+CMD sleep 100
+CMD down 200 300 11
+CMD sleep 120
+CMD down 520 300 12
+CMD sleep 120
+CMD move 220 320 11
+CMD sleep 120
+CMD move 500 320 12
+CMD sleep 200
+CMD down 360 480 13
+CMD sleep 200
+CMD move 360 460 13
+CMD sleep 250
+CMD up 200 320 11
+CMD sleep 250
+CMD up 360 460 13
+CMD sleep 250
+CMD up 500 320 12
+CMD sleep 250
+CMD up 500 320 12
+CMD sleep 250
+CMD down 300 350 21
+CMD sleep 200
+CMD up 300 350 21
+CMD sleep 200
+SEQ_DONE

@@ -1,0 +1,75 @@
+=== final artifacts ===
+--- /tmp/bb10-java-validation/native-qnx/nj2me ---
+/tmp/bb10-java-validation/native-qnx/nj2me: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx.so.2, BuildID[md5/uuid]=4815286cc32514b5dd302c386dc1b2b0, with debug_info, not stripped
+-rwxr-xr-x 1 orange wheel 2950777 Dec 22 22:23 /tmp/bb10-java-validation/native-qnx/nj2me
+31f18717328724fc14010b6a24dad9b70738f31d267674ff3f09dad5422bdd40  /tmp/bb10-java-validation/native-qnx/nj2me
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x2b89c
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+--- /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so ---
+/tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a44e8196c9466834ecfa9f010a1f6fed, not stripped
+-rwxr-xr-x 1 orange wheel 2961811 Dec 22 22:23 /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so
+5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85  /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x32008
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x0000000e (SONAME)                     Library soname: [nano_j2me_libretro.so]
+=== libretro exported retro symbols ===
+0003a1d1 T retro_set_environment
+0003a4f9 T retro_set_video_refresh
+0003a505 T retro_set_audio_sample
+0003a511 T retro_set_audio_sample_batch
+0003a51d T retro_set_input_poll
+0003a529 T retro_set_input_state
+0003a535 T retro_init
+0003a5fd T retro_deinit
+0003a639 T retro_api_version
+0003a63d T retro_get_system_info
+0003a671 T retro_get_region
+0003a675 T retro_get_system_av_info
+0003a6e5 T retro_set_controller_port_device
+0003a6e9 T retro_reset
+0003a769 T retro_run
+0003bbfd T retro_load_game
+0003bcf9 T retro_unload_game
+0003bcfd T retro_load_game_special
+0003bd01 T retro_serialize_size
+0003bd29 T retro_serialize
+0003bdf5 T retro_unserialize
+0003be81 T retro_cheat_reset
+0003bed9 T retro_cheat_set
+0003bffd T retro_get_memory_data
+0003c075 T retro_get_memory_size
+=== libretro defined dynamic count ===
+744
+=== production core comparison ===
+$PROJECT_ROOT/ra136-adapt/cores/nano_j2me_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a7f0c174e5ec75f0516d1bb52ab3dbdb, not stripped
+98872a93e1ec13924e9d5b90bdba690f2a0c770a66b6a47b8628fc30930fe7dd  $PROJECT_ROOT/ra136-adapt/cores/nano_j2me_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+production_retro_exports=25
+new_retro_exports=25
+
+=== TEXTREL / dynamic flags ===
+native: TEXTREL_PRESENT=False
+native: NEEDED=['0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]', '0x00000001 (NEEDED)                     Shared library: [libm.so.2]', '0x00000001 (NEEDED)                     Shared library: [libc.so.3]']
+libretro: TEXTREL_PRESENT=False
+libretro: NEEDED=['0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]', '0x00000001 (NEEDED)                     Shared library: [libm.so.2]', '0x00000001 (NEEDED)                     Shared library: [libc.so.3]']
+=== production core size comparison (closure of reviewer evidence gap) ===
+$PROJECT_ROOT/ra136-adapt/cores/nano_j2me_libretro_qnx.so|size=2895899
+/tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so|size=2961811

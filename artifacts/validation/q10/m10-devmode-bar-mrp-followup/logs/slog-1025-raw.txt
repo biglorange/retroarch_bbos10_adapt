@@ -1,0 +1,596 @@
+Dec 23 10:25:50.309                     bt.9552036                 high      1  hfpgUt(603): 
+Dec 23 10:25:50.309                     bt.9552036                 high      1  <PII1>clnt(552): PPS Client Cmd: "msg::update_cell_info,id::1"
+Dec 23 10:25:50.310       cellular_control.8081497            high_rate   3080           radioctrl_from_client: Message(update_cell_info) from client(pid = 9552036 seqid = 23321):
+Dec 23 10:25:50.310                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:50.310                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:50.310                qct_rrm.7966851              default    560  QCCI TX: REQ txn: 0x314 msg_id: 0x43 len: 0 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:50.328                qct_rrm.7966851              default    560  QCCI RX: RESP txn: 0x314 msg_id: 0x43 len: 7 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:50.328                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:50.328             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:50.328       cellular_control.8081497            high_rate   3080           notify_cell_info_bb10: write to status_private:
+Dec 23 10:25:50.330                     bt.9552036                 high      1  clnt(148): Reading /pps/services/cellular/radioctrl/control
+Dec 23 10:25:50.332                     bt.9552036                 high      1  <PII1>clnt(176): @control,res::update_cell_info,id::1
+Dec 23 10:25:50.332                     bt.9552036                 high      1  hfpgUt(660): [bars] attribute is missing in cell_info: [n]@status_private
+Dec 23 10:25:51.361                wlanmgr.6283347                 main      0  signal_quality_update: rssi = -39, snr = 31, quality:[good], signal bars[4]
+Dec 23 10:25:51.365                wlanmgr.6283347                 main      0  update_rx_tx_stats: rx_stats: rx_unicast_frame: 351964, rx_multicast_frame: 67690, rx_broadcast_frame: 0, rx_err: 46256
+Dec 23 10:25:51.365                wlanmgr.6283347                 main      0  update_rx_tx_stats: tx_stats: tx_unicast_frame: 328222, tx_multicast_frame: 74, tx_broadcast_frame: 0, tx_err_retry: 250
+Dec 23 10:25:51.585                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:25:51.603                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:25:53.882                     bt.9552036                 high      1  batSrv(44): 
+Dec 23 10:25:54.076             settings.213651698        settings_main      0  [WIFI]onScanTimerTriggered: id=28210
+Dec 23 10:25:54.585                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:25:54.602                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:25:55.335                     bt.9552036                 high      1  hfpgUt(603): 
+Dec 23 10:25:55.335                     bt.9552036                 high      1  <PII1>clnt(552): PPS Client Cmd: "msg::update_cell_info,id::1"
+Dec 23 10:25:55.336       cellular_control.8081497            high_rate   3080           radioctrl_from_client: Message(update_cell_info) from client(pid = 9552036 seqid = 23321):
+Dec 23 10:25:55.336                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:55.336                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:55.336                qct_rrm.7966851              default    560  QCCI TX: REQ txn: 0x315 msg_id: 0x43 len: 0 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:55.351                qct_rrm.7966851              default    560  QCCI RX: RESP txn: 0x315 msg_id: 0x43 len: 7 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:55.351                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:55.351             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:55.352       cellular_control.8081497            high_rate   3080           notify_cell_info_bb10: write to status_private:
+Dec 23 10:25:55.353                     bt.9552036                 high      1  clnt(148): Reading /pps/services/cellular/radioctrl/control
+Dec 23 10:25:55.355                    PPS.3489838                minor*     1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] trig 0x00000000
+Dec 23 10:25:55.355                     bt.9552036                 high      1  <PII1>clnt(176): @control,res::update_cell_info,id::1
+Dec 23 10:25:55.355                     bt.9552036                 high      1  hfpgUt(660): [bars] attribute is missing in cell_info: [n]@status_private
+Dec 23 10:25:56.605              navigator.8208511              general  18800  received from [219627768] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  nav: [a11y] processing NAV state. [navigator.cpp:394]
+Dec 23 10:25:56.606              navigator.8208511              default     11  bb_a11y_ipc_participant_register_socket_plug: INVALID ARGUMENTS: 8208511, null
+Dec 23 10:25:56.607              navigator.8208511              general  18800  --- ready: 1 - called from core.cpp(1690): core_start_app [screen_disable_input_:screen.cpp:3510]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  (-1,300) [apphandler_scroll_to_thumbnail:apphandler.cpp:262]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  invalid thumbnail[-1], only 2 thumbnails exist in the grid [apphandler_scroll_to_thumbnail:apphandler.cpp:272]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  waypoint start [power.cpp:603]
+Dec 23 10:25:56.609              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash thread (splash-9) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:25:56.612              navigator.8208511              general  18800  (win-26) - splash window created [splash_new:splash.cpp:201]
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10b62ce8 CREATED: size=0x002b2000, vaddr=0x31466000, dvaddr=0x10c50e80, strides=[3840 0] BUFFER COUNT = 1
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateSourceFromImage:1978]USAGE: 0x7, WIDTHxHEIGHT: 960x720, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateSourceFromImage:2004]source=0x10c12ca8, nativeImage=0x10b62ce8, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.643              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.659              navigator.8208511              general  18800  create splash window done [splash_new:splash.cpp:299]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:VISIBLE(51)=1 [screen_iset]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:ZORDER(54)=50 [screen_iset]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:56.694      sys.dialogservice.8364166              default   1234  connecting peer:@system-control.121530398289975.n0.p3682359.u505.g0 pid:8208511
+Dec 23 10:25:56.695      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - Message: show Id: perms-1 Peer: @system-control.121530398289975
+Dec 23 10:25:56.696      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.708      sys.dialogservice.8364166              default   1234  winId perms-8d0bccb67580db6097df145779f33b07a2259407 = hash( @system-control.121530398289975.#.perms-1 )
+Dec 23 10:25:56.723              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:104 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":true} [services_pps:services.cpp:122]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  nid=perms-8d0bccb67580db6097df145779f33b07a2259407 group=007fa08644533c849e66a690db33823ec0a5ca7c pid=8208511 modal=1 priority=0 [services_create_notification:services.cpp:691]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  services replying to client with: @notifications.14478343118982
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 104 Peer: @notifications
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.728              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:105 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":false} [services_pps:services.cpp:122]
+Dec 23 10:25:56.728      sys.dialogservice.8364166              default   1234  Total dialogs shown: 1
+Dec 23 10:25:56.728              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  services replying to client with: @notifications.14478343118982
+Dec 23 10:25:56.728              navigator.8208511              general  18800  showing dialog perms-8d0bccb67580db6097df145779f33b07a2259407 [services_open_notification:services.cpp:1708]~RTT
+Dec 23 10:25:56.728              navigator.8208511              general  18800  hid 0 from services.cpp(945)::services_show_notification [services_show_modal_low_group_:services.cpp:1910]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  win:ModalLowDialog(Inactive) request Active/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  newMode:Active [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  ModalLowDialog Active 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  send: msg::servicesShowNotification
+Dec 23 10:25:56.728              navigator.8208511              general  18800  called from services_show_notification:services.cpp:977 [screen_clear_input_:screen.cpp:3402]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  --- ready: 0 - called from services.cpp(980): services_show_notification [screen_disable_input_:screen.cpp:3510]
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 105 Peer: @notifications
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesShowNotification Id: perms-8d0bccb67580db6097df145779f33b07a2259407 Peer: @notifications
+Dec 23 10:25:56.730   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Creating window ID perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  WindowGroup::setSize() 007fa08644533c849e66a690db33823ec0a5ca7c initialize orientation 0
+Dec 23 10:25:56.731      sys.dialogservice.8364166              default   1234  services-bkgd-007fa08644533c849e66a690db33823ec0a5ca7c Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.732      sys.dialogservice.8364166              default   1234  window z 52
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Populated properties for window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-8d0bccb67580db6097df145779f33b07a2259407 created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::New window created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.739      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered plug pid=8364166, chid=22, unique_id=window:354, accessible=42
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [156] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [156] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [156] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [156] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Starting key event processing with 0 buffered events.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [157] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [157] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [157] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [157] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.742   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Application window is visible, resuming rendering
+Dec 23 10:25:56.742      sys.dialogservice.8364166              default   1234  perms-8d0bccb67580db6097df145779f33b07a2259407 Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.744                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be1870 CREATED: size=0x00001000, vaddr=0x2e166000, dvaddr=0x10b18ac0, strides=[128 128] BUFFER COUNT = 2
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be11f0 CREATED: size=0x00001000, vaddr=0x2e379000, dvaddr=0x10c4fb00, strides=[128 128] BUFFER COUNT = 2
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 1x1, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c12d98, nativeImage=0x10be1870, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 1x1, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c125c8, nativeImage=0x10be11f0, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.757   sys.dialogservice.8364166..0        csuifw_server  15555  FrameDiscarderGL2::discard framebuffer extension NOT found
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 0.000000] size = [1.000000, 1.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 0.000000] size = [720.000000, 268.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [158] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [158] contained properties that were not changed - removing
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 1
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111d0d78
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:2): <screen_updater_destroy_surface_state:3507>: Destroyed surface state with UT_tid:19
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window size to width 720, height 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [158] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [158] was not an orientation change - completed.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.773      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered socket pid=8364166, chid=22, unique_id=window:356, accessible=43
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [159] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window visibility to 1
+Dec 23 10:25:56.774              navigator.8208511              general  18800  Owner pid 8364166 for window win-17 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:25:56.775          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (10ab10c0) mode: 0 
+Dec 23 10:25:56.775          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (10ab10c0)
+Dec 23 10:25:56.775          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.775          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (11d77cc8) mode: 0 
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [159] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [159] was not an orientation change - completed.
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::CANCEL:: FingerId: 4294967295
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  FingerIdAny
+Dec 23 10:25:56.776   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  Done.
+Dec 23 10:25:56.776          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (11d77cc8)
+Dec 23 10:25:56.776                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.776                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.776          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.777              navigator.8208511              general  18800  Owner pid 8208511 for window win-5 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:25:56.779                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be1a10 CREATED: size=0x000cf000, vaddr=0x2fc37000, dvaddr=0x10c1d648, strides=[2944 1152] BUFFER COUNT = 2
+Dec 23 10:25:56.779          input_service.7483503                 fast      9   i imf_screen_focus_change_listener EventQueue.cpp:450: New foreground process pid 8364166, pgid 8364166, uid 89, gid 559
+Dec 23 10:25:56.779          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (11d77cc8) mode: 0 
+Dec 23 10:25:56.780                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.780                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.780                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be1e20 CREATED: size=0x000cf000, vaddr=0x31973000, dvaddr=0x10a76838, strides=[2944 1152] BUFFER COUNT = 2
+Dec 23 10:25:56.780                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 720x268, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.780                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c125a0, nativeImage=0x10be1a10, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.780                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 720x268, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.780                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c12550, nativeImage=0x10be1e20, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.780          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (11d77cc8)
+Dec 23 10:25:56.783                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.783                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.783          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.784          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (10aa9b40) mode: 0 
+Dec 23 10:25:56.784                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.784                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.786                display.3592240                   HI  10256  [39][wfd_FreeSource:1660]ACTUAL freeing source=0x10c12d98
+Dec 23 10:25:56.786                display.3592240                   HI  10256  [39][wfd_FreeSource:1660]ACTUAL freeing source=0x10c125c8
+Dec 23 10:25:56.786                display.3592240                   HI  10256  [39][wfd_FreeNativeImage:592]nativeImage = 0x10be11f0  BUFFER ADDR "(VA) = 0x2e379000, (PA) = 0x00000000", MAPPED BUFFER ADDR(VA) = 0x2e379000
+Dec 23 10:25:56.786                display.3592240                   HI  10256  [39][wfd_FreeNativeImage:592]nativeImage = 0x10be1870  BUFFER ADDR "(VA) = 0x2e166000, (PA) = 0x00000000", MAPPED BUFFER ADDR(VA) = 0x2e166000
+Dec 23 10:25:56.788          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (10aa9b40)
+Dec 23 10:25:56.789                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.789                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.789          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.789                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.789                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.790                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.790                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.790                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.790                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.791          input_service.7483503                 fast      9   i imf_screen_focus_change_listener EventQueue.cpp:450: New foreground process pid 8208511, pgid 8208511, uid 89, gid 0
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  ServerContext::setKeyboardInputFocusForWindow - Child window with sequence id 354 gained focus.
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VKBEventSender::Ordering keyboard DOWN
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VisualNode:: [WindowControl 1114c990 ''] acquired focus.
+Dec 23 10:25:56.794   sys.dialogservice.8364166..0        csuifw_server  15555  VKBEventSender::Ordering keyboard DOWN
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::CANCEL:: FingerId: 4294967295
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  FingerIdAny
+Dec 23 10:25:56.795   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::  Done.
+Dec 23 10:25:56.795              navigator.8208511              general  18800  Owner pid 8364166 for window win-17 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:25:56.795          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (10aa9b40) mode: 0 
+Dec 23 10:25:56.795          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (10aa9b40)
+Dec 23 10:25:56.796          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.797          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (11d77cc8) mode: 0 
+Dec 23 10:25:56.798          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (11d77cc8)
+Dec 23 10:25:56.798                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.798                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 0.000000] size = [720.000000, 268.000000]
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 199.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [160] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [160] contained properties that were not changed - removing
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 199
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.799          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.799           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:180: From PID 8364166 (active 1): hide
+Dec 23 10:25:56.800                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.800                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.800           sys.keyboard.8376461                 fast      7  PPS: message = hide
+Dec 23 10:25:56.800           sys.keyboard.8376461                 fast      7  PPS: App requested hide ignored - already hidden
+Dec 23 10:25:56.800                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.800                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.801                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.801                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.801          input_service.7483503                 fast      9   i imf_screen_focus_change_listener EventQueue.cpp:450: New foreground process pid 8364166, pgid 8364166, uid 89, gid 559
+Dec 23 10:25:56.802           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:199: From PID 8364166 (active 1): @control.59339276525702 msg::options dat:json:{"enter":"enter.default","type":"default","noHelp":false} 
+Dec 23 10:25:56.803      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111d0e88
+Dec 23 10:25:56.804      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:2): <screen_updater_destroy_surface_state:3507>: Destroyed surface state with UT_tid:19
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 199
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window size to width 720, height 663
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window position to x 0, y 199
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [160] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [160] was not an orientation change - completed.
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.805           sys.keyboard.8376461                 fast      7  PPS: message = setOptions
+Dec 23 10:25:56.805           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.805           sys.keyboard.8376461                 fast      7  PPS: App set type request
+Dec 23 10:25:56.805           sys.keyboard.8376461                 slow      7  UI:	appSetKeyboardOptions:	default	enter.default
+Dec 23 10:25:56.807           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:180: From PID 8364166 (active 1): hide
+Dec 23 10:25:56.807           sys.keyboard.8376461                 fast      7  PPS: message = hide
+Dec 23 10:25:56.807           sys.keyboard.8376461                 fast      7  PPS: App requested hide ignored - already hidden
+Dec 23 10:25:56.808           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:199: From PID 8364166 (active 1): @control.59339276525702 msg::options dat:json:{"enter":"enter.default","type":"default","noHelp":false} 
+Dec 23 10:25:56.808           sys.keyboard.8376461                 fast      7  PPS: message = setOptions
+Dec 23 10:25:56.808           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.808           sys.keyboard.8376461                 fast      7  PPS: App set type request
+Dec 23 10:25:56.808           sys.keyboard.8376461                 slow      7  UI:	appSetKeyboardOptions:	default	enter.default
+Dec 23 10:25:56.809              navigator.8208511              general  18800  Owner pid 8208511 for window win-5 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:25:56.809          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (11d77cc8) mode: 0 
+Dec 23 10:25:56.809          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (11d77cc8)
+Dec 23 10:25:56.809          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.810          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (10aa9b40) mode: 0 
+Dec 23 10:25:56.810          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (10aa9b40)
+Dec 23 10:25:56.811                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.811                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.812          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.812                display.3592240                   HI  10256  [50][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be1a78 CREATED: size=0x001e3000, vaddr=0x326d6000, dvaddr=0x10a766b8, strides=[2944 2688] BUFFER COUNT = 2
+Dec 23 10:25:56.813        graphics_kernel.3592240                 KGSL      8  <gsl_hal.c:880> : (caller_pid:3592240) 3D hang_check, last ts:332874, cur ts:337796
+Dec 23 10:25:56.813        graphics_kernel.3592240                 KGSL      8  <gsl_hal.c:948> : (caller_pid:3592240) GPU is alive and running well.
+Dec 23 10:25:56.813        graphics_kernel.3592240                 KGSL      8  <gsl_hal.c:954> : (caller_pid:3592240) GPU hangcount 0.
+Dec 23 10:25:56.815                display.3592240                   HI  10256  [50][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be11f0 CREATED: size=0x001e3000, vaddr=0x32265000, dvaddr=0x10b18ac0, strides=[2944 2688] BUFFER COUNT = 2
+Dec 23 10:25:56.815          input_service.7483503                 fast      9   i imf_screen_focus_change_listener EventQueue.cpp:450: New foreground process pid 8208511, pgid 8208511, uid 89, gid 0
+Dec 23 10:25:56.815                display.3592240                   HI  10256  [50][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 720x663, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.815                display.3592240                   HI  10256  [50][wfdCreateSourceFromImage:2004]source=0x10c125c8, nativeImage=0x10be1a78, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.815                display.3592240                   HI  10256  [50][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 720x663, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.815                display.3592240                   HI  10256  [50][wfdCreateSourceFromImage:2004]source=0x10c12d98, nativeImage=0x10be11f0, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.816                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.816                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.818                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.818                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.820                display.3592240                   HI  10256  [39][wfd_FreeSource:1660]ACTUAL freeing source=0x10c125a0
+Dec 23 10:25:56.820                display.3592240                   HI  10256  [39][wfd_FreeSource:1660]ACTUAL freeing source=0x10c12550
+Dec 23 10:25:56.821                display.3592240                   HI  10256  [39][wfd_FreeNativeImage:592]nativeImage = 0x10be1e20  BUFFER ADDR "(VA) = 0x31973000, (PA) = 0x00000000", MAPPED BUFFER ADDR(VA) = 0x31973000
+Dec 23 10:25:56.821                display.3592240                   HI  10256  [39][wfd_FreeNativeImage:592]nativeImage = 0x10be1a10  BUFFER ADDR "(VA) = 0x2fc37000, (PA) = 0x00000000", MAPPED BUFFER ADDR(VA) = 0x2fc37000
+Dec 23 10:25:56.824                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.824                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.825   sys.dialogservice.8364166..0        csuifw_server  15555  KastorImageProvider::Reusing a cached texture handle: 0x2
+Dec 23 10:25:56.826   sys.dialogservice.8364166..0        csuifw_server  15555  KastorImageProvider::Reusing a cached texture handle: 0xb
+Dec 23 10:25:56.832              navigator.8208511              general  18800  Owner pid 8364166 for window win-17 [cacheWindowWithFocus:Hardkeys.cpp:300]
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 199.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 1.000000] size = [720.000000, 663.000000]
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [161] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [161] contained properties that were not changed - removing
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 1
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 663
+Dec 23 10:25:56.833          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (10aa9b40) mode: 0 
+Dec 23 10:25:56.833          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (10aa9b40)
+Dec 23 10:25:56.833          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.833          input_service.7483503                 slow      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1006: Setting re-injection mode for keyboard session (11d77cc8) mode: 0 
+Dec 23 10:25:56.833          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1145: SSN:Setting keyboard focus session of type: 0 (11d77cc8)
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 1
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 1
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window position to x 0, y 1
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [161] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [161] was not an orientation change - completed.
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  VKBEventSender::Ordering keyboard DOWN
+Dec 23 10:25:56.834                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.834                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.835          input_service.7483503                 fast      9   i imf_screen_focus_change_listener InputMethodManager.cpp:1035: SSN: Setting theme color to 0x0
+Dec 23 10:25:56.838                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.838                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.839           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:180: From PID 8364166 (active 1): hide
+Dec 23 10:25:56.839                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.839                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (1048576)
+Dec 23 10:25:56.839           sys.keyboard.8376461                 fast      7  PPS: message = hide
+Dec 23 10:25:56.839           sys.keyboard.8376461                 fast      7  PPS: App requested hide ignored - already hidden
+Dec 23 10:25:56.840                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:855: From input_service unknown (1DCE) (0x1dce) to pid 0
+Dec 23 10:25:56.840                  imfwk.7528561                 fast      5   i input_service_reader io_impl.cpp:1150: Notify: going to property Changed (2097152)
+Dec 23 10:25:56.840          input_service.7483503                 fast      9   i imf_screen_focus_change_listener EventQueue.cpp:450: New foreground process pid 8364166, pgid 8364166, uid 89, gid 559
+Dec 23 10:25:56.840           keyboard_imf.7475310                 fast      3   i pps_handler.ApplicationService ApplicationService.cpp:199: From PID 8364166 (active 1): @control.59339276525702 msg::options dat:json:{"enter":"enter.default","type":"default","noHelp":false} 
+Dec 23 10:25:56.841           sys.keyboard.8376461                 fast      7  PPS: message = setOptions
+Dec 23 10:25:56.841           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.841           sys.keyboard.8376461                 fast      7  PPS: App set type request
+Dec 23 10:25:56.841           sys.keyboard.8376461                 slow      7  UI:	appSetKeyboardOptions:	default	enter.default
+Dec 23 10:25:57.026              navigator.8208511              general  18800  (2,0) [apphandler_scroll_to_thumbnail:apphandler.cpp:262]
+Dec 23 10:25:57.026              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_open_app_window:apphandler.cpp:726]~RTT
+Dec 23 10:25:57.026              navigator.8208511              general  18800  Changing indicator bar visibility to 0. apphandler.cpp:733:apphandler_open_app_window [appbar.cpp:755]
+Dec 23 10:25:57.026              navigator.8208511              general  18800  screen_reset_corporate_group_idle failed - missing rundata or window [screen.cpp:4842]
+Dec 23 10:25:57.026              navigator.8208511              general  18800  :::disable input cover QUEUED, system not ready [screen.cpp:514]
+Dec 23 10:25:57.026              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:VISIBLE(51)=1 [screen_iset]
+Dec 23 10:25:57.026              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:ZORDER(54)=150 [screen_iset]
+Dec 23 10:25:57.039             watchdog.938014..0                wd_hi      0  WD monitor idle cnt:1940, prev_cnt:1937, check_cnt:0, time:2026-12-23_10-25-57
+Dec 23 10:25:57.039             watchdog.938014..0                wd_hi      0  WD Misc thread cnt:1941, time:2026-12-23_10-25-57
+Dec 23 10:25:57.058      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - response:perms-8d0bccb67580db6097df145779f33b07a2259407 @notifications error:
+Dec 23 10:25:57.058              navigator.8208511              general  18800  msg: res:servicesShowNotification err: id:perms-8d0bccb67580db6097df145779f33b07a2259407 dat:null [services_pps:services.cpp:122]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  +++ ready: 0, isRotating: 0 - called from services.cpp(1033): services_show_notification_done [screen_enable_input_:screen.cpp:3565]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  called from screen_enable_input_:screen.cpp:3575 [screen_clear_input_:screen.cpp:3402]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  Notification: perms-8d0bccb67580db6097df145779f33b07a2259407 is now shown inside 007fa08644533c849e66a690db33823ec0a5ca7c [services_show_notification_done:services.cpp:1050]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  nav: [a11y] processing modal low/non modal state. [navigator.cpp:346]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  done [services_open_notification:services.cpp:1690]
+Dec 23 10:25:57.071              navigator.8208511              general  18800  :::disable input cover [screen.cpp:521]
+Dec 23 10:25:57.071              navigator.8208511              general  18800  NavCover visible=0 [screen_disable_cover:screen.cpp:523]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  send to doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4 - msg:windowState dat::invisible,mainWindow-196346102-C7D3EC7E10C759F4-0 id: [appcontrol.cpp:2248]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  send to sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ - msg:windowState dat::invisible,mainWindow-213651698-845CAF77E91F2B23-0 id: [appcontrol.cpp:2248]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  apphandler_open_done: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:885]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  time for splash screen to reach fullscreen: 0.613 seconds [misc.cpp:83]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  +++ ready: 1, isRotating: 0 - called from apphandler.cpp(899): apphandler_open_done [screen_enable_input_:screen.cpp:3565]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:0 [appcontrol.cpp:2495]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  send to netcontrol: rssi_update data: off  [netcontrol.cpp:37]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  ! [core_hide_navigator:core.cpp:4404]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  event - 1 from core_hide_navigator [eventHandler:WinManager.cpp:300]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  win:NavMain(Active) request Inactive/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  newMode:Inactive [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:57.223                wlanmgr.6283347                 main      0  wlanpps_process_msg: "rssi_update" (PPS msg id::0) on control
+Dec 23 10:25:57.223                wlanmgr.6283347                 main      0  (WARN)wlanpps_rssi_update_hdlr: Deprecated API, ignore and return EOK
+Dec 23 10:25:57.223                wlanmgr.6283347                 main      0  wlanpps_process_msg: "rssi_update" (PPS msg id::0) - rc: 0
+Dec 23 10:25:57.223              navigator.8208511              general  18800  NavMain Inactive 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  win:Wallpaper(Active) request Inactive/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  newMode:Inactive [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  Wallpaper Inactive 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  nav: [a11y] processing modal low/non modal state. [navigator.cpp:346]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  rotating: 0 rotationLock: 0 angle: 0 devOrient: 0 flat: 1 [apphandler_transition_rotation_check:apphandler.cpp:1002]
+Dec 23 10:25:57.228   notification_service.9588913        notifications      0  PPSSub: Request for nav_status_pps complete
+Dec 23 10:25:57.229   libphone.so.1.0.0.8691852..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 13,over the last 84203ms
+Dec 23 10:25:57.230       BBTunnel.so.196346102..0        csuifw_server  15555  NavigatorProtocolParserV1::Received - BPS - NAVIGATOR_WINDOW_STATE - NAVIGATOR_WINDOW_INVISIBLE
+Dec 23 10:25:57.230       BBTunnel.so.196346102..0        csuifw_server  15555  NavigatorProtocolParserV1::new WindowStateInternal INVISIBLE
+Dec 23 10:25:57.230       BBTunnel.so.196346102..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 5,over the last 82579ms
+Dec 23 10:25:57.230             settings.213651698        settings_main      0  Settings::onHide()
+Dec 23 10:25:57.230 libsettings.so.1.0.0.213651698..0        csuifw_server  15555  NavigatorProtocolParserV1::Received - BPS - NAVIGATOR_WINDOW_STATE - NAVIGATOR_WINDOW_INVISIBLE
+Dec 23 10:25:57.230 libsettings.so.1.0.0.213651698..0        csuifw_server  15555  NavigatorProtocolParserV1::new WindowStateInternal INVISIBLE
+Dec 23 10:25:57.230 libsettings.so.1.0.0.213651698..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 7,over the last 82717ms
+Dec 23 10:25:57.230 libsys.pim.messages.so.1.0.0.8679562..0        csuifw_server  15555  EventManager::Processed 19, processEvents calls 231, key = 0, touch = 19, touchkeyboard = 0, mouse = 0, a11yeventjobs = 0, cancel = 11, down = 2, move = 16, up = 1, shortcuts = 0, trackpad = 0 over the last 84220ms
+Dec 23 10:25:57.237      cellular_services.8032386            high_rate   3130              process_stk_server: **** New command to STK PPS:
+Dec 23 10:25:57.237      cellular_services.8032386            high_rate   3130              process_stk_server: @control.15483365335175
+Dec 23 10:25:57.237      cellular_services.8032386            high_rate   3130                   eventDownload: Event (0x5) is not in Event List
+Dec 23 10:25:57.286              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:57.591                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:25:57.607                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:25:59.110              navigator.8208511              general  18800  waypoint stop [power.cpp:632]
+Dec 23 10:26:00.276                 spf2.0.1495081              Runtime      3  <before> <ctrl node> name=systemfuse               state = Ready cvir=0 cspt=0 cval=0 cerr=0 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0>
+Dec 23 10:26:00.295                 spf2.0.1495081              Runtime      3  <after> <ctrl node> name=systemfuse               state = Ready cvir=0 cspt=0 cval=0 cerr=0 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0>
+Dec 23 10:26:00.297                 spf2.0.1495081              Runtime      3  <before> <ctrl node> name=battery_protection       state = Run cvir=27 cspt=0 cval=27 cerr=27 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0>
+Dec 23 10:26:00.298                 spf2.0.1495081              Runtime      3  high edge battery_protection i = 0
+Dec 23 10:26:00.300                 spf2.0.1495081              Runtime      3  <after> <ctrl node> name=battery_protection       state = Run cvir=27 cspt=0 cval=27 cerr=27 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0>
+Dec 23 10:26:00.302                 spf2.0.1495081              Runtime      3  <before> <ctrl node> name=slump_protection_imax    state = Ready cvir=1934.27 cspt=0 cval=1934.27 cerr=1934.27 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0  0  0  0  0  0  600  240  720  0  1320  1021> TIM@level/totalTIM =<  0  0  0  0  0  0  0  0.153807  0.0615227  0.184568  0  0.338375  0.261728>
+Dec 23 10:26:00.313                 spf2.0.1495081              Runtime      3  <after> <ctrl node> name=slump_protection_imax    state = Ready cvir=1934.27 cspt=0 cval=1934.27 cerr=1934.27 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0  0  0  0  0  0  600  240  720  0  1320  1021> TIM@level/totalTIM =<  0  0  0  0  0  0  0  0.153807  0.0615227  0.184568  0  0.338375  0.261728>
+Dec 23 10:26:00.319                 spf2.0.1495081              Runtime      3  <before> <ctrl node> name=slump_protection_vbat    state = Ready cvir=4134 cspt=0 cval=4134 cerr=4134 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  180  0  0  840  1620  17495  26520  1680  4080  720  4860> TIM@level/totalTIM =<  0  0.00310372  0  0  0.014484  0.0279334  0.301664  0.457281  0.028968  0.0703509  0.0124149  0.0838003>
+Dec 23 10:26:00.322                 spf2.0.1495081              Runtime      3  <after> <ctrl node> name=slump_protection_vbat    state = Ready cvir=4134 cspt=0 cval=4134 cerr=4134 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  180  0  0  840  1620  17495  26520  1680  4080  720  4860> TIM@level/totalTIM =<  0  0.00310372  0  0  0.014484  0.0279334  0.301664  0.457281  0.028968  0.0703509  0.0124149  0.0838003>
+Dec 23 10:26:00.324                 spf2.0.1495081              Runtime      3  <before> <ctrl node> name=metal_temperature        state = Run cvir=32.0083 cspt=0 cval=32.0083 cerr=32.0083 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0  0  0  0  0  0>
+Dec 23 10:26:00.327                 spf2.0.1495081              Runtime      3  high edge metal_temperature i = 0
+Dec 23 10:26:00.329                 spf2.0.1495081              Runtime      3  <after> <ctrl node> name=metal_temperature        state = Run cvir=31.4934 cspt=0 cval=31.4934 cerr=31.4934 cint=0 cder=0 sync=Y inWL=Y clevel=-1 WI=none sampling=60    pid_params=< kp=1   ki=0   kd=0   kb=0   kt=0   b=1   n=1   sl=-1e+21 sh=1e+21 > TIM@level =<  0  0  0  0  0  0  0>
+Dec 23 10:26:00.358                     bt.9552036                 high      1  hfpgUt(603): 
+Dec 23 10:26:00.358                     bt.9552036                 high      1  <PII1>clnt(552): PPS Client Cmd: "msg::update_cell_info,id::1"
+Dec 23 10:26:00.358       cellular_control.8081497            high_rate   3080           radioctrl_from_client: Message(update_cell_info) from client(pid = 9552036 seqid = 23321):
+Dec 23 10:26:00.359                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:26:00.359                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:26:00.359                qct_rrm.7966851              default    560  QCCI TX: REQ txn: 0x316 msg_id: 0x43 len: 0 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:26:00.371                qct_rrm.7966851              default    560  QCCI RX: RESP txn: 0x316 msg_id: 0x43 len: 7 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:26:00.371                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:26:00.371             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:26:00.372       cellular_control.8081497            high_rate   3080           notify_cell_info_bb10: write to status_private:
+Dec 23 10:26:00.373                     bt.9552036                 high      1  clnt(148): Reading /pps/services/cellular/radioctrl/control
+Dec 23 10:26:00.374                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] action 3
+Dec 23 10:26:00.374                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] setting SIGEV_NONE
+Dec 23 10:26:00.374                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] POLLARM 3 0x00008ac2
+Dec 23 10:26:00.374                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: ocb_arm() [10a552f8 10863d20=@omadm] setting SIGEV_GET_TYPE(3)
+Dec 23 10:26:00.374                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] trig 0x00000000
+Dec 23 10:26:00.376                     bt.9552036                 high      1  <PII1>clnt(176): @control,res::update_cell_info,id::1
+Dec 23 10:26:00.376                     bt.9552036                 high      1  hfpgUt(660): [bars] attribute is missing in cell_info: [n]@status_private
+Dec 23 10:26:00.587                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:26:00.603                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:26:01.345                wlanmgr.6283347                 main      0  signal_quality_update: rssi = -37, snr = 30, quality:[good], signal bars[4]
+Dec 23 10:26:01.916                 cpdd.197288183          main_buffer      0  cpdd: Failed to get httpproxylogin attribute
+Dec 23 10:26:01.916                 cpdd.197288183          main_buffer      0  cpdd: no proxy credentials specified
+Dec 23 10:26:01.916                 cpdd.197288183          main_buffer      0  cpdd: Looking for magic cookie.
+Dec 23 10:26:01.916                 cpdd.197288183          main_buffer      0  cpdd: entering CURL call with timeout 20
+Dec 23 10:26:02.393                 cpdd.197288183          main_buffer      0  cpdd: cURL operation went through. cURL return code: 0, httpcode: 200
+Dec 23 10:26:02.393                 cpdd.197288183          main_buffer      0  cpdd: Found magic cookie! Status is UNBLOCKED
+Dec 23 10:26:02.393                 cpdd.197288183          main_buffer      0  cpdd: waiting in state UNBLOCKED for 300 seconds
+Dec 23 10:26:03.587                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:26:03.605                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:26:03.942                     bt.9552036                 high      1  batSrv(44): 
+Dec 23 10:26:04.078             settings.213651698        settings_main      0  [WIFI]onScanTimerTriggered: id=29320
+Dec 23 10:26:05.379                     bt.9552036                 high      1  hfpgUt(603): 
+Dec 23 10:26:05.379                     bt.9552036                 high      1  <PII1>clnt(552): PPS Client Cmd: "msg::update_cell_info,id::1"
+Dec 23 10:26:05.380       cellular_control.8081497            high_rate   3080           radioctrl_from_client: Message(update_cell_info) from client(pid = 9552036 seqid = 23321):
+Dec 23 10:26:05.380                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:26:05.380                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:26:05.381                qct_rrm.7966851              default    560  QCCI TX: REQ txn: 0x317 msg_id: 0x43 len: 0 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:26:05.416                qct_rrm.7966851              default    560  QCCI RX: RESP txn: 0x317 msg_id: 0x43 len: 7 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:26:05.416                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:26:05.416             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:26:05.416       cellular_control.8081497            high_rate   3080           notify_cell_info_bb10: write to status_private:
+Dec 23 10:26:05.418                     bt.9552036                 high      1  clnt(148): Reading /pps/services/cellular/radioctrl/control
+Dec 23 10:26:05.418                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] action 3
+Dec 23 10:26:05.419                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] setting SIGEV_NONE
+Dec 23 10:26:05.419                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] POLLARM 3 0x00008aef
+Dec 23 10:26:05.419                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: ocb_arm() [10a552f8 10863d20=@omadm] setting SIGEV_GET_TYPE(3)
+Dec 23 10:26:05.419                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] trig 0x00000000
+Dec 23 10:26:05.420                     bt.9552036                 high      1  <PII1>clnt(176): @control,res::update_cell_info,id::1
+Dec 23 10:26:05.420                     bt.9552036                 high      1  hfpgUt(660): [bars] attribute is missing in cell_info: [n]@status_private
+Dec 23 10:26:06.587                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:26:06.609                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:26:08.592               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_GET_MAGIC (0)set=0 dhd=0
+Dec 23 10:26:08.605               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_GET_VERSION (1)set=0 dhd=0
+Dec 23 10:26:08.608               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_SET_VAR (263)set=1 dhd=0
+Dec 23 10:26:08.608               wlan_drv.5292100                 main      0  _wlan_hexdump_ascii: 6D 70 63 00 00 00 00 00 - 00 00 00 00 00 00 00 00  --  mpc_____________
+Dec 23 10:26:08.660               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_GET_MAGIC (0)set=0 dhd=0
+Dec 23 10:26:08.661               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_GET_VERSION (1)set=0 dhd=0
+Dec 23 10:26:08.665               wlan_drv.5292100                 main      0  dhd_ioctl_entry: brcm cmd WLC_SET_VAR (263)set=1 dhd=0
+Dec 23 10:26:08.665               wlan_drv.5292100                 main      0  _wlan_hexdump_ascii: 72 6F 61 6D 5F 6F 66 66 - 00 00 00 00 00 00 00 00  --  roam_off________
+Dec 23 10:26:09.588                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1007]eDisplayVC=0, bHighSpeedMode=1, uReadCmdDT=0x6, uReadParamInByte=1, uReadPacketBufferSize=1, uFlags=0x0, puReadParam[0]=0x05
+Dec 23 10:26:09.605                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00

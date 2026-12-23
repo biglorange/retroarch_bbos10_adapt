@@ -1,0 +1,19 @@
+== M9/M10 evidence/candidate integrity ==
+M9 SHA256SUMS: c4813f72fb8a7691c2180673552ca50e280f97650231b209ab84d25cee274af8
+M9 SHA256SUMS verify: 120/120 OK
+M8 SHA256SUMS: aba05e0050f77e463365981c50e945bd5783988d1e1e2319bc60539e91632904
+M8 SHA256SUMS verify: 83/83 OK
+M9 MIDI candidate: d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987 size=306731
+M9 no-MIDI candidate: 53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555 size=274603
+M9 test BAR: fe07cdde2708ea365ecc479c08d7bf392a988e12ef113a1b7685516e67a75a03 size=84093936
+M9 worktree: 5b0918963a262da80d63433f3cbdbd585e79d5c9 tree=27dca3d2705375800b44229aec31549ee03c25ad status_lines=0
+RetroArch worktree: 244c8a9ced5f22af911df64dbeb5809280172e4a tree=66e02ff2051337892780928b37f97e50666afdaf status_lines=0
+Java worktree: 308dc496ddfda5f1d2504b807ab922289d5aa47a tree=8a17ee8dde6b7b72a2ad597102bfb7840d969fc9 status_lines=0
+historical BARs:
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  /home/orange/Work/00_Code/01_BB10/ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+M7 finalized:
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so
+d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so

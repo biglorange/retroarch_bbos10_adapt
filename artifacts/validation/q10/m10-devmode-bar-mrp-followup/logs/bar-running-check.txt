@@ -1,0 +1,53 @@
+== time ==
+Wed Dec 23 10:40:59 HKT 2026
+== nav state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::224239860
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== procs ==
+224239860   1 p/native/RetroArch  10r CONDVAR     (0x10e95b58)                
+224239860   2 p/native/RetroArch  10r CONDVAR     (0x1127af80)                
+224239860   3 p/native/RetroArch  10r REPLY       3592240                     
+224239860   4 p/native/RetroArch  19r REPLY       3592240                     
+224239860   5 p/native/RetroArch  10r REPLY       3489838                     
+224239860   6 p/native/RetroArch  10r REPLY       198648049                   
+224239860   7 p/native/RetroArch  10r RECEIVE     7                           
+== appdata ==
+drwxr-x---   6 apps      dev7           4096 Dec 23 10:37 /accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+-rw-rw----   1 apps      dev7           4569 Dec 23 10:40 /accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/logs/log
+== app log tail ==
+RetroArch [INFO] :: Linker log: --From Fragment Shader:
+--From Vertex Shader:
+Link was successful.
+
+RetroArch [INFO] :: [GL]: Using 4 textures.
+RetroArch [INFO] :: [GL]: Loaded 1 program(s).
+RetroArch [INFO] :: Found joypad driver: "qnx".
+RetroArch [INFO] :: Keyboard Device Connected:
+RetroArch [INFO] :: 	ID: BB-VKB
+RetroArch [INFO] :: 	Vendor  ID: BlackBerry
+RetroArch [INFO] :: 	Product ID: BlackBerry VKB
+RetroArch [INFO] :: 	Button Count: 0
+RetroArch [INFO] :: 	Analog Count: 0
+RetroArch [INFO] :: Keyboard Device Connected:
+RetroArch [INFO] :: 	ID: qwerty:bb35
+RetroArch [INFO] :: 	Vendor  ID: RIM
+RetroArch [INFO] :: 	Product ID: BlackBerry keypad
+RetroArch [INFO] :: 	Button Count: 0
+RetroArch [INFO] :: 	Analog Count: 0
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+RetroArch [INFO] :: Found menu display driver: "menu_display_gl".
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: Using font rendering backend: freetype.
+RetroArch [INFO] :: SRAM will not be saved.
+RetroArch [INFO] :: 正在读取历史文件: [/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/content_history.lpl].
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+RetroArch [INFO] :: [GL]: VSync => on
+RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+== formal app ==
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch

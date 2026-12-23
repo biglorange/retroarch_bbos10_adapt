@@ -1,0 +1,6 @@
+QNX_HOST=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86
+QNX_TARGET=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6
+cc: targets available in $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/etc/qcc:
+	4.6.3,gcc_ntoarmv7le	
+	4.6.3,gcc_ntoarmv7le_cpp-ne	
+	4.6.3,gcc_ntoarmv7le_cpp	

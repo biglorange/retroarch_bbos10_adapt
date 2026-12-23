@@ -1,0 +1,30 @@
+MIDI_FIXTURE path=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/content/Mrp/m9_test_midi.mid bytes=181
+MJ_CREATE ok=1
+MJ_LOAD rc=0 err=(none)
+MJ_INFO format=0 tracks=1 division=480 events=34 note_on=16 note_off=16 score_ms=4500.0
+MJ_START playing=1 active=0
+PHASE MJ_START_RENDER frames=44100 samples=88200 nonzero=88194 peak=7854 mean_abs=2634.423
+MJ_STOP playing=0 active=0
+PHASE MJ_STOP_RENDER frames=22050 samples=44100 nonzero=0 peak=0 mean_abs=0.000
+MJ_RESUME playing=1 active=0
+PHASE MJ_RESUME_RENDER frames=44100 samples=88200 nonzero=88196 peak=7851 mean_abs=2639.449
+MJ_UNLOAD playing=0 active=0
+PHASE MJ_UNLOAD_RENDER frames=22050 samples=44100 nonzero=0 peak=0 mean_abs=0.000
+MJ_DESTROY done
+VMRP: MIDI synth enabled
+
+RETRO_INIT name=VMRP version=1.0
+VMRP: loaded ÷W}ØÄx¤R}
+
+RETRO_LOADED content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/content/Mrp/gxcb_n.mrp
+VMRP: MIDI 276649064 bytes, 0.0 s, loop=181
+
+CORE_PLAY rc=0
+PHASE CORE_MIDI_PLAY_PCM frames=66150 samples=132300 nonzero=132292 peak=7854 mean_abs=2648.138
+PHASE CORE_MIDI_STOP_PCM frames=22050 samples=44100 nonzero=0 peak=0 mean_abs=0.000
+VMRP: MIDI 276649064 bytes, 0.0 s, loop=181
+
+CORE_REPLAY_RC=0
+PHASE CORE_MIDI_REPLAY_PCM frames=66150 samples=132300 nonzero=132292 peak=7854 mean_abs=2648.138
+PHASE CORE_MIDI_STOP2_PCM frames=22050 samples=44100 nonzero=0 peak=0 mean_abs=0.000
+MIDI_PROBE_DONE

@@ -1,0 +1,23 @@
+LIFECYCLE_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/cores/m11_nomidi.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/content/Mrp/wavtest_love.mrp cycles=3 active_backend_initial=0
+CYCLE 1 INIT active_backend=0
+VMRP: loaded 8)°
+
+CYCLE 1 LOADED active_backend=10559a28
+CYCLE 1 RUN frames=120 video_frames=120 audio_frames=88200 active_backend=10559a28
+CYCLE 1 UNLOAD active_backend=0
+CYCLE 1 DEINIT active_backend_cleared=1
+CYCLE 2 INIT active_backend=0
+VMRP: loaded 8)°
+
+CYCLE 2 LOADED active_backend=10559a28
+CYCLE 2 RUN frames=120 video_frames=120 audio_frames=88200 active_backend=10559a28
+CYCLE 2 UNLOAD active_backend=0
+CYCLE 2 DEINIT active_backend_cleared=1
+CYCLE 3 INIT active_backend=0
+VMRP: loaded 8)°
+
+CYCLE 3 LOADED active_backend=10559a28
+CYCLE 3 RUN frames=120 video_frames=120 audio_frames=88200 active_backend=10559a28
+CYCLE 3 UNLOAD active_backend=0
+CYCLE 3 DEINIT active_backend_cleared=1
+LIFECYCLE_DONE cycles=3

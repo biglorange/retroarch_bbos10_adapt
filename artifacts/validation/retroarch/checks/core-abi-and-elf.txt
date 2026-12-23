@@ -1,0 +1,171 @@
+=== RetroArch built ELF ===
+/tmp/bb10-retroarch-validation/build-release-lfs64/RetroArch: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx.so.2, BuildID[md5/uuid]=fc77c45c153b71e3aefaf419f9b5a3dc, not stripped
+239c49dfac160764a9278c884a68d176187b2d38d2dbb7f3e5680c2377342548  /tmp/bb10-retroarch-validation/build-release-lfs64/RetroArch
+1846769
+  Class:                             ELF32
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x9a08
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+  INTERP         0x000134 0x00000134 0x00000134 0x00014 0x00014 R   0x1
+      [Requesting program interpreter: /usr/lib/ldqnx.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libbps.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libpackageinfo.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libasound.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libOpenAL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libscreen.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libEGL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libGLESv2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+retro_export_count=0
+dylib_load_def=1
+dlopen_undef=1
+=== CORE $PROJECT_ROOT/artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so ===
+$PROJECT_ROOT/artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a44e8196c9466834ecfa9f010a1f6fed, not stripped
+5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85  $PROJECT_ROOT/artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so
+2961811
+  Class:                             ELF32
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x32008
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+INTERP=none
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x0000000e (SONAME)                     Library soname: [nano_j2me_libretro.so]
+retro_exports:
+retro_api_version retro_cheat_reset retro_cheat_set retro_deinit retro_get_memory_data retro_get_memory_size retro_get_region retro_get_system_av_info retro_get_system_info retro_init retro_load_game retro_load_game_special retro_reset retro_run retro_serialize retro_serialize_size retro_set_audio_sample retro_set_audio_sample_batch retro_set_controller_port_device retro_set_environment retro_set_input_poll retro_set_input_state retro_set_video_refresh retro_unload_game retro_unserialize 
+retro_export_count=25
+undefined_dynamic_count=116
+mj_export_count=0
+=== CORE $PROJECT_ROOT/artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so ===
+$PROJECT_ROOT/artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=193d45d843b12f4cd977be19a2f68ef6, with debug_info, not stripped
+35993172f3c021a1f412792d6be5acb1491ba60f17282e150ea4f86701889d14  $PROJECT_ROOT/artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so
+306695
+  Class:                             ELF32
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Entry point address:               0x5518
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+INTERP=none
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000016 (TEXTREL)                    0x0
+retro_exports:
+retro_api_version retro_cheat_reset retro_cheat_set retro_deinit retro_get_memory_data retro_get_memory_size retro_get_region retro_get_system_av_info retro_get_system_info retro_init retro_load_game retro_load_game_special retro_reset retro_run retro_serialize retro_serialize_size retro_set_audio_sample retro_set_audio_sample_batch retro_set_controller_port_device retro_set_environment retro_set_input_poll retro_set_input_state retro_set_video_refresh retro_unload_game retro_unserialize 
+retro_export_count=25
+undefined_dynamic_count=108
+mj_export_count=14
+=== retro export set diff RA? (RA exports none, compare cores) ===
+JAVA_MRP_RETRO_EXPORTS_IDENTICAL=YES
+=== REQUIRED libretro symbols from dynamic.c ===
+67:#define SYMBOL(x) do { \
+75:#define SYMBOL(x) current_core->x = x
+78:#define SYMBOL_DUMMY(x) current_core->x = libretro_dummy_##x
+81:#define SYMBOL_FFMPEG(x) current_core->x = libretro_ffmpeg_##x
+85:#define SYMBOL_IMAGEVIEWER(x) current_core->x = libretro_imageviewer_##x
+89:#define SYMBOL_NETRETROPAD(x) current_core->x = libretro_netretropad_##x
+93:#define SYMBOL_VIDEOPROCESSOR(x) current_core->x = libretro_videoprocessor_##x
+393:         SYMBOL(retro_init);
+394:         SYMBOL(retro_deinit);
+396:         SYMBOL(retro_api_version);
+397:         SYMBOL(retro_get_system_info);
+398:         SYMBOL(retro_get_system_av_info);
+400:         SYMBOL(retro_set_environment);
+401:         SYMBOL(retro_set_video_refresh);
+402:         SYMBOL(retro_set_audio_sample);
+403:         SYMBOL(retro_set_audio_sample_batch);
+404:         SYMBOL(retro_set_input_poll);
+405:         SYMBOL(retro_set_input_state);
+407:         SYMBOL(retro_set_controller_port_device);
+409:         SYMBOL(retro_reset);
+410:         SYMBOL(retro_run);
+412:         SYMBOL(retro_serialize_size);
+413:         SYMBOL(retro_serialize);
+414:         SYMBOL(retro_unserialize);
+416:         SYMBOL(retro_cheat_reset);
+417:         SYMBOL(retro_cheat_set);
+419:         SYMBOL(retro_load_game);
+420:         SYMBOL(retro_load_game_special);
+422:         SYMBOL(retro_unload_game);
+423:         SYMBOL(retro_get_region);
+424:         SYMBOL(retro_get_memory_data);
+425:         SYMBOL(retro_get_memory_size);
+428:         SYMBOL_DUMMY(retro_init);
+429:         SYMBOL_DUMMY(retro_deinit);
+431:         SYMBOL_DUMMY(retro_api_version);
+432:         SYMBOL_DUMMY(retro_get_system_info);
+433:         SYMBOL_DUMMY(retro_get_system_av_info);
+435:         SYMBOL_DUMMY(retro_set_environment);
+436:         SYMBOL_DUMMY(retro_set_video_refresh);
+437:         SYMBOL_DUMMY(retro_set_audio_sample);
+438:         SYMBOL_DUMMY(retro_set_audio_sample_batch);
+439:         SYMBOL_DUMMY(retro_set_input_poll);
+440:         SYMBOL_DUMMY(retro_set_input_state);
+442:         SYMBOL_DUMMY(retro_set_controller_port_device);
+444:         SYMBOL_DUMMY(retro_reset);
+445:         SYMBOL_DUMMY(retro_run);
+447:         SYMBOL_DUMMY(retro_serialize_size);
+448:         SYMBOL_DUMMY(retro_serialize);
+449:         SYMBOL_DUMMY(retro_unserialize);
+451:         SYMBOL_DUMMY(retro_cheat_reset);
+452:         SYMBOL_DUMMY(retro_cheat_set);
+454:         SYMBOL_DUMMY(retro_load_game);
+455:         SYMBOL_DUMMY(retro_load_game_special);
+457:         SYMBOL_DUMMY(retro_unload_game);
+458:         SYMBOL_DUMMY(retro_get_region);
+459:         SYMBOL_DUMMY(retro_get_memory_data);
+460:         SYMBOL_DUMMY(retro_get_memory_size);
+464:         SYMBOL_FFMPEG(retro_init);
+465:         SYMBOL_FFMPEG(retro_deinit);
+467:         SYMBOL_FFMPEG(retro_api_version);
+468:         SYMBOL_FFMPEG(retro_get_system_info);
+469:         SYMBOL_FFMPEG(retro_get_system_av_info);
+471:         SYMBOL_FFMPEG(retro_set_environment);
+472:         SYMBOL_FFMPEG(retro_set_video_refresh);
+473:         SYMBOL_FFMPEG(retro_set_audio_sample);
+474:         SYMBOL_FFMPEG(retro_set_audio_sample_batch);
+475:         SYMBOL_FFMPEG(retro_set_input_poll);
+476:         SYMBOL_FFMPEG(retro_set_input_state);
+478:         SYMBOL_FFMPEG(retro_set_controller_port_device);
+480:         SYMBOL_FFMPEG(retro_reset);
+481:         SYMBOL_FFMPEG(retro_run);
+483:         SYMBOL_FFMPEG(retro_serialize_size);
+484:         SYMBOL_FFMPEG(retro_serialize);
+485:         SYMBOL_FFMPEG(retro_unserialize);
+487:         SYMBOL_FFMPEG(retro_cheat_reset);
+488:         SYMBOL_FFMPEG(retro_cheat_set);
+490:         SYMBOL_FFMPEG(retro_load_game);
+491:         SYMBOL_FFMPEG(retro_load_game_special);
+493:         SYMBOL_FFMPEG(retro_unload_game);
+494:         SYMBOL_FFMPEG(retro_get_region);
+=== RETRO_API_VERSION ===
+/tmp/bb10-retroarch-validation/src/core_impl.c:240:   api->version = core.retro_api_version();
+/tmp/bb10-retroarch-validation/src/core_impl.c:464:   unsigned api_version = core.retro_api_version();
+/tmp/bb10-retroarch-validation/src/core_impl.c:470:         RETRO_API_VERSION);
+/tmp/bb10-retroarch-validation/src/core_impl.c:472:   if (api_version != RETRO_API_VERSION)
+/tmp/bb10-retroarch-validation/src/libretro-common/include/libretro.h:84:#define RETRO_API_VERSION         1
+/tmp/bb10-retroarch-validation/src/libretro-common/include/libretro.h:2083:/* Must return RETRO_API_VERSION. Used to validate ABI compatibility
+/tmp/bb10-retroarch-validation/src/libretro-common/include/libretro.h:2085:RETRO_API unsigned retro_api_version(void);
+=== NEED_DYNAMIC refs ===
+/tmp/bb10-retroarch-validation/src/libretro-common/include/dynamic/dylib.h:34:#if defined(HAVE_DYNAMIC) || defined(HAVE_DYLIB)
+/tmp/bb10-retroarch-validation/src/libretro-common/include/dynamic/dylib.h:35:#define NEED_DYNAMIC
+/tmp/bb10-retroarch-validation/src/libretro-common/include/dynamic/dylib.h:37:#undef NEED_DYNAMIC
+/tmp/bb10-retroarch-validation/src/libretro-common/include/dynamic/dylib.h:45:#ifdef NEED_DYNAMIC
+/tmp/bb10-retroarch-validation/src/libretro-common/dynamic/dylib.c:27:#ifdef NEED_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:66:#ifdef HAVE_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:176:#ifdef HAVE_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:350:#ifdef HAVE_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:388:#ifdef HAVE_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:688:#ifdef HAVE_DYNAMIC
+/tmp/bb10-retroarch-validation/src/dynamic.c:1290:#ifdef HAVE_DYNAMIC

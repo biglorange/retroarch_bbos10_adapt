@@ -1,0 +1,100 @@
+{
+  "schema": "m11-result-manifest-v1",
+  "date": "2026-12-23",
+  "mrp_fix": {
+    "commit": "72124d92d3be2abb53f1d9ff253959f347c0da34",
+    "tree": "2c870dd3146973571e55ec7cf308de42a934abc3",
+    "parent": "5b0918963a262da80d63433f3cbdbd585e79d5c9"
+  },
+  "candidates": {
+    "mrp_midi": {
+      "size": 307122,
+      "sha256": "b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5"
+    },
+    "mrp_nomidi": {
+      "size": 274994,
+      "sha256": "87f0581e24302553dd608c690813c3faaad18902896e8f322a644b6dfbd34255"
+    },
+    "retroarch": {
+      "size": 1847285,
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f"
+    },
+    "java": {
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa"
+    }
+  },
+  "formal_bar": {
+    "release_path": "ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar",
+    "dist_path": "ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar",
+    "size": 84046266,
+    "sha256": "9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf",
+    "barchecker_rc": 0,
+    "development_mode": false,
+    "signed": false
+  },
+  "q10": {
+    "device": "BLACKBERRY-3959",
+    "os": "10.3.3.3216",
+    "install_result": "success",
+    "launch_pid": 49352908,
+    "user_normal_exit": true,
+    "installed_core_cycles3": "PASS",
+    "user_data": "USER_DATA_PRESERVED",
+    "backup_dir": "/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364",
+    "deploy_check_final": "result=ok warnings=0"
+  },
+  "statuses": {
+    "mrp": "PASS",
+    "formal_bar": "RELEASED",
+    "midi_audible": "NOT_TESTED",
+    "over_2gib": "DEFERRED_BY_USER",
+    "reviewer": "PASS",
+    "m11": "FROZEN / COMPLETED"
+  },
+  "files": {
+    "artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md": "baa93909acb275db09ec61f2dd1f3ad6b6c9b149d5c3edf6f78916734a1afb9b",
+    "artifacts/validation/q10/m11-bridge-lifecycle/M11-REVIEWER-RESULT.md": "b22302cf3f76787121a254d512971ca20b7d6d6923dfa517a7f5dab2d9a712e2",
+    "artifacts/validation/q10/m11-bridge-lifecycle/M11-TEST-MATRIX.md": "2d946868109290df1e514a0341d619ae6f495503ed06aeeb1500e10681f8c1a0",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/M11-FORMAL-BAR-METADATA.txt": "cb8897594ac0ccb7fb91e08109f0f3a40a7b8248cb418cbbea727bac242ef61b",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/barchecker.log": "3aa1b2d70876c8511a9161556adb4a9f48e25ce32eb8bd7d1a8910a01d4aeb88",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/diag.log": "40e37ee17d6c782fc4d69fbbd89ccaeb3d9a06e2f2557471558bf18388ad1937",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/install.log": "f30514b873a720b75682f9f3026f00e3708b430395e200ae27c3bfda17a2b04a",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/launch.log": "565a60b498f830bd63b076ae3b4b19982d2b4c92ffc615abab0b8b31c9bdf4ec",
+    "artifacts/validation/q10/m11-bridge-lifecycle/bar/signer-verify.log": "4317f1cd99b4117c65938254205a99bc368118ab1ae25a1c0b068debf017a6e1",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/build-summary.txt": "28bec69e1335bb669f3329e7874963bafcba79b1098961bef3a82feac6016346",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/content-saves-check.txt": "03b2afaeed9dc5629c30cec3a51f2fe3b250efa7484ed2c435ea66e62cf5c5c4",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/core-promotion.txt": "4e06d671d78f2bcd3949a5a1a51f09f5089dece417c2ecfed62498155bf2f42e",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/deploy-apply.log": "57cf2d7f84b75fa95ae4abef728d5a229f1340f5a2ce1e5ceb7bdff9554da649",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/deploy-check-post.stdout": "50c46fee7730a88b1ecc0d0f766d44ee20d279961ca99fc4db896abb3cfaaaee",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/deploy-check.log": "973f88c18f18ce691e88f0f8d2834a2afd07a7c4521e907fcaa7e67862d2688f",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/deploy-check.stdout": "a65d06c40fcba7f8028243ecc08197564b7b6f7f4c7381127c630e051da4207a",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/elf-checks.txt": "8ae32f858e99c4870d5137e3fa26ced30b25fa51c2db921c19c3ee7519911944",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/m11-matrix.json": "123ed3b26e26140ea2a2bba40df1ba24f1257b41823020f1a6f175558f697209",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/manifest-verification.txt": "c62f89aa59c40dcf02f8fc2ec4b9532f5dfee970836b8cf9595c1d9e7ae75a32",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/qnx-midi-build-committed.log": "8eb50f20e759c81d490f4fdbd4a265657b5379f1244cfa81620126b8defcdd80",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/qnx-nomidi-build-committed.log": "de69535cbff30ffbb3492c810b7d8d309231f11987cb9d5abb9c89fdb6c4d9ce",
+    "artifacts/validation/q10/m11-bridge-lifecycle/device/post/cleanup.txt": "69cc4e4a4e5ebbd53396bf264179439d7f95728f342a7a828446361313448058",
+    "artifacts/validation/q10/m11-bridge-lifecycle/device/post/post-manifest.txt": "86c0fe895872b42a4393ee9d2148ca25c01964bdbc7510c4fecaaf87c4b3ac51",
+    "artifacts/validation/q10/m11-bridge-lifecycle/device/pre/device-pre-snapshot.txt": "2f53f8850d478c648fbc11cd1298592c11d1c33069870c962b103e2699ef7b63",
+    "artifacts/validation/q10/m11-bridge-lifecycle/device/pre/pre-manifest.txt": "b34695d554ebbe344df2a04bd38d14fb2759fe585a5d3db9ebb4b7d180b4c8f4",
+    "artifacts/validation/q10/m11-bridge-lifecycle/host/bridge-lifecycle-asan-ubsan-pass.log": "de64cc3571e86b3399338be91963ef93cf493bb299c67c9fcddd145f2416e229",
+    "artifacts/validation/q10/m11-bridge-lifecycle/host/bridge-lifecycle-pass.log": "fbb809c43f9e039cb037b5e88ec26bdac91d617b9dd2e32f73371155ecc83e15",
+    "artifacts/validation/q10/m11-bridge-lifecycle/host/bridge-lifecycle-pre-fix-fail.log": "0851413cf53de4f148143aa9ec96363980842a167920368c1a819c5877bd873c",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/formal-installed-core-cycles3.log": "dff6b1626626adc815519f659b8a44adf97c64101020ebde8af2eac791b3440d",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/formal-installed-core-cycles3.stdout": "6d82f235c662534e1950350f64a862fc9ff5d15397054447977a0b5fcc8db409",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-device-cksum.txt": "f43cb1ee0827acc82d103dff3671cf188b203d0b33e45dc909538ecb4e019804",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-exit-probe.log": "0a755427ad5d639a80761bb86365ae3e4ad4bc8dc96b8b59f9b7cf13faa4e483",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-exit-probe.stdout": "e28a7c551e619e4e568c5bbf5f32efcfc3a996e28aca1f1279a6b025daf62151",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-midi-cycles3.log": "234ee0982783fd22b3c38dccf9b2acaa93e0ea622738c31c44f73b8165501991",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-midi-cycles3.stdout": "dc37d0912715f2085b3298eaeb71dc27fc21b0511c4b051112b42e2b14ba355b",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-nomidi-cycles3.log": "e598cb152fe6bd669e0b905d8bcb2beac194df31dcb007140c21f9cd73757d2d",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-post-nomidi-cycles3.stdout": "bca322c75c954a6a642527114fc6c758d8e250bf0873361764adfb72170ac1e0",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-pre-fix-multicycle.log": "b54f8fcee4f14dceb8cf6b631804cd4a6f03cd60e4fd5ba86a604fc2e6020eb7",
+    "artifacts/validation/q10/m11-bridge-lifecycle/q10/m11-pre-fix-multicycle.stdout": "8a85b05a1c9da7d827a05a4954a4d27b4ff41dd9632b55ea40ee1adf2dd17039",
+    "artifacts/validation/q10/m11-bridge-lifecycle/tools/M11Deploy.java": "29a743afd107ac5779244c25cf150be5b4c8d037480cf9c94b635d4826b1870b",
+    "artifacts/validation/q10/m11-bridge-lifecycle/tools/build-formal-bar.sh": "e039919d88c66fed87a7760dd69b47bd67b95dc76be3322e9139e88ab8a4adc3"
+  },
+  "reviewer_result": "M11-REVIEWER-RESULT.md",
+  "freeze_status": "FROZEN / COMPLETED"
+}

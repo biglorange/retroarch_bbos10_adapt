@@ -1,0 +1,35 @@
+# M9 candidates and test inputs
+
+M9 MRP production fix commit: 3bbc842f92bcf2d98d31d701e295b884296b3804
+M9 MRP production fix tree:   3dacd57a2becba2e6bb35c4f8c2542785579995d
+M9 MRP final HEAD: 5b0918963a262da80d63433f3cbdbd585e79d5c9
+M9 MRP final tree: 27dca3d2705375800b44229aec31549ee03c25ad (test runner hardening only)
+Parent M7 MRP commit: f9a96f1e8e7bfa2b7696d61e9687e519defd7924
+
+== M9 MRP candidates (built from committed tree) ==
+size_bytes path sha256
+306731 candidates/vmrp_libretro_qnx.so d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987
+274603 candidates/vmrp_libretro_qnx_nomidi.so 53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555
+
+Build verification: checks/qnx-midi-build-final.log, checks/qnx-nomidi-build-final.log (clean rebuild at final HEAD, byte-identical); previous logs qnx-*-build-committed.log/qnx-*-build-verify.log retained
+ELF verification: checks/elf-checks.txt (text_reloc_sections=0, text_relocs=0, no DT_TEXTREL, two ldr lr,[lr], 25 retro_*, 14/0 mj_*)
+Device SHA check: q10/logs/device-candidate-sha256.txt (matches host)
+Host regression: host/trampoline-old-fail.log (old fail rc=139), host/trampoline-new-pass.log (fixed pass rc=0), host/trampoline-runner-guard.log (non-empty path refused rc=2)
+
+== M7 finalized payloads used read-only for frontend/BAR test package ==
+1847285 artifacts/validation/code-fixes/finalized/retroarch/RetroArch 22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f
+2957635 artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa
+
+== Synthetic MIDI fixture ==
+181 fixtures/m9_test_midi.mid 9b5572963060ec81181031e7709e7e6806e25f8b0ccb3e408b43337085b827f7
+
+== Test BAR (not committed; metadata in bar/) ==
+/home/orange/Work/m9-bar-work/RetroArch-BB10-M9-MRP-TEST-20261223.bar
+84093936 bytes sha256 fe07cdde2708ea365ecc479c08d7bf392a988e12ef113a1b7685516e67a75a03
+package_name=com.RetroArch.m9test
+package_id=testDev_Arch_m9teste9b1b405
+application_id=testDev_Arch_m9teste9b1b405
+version=1.3.6.9 buildId=9 Application-Development-Mode=true
+barchecker_rc=0
+signing=UNSIGNED_DEVELOPMENT_SIDELOAD (signer verify: not RDK/AUTHOR signed)
+not_for_release=true

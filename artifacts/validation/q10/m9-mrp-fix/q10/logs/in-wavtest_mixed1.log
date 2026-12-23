@@ -1,0 +1,11 @@
+INPUT_SCRIPT entries=9
+FRONTEND_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/cores/vmrp_libretro_qnx.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/content/Mrp/wavtest_mixed1.mrp frames=600 ff_supported=1 state_test=0
+VMRP: MIDI synth enabled
+
+INIT api=1 name=VMRP version=1.0 av=320x320 fps=60.00 rate=44100.00
+VMRP: loaded ¤×åØ´ö¤Òå
+
+LOADED
+VIDEO_FIRST frame=1 width=320 height=320 pitch=640
+RUN_END frames=600 ff_calls=0 frame_hash=18066365620309012858 audio_nonzero=0 audio_frames=441000 video_frames=600 video_first=320x320 pitch=640 input_hits=63
+FRONTEND_DONE

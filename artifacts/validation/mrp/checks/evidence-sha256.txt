@@ -1,0 +1,6 @@
+719896da9b5757ba627adffc243e5d7a1291ae52fd819a9e53e4b4788ac778cc  artifacts/validation/mrp/checks/REVIEWER-RESULT.md
+7b6c591e74f1432cd8fe9cf9cb2a2df9ebbfa8b9c963028c179fafe2e8f00a8a  artifacts/validation/mrp/checks/artifact-checks.txt
+a4f503f8fedea01039ab3174f8c3c09e5a712d158d73a335ec1706a1bdf18cef  artifacts/validation/mrp/checks/clean-head-pre.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  artifacts/validation/mrp/checks/clean-status-pre.txt
+768a137176644cc110b1d034408b3147e425a752c531f48ea5f12ea5ecd81119  artifacts/validation/mrp/checks/static-evidence.txt
+a63f758d8a09540ce13ff1e7a970162197bbaf2c414c7bce840faa229cd96a30  artifacts/validation/mrp/checks/worktree-state.txt

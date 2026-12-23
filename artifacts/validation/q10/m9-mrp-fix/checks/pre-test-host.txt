@@ -1,0 +1,38 @@
+== M9 pre-test host snapshot ==
+host_time=2026-12-23T08:24:42+08:00
+root_branch=master
+root_head=26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197
+root_tree=824c17bd6ffb4136351b534589838858738a685e
+root_staged=0
+root_modified=61
+root_untracked=1105
+root_index_sha=bc512f0a28ce28f44ec4366369ca94dee1bee0dc970270e11ae14454dbb01966
+root_config_sha=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe
+
+== M7/M9 project baselines ==
+--- /home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes
+branch=fix/bb10-retroarch-qnx-hardening head=244c8a9ced5f22af911df64dbeb5809280172e4a tree=66e02ff2051337892780928b37f97e50666afdaf dirty=0 staged=0
+--- /home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes
+branch=fix/bb10-mrp-qnx-pic head=f9a96f1e8e7bfa2b7696d61e9687e519defd7924 tree=a7623baf1b18eced04cca84a48a4aeaac30bb6ee dirty=0 staged=0
+--- /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes
+branch=fix/bb10-java-libretro-environment head=308dc496ddfda5f1d2504b807ab922289d5aa47a tree=8a17ee8dde6b7b72a2ad597102bfb7840d969fc9 dirty=0 staged=0
+
+== M7 MRP finalized candidate hashes ==
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so 306765
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so 274637
+
+== M8 evidence SHA256SUMS check ==
+M8_SHA256SUMS_OK lines=83
+./tools/run_input_case.sh: OK
+./tools/run_ra_timed.sh: OK
+./tools/testroot_m8_exit.cfg: OK
+
+== M8 evidence protected snapshot hash ==
+aba05e0050f77e463365981c50e945bd5783988d1e1e2319bc60539e91632904  SHA256SUMS.txt
+M8_HEAD=26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197
+
+== historical BARs / M7 candidates immutable check ==
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  /home/orange/Work/00_Code/01_BB10/ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar

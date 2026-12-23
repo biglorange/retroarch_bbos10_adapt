@@ -1,0 +1,10 @@
+Test candidate BAR (CANDIDATE_NOT_FOR_RELEASE; not installed)
+path=$PROJECT_ROOT/out/releases/unified-q10-candidate/RetroArch-BB10-UNIFIED-Q10-CANDIDATE-20261222.bar
+sha256=0d6f4379f4e671bd127d2923ba95d29b552f0a1fb4a4652522d9833825295cd2
+size=84044990
+base=ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar (read-only)
+frontend_sha256=239c49dfac160764a9278c884a68d176187b2d38d2dbb7f3e5680c2377342548
+java_core_sha256=5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85
+mrp_core_sha256=35993172f3c021a1f412792d6be5acb1491ba60f17282e150ea4f86701889d14
+barchecker_rc=0
+install_attempt=BLOCKED_AUTHENTICATION_FAILED (1 of 5 attempts; no retry)

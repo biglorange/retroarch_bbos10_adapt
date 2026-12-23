@@ -1,0 +1,40 @@
+=== host tests ===
+== qnx_input touch/trackpad regression ==
+QNX_INPUT_REGRESSION_PASS
+== qnx_ctx lifecycle/failure-injection regression ==
+QNX_CTX_REGRESSION_PASS
+== alsa_qsa failure/success regression ==
+ALSA_QSA_REGRESSION_PASS
+== platform_qnx safe asset copy/path regression ==
+PLATFORM_QNX_REGRESSION_PASS
+== QNX_HOST_REGRESSIONS_PASS ==
+=== script tests ===
+PASS legacy P03 applied
+PASS legacy tree now exactly P03
+== script test result: 17 passed, 0 failed ==
+=== actual check ===
+== release-lfs64 source precheck: mode=clean-expected head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+== check: P03 already verified
+== verified release-lfs64 source: clean tree 4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3 (HEAD 93adc9c27a333cbacbe120d8de4f9c6a2012e164)
+== check only: release-lfs64 source validation passed
+=== qnx build ===
+RETROARCH_BUILD_OK size=1847285 warnings=0 errors=0
+=== elf ===
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libbps.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libpackageinfo.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libasound.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libOpenAL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libscreen.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libEGL.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libGLESv2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+textrel_count=0
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  /home/orange/Work/00_Code/01_BB10-m7-finalize/retroarch/qnx-release-lfs64/RetroArch

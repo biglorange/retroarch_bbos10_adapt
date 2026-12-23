@@ -1,0 +1,144 @@
+=== LFS64 current build flags ===
+  [   368]  -D_FILE_OFFSET_BITS=64
+  [   3ab]  -mfpu=vfpv3-d16
+  [   4d5]  -fPIE
+  [   4f1]  -marm
+  [   4f7]  -mcpu=cortex-a9
+  [   507]  -mfpu=neon
+  [   512]  -std=gnu99
+=== LFS64 historical build flags ===
+  [   397]  -D_FILE_OFFSET_BITS=64
+  [   3da]  -mfpu=vfpv3-d16
+  [   504]  -fPIE
+  [   520]  -marm
+  [   526]  -mcpu=cortex-a9
+  [   536]  -mfpu=neon
+  [   541]  -std=gnu99
+=== off_t probe (compiled object .data) ===
+data words: 08000000 04000000 => sizeof(off_t)=8, sizeof(long)=4
+=== LFS64 mapped declarations from preprocessed probe ===
+273:extern int stat(const char *__path, struct stat *__buf) __asm("stat64");
+274:extern int lstat(const char *__path, struct stat *__buf) __asm("lstat64");
+275:extern int fstat(int __fildes, struct stat *__buf) __asm("fstat64");
+376:extern FILE *fopen(const char *__filename, const char *__mode) __asm("fopen64");
+411:extern int fseeko( FILE *__fp, off_t __offset, int __whence) __asm("fseeko64");
+412:extern off_t ftello( FILE *__fp) __asm("ftello64");
+621:extern off_t lseek(int __fildes, off_t __offset, int __whence) __asm("lseek64");
+625:extern ssize_t pread(int __filedes, void *__buff, size_t __nbytes, off_t __offset) __asm("pread64");
+626:extern ssize_t pwrite(int __filedes, const void *__buff, size_t __nbytes, off_t __offset) __asm("pwrite64");
+646:extern int ftruncate(int __fd, off_t __length) __asm("ftruncate64");
+690:extern int truncate(const char *__path, off_t __length) __asm("truncate64");
+717:extern off_t tell(int __fildes) __asm("tell64");
+802:extern struct dirent *readdir(DIR *__dirp) __asm("readdir64");
+808:extern int readdir_r(DIR *__dirp, struct dirent *__dirent, struct dirent **__result) __asm("readdir64_r");
+859:extern int open(const char *__path, int __oflag, ...) __asm("open64");
+=== binary LFS64 symbols new vs hist ===
+--- new ---
+fopen64
+lseek64
+open64
+readdir64
+stat64
+--- hist ---
+fopen64
+lseek64
+open64
+readdir64
+stat64
+=== NEEDED diff new vs hist ===
+NEEDED_IDENTICAL=YES
+=== all 32-bit fseek/ftell imports/uses ===
+fseek
+ftell
+=== source paths using fseek/ftell with long ===
+    70	   unsigned hints;
+    71	#if defined(PSP)
+    72	   SceUID fd;
+    73	#else
+    74	
+    75	#define HAVE_BUFFERED_IO 1
+    76	
+    77	#define MODE_STR_READ "r"
+    78	#define MODE_STR_READ_UNBUF "rb"
+    79	#define MODE_STR_WRITE_UNBUF "wb"
+    80	#define MODE_STR_WRITE_PLUS "w+"
+    81	
+    82	#if defined(HAVE_BUFFERED_IO)
+   313	ssize_t filestream_seek(RFILE *stream, ssize_t offset, int whence)
+   314	{
+   315	   if (!stream)
+   316	      goto error;
+   317	
+   318	#if  defined(PSP)
+   319	   if (sceIoLseek(stream->fd, (SceOff)offset, whence) == -1)
+   320	      goto error;
+   321	#else
+   322	
+   323	#if defined(HAVE_BUFFERED_IO)
+   324	   if ((stream->hints & RFILE_HINT_UNBUFFERED) == 0)
+   325	      return fseek(stream->fp, (long)offset, whence);
+   326	#endif
+   386	ssize_t filestream_tell(RFILE *stream)
+   387	{
+   388	   if (!stream)
+   389	      goto error;
+   390	#if  defined(PSP)
+   391	  if (sceIoLseek(stream->fd, 0, SEEK_CUR) < 0)
+   392	     goto error;
+   393	#else
+   394	#if defined(HAVE_BUFFERED_IO)
+   395	   if ((stream->hints & RFILE_HINT_UNBUFFERED) == 0)
+   396	      return ftell(stream->fp);
+   397	#endif
+    43	         break;
+    44	      default:
+    45	         fseek(handle->f, 0, SEEK_END);
+    46	         handle->len = ftell(handle->f);
+    47	         break;
+    48	   }
+   242	static void bsv_movie_set_frame_start(bsv_movie_t *handle)
+   243	{
+   244	   if (!handle)
+   245	      return;
+   246	   handle->frame_pos[handle->frame_ptr] = ftell(handle->file);
+   247	}
+   260	static void bsv_movie_frame_rewind(bsv_movie_t *handle)
+   261	{
+   262	   handle->did_rewind = true;
+   263	
+   264	   if (     (handle->frame_ptr <= 1) 
+   265	         && (handle->frame_pos[0] == handle->min_file_pos))
+   266	   {
+   267	      /* If we're at the beginning... */
+   268	      handle->frame_ptr = 0;
+   269	      fseek(handle->file, handle->min_file_pos, SEEK_SET);
+   270	   }
+   271	   else
+   272	   {
+   273	      /* First time rewind is performed, the old frame is simply replayed.
+   274	       * However, playing back that frame caused us to read data, and push
+   275	       * data to the ring buffer.
+   276	       *
+   277	       * Sucessively rewinding frames, we need to rewind past the read data,
+   278	       * plus another. */
+   279	      handle->frame_ptr = (handle->frame_ptr -
+   280	            (handle->first_rewind ? 1 : 2)) & handle->frame_mask;
+   281	      fseek(handle->file, handle->frame_pos[handle->frame_ptr], SEEK_SET);
+   282	   }
+   283	
+   284	   if (ftell(handle->file) <= (long)handle->min_file_pos)
+   285	   {
+  2658	      FILE* file;
+  2659	      size_t size;
+  2660	
+  2661	      file = fopen(CHEEVOS_JSON_OVERRIDE, "rb");
+  2662	      fseek(file, 0, SEEK_END);
+  2663	      size = ftell(file);
+  2664	      fseek(file, 0, SEEK_SET);
+  2665	
+  2666	      json = (const char*)malloc(size);
+  2667	      fread((void*)json, 1, size, file);
+=== historical binary identity ===
+$PROJECT_ROOT/ra136-adapt/work/build/release-lfs64/RetroArch: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx.so.2, BuildID[md5/uuid]=2e50b05ec90d18b37f84952cea70c574, not stripped
+1846925
+0aac90904aceed22c72de88cddb7675a34eff081ca03eb23dac0e90b779ac18f  $PROJECT_ROOT/ra136-adapt/work/build/release-lfs64/RetroArch

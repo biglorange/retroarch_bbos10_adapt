@@ -1,0 +1,41 @@
+=== lowpage ===
+ok: ARM pc 0x1000 aligned
+ok: unaligned ARM pc rejected
+RESULT: PASS
+ok_count=33
+=== qnx midi ===
+warnings=68 errors=0
+backend_ptr_warnings=0
+textrel_warning=0
+=== qnx nomidi ===
+warnings=68 errors=0
+backend_ptr_warnings=0
+textrel_warning=0
+--- /home/orange/Work/00_Code/01_BB10-m7-finalize/mrp/qnx-native-midi/vmrp_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+text_reloc_sections=0
+text_relocs=0
+active_backend_relocs=00013394  00017215 R_ARM_GLOB_DAT    0004b470   active_backend
+00014688  00017202 R_ARM_ABS32       0004b470   active_backend
+retro_exports=25
+mj_exports=14
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  /home/orange/Work/00_Code/01_BB10-m7-finalize/mrp/qnx-native-midi/vmrp_libretro_qnx.so
+--- /home/orange/Work/00_Code/01_BB10-m7-finalize/mrp/qnx-native-nomidi/vmrp_libretro_qnx.so
+  Class:                             ELF32
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+text_reloc_sections=0
+text_relocs=0
+active_backend_relocs=00010348  00010115 R_ARM_GLOB_DAT    00047898   active_backend
+0001163c  00010102 R_ARM_ABS32       00047898   active_backend
+retro_exports=25
+mj_exports=0
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  /home/orange/Work/00_Code/01_BB10-m7-finalize/mrp/qnx-native-nomidi/vmrp_libretro_qnx.so

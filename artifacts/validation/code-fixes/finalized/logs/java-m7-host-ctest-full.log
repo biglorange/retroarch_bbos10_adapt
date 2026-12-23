@@ -1,0 +1,669 @@
+Internal ctest changing into directory: /home/orange/Work/00_Code/01_BB10-m7-finalize/java/host
+Test project /home/orange/Work/00_Code/01_BB10-m7-finalize/java/host
+        Start   1: fixtures_present
+        Start   2: check_android_java
+        Start   3: test_jit
+        Start   4: test_lifecycle
+        Start   5: test_heap_bounds
+        Start   6: test_cheat
+        Start   7: test_heap_growth
+        Start   8: test_string_intern
+  1/173 Test   #3: test_jit ...........................   Passed    0.01 sec
+        Start   9: test_util
+  2/173 Test   #1: fixtures_present ...................   Passed    0.01 sec
+        Start  10: test_math_edges
+  3/173 Test   #6: test_cheat .........................   Passed    0.02 sec
+        Start  11: test_arraycopy
+  4/173 Test   #9: test_util ..........................   Passed    0.02 sec
+        Start  12: test_reflect
+  5/173 Test  #10: test_math_edges ....................   Passed    0.01 sec
+        Start  13: test_random_bounds
+  6/173 Test  #11: test_arraycopy .....................   Passed    0.01 sec
+        Start  14: test_random_dispatch
+  7/173 Test  #12: test_reflect .......................   Passed    0.01 sec
+        Start  15: test_text_input
+  8/173 Test   #5: test_heap_bounds ...................   Passed    0.04 sec
+        Start  16: test_natives
+  9/173 Test   #8: test_string_intern .................   Passed    0.03 sec
+        Start  17: test_m3g
+ 10/173 Test  #14: test_random_dispatch ...............   Passed    0.01 sec
+        Start  18: test_m3g_targets
+ 11/173 Test  #13: test_random_bounds .................   Passed    0.02 sec
+        Start  19: test_m3g_hd
+ 12/173 Test  #16: test_natives .......................   Passed    0.01 sec
+        Start  20: test_m3g_accel
+ 13/173 Test  #20: test_m3g_accel .....................   Passed    0.01 sec
+        Start  21: test_m3g_triangles
+ 14/173 Test  #15: test_text_input ....................   Passed    0.02 sec
+        Start  22: test_gfx_triangles
+ 15/173 Test  #22: test_gfx_triangles .................   Passed    0.00 sec
+        Start  23: test_m3g_parallel
+ 16/173 Test  #19: test_m3g_hd ........................   Passed    0.02 sec
+        Start  24: test_m3g_depth
+ 17/173 Test  #21: test_m3g_triangles .................   Passed    0.01 sec
+        Start  25: test_m3g_depth_iterator
+ 18/173 Test  #24: test_m3g_depth .....................   Passed    0.01 sec
+        Start  26: test_m3g_pixels
+ 19/173 Test  #25: test_m3g_depth_iterator ............   Passed    0.02 sec
+        Start  27: test_m3g_depth_compare
+ 20/173 Test   #4: test_lifecycle .....................   Passed    0.13 sec
+        Start  28: test_m3g_projection_depth
+ 21/173 Test  #26: test_m3g_pixels ....................   Passed    0.08 sec
+        Start  29: test_m3g_alpha
+ 22/173 Test  #17: test_m3g ...........................   Passed    0.12 sec
+        Start  30: test_m3g_references
+ 23/173 Test  #27: test_m3g_depth_compare .............   Passed    0.08 sec
+        Start  31: test_mascot
+ 24/173 Test  #30: test_m3g_references ................   Passed    0.02 sec
+        Start  32: test_mascot_scene
+ 25/173 Test  #32: test_mascot_scene ..................   Passed    0.02 sec
+        Start  33: test_mascot_model
+ 26/173 Test  #31: test_mascot ........................   Passed    0.04 sec
+        Start  34: test_mascot_anim
+ 27/173 Test  #34: test_mascot_anim ...................   Passed    0.01 sec
+        Start  35: test_mascot_raster
+ 28/173 Test  #33: test_mascot_model ..................   Passed    0.02 sec
+        Start  36: test_mascot_accel
+ 29/173 Test  #35: test_mascot_raster .................   Passed    0.01 sec
+        Start  37: test_png
+ 30/173 Test  #37: test_png ...........................   Passed    0.01 sec
+        Start  38: test_png_memory
+ 31/173 Test  #38: test_png_memory ....................   Passed    0.02 sec
+        Start  39: test_mascot_commands
+ 32/173 Test  #36: test_mascot_accel ..................   Passed    0.05 sec
+        Start  40: test_string
+ 33/173 Test  #39: test_mascot_commands ...............   Passed    0.02 sec
+        Start  41: test_m3g_file
+ 34/173 Test  #40: test_string ........................   Passed    0.02 sec
+        Start  42: test_wireless
+ 35/173 Test  #41: test_m3g_file ......................   Passed    0.02 sec
+        Start  43: test_https
+ 36/173 Test  #42: test_wireless ......................   Passed    0.02 sec
+        Start  44: test_socket_api
+ 37/173 Test  #43: test_https .........................   Passed    0.02 sec
+        Start  45: check_late_display
+ 38/173 Test  #44: test_socket_api ....................   Passed    0.01 sec
+        Start  46: check_compat_fixes
+ 39/173 Test  #46: check_compat_fixes .................   Passed    0.01 sec
+        Start  47: check_sf2_loader
+ 40/173 Test  #47: check_sf2_loader ...................***Skipped   0.00 sec
+        Start  48: check_save_slots
+ 41/173 Test  #48: check_save_slots ...................***Skipped   0.00 sec
+        Start  49: check_paint_pump
+ 42/173 Test  #49: check_paint_pump ...................***Skipped   0.00 sec
+        Start  50: test_directgraphics
+ 43/173 Test  #50: test_directgraphics ................   Passed    0.02 sec
+        Start  51: test_directgraphics_bytes
+ 44/173 Test  #45: check_late_display .................***Failed    0.06 sec
+FAIL: ran 0 frames, expected 60
+FAIL: no note about the late Displayable: the wait may not have happened
+FAIL: the fixture starts a Thread, but the port observed threads=none
+3 check(s) failed
+
+        Start  52: test_directgraphics_shapes
+ 45/173 Test  #51: test_directgraphics_bytes ..........   Passed    0.02 sec
+        Start  53: test_directutils
+ 46/173 Test   #7: test_heap_growth ...................   Passed    0.39 sec
+        Start  54: test_image_decode
+ 47/173 Test  #29: test_m3g_alpha .....................   Passed    0.25 sec
+        Start  55: test_clip
+ 48/173 Test  #52: test_directgraphics_shapes .........   Passed    0.04 sec
+        Start  56: test_blocked_init
+ 49/173 Test  #53: test_directutils ...................   Passed    0.02 sec
+        Start  57: test_quit_stop
+ 50/173 Test  #56: test_blocked_init ..................***Failed    0.01 sec
+cannot read /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/blockdemo.jar
+
+        Start  58: test_vm
+ 51/173 Test  #55: test_clip ..........................   Passed    0.02 sec
+        Start  59: test_cp_cache
+ 52/173 Test  #57: test_quit_stop .....................***Failed    0.01 sec
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:173: a user quit during construction must exit 0, got 2
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:174: the run must say who ended it
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:180: teardown must still run and complete after an intentional stop
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:189: a user quit after startup must exit 0, got 2
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:190: the normal run-end line must carry the user-quit reason and code 0
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:194: teardown must follow the run-end report
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:196: teardown must still run after an intentional stop
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_quit_stop.c:208: a genuine constructor failure must still say so
+
+8 of 14 checks failed
+--- quit during construction ---
+[0] cannot read the JAR
+(runner returned 2)
+--- quit after startup ---
+[0] cannot read the JAR
+(runner returned 2)
+--- genuine failure ---
+[0] cannot read the JAR
+(runner returned 2)
+
+        Start  60: test_class_hardening
+ 53/173 Test  #54: test_image_decode ..................   Passed    0.03 sec
+        Start  61: test_zip
+ 54/173 Test  #58: test_vm ............................***Failed    0.02 sec
+cannot read /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/hello.jar
+
+        Start  62: test_manifest_props
+ 55/173 Test  #61: test_zip ...........................***Failed    0.01 sec
+cannot find the fixtures; run: python3 tests/gen_fixtures.py
+(searched relative to "tests/fixtures")
+
+ 56/173 Test  #59: test_cp_cache ......................   Passed    0.02 sec
+ 57/173 Test  #60: test_class_hardening ...............   Passed    0.02 sec
+        Start  63: test_codec
+        Start  64: test_gif
+        Start  65: fuzz_classfile
+ 58/173 Test  #62: test_manifest_props ................   Passed    0.01 sec
+        Start  66: fuzz_classfile_multi
+ 59/173 Test  #63: test_codec .........................   Passed    0.02 sec
+        Start  67: fuzz_classfile_allclass
+ 60/173 Test  #64: test_gif ...........................   Passed    0.03 sec
+        Start  68: fuzz_jar
+ 61/173 Test  #66: fuzz_classfile_multi ...............   Passed    0.11 sec
+        Start  69: fuzz_media
+ 62/173 Test  #67: fuzz_classfile_allclass ............   Passed    0.11 sec
+        Start  70: fuzz_media_multi
+ 63/173 Test  #18: test_m3g_targets ...................   Passed    0.53 sec
+        Start  71: check_field_descs
+ 64/173 Test  #65: fuzz_classfile .....................   Passed    0.13 sec
+        Start  72: check_m3g_api
+ 65/173 Test  #68: fuzz_jar ...........................***Failed    0.14 sec
+no fixture JAR found under tests/fixtures
+
+        Start  73: check_api_audit
+ 66/173 Test  #28: test_m3g_projection_depth ..........   Passed    0.49 sec
+        Start  74: check_port_sources
+ 67/173 Test  #69: fuzz_media .........................***Failed    0.10 sec
+no media fixtures found under tests/fixtures
+
+        Start  75: check_release_version
+ 68/173 Test  #70: fuzz_media_multi ...................***Failed    0.11 sec
+no media fixtures found under tests/fixtures
+
+        Start  76: check_vendor_members
+ 69/173 Test  #74: check_port_sources .................   Passed    0.07 sec
+        Start  77: check_m3gdemo
+ 70/173 Test  #77: check_m3gdemo ......................   Passed    0.03 sec
+        Start  78: test_consts
+ 71/173 Test  #78: test_consts ........................***Failed    0.01 sec
+cannot read /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/constdemo.expected
+== nano_j2me stub constants vs runtime ==
+
+        Start  79: test_lookup_cache
+ 72/173 Test  #79: test_lookup_cache ..................   Passed    0.01 sec
+        Start  80: test_fs
+ 73/173 Test  #80: test_fs ............................***Failed    0.02 sec
+== nano_j2me JSR 75 (javax.microedition.io.file) ==
+--- MIDlet report (round 1) ---
+cannot read the JAR
+  FAIL a file opens with the right name and path
+  FAIL openInputStream returns the file's bytes
+  FAIL the root has no name
+  FAIL list() returns files and the subdirectory WITH a trailing slash
+  FAIL exactly one entry is a directory
+  FAIL exactly two entries are files
+  FAIL the "*.nes" filter matches one file and not the others
+  FAIL Reader.skip(long) and Reader.read(char[]) skip and read the stream
+  FAIL truncate preserves the requested prefix and discards the tail
+  FAIL equal, larger, >32-bit and Long.MAX_VALUE sizes never extend
+  FAIL negative truncate length raises IllegalArgumentException
+  FAIL Long.MIN_VALUE is rejected without narrowing
+  FAIL invalid lengths preserve the existing data
+  FAIL Connector.READ refuses truncation with IllegalModeException
+  FAIL the timeout overload preserves Connector.READ mode
+  FAIL a closed connection refuses truncation by name
+  FAIL read-only and closed attempts preserve the data
+  FAIL truncating a directory raises IOException
+  FAIL truncating a missing file raises IOException
+  FAIL a large no-op length does not bypass the existence check
+  FAIL truncate never creates a missing file
+  FAIL truncate(0L) empties the file
+  FAIL Minecraft's truncate then save sequence persists the new bytes
+  FAIL Connector.WRITE permits truncation and reopen sees the prefix
+  FAIL host bytes agree with Java after truncation
+  FAIL an offset stream replaces bytes and preserves the tail
+  FAIL a long offset past EOF is clamped without creating a hole
+  FAIL a negative output offset is refused
+  FAIL rename accepts a local name rather than a path
+  FAIL rename updates the connection URL and preserves its bytes
+  FAIL the old name disappears after rename
+  FAIL a new connection reads the renamed file
+  FAIL a read-only connection cannot rename a file
+  FAIL renamed host bytes agree with Java
+  FAIL every path that escapes the root is refused, by name
+  FAIL a non-file scheme is refused rather than faked
+  FAIL using a closed FileConnection raises ConnectionClosedException
+  FAIL create() on a closed connection raises ConnectionClosedException
+  FAIL mkdir() on a closed connection raises ConnectionClosedException
+  FAIL delete() on a closed connection raises ConnectionClosedException
+  FAIL the refused closed delete left the file alone
+  FAIL Connector.READ refuses create() with IllegalModeException
+  FAIL Connector.READ refuses mkdir() with IllegalModeException
+  FAIL Connector.READ refuses delete() with IllegalModeException
+  FAIL the refused read-only mkdir created nothing
+  FAIL Connector.WRITE refuses exists() with IllegalModeException
+  FAIL Connector.WRITE refuses fileSize() with IllegalModeException
+  FAIL Connector.WRITE refuses list() with IllegalModeException
+  FAIL a directory's getName() carries the trailing slash
+  FAIL a directory URL written without a slash still names a directory
+  FAIL a file's getName() has no trailing slash
+  FAIL fileSize() on a directory raises IOException
+  FAIL fileSize() returns -1 for a missing file instead of throwing
+  FAIL lastModified() returns 0 for a missing target
+  FAIL canRead() is false for a missing target
+  FAIL availableSize() is the volume's free space, not the file's size
+  FAIL mkdir() creates a missing directory
+  FAIL mkdir() on an existing directory raises IOException
+  FAIL delete() removes the empty directory made above
+  FAIL create() on an existing file raises IOException
+  FAIL create() on a URL ending in / raises IOException
+  FAIL delete() on a non-empty directory raises IOException
+  FAIL isDirectory() is true for an existing directory
+  FAIL isDirectory() is false when the target does not exist
+
+66 checks, 64 failures
+FAIL
+
+        Start  81: test_headless_fs
+ 74/173 Test  #81: test_headless_fs ...................***Failed    0.02 sec
+cannot read the JAR
+cannot read the JAR
+== nano_j2me headless file observation ==
+  ok    the record store does not exist before the run
+  ok    display initializes successfully
+  ok    repeated display initialization keeps the owned buffer
+  ok    repeated display initialization keeps its geometry
+  ok    repeated display initialization preserves live pixels
+  FAIL  the run itself succeeded
+--- port saw: opens=0 closes=0 reads=0 writes=0 bytes=0
+  FAIL  the port was asked to open something at all
+  FAIL  the MIDlet wrote records through the port
+  FAIL  and those writes carried a non-zero number of bytes
+  FAIL  records were read back through the port as well
+  FAIL  the last path opened is a record store, not some unrelated file
+--- on disk: /tmp/nj_headless_fs_test/demo.rms = -1 bytes (port wrote 0 in total)
+  FAIL  the record store really is on disk
+  ok    the bytes the port reported writing cover the file that exists
+  ok    every file the port opened was closed again
+  ok    a port that is not headless reports -1, not 0
+  ok    the save directory does not exist yet
+  FAIL  a run pointed at a missing save directory succeeds
+  ok    and the run created the directory it was pointed at
+
+18 checks, 8 failure(s)
+
+        Start  82: test_port_code
+ 75/173 Test  #82: test_port_code .....................   Passed    0.02 sec
+        Start  83: test_detect
+ 76/173 Test  #75: check_release_version ..............   Passed    0.13 sec
+        Start  84: test_speed
+ 77/173 Test  #83: test_detect ........................   Passed    0.01 sec
+        Start  85: test_timer
+ 78/173 Test  #85: test_timer .........................   Passed    0.02 sec
+        Start  86: test_timer_fairness
+ 79/173 Test  #84: test_speed .........................   Passed    0.04 sec
+        Start  87: test_thread_lifecycle
+ 80/173 Test  #72: check_m3g_api ......................   Passed    0.26 sec
+        Start  88: test_monitor_compat
+ 81/173 Test  #86: test_timer_fairness ................   Passed    0.02 sec
+        Start  89: test_save
+ 82/173 Test  #89: test_save ..........................***Failed    0.01 sec
+== nano_j2me save state / restore state ==
+FAIL cannot read fixtures (tests/fixtures/fielddemo.jar / tests/fixtures/hello.jar)
+
+        Start  90: test_save_m3g_depth
+ 83/173 Test  #88: test_monitor_compat ................   Passed    0.01 sec
+        Start  91: test_save_rms_enumeration
+ 84/173 Test  #90: test_save_m3g_depth ................***Failed    0.01 sec
+fixture failure: fielddemo.jar exists (run tools/make_field_jar.sh)
+
+        Start  92: test_save_form_scroll
+ 85/173 Test  #76: check_vendor_members ...............   Passed    0.18 sec
+        Start  93: test_client_config
+ 86/173 Test  #91: test_save_rms_enumeration ..........***Failed    0.01 sec
+fixture failure: fielddemo source JAR exists
+
+        Start  94: test_library
+ 87/173 Test  #93: test_client_config .................   Passed    0.01 sec
+        Start  95: test_client_ui
+ 88/173 Test  #94: test_library .......................   Passed    0.01 sec
+        Start  96: test_arrays
+ 89/173 Test  #95: test_client_ui .....................   Passed    0.01 sec
+        Start  97: test_font_png
+ 90/173 Test  #96: test_arrays ........................   Passed    0.01 sec
+        Start  98: test_jpeg
+ 91/173 Test  #97: test_font_png ......................***Failed    0.01 sec
+nano_j2me font + PNG tests (fixtures: tests/fixtures/png)
+cannot find positive.txt in tests/fixtures/png - run python3 tests/gen_png_fixtures.py first
+
+        Start  99: test_lcdui
+ 92/173 Test  #87: test_thread_lifecycle ..............   Passed    0.06 sec
+ 93/173 Test  #98: test_jpeg ..........................***Failed    0.01 sec
+== nano_j2me baseline JPEG decoder ==
+cannot open tests/fixtures/jpeg/manifest.txt
+FAIL: no fixtures; run tests/gen_jpeg_fixtures.py first
+
+        Start 100: test_form_scroll
+        Start 101: test_imageitem_alttext
+ 94/173 Test  #99: test_lcdui .........................***Failed    0.01 sec
+cannot read tests/fixtures/lcdui_res.jar (run tests/gen_lcdui_fixture.py)
+
+        Start 102: test_display_serially
+ 95/173 Test  #92: test_save_form_scroll ..............   Passed    0.05 sec
+        Start 103: test_gamecanvas_flush
+ 96/173 Test #101: test_imageitem_alttext .............   Passed    0.02 sec
+        Start 104: test_canvas_direct
+ 97/173 Test #104: test_canvas_direct .................   Passed    0.03 sec
+        Start 105: test_game
+ 98/173 Test #102: test_display_serially ..............   Passed    0.06 sec
+        Start 106: test_lib
+ 99/173 Test #105: test_game ..........................   Passed    0.04 sec
+        Start 107: test_ioapi
+100/173 Test #107: test_ioapi .........................   Passed    0.02 sec
+        Start 108: test_resolution
+101/173 Test #108: test_resolution ....................   Passed    0.02 sec
+        Start 109: test_sax
+102/173 Test #103: test_gamecanvas_flush ..............   Passed    0.15 sec
+        Start 110: test_rms
+103/173 Test #109: test_sax ...........................   Passed    0.03 sec
+        Start 111: test_rms_enumeration
+104/173 Test #111: test_rms_enumeration ...............   Passed    0.04 sec
+        Start 112: test_rms_lookup
+105/173 Test #112: test_rms_lookup ....................   Passed    0.04 sec
+        Start 113: test_run_archive
+106/173 Test #113: test_run_archive ...................   Passed    0.02 sec
+        Start 114: test_nokia_sound
+107/173 Test #110: test_rms ...........................   Passed    0.15 sec
+        Start 115: test_nokia_touch
+108/173 Test #115: test_nokia_touch ...................   Passed    0.01 sec
+        Start 116: test_datagram
+109/173 Test #114: test_nokia_sound ...................   Passed    0.04 sec
+        Start 117: test_bluetooth_property
+110/173 Test #116: test_datagram ......................   Passed    0.02 sec
+        Start 118: test_pki
+111/173 Test #118: test_pki ...........................   Passed    0.01 sec
+        Start 119: test_m3g_load_memory
+112/173 Test #117: test_bluetooth_property ............   Passed    0.03 sec
+        Start 120: test_m3g_skin_refs
+113/173 Test #119: test_m3g_load_memory ...............   Passed    0.02 sec
+        Start 121: test_midi
+114/173 Test #106: test_lib ...........................   Passed    0.35 sec
+        Start 122: test_gm
+115/173 Test #120: test_m3g_skin_refs .................   Passed    0.07 sec
+        Start 123: test_media_backpressure
+116/173 Test #122: test_gm ............................   Passed    0.07 sec
+        Start 124: test_media_replay
+117/173 Test #124: test_media_replay ..................   Passed    0.03 sec
+        Start 125: test_h263
+118/173 Test #125: test_h263 ..........................   Passed    0.02 sec
+        Start 126: test_mp3
+119/173 Test  #23: test_m3g_parallel ..................***Failed    1.36 sec
+FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_m3g_targets.c:167: fwrite((nj_u1 *)c->surface.pixels + y * c->surface.stride, c->surface.bpp, W, capture) == W
+PASS native M3G target format=0: texture, depth, blend modes, alpha test, translated/empty clip, viewport and padded stride
+PASS native M3G target format=1: texture, depth, blend modes, alpha test, translated/empty clip, viewport and padded stride
+PASS native M3G target format=2: texture, depth, blend modes, alpha test, translated/empty clip, viewport and padded stride
+PASS native M3G target format=0: texture, depth, blend modes, alpha test, translated/empty clip, viewport and padded stride
+
+        Start 127: test_avcodec
+120/173 Test #126: test_mp3 ...........................   Passed    0.03 sec
+        Start 128: test_m4v
+121/173 Test #128: test_m4v ...........................   Passed    0.03 sec
+        Start 129: test_m4v_equations
+122/173 Test #127: test_avcodec .......................   Passed    0.08 sec
+        Start 130: test_mp4_timing
+123/173 Test #130: test_mp4_timing ....................   Passed    0.01 sec
+        Start 131: test_media_timing
+124/173 Test #131: test_media_timing ..................   Passed    0.01 sec
+        Start 132: test_gfx
+125/173 Test #123: test_media_backpressure ............   Passed    0.23 sec
+        Start 133: test_gfx_fill
+126/173 Test #133: test_gfx_fill ......................   Passed    0.00 sec
+        Start 134: test_gfx_hd
+127/173 Test #132: test_gfx ...........................   Passed    0.03 sec
+        Start 135: test_hd_surfaces
+128/173 Test #134: test_gfx_hd ........................   Passed    0.02 sec
+        Start 136: test_gfx_accel_0
+129/173 Test #136: test_gfx_accel_0 ...................   Passed    0.01 sec
+        Start 137: test_gfx_accel_1
+130/173 Test #121: test_midi ..........................   Passed    0.32 sec
+        Start 138: test_gfx_accel_vm
+131/173 Test #138: test_gfx_accel_vm ..................   Passed    0.01 sec
+        Start 139: test_font_coverage
+132/173 Test #137: test_gfx_accel_1 ...................   Passed    0.02 sec
+        Start 140: test_fallback_font
+133/173 Test #140: test_fallback_font .................   Passed    0.00 sec
+        Start 141: test_audio
+134/173 Test #141: test_audio .........................***Failed    0.01 sec
+[round 1] calling nj_run
+[round 1] nj_run returned 2
+== nano_j2me audio (javax.microedition.media) ==
+jar: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/audiodemo.jar
+--- fixture report (round 1) ---
+cannot read the JAR
+  FAIL the MIDlet exited cleanly
+  FAIL Player walks UNREALIZED, REALIZED, PREFETCHED, STARTED, PREFETCHED, UNREALIZED
+  FAIL PlayerListener gets started, stopped and closed, in that order
+  FAIL the WAV from the JAR reports its real duration (200000 us)
+  FAIL the AMR from the JAR is decoded by the runtime (80000 us)
+  FAIL the AMR Player reaches STARTED with no port decoder
+  FAIL the IMA ADPCM WAV is decoded to 2020 PCM frames (252500 us)
+  FAIL the IMA ADPCM Player reaches STARTED
+  FAIL an unsupported protocol is refused BY NAME, not silently
+  FAIL Manager.playTone refuses a note above 127
+  FAIL Manager.playTone refuses a non-positive duration
+  port: tone_calls=0 stops=0 pcm_opens=0 frames=0 rate=0 chans=0
+  FAIL the port was asked to play 4 tone sequences
+  FAIL the port was told to stop at least once
+  FAIL the last tone sequence has three notes
+  FAIL the A4 note keeps its 100 ms duration
+  FAIL the C5 note keeps its 100 ms duration
+  FAIL the rest keeps its 50 ms duration
+  FAIL SET_VOLUME 60 applies to every note of the sequence
+  FAIL four tone requests, each with a volume
+  FAIL Manager.playTone volumes and the tone sequence volume reach the port
+  FAIL each Player opened the PCM device exactly once
+  FAIL 4410 WAV, the AMR's 640 and the ADPCM's 2020 frames all reached the device
+  FAIL the IMA ADPCM Player's device is opened at 8000 Hz
+  FAIL the device was opened mono, as the AMR is
+--- bounded device (256 frames per call) ---
+frames the device accepted: 0 of 4410
+  FAIL the MIDlet left a WAV playing
+  FAIL the whole file is delivered across frames, not just the first push
+  FAIL the device is closed once the file ends
+  FAIL the WAV's own rate and channel count reach the device
+  FAIL the PCM the port produced is what reaches the device
+  FAIL an AMR player reaches STARTED through the port's decoder
+  FAIL native decoding and fallback both preserve the complete AMR duration
+  FAIL all WAV, AMR and ADPCM samples reach the device
+  FAIL the PCM the port produced is what reaches the device
+  FAIL an AMR player reaches STARTED through the port's decoder
+  FAIL native decoding and fallback both preserve the complete AMR duration
+  FAIL only a complete port response is accepted for rendering
+  FAIL all WAV, AMR and ADPCM samples reach the device
+
+43 checks, 37 failures
+FAIL
+
+        Start 142: test_amr
+135/173 Test #139: test_font_coverage .................   Passed    0.02 sec
+        Start 143: test_amr_fallback
+136/173 Test #142: test_amr ...........................   Passed    0.05 sec
+        Start 144: test_amr_equations
+137/173 Test #143: test_amr_fallback ..................   Passed    0.06 sec
+        Start 145: test_system_amr_android_mock
+138/173 Test #145: test_system_amr_android_mock .......   Passed    0.00 sec
+        Start 146: test_system_amr_apple_mock
+139/173 Test #146: test_system_amr_apple_mock .........   Passed    0.00 sec
+        Start 147: test_amr_mp4
+140/173 Test #147: test_amr_mp4 .......................   Passed    0.01 sec
+        Start 148: test_play
+141/173 Test #148: test_play ..........................***Failed    0.01 sec
+== nano_j2me end-to-end playability ==
+jar: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/gamedemo.jar
+--- runtime output ---
+  cannot read the JAR
+----------------------
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:182  the runner returned a clean exit code
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:192  the fixture printed the String form
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:193  the fixture printed the stream form
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:200  the MIDlet reached its report and exited
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:236  the MIDlet reported its RecordStore enumeration
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_play.c:244  the enumeration line parses
+
+checks: 7  failures: 6
+FAIL
+
+        Start 149: test_fullscreen
+142/173 Test #149: test_fullscreen ....................***Failed    0.01 sec
+== nano_j2me setCurrent / full-screen ordering ==
+jar: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/fsorder.jar
+--- runtime output ---
+cannot read the JAR
+
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_fullscreen.c:110  the MIDlet ran to completion
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_fullscreen.c:117  the current Canvas is shown before its deferred showNotify()
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_fullscreen.c:121  the Canvas is in full-screen mode
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_fullscreen.c:125  a visible Canvas accepted a full-screen mode change
+  FAIL /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/test_fullscreen.c:129  the full-screen Canvas receives showNotify() before its first paint
+--- runtime output ---
+cannot read the JAR
+
+2 checks passed, 5 failed
+
+        Start 150: test_input_effect
+143/173 Test #129: test_m4v_equations .................   Passed    0.28 sec
+        Start 151: test_pointer
+144/173 Test #151: test_pointer .......................***Failed    0.02 sec
+check_pointer: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/keysdemo.jar not found (run tools/make_keys_jar.sh)
+
+        Start 152: test_key_codes
+145/173 Test #152: test_key_codes .....................***Failed    0.03 sec
+no fixture at /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/keysdemo.jar (run tools/make_keys_jar.sh)
+
+        Start 153: test_location
+146/173 Test #153: test_location ......................***Failed    0.01 sec
+SKIP: missing /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/locationdemo.jar
+
+        Start 154: test_nokiaext
+147/173 Test #154: test_nokiaext ......................***Failed    0.01 sec
+SKIP: /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/nokiaextdemo.jar is missing
+
+        Start 155: test_canvasitem
+148/173 Test #135: test_hd_surfaces ...................   Passed    0.46 sec
+        Start 156: test_siemens
+149/173 Test #150: test_input_effect ..................***Failed    0.41 sec
+input-effect check: 1 title(s), 400 frames, keys from 150 every 18
+keysdemo                                       FAIL:nothing was ever presented
+
+reached the game: 0   failed: 1   inconclusive: 0
+
+        Start 157: test_sizeorder
+150/173 Test  #71: check_field_descs ..................   Passed    1.61 sec
+        Start 158: test_texteditor
+151/173 Test #144: test_amr_equations .................   Passed    0.54 sec
+        Start 159: test_classinit
+152/173 Test #159: test_classinit .....................***Failed    0.01 sec
+SKIP classinit: no fixture at /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/classinitdemo.jar
+
+        Start 160: test_sprint
+153/173 Test #158: test_texteditor ....................***Failed    3.63 sec
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/build/midp-stubs/src/javax/microedition/io/SecurityInfo.java:16: error: package javax.microedition.pki does not exist
+    javax.microedition.pki.Certificate getServerCertificate();
+                          ^
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/build/midp-stubs/src/javax/microedition/rms/InvalidRecordIDException.java:12: error: cannot find symbol
+public class InvalidRecordIDException extends RecordStoreException {
+                                              ^
+  symbol: class RecordStoreException
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/build/midp-stubs/src/javax/microedition/rms/RecordStoreFullException.java:12: error: cannot find symbol
+public class RecordStoreFullException extends RecordStoreException {
+                                              ^
+  symbol: class RecordStoreException
+3 errors
+stub compilation failed
+
+        Start 161: no_statics
+154/173 Test   #2: check_android_java .................   Passed    6.41 sec
+        Start 162: test_libretro_frontend
+155/173 Test #100: test_form_scroll ...................   Passed    6.86 sec
+        Start 163: check_libretro_devices
+156/173 Test #155: test_canvasitem ....................   Passed    7.13 sec
+        Start 164: test_libretro_bluez
+157/173 Test #164: test_libretro_bluez ................   Passed    0.01 sec
+        Start 165: check_libretro_multitouch
+158/173 Test #165: check_libretro_multitouch ..........***Failed    0.00 sec
+[nano_j2me libretro mock frontend harness]
+error: --jar '/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/multitouchdemo.jar' is not a readable file
+
+        Start 166: check_libretro_determinism
+159/173 Test #166: check_libretro_determinism .........***Failed    0.03 sec
+SKIP: missing /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/alphademo.jar
+
+        Start 167: check_libretro_cheat
+160/173 Test #167: check_libretro_cheat ...............***Failed    0.00 sec
+[nano_j2me libretro mock frontend harness]
+error: --jar '/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/tests/fixtures/loopdemo.jar' is not a readable file
+
+        Start 168: check_libretro_3d_keys
+161/173 Test #168: check_libretro_3d_keys .............***Skipped   0.03 sec
+        Start 169: check_libretro_submission_bundle
+162/173 Test #169: check_libretro_submission_bundle ...   Passed    0.07 sec
+        Start 170: check_libretro_bundle_clones
+163/173 Test #170: check_libretro_bundle_clones .......   Passed    0.41 sec
+        Start 171: check_libretro_option_docs
+164/173 Test #160: test_sprint ........................   Passed    7.39 sec
+        Start 172: check_arg_slots
+165/173 Test #171: check_libretro_option_docs .........   Passed    0.12 sec
+        Start 173: check_wide_args
+166/173 Test #156: test_siemens .......................   Passed    7.75 sec
+167/173 Test #173: check_wide_args ....................   Passed    0.25 sec
+168/173 Test #172: check_arg_slots ....................   Passed    0.61 sec
+169/173 Test #157: test_sizeorder .....................   Passed    8.73 sec
+170/173 Test #163: check_libretro_devices .............   Passed    6.11 sec
+171/173 Test #162: test_libretro_frontend .............   Passed   10.26 sec
+172/173 Test  #73: check_api_audit ....................   Passed   30.50 sec
+173/173 Test #161: no_statics .........................   Passed   39.58 sec
+
+82% tests passed, 31 tests failed out of 173
+
+Total Test time (real) =  45.41 sec
+
+The following tests did not run:
+	 47 - check_sf2_loader (Skipped)
+	 48 - check_save_slots (Skipped)
+	 49 - check_paint_pump (Skipped)
+	168 - check_libretro_3d_keys (Skipped)
+
+The following tests FAILED:
+	 23 - test_m3g_parallel (Failed)
+	 45 - check_late_display (Failed)
+	 56 - test_blocked_init (Failed)
+	 57 - test_quit_stop (Failed)
+	 58 - test_vm (Failed)
+	 61 - test_zip (Failed)
+	 68 - fuzz_jar (Failed)
+	 69 - fuzz_media (Failed)
+	 70 - fuzz_media_multi (Failed)
+	 78 - test_consts (Failed)
+	 80 - test_fs (Failed)
+	 81 - test_headless_fs (Failed)
+	 89 - test_save (Failed)
+	 90 - test_save_m3g_depth (Failed)
+	 91 - test_save_rms_enumeration (Failed)
+	 97 - test_font_png (Failed)
+	 98 - test_jpeg (Failed)
+	 99 - test_lcdui (Failed)
+	141 - test_audio (Failed)
+	148 - test_play (Failed)
+	149 - test_fullscreen (Failed)
+	150 - test_input_effect (Failed)
+	151 - test_pointer (Failed)
+	152 - test_key_codes (Failed)
+	153 - test_location (Failed)
+	154 - test_nokiaext (Failed)
+	158 - test_texteditor (Failed)
+	159 - test_classinit (Failed)
+	165 - check_libretro_multitouch (Failed)
+	166 - check_libretro_determinism (Failed)
+	167 - check_libretro_cheat (Failed)
+Errors while running CTest

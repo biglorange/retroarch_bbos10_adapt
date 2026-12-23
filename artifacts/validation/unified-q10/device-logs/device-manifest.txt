@@ -1,0 +1,322 @@
+===IDENT
+QNX BLACKBERRY-3959 8.0.0 2018/02/21-10:54:19EST MSM8960_V3.2.1.1_F_R084_Rev:12 armle
+10.3.3.3216
+===DATE
+Tue Dec 22 23:24:14 HKT 2026
+===APP
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+===CFG
+1799757427      51508 /accounts/1000/shared/misc/retroarch/retroarch.cfg
+2923845768       2959 /accounts/1000/shared/misc/retroarch/retroarch-core-options.cfg
+1346761646        506 /accounts/1000/shared/misc/retroarch/nano_j2me_libretro_qnx.so.cfg
+1346761646        506 /accounts/1000/shared/misc/retroarch/vmrp_libretro_qnx.so.cfg
+ 360420767       5988 /accounts/1000/shared/misc/retroarch/content_history.lpl
+===CORES
+2370928065    2895899 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so
+2524938555     306639 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so
+===INFO
+3181001093       1645 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/nano_j2me_libretro.info
+3600107247        171 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/vmrp_libretro.info
+===SAVES
+2308745214       2048 /accounts/1000/shared/misc/retroarch/saves/004 F-ZERO.srm
+2590053945       2048 /accounts/1000/shared/misc/retroarch/saves/1941.srm
+  97586600     131072 /accounts/1000/shared/misc/retroarch/saves/北欧女神.srm
+2355576753     131072 /accounts/1000/shared/misc/retroarch/saves/CAPCOM VS SNK 千禧之战.srm
+1013383401      32768 /accounts/1000/shared/misc/retroarch/saves/超级马力欧网球.srm
+4209878133     139264 /accounts/1000/shared/misc/retroarch/saves/顶级拉力赛车.srm
+2893027448     131072 /accounts/1000/shared/misc/retroarch/saves/恶魔城年代记日版.srm
+2073878695     139264 /accounts/1000/shared/misc/retroarch/saves/F-Zero GBA.srm
+3545724291     139264 /accounts/1000/shared/misc/retroarch/saves/Famicom Mini Collection.srm
+1301233565      65536 /accounts/1000/shared/misc/retroarch/saves/FIFA足球96.srm
+3545724291     139264 /accounts/1000/shared/misc/retroarch/saves/魂斗罗 异形战争.srm
+ 449700695     139264 /accounts/1000/shared/misc/retroarch/saves/街头霸王ZERO3.srm
+1671469031       8192 /accounts/1000/shared/misc/retroarch/saves/金庸群侠传.srm
+3545724291     139264 /accounts/1000/shared/misc/retroarch/saves/侵略者.srm
+1742489887       8192 /accounts/1000/shared/misc/retroarch/saves/三国志 傲视天下.srm
+3545724291     139264 /accounts/1000/shared/misc/retroarch/saves/双截龙.srm
+2144688299      32768 /accounts/1000/shared/misc/retroarch/saves/仙剑奇侠传.srm
+3545724291     139264 /accounts/1000/shared/misc/retroarch/saves/伊登战机.srm
+3135181459         42 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj/start1_seting.rms
+3048012526         82 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj/start1_role.rms
+1393890369       1410 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj/start1_game存档一.rms
+4218597213         56 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj/start1_time.rms
+ 241498727         44 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/中文测试/2.rms
+3716048747        544 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/assassins_creed/assassin.sav.rms
+2119104458         80 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/prince_of_persia/r.rms
+1158948804         44 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/metal_slug_4_mobile/b.rms
+2710875112        251 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/metal_slug_4_mobile/a.rms
+2669072644        873 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted/nfs10dat.rms
+1597215365         42 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted/nfs10set.rms
+ 811015603         69 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/PaymentDB.rms
+1887230414         36 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/continuelife1.rms
+1267625276         41 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/fast1.rms
+3097848098         52 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/HeroBag1.rms
+3975990031         77 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/HeroInfo1.rms
+ 519721143         74 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/Tasks1.rms
+2973257408         28 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/怪兽仙境/SHXJ_1_TJ3.rms
+ 541701926        977 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/怪兽仙境/SHXJ_1.rms
+1428199003         42 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫/start1_seting.rms
+ 947194954         82 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫/start1_role.rms
+2197994321       1411 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫/start1_game存档一.rms
+ 230769242         56 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫/start1_time.rms
+1562573809        887 /accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted_3d/nfs10dat.rms
+3102827005      16017 /accounts/1000/shared/misc/retroarch/saves/001 魂斗罗 中文版.srm.bsv
+1882925971     332116 /accounts/1000/shared/misc/retroarch/saves/vmrp/cfunction.ext
+2794840396    1179630 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/system/gb12.uc2
+2541087860    2097152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/system/gb16.uc2
+3621152014      99357 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/plugins/ose/brwcore.mrp
+3397717991     103214 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/plugins/flaengine.mrp
+4166609442     130221 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/plugins/netpay.mrp
+2798663399     394612 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxcb_n.mrp
+4158159473       2072 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxcb/gxcb.sav
+1832889048         54 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxcb/gxcb.mrp.sid
+2663101191         63 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxcb/rereg.dat
+ 896039194     315121 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/zhuxian.mrp
+1698606536       1348 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gzx/gzx.sav
+1232680002         53 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gzx/gzx.mrp.sid
+ 126672230         63 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gzx/rereg.dat
+2287934994     392157 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/xingchenbian.mrp
+3679168293     314055 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/shendiaoxialv.mrp
+3064552323       2684 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl/sky_m_small.bin
+ 560903154         55 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl/gsdxl.mrp.sid
+ 301730032         63 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl/rereg.dat
+3077482027      11389 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl/gsdxl.dat
+ 695893631         88 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl/gsdxl.rec
+2780997895     382778 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/shushanjianxiazhuan.mrp
+2172257505       1808 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/69
+3948836996        404 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/12
+2041433136      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/71
+2461049999      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/72
+3661551061      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/73
+3868169693      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/74
+2704870425      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/75
+2224419429      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/76
+3161434986      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/77
+2276575704      19208 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/78
+3232556529      12968 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/79
+3386923631       1204 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/18
+1867893234       4910 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/130
+1460471590       3504 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/131
+ 531939004       4648 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/132
+3018666116       5138 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/133
+2445741666       6352 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/134
+3139759042       6970 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/135
+1572722825       8048 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/20
+2588953345       8852 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/21
+1567125400       7780 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/22
+4124792267      10460 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/23
+ 278969760       9924 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/24
+ 583167350       5904 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/25
+1165395665       1568 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/150
+1002587235        656 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/15
+  44568781       1394 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/87
+1509786482       7532 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/93
+3840652948       6560 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/94
+ 199374436       6404 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/95
+4290830703       5594 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/96
+4006453129       5708 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/97
+2473609066      10344 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/19
+ 169600014       4596 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/80
+3819136228       2860 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/83
+2421464175       2088 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/52
+3201303012       1912 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/53
+ 291567447       1388 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/54
+3620079014       1548 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/55
+2459653363       2878 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/56
+1580018987       2388 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/57
+1545060133       1204 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/58
+1573817225       3408 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/59
+3987153337       1296 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/60
+1340426204        968 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/61
+1022473217        218 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/62
+3052439049        288 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/63
+1594898587        858 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/64
+2226549068        472 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/65
+3343612969        414 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/66
+2347828599       1576 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/67
+3167825390        238 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/68
+3229336569       2024 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/86
+3089870311       8108 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/70
+4237944253       5384 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/51
+1867032501       6704 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/42
+2644930992       3778 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/29
+4272107948       2888 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/43
+1236591002        764 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/44
+3868763758        312 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/49
+2615186960       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/1
+3193544593       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/2
+ 617979976       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/3
+1451830495       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/4
+2094732187       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/5
+3695446772       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/6
+2048973980       7078 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/35
+2852921079       7038 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/38
+1147649249       7418 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/50
+2885285676       7798 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/91
+2372390656       5518 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/40
+  66023766       5904 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/26
+1217127194       3306 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/148
+2501275855       1864 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/149
+ 997752388       1352 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/99
+1828356354       4340 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/100
+2513622117       1268 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/101
+4238318545        968 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/102
+2740170522       1088 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/103
+2799747456        216 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/104
+ 451353510       6488 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/105
+2219812254      15588 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/106
+1244806227       3908 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/107
+4046639145       2216 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/108
+2879668572       2708 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/109
+2577101888        996 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/110
+ 830777011        190 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/111
+1929691559        568 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/112
+2761575452        608 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/113
+ 250222880       2108 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/114
+ 743772735        848 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/115
+2855592457        728 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/116
+2381657099        136 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/117
+3794757693        988 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/118
+1387825734       1576 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/119
+1590795847       1576 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/120
+1797147646       5780 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/121
+2734724453       1748 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/122
+3678678884       1906 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/123
+2773580524       6378 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/124
+1376436668       2288 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/125
+2317809525       1164 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/126
+1226411385       3856 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/127
+2716294185        148 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/128
+2130910195       1308 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/129
+ 571836182        658 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/136
+4292611795       5904 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/28
+3550118207         80 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/pay.sav
+ 591284340         56 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/gssjxz.mrp.sid
+1499003311         63 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/rereg.dat
+2246465510        620 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/16
+2627904777        768 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/17
+3212376408       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/10
+2998060088       6152 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/11
+3378815136       1110 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/45
+3106446298       6588 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/31
+1236760809       6012 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/36
+3639925161       2896 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/game.sav
+3288413944       2880 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz/status.sav
+2199152034     327448 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/xueyinkuangdao.mrp
+1892667904        164 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxykd/xykdSav
+4290941059         55 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxykd/gxykd.mrp.sid
+2548402545         63 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxykd/rereg.dat
+3497339177         10 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxykd/shop
+  10271866     187749 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/Counter-Strike.mrp
+1766622675         56 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gfkjyb/gfkjyb.mrp.sid
+ 134649452     313274 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/007_James_Bond.mrp
+1348344826     356466 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/0001._Raga_Sniper_EN_176x220.mrp
+1661197311        156 /accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/rezjjs/save.dat
+2798663399     394612 /accounts/1000/shared/misc/retroarch/saves/vmrp/gxcb_n.mrp
+ 896039194     315121 /accounts/1000/shared/misc/retroarch/saves/vmrp/zhuxian.mrp
+2287934994     392157 /accounts/1000/shared/misc/retroarch/saves/vmrp/xingchenbian.mrp
+3679168293     314055 /accounts/1000/shared/misc/retroarch/saves/vmrp/shendiaoxialv.mrp
+2780997895     382778 /accounts/1000/shared/misc/retroarch/saves/vmrp/shushanjianxiazhuan.mrp
+2199152034     327448 /accounts/1000/shared/misc/retroarch/saves/vmrp/xueyinkuangdao.mrp
+  10271866     187749 /accounts/1000/shared/misc/retroarch/saves/vmrp/Counter-Strike.mrp
+ 134649452     313274 /accounts/1000/shared/misc/retroarch/saves/vmrp/007_James_Bond.mrp
+1348344826     356466 /accounts/1000/shared/misc/retroarch/saves/vmrp/0001._Raga_Sniper_EN_176x220.mrp
+2608504707         42 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/nano_j2me/xcb_49tj/start1_seting.rms
+1882925971     332116 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/cfunction.ext
+2794840396    1179630 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/system/gb12.uc2
+2541087860    2097152 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/system/gb16.uc2
+3621152014      99357 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/plugins/ose/brwcore.mrp
+3397717991     103214 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/plugins/flaengine.mrp
+4166609442     130221 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/plugins/netpay.mrp
+2798663399     394612 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gxcb_n.mrp
+1765326328     166824 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gxcb/mgb2312.dzkout
+4211975674       2072 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gxcb/gxcb.sav
+ 896039194     315121 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/zhuxian.mrp
+3965245809       1348 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gzx/gzx.sav
+1232680002         53 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gzx/gzx.mrp.sid
+ 126672230         63 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gzx/rereg.dat
+2798663399     394612 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/gxcb_n.mrp
+ 896039194     315121 /accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/zhuxian.mrp
+===STATES
+2102072063   44347456 /accounts/1000/shared/misc/retroarch/states/Xcb_49tj.state
+===SAVEDIRS
+/accounts/1000/shared/misc/retroarch/saves
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/xcb_49tj/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/中文测试
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/中文测试/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/assassins_creed
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/assassins_creed/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/prince_of_persia
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/prince_of_persia/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/metal_slug_4_mobile
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/metal_slug_4_mobile/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/mididemo_ms4
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/mididemo_ms4/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/two_player_open
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/two_player_open/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/two_player_closed
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/two_player_closed/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/loop_midi
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/loop_midi/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/神兽传说1-前篇/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/怪兽仙境
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/怪兽仙境/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/星辰变-四九天劫/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted_3d
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/need_for_speed_most_wanted_3d/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/multitouchdemo
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/multitouchdemo/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/fontmatrix
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/fontmatrix/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/perfstatictextpaced
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/perfstatictextpaced/files
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/perfscrolltextpaced
+/accounts/1000/shared/misc/retroarch/saves/nano_j2me/perfscrolltextpaced/files
+/accounts/1000/shared/misc/retroarch/saves/vmrp
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/system
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/plugins
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/plugins/ose
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/disk
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/disk/a
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/disk/b
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/disk/x
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsidbak
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxcb
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gzx
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gsdxl
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gssjxz
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gxykd
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/gfkjyb
+/accounts/1000/shared/misc/retroarch/saves/vmrp/mythroad/rezjjs
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/nano_j2me
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/nano_j2me/xcb_49tj
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/nano_j2me/xcb_49tj/files
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/system
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/plugins
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/plugins/ose
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/disk
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/disk/a
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/disk/b
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/disk/x
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gsidbak
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gxcb
+/accounts/1000/shared/misc/retroarch/saves/.ra136-saves-backup-20261207-1645/vmrp/mythroad/gzx
+===CONTENT_TOP
+total 24
+drwxr-sr-x  15 1000      1000           4096 Dec 07 02:00 J2ME
+drwxr-sr-x   3 1000      1000           4096 Dec 07 02:00 Java
+drwxr-sr-x  15 1000      1000           4096 Dec 07 02:00 Mrp
+===STORAGE
+/dev/emmc/user0              13G      5.6G      7.5G      43%  /               
+===ENVPROC

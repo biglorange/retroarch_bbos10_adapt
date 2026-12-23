@@ -1,0 +1,204 @@
+make: Entering directory '$WORKTREES_ROOT/mrp-bb10-clean'
+mkdir -p /tmp/bb10-mrp-validation/qnx-native/obj
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c network.c -o /tmp/bb10-mrp-validation/qnx-native/obj/network.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c fileLib.c -o /tmp/bb10-mrp-validation/qnx-native/obj/fileLib.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c vmrp.c -o /tmp/bb10-mrp-validation/qnx-native/obj/vmrp.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c utils.c -o /tmp/bb10-mrp-validation/qnx-native/obj/utils.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c rbtree.c -o /tmp/bb10-mrp-validation/qnx-native/obj/rbtree.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c bridge.c -o /tmp/bb10-mrp-validation/qnx-native/obj/bridge.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c memory.c -o /tmp/bb10-mrp-validation/qnx-native/obj/memory.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c cJSON.c -o /tmp/bb10-mrp-validation/qnx-native/obj/cJSON.o
+utils.c: In function 'dumpMemStr':
+utils.c:93:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+fileLib.c: In function 'my_close':
+fileLib.c:46:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+fileLib.c: In function 'my_closedir':
+fileLib.c:183:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: In function 'br__mr_c_function_new':
+bridge.c:151:46: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_malloc':
+bridge.c:169:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_free':
+bridge.c:183:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_memcpy':
+bridge.c:193:34: warning: unused parameter 'o' [-Wunused-parameter]
+network.c: In function 'parseHostPort':
+network.c:69:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: In function 'br_memset':
+bridge.c:206:34: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_drawBitmap':
+bridge.c:240:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_open':
+bridge.c:256:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_close':
+bridge.c:267:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_write':
+bridge.c:276:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_read':
+bridge.c:289:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_seek':
+bridge.c:302:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_getLen':
+bridge.c:313:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_remove':
+bridge.c:322:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_rename':
+bridge.c:331:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_mkDir':
+bridge.c:342:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_rmDir':
+bridge.c:351:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_get_uptime_ms_init':
+bridge.c:361:46: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_get_uptime_ms':
+bridge.c:367:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_log':
+bridge.c:374:31: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:374:45: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_mem_get':
+bridge.c:378:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mem_free':
+bridge.c:395:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_timerStop':
+bridge.c:406:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_timerStart':
+bridge.c:412:38: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_test':
+bridge.c:420:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:420:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_exit':
+bridge.c:431:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:431:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_srand':
+bridge.c:449:33: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_rand':
+bridge.c:457:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_sleep':
+bridge.c:463:33: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_info':
+bridge.c:472:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_opendir':
+bridge.c:480:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_readdir_init':
+bridge.c:490:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_readdir':
+bridge.c:497:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_closedir':
+bridge.c:513:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_getDatetime':
+bridge.c:521:39: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_initNetwork':
+bridge.c:531:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_socket':
+bridge.c:541:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_connect':
+bridge.c:551:38: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_closeSocket':
+bridge.c:562:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_closeNetwork':
+bridge.c:570:43: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_getHostByName':
+bridge.c:576:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_sendto':
+bridge.c:586:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_send':
+bridge.c:598:35: warning: unused parameter 'o' [-Wunused-parameter]
+network.c: In function 'my_recvfrom':bridge.c: In function 'br_mr_recvfrom':
+
+bridge.c:608:39: warning: unused parameter 'o' [-Wunused-parameter]network.c:535:50: warning: pointer targets in passing argument 6 of 'recvfrom' differ in signedness [-Wpointer-sign]
+
+$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/usr/include/sys/socket.h:600:9: note: expected 'socklen_t * restrict' but argument is of type 'int *'
+bridge.c: In function 'br_mr_recv':
+bridge.c:624:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_getSocketState':
+bridge.c:650:45: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_playSound':
+bridge.c:718:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_stopSound':
+bridge.c:809:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_startShake':
+bridge.c:854:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_stopShake':
+bridge.c:872:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogCreate':
+bridge.c:908:43: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogRelease':
+bridge.c:929:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogRefresh':
+bridge.c:955:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textCreate':
+bridge.c:989:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textRelease':
+bridge.c:1010:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textRefresh':
+bridge.c:1028:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editCreate':
+bridge.c:1068:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editRelease':
+bridge.c:1090:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editGetText':
+bridge.c:1112:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'hooks_init':
+bridge.c:1452:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: At top level:
+bridge.c:127:12: warning: 'bridge_mem_read' defined but not used [-Wunused-function]
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c guest_memory.c -o /tmp/bb10-mrp-validation/qnx-native/obj/guest_memory.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c arm_runtime.c -o /tmp/bb10-mrp-validation/qnx-native/obj/arm_runtime.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c backend_native_arm.c -o /tmp/bb10-mrp-validation/qnx-native/obj/backend_native_arm.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c compat_qnx.c -o /tmp/bb10-mrp-validation/qnx-native/obj/compat_qnx.o
+backend_native_arm.c: In function 'emulate_thumb_low_read':
+backend_native_arm.c:128:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:128:9: warning: (near initialization for 'regs[0]') [enabled by default]
+backend_native_arm.c:128:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:128:9: warning: (near initialization for 'regs[1]') [enabled by default]
+backend_native_arm.c:129:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:129:9: warning: (near initialization for 'regs[2]') [enabled by default]
+backend_native_arm.c:129:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:129:9: warning: (near initialization for 'regs[3]') [enabled by default]
+backend_native_arm.c:130:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:130:9: warning: (near initialization for 'regs[4]') [enabled by default]
+backend_native_arm.c:130:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:130:9: warning: (near initialization for 'regs[5]') [enabled by default]
+backend_native_arm.c:131:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:131:9: warning: (near initialization for 'regs[6]') [enabled by default]
+backend_native_arm.c:131:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:131:9: warning: (near initialization for 'regs[7]') [enabled by default]
+backend_native_arm.c: In function 'emulate_arm_low_read':
+backend_native_arm.c:168:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:168:9: warning: (near initialization for 'regs[0]') [enabled by default]
+backend_native_arm.c:168:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:168:9: warning: (near initialization for 'regs[1]') [enabled by default]
+backend_native_arm.c:169:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:169:9: warning: (near initialization for 'regs[2]') [enabled by default]
+backend_native_arm.c:169:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:169:9: warning: (near initialization for 'regs[3]') [enabled by default]
+backend_native_arm.c:170:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:170:9: warning: (near initialization for 'regs[4]') [enabled by default]
+backend_native_arm.c:170:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:170:9: warning: (near initialization for 'regs[5]') [enabled by default]
+backend_native_arm.c:171:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:171:9: warning: (near initialization for 'regs[6]') [enabled by default]
+backend_native_arm.c:171:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:171:9: warning: (near initialization for 'regs[7]') [enabled by default]
+backend_native_arm.c:172:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:172:9: warning: (near initialization for 'regs[8]') [enabled by default]
+backend_native_arm.c:172:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:172:9: warning: (near initialization for 'regs[9]') [enabled by default]
+backend_native_arm.c:173:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:173:9: warning: (near initialization for 'regs[10]') [enabled by default]
+backend_native_arm.c:173:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:173:9: warning: (near initialization for 'regs[11]') [enabled by default]
+backend_native_arm.c:174:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:174:9: warning: (near initialization for 'regs[12]') [enabled by default]
+backend_native_arm.c:174:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:174:9: warning: (near initialization for 'regs[13]') [enabled by default]
+backend_native_arm.c:175:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:175:9: warning: (near initialization for 'regs[14]') [enabled by default]
+backend_native_arm.c:175:9: warning: initialization from incompatible pointer type [enabled by default]
+backend_native_arm.c:175:9: warning: (near initialization for 'regs[15]') [enabled by default]
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c frontends/libretro/libretro.c -o /tmp/bb10-mrp-validation/qnx-native/obj/frontends/libretro/libretro.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c backend_native_arm.S -o /tmp/bb10-mrp-validation/qnx-native/obj/backend_native_arm_asm.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I$PROJECT_ROOT/modules/midi-synth/include -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I$PROJECT_ROOT/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c $PROJECT_ROOT/modules/midi-synth/src/midi_player.c -o /tmp/bb10-mrp-validation/qnx-native/obj/midi_player.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -shared -o /tmp/bb10-mrp-validation/qnx-native/vmrp_libretro_qnx.so /tmp/bb10-mrp-validation/qnx-native/obj/network.o /tmp/bb10-mrp-validation/qnx-native/obj/fileLib.o /tmp/bb10-mrp-validation/qnx-native/obj/vmrp.o /tmp/bb10-mrp-validation/qnx-native/obj/utils.o /tmp/bb10-mrp-validation/qnx-native/obj/rbtree.o /tmp/bb10-mrp-validation/qnx-native/obj/bridge.o /tmp/bb10-mrp-validation/qnx-native/obj/memory.o /tmp/bb10-mrp-validation/qnx-native/obj/cJSON.o /tmp/bb10-mrp-validation/qnx-native/obj/guest_memory.o /tmp/bb10-mrp-validation/qnx-native/obj/arm_runtime.o /tmp/bb10-mrp-validation/qnx-native/obj/backend_native_arm.o /tmp/bb10-mrp-validation/qnx-native/obj/compat_qnx.o /tmp/bb10-mrp-validation/qnx-native/obj/frontends/libretro/libretro.o /tmp/bb10-mrp-validation/qnx-native/obj/backend_native_arm_asm.o /tmp/bb10-mrp-validation/qnx-native/obj/midi_player.o -lsocket -lm
+$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/usr/bin/ntoarm-ld: warning: creating a DT_TEXTREL in a shared object.
+make: Leaving directory '$WORKTREES_ROOT/mrp-bb10-clean'

@@ -1,0 +1,68 @@
+RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/Mrp/gxcb_n.srm".
+RetroArch [INFO] :: === Build =======================================
+Capabilities: NEON 
+Built: Dec 23 2026
+RetroArch [INFO] :: Version: 1.4.0
+RetroArch [INFO] :: =================================================
+RetroArch [INFO] :: Config: loading config from: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/retroarch.cfg.
+RetroArch [INFO] :: Incompatible shader for backend gl, clearing...
+RetroArch [INFO] :: Resetting undo buffers.
+RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so"
+RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/VMRP/VMRP.cfg.
+RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/VMRP/gxcb_n.cfg.
+RetroArch [INFO] :: Shaders: preset directory: data/shaders_glsl/presets
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/VMRP/gxcb_n.cgp.
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/VMRP/gxcb_n.glslp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/VMRP/VMRP.cgp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/VMRP/VMRP.glslp.
+RetroArch [INFO] :: Environ SET_SUPPORT_NO_GAME: yes.
+RetroArch [INFO] :: Remaps: remap directory: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps
+RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps/VMRP/gxcb_n.rmp.
+RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/shared/misc/retroarch/remaps/VMRP/VMRP.rmp.
+RetroArch [INFO] :: Environ GET_LOG_INTERFACE.
+RetroArch [INFO] :: 正在加载内容文件: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/Mrp/gxcb_n.mrp.
+RetroArch [INFO] :: Did not find a valid content patch.
+RetroArch [INFO] :: CRC32: 0x804729c5 .
+RetroArch [INFO] :: Environ SET_PIXEL_FORMAT: RGB565.
+RetroArch [INFO] :: Environ SYSTEM_DIRECTORY: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/system".
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+
+Process 116134132 (RetroArch) terminated SIGSEGV code=1 fltno=11 ip=28c58cd0(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so@vmrp_native_arm_call+0x50) mapaddr=0000dcd0. ref=00000000

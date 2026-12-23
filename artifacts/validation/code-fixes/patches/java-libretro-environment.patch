@@ -1,0 +1,181 @@
+diff --git a/docs/LIBRETRO.md b/docs/LIBRETRO.md
+index 7df5642d..85210ee8 100644
+--- a/docs/LIBRETRO.md
++++ b/docs/LIBRETRO.md
+@@ -790,6 +790,11 @@ frontend can reacquire the audio/clock lock before the VM thread it just woke
+ is scheduled, and the game does not actually speed up. 1 ms still allows about
+ 16x, which is well above the 2x-10x users normally want.
+ 
++Older frontends (notably RetroArch 1.3.6) reject the experimental
++`GET_FASTFORWARDING` command with `false` and log every unsupported query. The
++core now remembers a refusal, so such a frontend is queried once instead of on
++every frame; frontends that support the command are still polled live.
++
+ Verified with the headless frontend at 0 Hz (back-to-back `retro_run`, like the
+ frontend in fast-forward): a 300-frame self-paced probe reports its normal
+ 5000 ms of game time in ~0.5 s of wall time, while the same run without
+diff --git a/src/port/libretro/nj_port_libretro.c b/src/port/libretro/nj_port_libretro.c
+index 757845e7..234166f1 100644
+--- a/src/port/libretro/nj_port_libretro.c
++++ b/src/port/libretro/nj_port_libretro.c
+@@ -443,6 +443,7 @@ typedef struct nj_lr {
+     int                      rumble_active;
+     int                      rumble_sent;
+     int                      fastforward;   /* frontend fast-forward */
++    int                      fastforward_supported; /* 0 unknown, 1 yes, -1 no */
+     int                      deterministic; /* fixed timestep + virtual clock */
+     enum retro_rumble_effect rumble_motor;
+     uint16_t                 rumble_strength;
+@@ -4803,6 +4804,8 @@ RETRO_API void retro_set_environment(retro_environment_t cb)
+     nj_lr *s = core();
+ 
+     s->environ_cb = cb;
++    s->fastforward = 0;
++    s->fastforward_supported = 0;
+     if (!s->sync_ready) {
+         lr_mutex_init(&s->lock);
+         lr_cond_init(&s->cond);
+@@ -5040,8 +5043,16 @@ RETRO_API void retro_run(void)
+          * advance exactly one 60 Hz frame per call instead; audio follows the
+          * same delta, so the frontend gets sped-up (or muted) sound rather
+          * than a stream that drifts behind the game. */
+-        if (s->environ_cb) {
+-            (void)s->environ_cb(RETRO_ENVIRONMENT_GET_FASTFORWARDING, &ff);
++        /* Older frontends reject the experimental command and log each
++         * unsupported call. Remember a refusal so it is queried once rather
++         * than once per frame; supported frontends are still polled live. */
++        if (s->environ_cb && s->fastforward_supported != -1) {
++            if (s->environ_cb(RETRO_ENVIRONMENT_GET_FASTFORWARDING, &ff))
++                s->fastforward_supported = 1;
++            else {
++                s->fastforward_supported = -1;
++                ff = false;
++            }
+         }
+         if (ff != (s->fastforward != 0)) {
+             s->fastforward = ff ? 1 : 0;
+diff --git a/tests/test_libretro_frontend.c b/tests/test_libretro_frontend.c
+index 4d8037a6..15e91695 100644
+--- a/tests/test_libretro_frontend.c
++++ b/tests/test_libretro_frontend.c
+@@ -25,6 +25,8 @@
+  *                      is the stricter, faster starvation check.
+  *   --audio-required   fail unless the core emits at least one nonzero sample
+  *   --input-check      drive joypad/keyboard/pointer and require the core to poll
++ *   --fastforward-unsupported
++ *                      reject GET_FASTFORWARDING and require one query only
+  *   --expect-load-fail fail unless retro_load_game rejects the --jar file
+  *   --cycle            load/run/unload twice in the same process
+  *   --rotation N       expect SET_ROTATION for N degrees (0/90/180/270) or the
+@@ -123,6 +125,7 @@ struct config
+     * retro_set_environment() call, because that is when a core asks whether
+     * the frontend supports bitmask input and a rumble interface. */
+    int input_bitmask;
++   int fastforward_unsupported;
+    int expect_keychars;
+    int rumble_check, strong_only, sensor_check, legacy_options;
+    unsigned screen_expect_w;
+@@ -238,6 +241,7 @@ struct env_state
+     * retro_init(); input_state() then serves the mask query when enabled. */
+    int bitmask_supported;
+    unsigned long long bitmask_calls;
++   unsigned long long fastforward_calls;
+ 
+    /* RETRO_ENVIRONMENT_GET_RUMBLE_INTERFACE and the callbacks it hands out. */
+    unsigned sensor_enabled, sensor_disabled, sensor_reads;
+@@ -1018,6 +1022,9 @@ static bool RETRO_CALLCONV h_environment(unsigned cmd, void *data)
+          return false;
+ 
+       case (RETRO_ENVIRONMENT_GET_FASTFORWARDING & 0xffffu):
++         g.env.fastforward_calls++;
++         if (cfg.fastforward_unsupported)
++            return false;
+          if (data)
+             *(bool *)data = false;
+          return true;
+@@ -1905,14 +1912,16 @@ static void print_env_summary(void)
+    note("env summary: pixel_format_set=%d(%d) rotation=%d(%u) keyboard_cb=%d "
+         "input_descriptors=%d support_no_game=%d perf_level=%d "
+         "core_options_v2=%d variable_queries=%llu hits=%llu misses=%llu "
+-        "set_geometry=%d set_av_info=%d shutdown=%d log_lines=%d",
++        "set_geometry=%d set_av_info=%d shutdown=%d log_lines=%d "
++        "fastforward_calls=%llu",
+         g.env.pixel_format_set, (int)g.env.pixel_format,
+         g.env.rotation_set, g.env.rotation, g.env.keyboard_cb_set,
+         g.env.input_descriptor_count, g.env.support_no_game_set,
+         g.env.performance_level_set, g.env.core_options_v2_calls,
+         g.env.get_variable_queries, g.env.get_variable_hits,
+         g.env.get_variable_misses, g.env.set_geometry_calls,
+-        g.env.set_av_info_calls, g.env.shutdown_requested, g.env.log_lines);
++        g.env.set_av_info_calls, g.env.shutdown_requested, g.env.log_lines,
++        g.env.fastforward_calls);
+ 
+    if (g.env.missing_key_count > 0)
+    {
+@@ -2736,6 +2745,8 @@ static void usage(FILE *out, const char *argv0)
+            "  --input-bitmask    advertise RETRO_ENVIRONMENT_GET_INPUT_BITMASKS "
+            "and require\n"
+            "                     the core to use the joypad mask query\n"
++           "  --fastforward-unsupported  reject GET_FASTFORWARDING and require\n"
++           "                     the core to query it at most once\n"
+            "  --keys PATH        frame:key script (fire/soft1/soft2/arrows/0/5, "
+            "pressed@X,Y taps); "
+            "drives\n"
+@@ -2890,6 +2901,8 @@ static int parse_args(int argc, char **argv)
+          cfg.input_check = 1;
+          cfg.input_bitmask = 1;
+       }
++      else if (strcmp(arg, "--fastforward-unsupported") == 0)
++         cfg.fastforward_unsupported = 1;
+       else if (strcmp(arg, "--expect-keychars") == 0 && i + 1 < argc)
+       {
+          unsigned value;
+@@ -3224,6 +3237,17 @@ int main(int argc, char **argv)
+          note("only %d of %d load cycle(s) completed", completed, cycles);
+    }
+ 
++   if (cfg.fastforward_unsupported && !cfg.expect_load_fail)
++      check("fastforward_unsupported_queried_once",
++            g.env.fastforward_calls == 1,
++            "GET_FASTFORWARDING rejected: calls=%llu expected 1",
++            g.env.fastforward_calls);
++   else if (!cfg.expect_load_fail)
++      check("fastforward_supported_polled",
++            g.env.fastforward_calls > 0,
++            "GET_FASTFORWARDING supported: calls=%llu expected >0",
++            g.env.fastforward_calls);
++
+    api.deinit();
+    check("av_info_lifecycle", g.env.set_av_info_outside_run == 0,
+          "SET_SYSTEM_AV_INFO outside retro_run=%d across init/load/reset/"
+diff --git a/tools/check_libretro_frontend.sh b/tools/check_libretro_frontend.sh
+index a248e2b2..daf72eef 100755
+--- a/tools/check_libretro_frontend.sh
++++ b/tools/check_libretro_frontend.sh
+@@ -59,6 +59,8 @@
+ #                  rumble interface
+ #  16. no-rumble   step 12 runs with the frontend refusing the interface and
+ #                  asserts the core logs no rumble error/warning ("silent no-op")
++#  17. fast-forward unsupported: the frontend returns false for
++#                  GET_FASTFORWARDING; the core must ask only once
+ #
+ # Exit codes: 0 all checks passed, 1 at least one check failed, 2 setup error
+ # (missing core/fixture, compile failure, nothing to run).
+@@ -403,6 +405,17 @@ else
+    skip "Nokia DeviceControl rumble: missing tests/fixtures/nokiademo.jar"
+ fi
+ 
++# Old RetroArch frontends reject the experimental GET_FASTFORWARDING command.
++# The core must remember the refusal instead of calling it every frame (which
++# made verbose frontends log thousands of "Environ UNSUPPORTED (#65585)").
++if [ -n "$CYCLE_JAR" ]; then
++   run_one "GET_FASTFORWARDING unsupported is queried once (30 frames)" \
++      --core "$CORE" --jar "$CYCLE_JAR" --frames 30 \
++      --fastforward-unsupported --save-dir "$WORK/save-ff-unsupported"
++else
++   skip "fast-forward unsupported query check: no jar fixture available"
++fi
++
+ say ""
+ say "== result: $PASSED passed, $FAILED failed, $SKIPPED skipped =="
+ 

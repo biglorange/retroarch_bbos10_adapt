@@ -1,0 +1,11 @@
+=== clean worktree status ===
+bb10-clean
+16221d753b63a95883bc1190f79a69f948594a97
+dirty_count=0
+=== original java repo status ===
+bb10
+9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e
+dirty_count=0
+=== root status summary ===
+738cda076c730873ed54744e4413adf3d53ff90d
+staged=0 unstaged=63

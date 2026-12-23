@@ -1,0 +1,19 @@
+# M9 build/test summary (derived from logs)
+
+Host:
+- ARM trampoline test: old M7 asm FAIL rc=139; fixed asm PASS rc=0 (qemu-arm-static; qcc + ld.lld); runner guard non-empty dir rc=2 (no rm -rf of caller path)
+- lowpage: 33/33 PASS; ASan/UBSan PASS
+
+QNX (final MRP HEAD 5b0918963a262da80d63433f3cbdbd585e79d5c9, tree 27dca3d2705375800b44229aec31549ee03c25ad; source fix 3bbc842f92bcf2d98d31d701e295b884296b3804):
+- MIDI: 306731 B, sha256 d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987; 68 warnings / 0 errors (qnx-midi-build-final.log); text_relocs=0; no DT_TEXTREL; 25 retro_*, 14 mj_*; two ldr lr,[lr] at dcb8/dcbc; rebuild byte-identical
+- no-MIDI: 274603 B, sha256 53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555; 68 warnings / 0 errors (qnx-nomidi-build-final.log); text_relocs=0; no DT_TEXTREL; 25 retro_*, 0 mj_*; two ldr lr,[lr] at d3d0/d3d4; rebuild byte-identical
+- ELF check details: checks/elf-checks.txt
+
+Q10 (candidate SHA matches host; testroot deleted after run):
+- MIDI/no-MIDI gxcb_n 300 frames: PASS, M9_RC=0
+- wavtest_love/mixed1/mixed2 360/600 frames: PASS, M9_RC=0; input_hits=63 in 600-frame runs
+- wavtest_mahjong: content-specific native ARM fault pc=002BB542 address=08410859 instruction=69801C02, M9_RC=1 (not M9 trampoline crash)
+- m9_midi_probe: direct/integrated nonzero PCM; STOP zero; WAV 764444 B
+- exit: wavtest_love input -> ext call exit() -> game exit requested / frontend shutdown suppressed, M9_RC=0; br_mr_exit direct dynamic NOT_TESTED
+- RetroArch + M9 MIDI + gxcb_n: ALIVE_AFTER_8s=YES, KILLED_BY_TEST=YES RA_RC=137; load/start_dsm succeeded, no SIGSEGV
+- lifecycle: 3 separate processes PASS (active_backend 0->nonzero->0/cleared=1); same-process 3-cycle FAIL cycle2 existing bridge_insert() failed 0x280004 exists (bridgeHashTable cleanup, out of M9 scope)

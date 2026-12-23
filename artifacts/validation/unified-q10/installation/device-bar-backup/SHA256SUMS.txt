@@ -1,0 +1,2 @@
+3f878d05b8911c953efe41dc76d45e38fd4e0655b2cc1d334a212535cdac0bee  $PROJECT_ROOT/artifacts/validation/unified-q10/installation/device-bar-backup/device-bar-find.txt
+1eb5a82cf596a0d985c0ca275079dcc9c679724b3efe0cbd74fb96ee32143c30  $PROJECT_ROOT/artifacts/validation/unified-q10/installation/device-bar-backup/README.txt

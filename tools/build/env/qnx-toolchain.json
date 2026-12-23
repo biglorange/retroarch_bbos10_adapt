@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "vendor": "BlackBerry / QNX",
+  "sdk": {
+    "name": "BlackBerry NDK 10.3.1 (BBNDK)",
+    "host_version": "10.3.1.12",
+    "target_version": "10.3.1.995",
+    "local_root": "toolchain/bbndk",
+    "env_var": "QNX_SDP_ROOT",
+    "layout": {
+      "QNX_HOST": "$QNX_SDP_ROOT/host_10_3_1_12/linux/x86",
+      "QNX_TARGET": "$QNX_SDP_ROOT/target_10_3_1_995/qnx6"
+    }
+  },
+  "compiler": {
+    "driver": "qcc",
+    "target_variant": "gcc_ntoarmv7le",
+    "gcc_version": "4.6.3",
+    "target": "ARMv7le",
+    "elf": "ELF32 little-endian ARM EABI5, soft-float ABI",
+    "abi_flags": ["-Vgcc_ntoarmv7le", "-mfloat-abi=softfp", "-mfpu=vfpv3-d16", "-mthumb", "-mlittle-endian", "-marm", "-mcpu=cortex-a9"]
+  },
+  "linker": {"name": "ntoarmv7-ld (GNU Binutils)", "version": "2.24"},
+  "binutils": {"ar": "ntoarmv7-ar", "ranlib": "ntoarmv7-ranlib", "strip": "ntoarmv7-strip", "objcopy": "ntoarmv7-objcopy", "readelf": "ntoarm-readelf"},
+  "sysroot": {
+    "required_libraries": ["libc.so", "libm.so", "libsocket.so", "libbps.so", "libpackageinfo.so", "libscreen.so", "libEGL.so", "libGLESv2.so", "libfreetype.so", "libpng.so", "libz.so", "libOpenAL.so", "libasound.so"],
+    "system_library_versions": {"freetype": "2.5.3", "zlib": "1.2.8", "libpng": "1.6.2"},
+    "include_dirs": ["$QNX_TARGET/usr/include", "$QNX_TARGET/usr/include/freetype2", "$QNX_TARGET/../target-override/usr/include"]
+  },
+  "host_tools": {
+    "blackberry-nativepackager": "$QNX_HOST/usr/bin/blackberry-nativepackager",
+    "blackberry-deploy": "$QNX_HOST/usr/bin/blackberry-deploy",
+    "blackberry-barchecker": "$QNX_HOST/usr/bin/blackberry-barchecker",
+    "barchecker_jar": "$QNX_HOST/usr/lib/BarChecker.jar",
+    "deploy_jar": "$QNX_HOST/usr/lib/BarDeploy.jar",
+    "packager_jar": "$QNX_HOST/usr/lib/BarPackager.jar"
+  },
+  "environment_variables": {
+    "QNX_SDP_ROOT": "toolchain/bbndk (default, override allowed)",
+    "QNX_HOST": "$QNX_SDP_ROOT/host_10_3_1_12/linux/x86",
+    "QNX_TARGET": "$QNX_SDP_ROOT/target_10_3_1_995/qnx6",
+    "PATH": "$QNX_HOST/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "$QNX_HOST/usr/lib:$QNX_HOST/usr/lib32"
+  },
+  "historical_success_evidence": [
+    "artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/qnx-midi-build-committed.log",
+    "artifacts/validation/q10/m11-bridge-lifecycle/checks/qnx-nomidi-build-committed.log",
+    "artifacts/validation/retroarch/qnx-release-lfs64/RetroArch",
+    "artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so"
+  ],
+  "status": "LOCKED",
+  "notes": "Only production toolchain. No fallback to host libraries; QNX license files are not committed."
+}

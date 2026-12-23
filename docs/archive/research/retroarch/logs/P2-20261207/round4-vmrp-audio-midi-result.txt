@@ -1,0 +1,37 @@
+P2 Round 4 - VMRP audio / MIDI
+Date: 2026-12-07
+Game: xingchenbian.mrp
+
+Observed:
+- MRP save/load: PASS (recorded separately).
+- Main-menu BGM and in-game BGM both play.
+- Single scene/in-game BGM for >1 minute: PASS, no obvious glitch.
+- Scene changes are supposed to have no BGM in this game.
+- Old BGM continues for about 1 second after switching to a no-BGM scene,
+  then stops.
+- xingchenbian.mrp contains bg.mid and bg1.mid; BGM is MIDI.
+
+Source analysis:
+- vmrp_audio_stop(MIDI) calls mj_stop().
+- mj_stop() iterates all voices and calls voice_kill(), i.e. a hard stop,
+  not a release tail.
+- No VMRP-side ~1s audio buffer.
+- Therefore the 1s tail is not explained by MIDI voice release in the core.
+
+ChatGPT conclusion:
+- Do not modify the MIDI core yet.
+- Most likely attribution: game-side fade/delayed STOP, or RA/QNX output
+  buffering. The core's stop path is already hard-kill.
+- Record the 1s tail as N/A - pending attribution; it is not a MIDI playback
+  failure and does not block P2.
+- If attribution is needed later: timestamped STOP log plus external audio
+  recording. Current decision: accept as known/unknown behavior for now.
+
+Result:
+- VMRP MIDI playback: PASS.
+- MIDI loop/single-scene playback: PASS.
+- MIDI stop hard-kill implementation: code-confirmed.
+- 1s scene-switch tail: N/A - pending attribution.
+- Debug VMRP core removed; release core rebuilt and restored
+  (cksum 2524938555, size 306639; audio-trace code compiled out;
+  keyboard E/Q soft-key aliases removed).

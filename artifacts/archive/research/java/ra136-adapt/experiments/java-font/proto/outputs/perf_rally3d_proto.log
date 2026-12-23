@@ -1,0 +1,58 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running TheMidlet (heap 128 MB, device nokia6230)
+av after load: 640x640 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+thrown: javax/microedition/rms/RecordStoreNotFoundException at javax/microedition/rms/RecordStore.openRecordStore(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore; pc=0: (no message)
+ReadException... javax.microedition.rms.RecordStoreNotFoundException
+
+thrown: javax/microedition/rms/InvalidRecordIDException at javax/microedition/rms/RecordStore.setRecord(I[BII)V pc=0: (no message)
+[harness] frame 0 hash -> 93fcaeec50b30383
+[harness] frame 3 hash -> d1052c695a156383
+[harness] frame 15 hash -> 68f156629a749883
+[harness] frame 16 hash -> 00a643da179bfa03
+[harness] frame 19 hash -> 5fa0c5c5495f6e03
+[harness] frame 22 hash -> 7fedc63117df0c83
+[harness] frame 25 hash -> 59ce14b943ee4583
+[harness] frame 28 hash -> ce341788d3e86b03
+[harness] frame 31 hash -> 37da0081adc78b03
+[harness] frame 34 hash -> 22523c249ae8eb03
+[harness] frame 37 hash -> 04835eb8580a4b03
+[harness] frame 40 hash -> 13604894e52bab03
+[harness] frame 43 hash -> ea0fda12424d0b03
+[harness] frame 46 hash -> 9fecf3886f6e6b03
+[harness] frame 49 hash -> bb7a462d7d18cb03
+[harness] frame 58 hash -> c49fce918387b283
+[harness] frame 61 hash -> 11015442c59b0503
+[harness] frame 64 hash -> f38aea184eca9ec3
+[harness] frame 67 hash -> 708c81335c155c13
+[harness] frame 70 hash -> 479c2c912fcc51f3
+[harness] frame 73 hash -> 70f8cc1f948fd083
+[harness] frame 76 hash -> 2fef7aff39094753
+[harness] frame 79 hash -> 50d00fb1eaa86fcb
+[harness] frame 82 hash -> 7c8ea319581d700b
+[harness] frame 85 hash -> f403053ce777cfab
+[harness] frame 88 hash -> 137be39ed0675ad3
+[harness] frame 91 hash -> 017accfc81470c93
+[harness] frame 94 hash -> e24059715e18cc53
+[harness] frame 97 hash -> 3a34329bbc3d2373
+[harness] frame 100 hash -> e878173e413f3bf3
+[harness] frame 103 hash -> 8deb1fc54fb41893
+[harness] frame 106 hash -> 8102945a8d3d6493
+[harness] frame 109 hash -> dc7a6ae620813c53
+[harness] frame 112 hash -> 0a434711105cea73
+[harness] frame 115 hash -> c1fda1359572de73
+[harness] frame 118 hash -> 6c34424d13a1c3d3
+[harness] frame 121 hash -> 7cf0b15a72015573
+[harness] frame 124 hash -> 666b9f5ae5d1eb73
+[harness] frame 127 hash -> 9953df5420cc6b73
+[harness] frame 130 hash -> 8556a922aa87f2d3
+frames=200 audio_frames=147002 peak=0 hash_changes=63 hash=592d88d9766cf0f3
+[nano_j2me] run ended: the frontend unloaded the core

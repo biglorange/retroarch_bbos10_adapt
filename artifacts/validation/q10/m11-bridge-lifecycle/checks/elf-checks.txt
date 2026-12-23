@@ -1,0 +1,38 @@
+=== midi /tmp/opencode/m11-mrp-build/midi/vmrp_libretro_qnx.so ===
+-rwxr-xr-x 1 orange wheel 307122 Dec 23 11:46 /tmp/opencode/m11-mrp-build/midi/vmrp_libretro_qnx.so
+b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5  /tmp/opencode/m11-mrp-build/midi/vmrp_libretro_qnx.so
+/tmp/opencode/m11-mrp-build/midi/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=8408808806b62c445a1afb143db84286, with debug_info, not stripped
+-- NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+-- textrel sections/flags
+text_reloc_sections=0
+text_relocs=0
+-- exports
+retro_exports=25
+mj_exports=14
+-- vmrp_native_arm_call ldr lr
+    dd78:	e59fe020 	ldr	lr, [pc, #32]	; dda0 <vmrp_native_arm_call+0x58>
+    dd80:	e59ee000 	ldr	lr, [lr]
+    dd84:	e59ee000 	ldr	lr, [lr]
+    dd98:	e59ed044 	ldr	sp, [lr, #68]	; 0x44
+=== nomidi /tmp/opencode/m11-mrp-build/nomidi/vmrp_libretro_qnx.so ===
+-rwxr-xr-x 1 orange wheel 274994 Dec 23 11:46 /tmp/opencode/m11-mrp-build/nomidi/vmrp_libretro_qnx.so
+87f0581e24302553dd608c690813c3faaad18902896e8f322a644b6dfbd34255  /tmp/opencode/m11-mrp-build/nomidi/vmrp_libretro_qnx.so
+/tmp/opencode/m11-mrp-build/nomidi/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=e8223fae9054bbe9fdf84cb4734726df, with debug_info, not stripped
+-- NEEDED
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+-- textrel sections/flags
+text_reloc_sections=0
+text_relocs=0
+-- exports
+retro_exports=25
+mj_exports=0
+-- vmrp_native_arm_call ldr lr
+    d498:	e59fe020 	ldr	lr, [pc, #32]	; d4c0 <vmrp_native_arm_call+0x58>
+    d4a0:	e59ee000 	ldr	lr, [lr]
+    d4a4:	e59ee000 	ldr	lr, [lr]
+    d4b8:	e59ed044 	ldr	sp, [lr, #68]	; 0x44

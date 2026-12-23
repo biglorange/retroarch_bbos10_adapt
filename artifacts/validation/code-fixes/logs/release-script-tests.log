@@ -1,0 +1,18 @@
+PASS formal HEAD accepted
+PASS same tree different commit accepted
+PASS staged change rejected
+PASS untracked file rejected
+PASS ignored file rejected
+PASS legacy baseline clean accepted (check)
+PASS legacy check did not modify source
+PASS legacy baseline + unstaged P03 accepted
+PASS legacy staged P03 rejected
+PASS fake-workspace build from verified tree
+PASS historical BAR preserved
+PASS output uses timestamped sibling
+PASS new output produced
+PASS BUILD-INFO written
+PASS fake-workspace legacy build applies P03
+PASS legacy P03 applied
+PASS legacy tree now exactly P03
+== script test result: 17 passed, 0 failed ==

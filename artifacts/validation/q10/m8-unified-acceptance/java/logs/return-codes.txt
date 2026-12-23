@@ -1,0 +1,37 @@
+== M8 Java custom-frontend starts: return-code / FRONTEND_DONE evidence ==
+--- probe1 ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0
+--- ff_unsupported ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0
+--- ff_supported ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0
+--- input ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0
+--- state ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0
+--- geometry ---
+log=present
+FRONTEND_DONE_count=1
+stdout_content:
+  [nano_j2me] frontend has no rumble interface
+  JAVA_RC=0

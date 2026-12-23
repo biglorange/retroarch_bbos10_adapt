@@ -1,0 +1,349 @@
+--- a/src/port/libretro/nj_port_libretro.c
++++ b/src/port/libretro/nj_port_libretro.c
+@@ -453,7 +453,9 @@
+     int            native_w, native_h; /* rotated game output */
+     int            game_x, game_y, game_w, game_h; /* centered region */
+     int            letterbox;          /* square output for Q10 */
++    int            hd_scale;           /* 2 = physical-resolution mirror output */
+     int            out_w, out_h;       /* final frontend geometry */
++    unsigned char *hd_front;           /* 2x output frame, same role as front */
+     int            av_info_sent;       /* geometry announced after load */
+     int            fb_format; /* NJ_PIXFMT_* */
+     int            lr_pixfmt; /* RETRO_PIXEL_FORMAT_* */
+@@ -935,6 +937,7 @@
+ static nj_u4 lr_port_millis(void *ud);
+ static int   lr_display_init(void *ud, int *w, int *h, int *stride, void **px);
+ static void  lr_display_present(void *ud, int x, int y, int w, int h);
++static void  lr_display_hd(void *ud, const nj_surface *frame);
+ static int   lr_input_poll(void *ud, nj_event *ev);
+ static int   lr_input_push(void *ud, const nj_event *ev);
+ static void  lr_port_log(void *ud, int level, const char *msg);
+@@ -2030,6 +2033,8 @@
+                    (strcmp(v, "system") == 0 ? 1 : 0);
+     s->letterbox = strcmp(lr_option(s, "nano_j2me_letterbox",
+                                     NJ_LR_DEFAULT_LETTERBOX), "enabled") == 0;
++    /* PROTOTYPE: 2x physical-resolution output. */
++    s->hd_scale = 2;
+     s->sound = strcmp(lr_option(s, "nano_j2me_sound", "enabled"), "disabled") != 0;
+     s->pointer = strcmp(lr_option(s, "nano_j2me_pointer", "enabled"),
+                         "disabled") != 0;
+@@ -2215,21 +2220,24 @@
+     s->native_h = (s->rotation == 90 || s->rotation == 270) ?
+                   s->fb_w : s->fb_h;
+ 
+-    if (s->letterbox) {
+-        int side = s->native_w > s->native_h ? s->native_w : s->native_h;
+-        s->out_w = side;
+-        s->out_h = side;
+-        s->game_w = s->native_w;
+-        s->game_h = s->native_h;
+-        s->game_x = (side - s->native_w) / 2;
+-        s->game_y = (side - s->native_h) / 2;
+-    } else {
+-        s->out_w = s->native_w;
+-        s->out_h = s->native_h;
+-        s->game_w = s->native_w;
+-        s->game_h = s->native_h;
+-        s->game_x = 0;
+-        s->game_y = 0;
++    {
++        int k = s->hd_scale > 1 ? s->hd_scale : 1;
++        if (s->letterbox) {
++            int side = s->native_w > s->native_h ? s->native_w : s->native_h;
++            s->out_w = side * k;
++            s->out_h = side * k;
++            s->game_w = s->native_w;
++            s->game_h = s->native_h;
++            s->game_x = (side - s->native_w) / 2;
++            s->game_y = (side - s->native_h) / 2;
++        } else {
++            s->out_w = s->native_w * k;
++            s->out_h = s->native_h * k;
++            s->game_w = s->native_w;
++            s->game_h = s->native_h;
++            s->game_x = 0;
++            s->game_y = 0;
++        }
+     }
+ 
+     output_size = (size_t)s->fb_w * (size_t)s->fb_h * pixel_size;
+@@ -2237,7 +2245,11 @@
+     s->front = (unsigned char *)calloc(1, output_size);
+     s->send  = (unsigned char *)calloc(1, (size_t)s->out_w *
+                                       (size_t)s->out_h * pixel_size);
+-    if (!s->back || !s->front || !s->send) {
++    if (s->hd_scale > 1)
++        s->hd_front = (unsigned char *)calloc(1, (size_t)s->out_w *
++                                              (size_t)s->out_h * pixel_size);
++    if (!s->back || !s->front || !s->send ||
++        (s->hd_scale > 1 && !s->hd_front)) {
+         lr_log(s, RETRO_LOG_ERROR, "cannot allocate the framebuffer");
+         return 0;
+     }
+@@ -2265,6 +2277,58 @@
+     }
+ }
+ 
++/* PROTOTYPE helpers: RGB565 conversion and rotation/letterbox into hd_front. */
++static unsigned lr_hd565(nj_u4 argb)
++{
++    return (((argb >> 19) & 0x1Fu) << 11) |
++           (((argb >> 10) & 0x3Fu) << 5) |
++           ((argb >> 3) & 0x1Fu);
++}
++
++static void lr_hd_put565(nj_lr *s, int x, int y, unsigned v)
++{
++    unsigned char *p = s->hd_front + ((size_t)y * (size_t)s->out_w +
++                                      (size_t)x) * 2u;
++    unsigned char b0 = (unsigned char)(v & 0xFFu);
++    unsigned char b1 = (unsigned char)((v >> 8) & 0xFFu);
++    p[0] = b0; p[1] = b1;
++}
++
++/* Logical 240x320 framebuffer -> 2x output frame (fallback / state restore). */
++static void lr_hd_from_logical_locked(nj_lr *s)
++{
++    int k = s->hd_scale;
++    int W = s->fb_w, H = s->fb_h;
++    int gx = s->game_x * k, gy = s->game_y * k;
++    int x, y, i, j;
++    if (!s->hd_front || !s->back) return;
++    memset(s->hd_front, 0, (size_t)s->out_w * (size_t)s->out_h * 2u);
++    for (y = 0; y < H; ++y) {
++        for (x = 0; x < W; ++x) {
++            int dx, dy;
++            unsigned v;
++            if (s->bpp == 2) {
++                nj_u2 p;
++                memcpy(&p, s->back + ((size_t)y * (size_t)W + (size_t)x) * 2u, 2u);
++                v = p;
++            } else {
++                nj_u4 p;
++                memcpy(&p, s->back + ((size_t)y * (size_t)W + (size_t)x) * 4u, 4u);
++                v = lr_hd565(p);
++            }
++            switch (s->rotation) {
++            case 90:  dx = H - 1 - y; dy = x; break;
++            case 180: dx = W - 1 - x; dy = H - 1 - y; break;
++            case 270: dx = y; dy = W - 1 - x; break;
++            default:  dx = x; dy = y; break;
++            }
++            for (j = 0; j < k; ++j)
++                for (i = 0; i < k; ++i)
++                    lr_hd_put565(s, gx + dx * k + i, gy + dy * k + j, v);
++        }
++    }
++}
++
+ static void lr_blit(nj_lr *s, int x, int y, int w, int h)
+ {
+     const unsigned char *src = s->back;
+@@ -2351,18 +2415,18 @@
+     if (py < -32768) py = -32768;
+     if (py > 32767)  py = 32767;
+ 
+-    dx = (int)(((long)(px + 0x8000) * s->out_w) >> 16);
+-    dy = (int)(((long)(py + 0x8000) * s->out_h) >> 16);
+-    if (s->letterbox) {
+-        dx -= s->game_x;
+-        dy -= s->game_y;
+-        if (dx < 0) dx = 0;
+-        if (dy < 0) dy = 0;
+-        if (dx >= s->native_w) dx = s->native_w - 1;
+-        if (dy >= s->native_h) dy = s->native_h - 1;
+-    } else {
++    {
++        int k = s->hd_scale > 1 ? s->hd_scale : 1;
++        dx = (int)(((long)(px + 0x8000) * s->out_w) >> 16);
++        dy = (int)(((long)(py + 0x8000) * s->out_h) >> 16);
++        if (s->letterbox) {
++            dx -= s->game_x * k;
++            dy -= s->game_y * k;
++        }
+         if (dx < 0) dx = 0;
+         if (dy < 0) dy = 0;
++        dx /= k;
++        dy /= k;
+         if (dx >= s->native_w) dx = s->native_w - 1;
+         if (dy >= s->native_h) dy = s->native_h - 1;
+     }
+@@ -3404,15 +3468,20 @@
+     if (!s || !s->back || !s->front) return;
+ 
+     lr_mutex_lock(&s->lock);
+-#if NJ_LR_PROFILE_TIMING
+-    {
+-        uint64_t t = lr_real_us();
++    if (s->hd_scale > 1 && s->hd_front) {
+         lr_blit(s, x, y, w, h);
+-        s->pf_blit_us += lr_real_us() - t;
+-    }
++        lr_hd_from_logical_locked(s);
++    } else {
++#if NJ_LR_PROFILE_TIMING
++        {
++            uint64_t t = lr_real_us();
++            lr_blit(s, x, y, w, h);
++            s->pf_blit_us += lr_real_us() - t;
++        }
+ #else
+-    lr_blit(s, x, y, w, h);
++        lr_blit(s, x, y, w, h);
+ #endif
++    }
+ #if NJ_LR_PROFILE_TIMING
+     s->pf_blits++;
+ #endif
+@@ -3421,6 +3490,58 @@
+     lr_mutex_unlock(&s->lock);
+ }
+ 
++/* PROTOTYPE: physical 480x640 ARGB8888 screen mirror -> 640x640 RGB565 output. */
++static void lr_display_hd(void *ud, const nj_surface *frame)
++{
++    nj_lr *s = (nj_lr *)ud;
++    int k, W, H, x, y;
++    int gx, gy;
++
++    if (!s || !frame || !s->hd_front || s->hd_scale <= 1) return;
++    if (frame->format != NJ_PIXFMT_ARGB8888) return;
++    k = s->hd_scale;
++    W = s->fb_w * k;
++    H = s->fb_h * k;
++    if (frame->width != W || frame->height != H) return;
++    gx = s->game_x * k;
++    gy = s->game_y * k;
++
++    lr_mutex_lock(&s->lock);
++    memset(s->hd_front, 0, (size_t)s->out_w * (size_t)s->out_h * 2u);
++    if (s->rotation == 0) {
++        for (y = 0; y < H; ++y) {
++            const unsigned char *row = (const unsigned char *)frame->pixels +
++                                       (size_t)y * (size_t)frame->stride;
++            for (x = 0; x < W; ++x) {
++                nj_u4 argb;
++                memcpy(&argb, row + (size_t)x * 4u, 4u);
++                lr_hd_put565(s, gx + x, gy + y, lr_hd565(argb));
++            }
++        }
++    } else {
++        for (y = 0; y < H; ++y) {
++            const unsigned char *row = (const unsigned char *)frame->pixels +
++                                       (size_t)y * (size_t)frame->stride;
++            for (x = 0; x < W; ++x) {
++                nj_u4 argb;
++                int dx, dy;
++                memcpy(&argb, row + (size_t)x * 4u, 4u);
++                switch (s->rotation) {
++                case 90:  dx = H - 1 - y; dy = x; break;
++                case 180: dx = W - 1 - x; dy = H - 1 - y; break;
++                default:  dx = y; dy = W - 1 - x; break;
++                }
++                lr_hd_put565(s, gx + dx, gy + dy, lr_hd565(argb));
++            }
++        }
++    }
++    /* Keep logical front current for save-state compatibility. */
++    lr_blit(s, 0, 0, s->fb_w, s->fb_h);
++    s->posted++;
++    lr_cond_broadcast(&s->cond);
++    lr_mutex_unlock(&s->lock);
++}
++
+ static void lr_port_log(void *ud, int level, const char *msg)
+ {
+     nj_lr *s = (nj_lr *)ud;
+@@ -3511,6 +3632,10 @@
+     }
+     s->port.display_init = lr_display_init;
+     s->port.display_present = lr_display_present;
++    if (s->hd_scale > 1) {
++        s->port.display_hd = lr_display_hd;
++        s->port.render_scale = s->hd_scale;
++    }
+     s->port.input_poll = lr_input_poll;
+     s->port.input_push = lr_input_push;
+     s->port.log = lr_port_log;
+@@ -3745,7 +3870,13 @@
+     lr_mutex_lock(&s->lock);
+     memcpy(s->back, blob + LR_STATE_HEADER, pixels);
+     memcpy(s->front, blob + LR_STATE_HEADER + pixels, pixels);
+-    memcpy(s->send, s->front, pixels);
++    if (s->hd_scale > 1 && s->hd_front) {
++        lr_hd_from_logical_locked(s);
++        memcpy(s->send, s->hd_front, (size_t)s->out_w * (size_t)s->out_h *
++               (size_t)s->bpp);
++    } else {
++        memcpy(s->send, s->front, pixels);
++    }
+     s->posted++;
+     s->consumed = 0;
+     s->pcm_rd = s->pcm_wr = s->tone_rd = s->tone_wr = 0;
+@@ -4148,9 +4279,44 @@
+     s->font_data = NULL;
+     s->font_size = 0;
+     s->font_crc = 0;
++    /* PROTOTYPE: dump final logical back buffer for invariance checks. */
++    {
++        const char *dump = getenv("NJ_HD_PROTO_LOGICAL_PPM");
++        if (dump && *dump && s->back && s->fb_w > 0 && s->fb_h > 0) {
++            FILE *fp = fopen(dump, "wb");
++            if (fp) {
++                int y, x;
++                fprintf(fp, "P6\n%d %d\n255\n", s->fb_w, s->fb_h);
++                for (y = 0; y < s->fb_h; ++y) {
++                    for (x = 0; x < s->fb_w; ++x) {
++                        unsigned r, g, b;
++                        if (s->bpp == 2) {
++                            nj_u2 v;
++                            memcpy(&v, s->back + ((size_t)y * (size_t)s->fb_w +
++                                                  (size_t)x) * 2u, 2u);
++                            r = ((v >> 11) & 31u) * 255u / 31u;
++                            g = ((v >> 5) & 63u) * 255u / 63u;
++                            b = (v & 31u) * 255u / 31u;
++                        } else {
++                            nj_u4 v;
++                            memcpy(&v, s->back + ((size_t)y * (size_t)s->fb_w +
++                                                  (size_t)x) * 4u, 4u);
++                            r = (v >> 16) & 255u;
++                            g = (v >> 8) & 255u;
++                            b = v & 255u;
++                        }
++                        fputc((int)r, fp); fputc((int)g, fp); fputc((int)b, fp);
++                    }
++                }
++                fclose(fp);
++            }
++        }
++    }
+     free(s->back);
+     free(s->front);
+     free(s->send);
++    free(s->hd_front);
++    s->hd_front = NULL;
+     free(s->pcm_ring);
+     free(s->tone_ring);
+     s->jar = NULL;
+@@ -4557,6 +4723,7 @@
+         }
+     }
+     s->phase = LR_PHASE_STOP;
++    s->hd_scale = 2;
+     s->out_w = 240;
+     s->out_h = 320;
+     {
+@@ -4783,7 +4950,12 @@
+ #if NJ_LR_PROFILE_TIMING
+         uint64_t t = lr_real_us();
+ #endif
+-        lr_present_copy(s);
++        if (s->hd_scale > 1 && s->hd_front) {
++            memcpy(s->send, s->hd_front, (size_t)s->out_w * (size_t)s->out_h *
++                   (size_t)s->bpp);
++        } else {
++            lr_present_copy(s);
++        }
+         s->consumed = s->posted;
+ #if NJ_LR_PROFILE_TIMING
+         s->pf_pcopy_us += lr_real_us() - t;

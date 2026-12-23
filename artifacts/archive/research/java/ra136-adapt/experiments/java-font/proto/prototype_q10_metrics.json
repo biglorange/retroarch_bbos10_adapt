@@ -1,0 +1,103 @@
+{
+  "fontmatrix": {
+    "small_dark": {
+      "ink_px": 1139,
+      "ink_frac": 0.12311,
+      "mean_cover_ink": 0.5639,
+      "core_frac_ink": 0.1747,
+      "mid_frac_ink": 0.7436,
+      "grad_rms": 0.3667,
+      "mid_run_px_mean": 2.735,
+      "mid_run_px_p90": 6.0,
+      "edge_ramp_px_mean": 3.88,
+      "edge_ramp_px_p90": 7.0,
+      "roi": [
+        103,
+        18,
+        360,
+        54
+      ]
+    },
+    "med_dark": {
+      "ink_px": 1528,
+      "ink_frac": 0.12127,
+      "mean_cover_ink": 0.6211,
+      "core_frac_ink": 0.3187,
+      "mid_frac_ink": 0.5798,
+      "grad_rms": 0.4099,
+      "mid_run_px_mean": 2.105,
+      "mid_run_px_p90": 3.0,
+      "edge_ramp_px_mean": 3.11,
+      "edge_ramp_px_p90": 5.0,
+      "roi": [
+        103,
+        108,
+        383,
+        153
+      ]
+    },
+    "large_dark": {
+      "ink_px": 2455,
+      "ink_frac": 0.12064,
+      "mean_cover_ink": 0.6695,
+      "core_frac_ink": 0.4073,
+      "mid_frac_ink": 0.5283,
+      "grad_rms": 0.4262,
+      "mid_run_px_mean": 1.873,
+      "mid_run_px_p90": 3.0,
+      "edge_ramp_px_mean": 2.87,
+      "edge_ramp_px_p90": 4.0,
+      "roi": [
+        103,
+        211,
+        473,
+        266
+      ]
+    },
+    "small_light": {
+      "ink_px": 1139,
+      "ink_frac": 0.11364,
+      "mean_cover_ink": 0.5604,
+      "core_frac_ink": 0.1747,
+      "mid_frac_ink": 0.7436,
+      "grad_rms": 0.366,
+      "mid_run_px_mean": 2.735,
+      "mid_run_px_p90": 6.0,
+      "edge_ramp_px_mean": 3.88,
+      "edge_ramp_px_p90": 7.0,
+      "roi": [
+        103,
+        351,
+        360,
+        390
+      ]
+    },
+    "med_light": {
+      "ink_px": 1504,
+      "ink_frac": 0.12492,
+      "mean_cover_ink": 0.6168,
+      "core_frac_ink": 0.3178,
+      "mid_frac_ink": 0.5751,
+      "grad_rms": 0.4102,
+      "mid_run_px_mean": 2.071,
+      "mid_run_px_p90": 3.0,
+      "edge_ramp_px_mean": 3.07,
+      "edge_ramp_px_p90": 5.0,
+      "roi": [
+        103,
+        389,
+        383,
+        432
+      ]
+    }
+  },
+  "star600": {
+    "ink_px": 1063,
+    "mean_cover_ink": 0.5555,
+    "core_frac_ink": 0.2239,
+    "mid_frac_ink": 0.7008,
+    "grad_rms": 0.3618,
+    "mid_run_px_mean": 2.655,
+    "edge_ramp_px_mean": 3.27
+  }
+}

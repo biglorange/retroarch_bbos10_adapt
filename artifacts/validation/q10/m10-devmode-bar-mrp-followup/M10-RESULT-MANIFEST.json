@@ -1,0 +1,220 @@
+{
+  "schema": "bb10-m10-result-manifest-v1",
+  "date": "2026-12-23",
+  "statuses": {
+    "developer_mode": "CONFIRMED_ENABLED",
+    "test_bar_install": "TEST_BAR_INSTALL_PASS",
+    "test_bar_launch": "PASS",
+    "test_bar_uninstall": "PASS",
+    "mrp_multicycle": "FAIL_KNOWN_FAILURE",
+    "br_mr_exit_direct": "PASS",
+    "midi_audible": "NOT_TESTED",
+    "user_data_integrity": "USER_DATA_PRESERVED",
+    "m9_candidate_integrity": "PASS_UNCHANGED",
+    "formal_bar": "NOT_RELEASED"
+  },
+  "baseline": {
+    "root_branch": "master",
+    "root_head": "16c6d08a212a7a4b4c533abd618e6c7347ba155f",
+    "root_tree": "948f3c17412383603bf4b6e97ca9260c36d226de",
+    "root_index_sha256": "76154930b1963f0b09706ff2fae16ce2e1ee4efa457feb6e1090f7492c04d05d",
+    "root_config_sha256": "bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe",
+    "mrp_head": "5b0918963a262da80d63433f3cbdbd585e79d5c9",
+    "mrp_tree": "27dca3d2705375800b44229aec31549ee03c25ad",
+    "retroarch_head": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+    "retroarch_tree": "66e02ff2051337892780928b37f97e50666afdaf",
+    "java_head": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+    "java_tree": "8a17ee8dde6b7b72a2ad597102bfb7840d969fc9",
+    "m9_evidence_sha256sums": "c4813f72fb8a7691c2180673552ca50e280f97650231b209ab84d25cee274af8",
+    "m9_evidence_ok": "120/120",
+    "m8_evidence_sha256sums": "aba05e0050f77e463365981c50e945bd5783988d1e1e2319bc60539e91632904",
+    "m8_evidence_ok": "83/83"
+  },
+  "candidates": {
+    "mrp_midi": {
+      "size": 306731,
+      "sha256": "d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987"
+    },
+    "mrp_nomidi": {
+      "size": 274603,
+      "sha256": "53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555"
+    },
+    "m9_test_bar": {
+      "path": "/home/orange/Work/m9-bar-work/RetroArch-BB10-M9-MRP-TEST-20261223.bar",
+      "size": 84093936,
+      "sha256": "fe07cdde2708ea365ecc479c08d7bf392a988e12ef113a1b7685516e67a75a03"
+    }
+  },
+  "developer_mode": {
+    "status": "CONFIRMED_ENABLED",
+    "evidence": "pre/deploy-diag.log",
+    "dev_mode_enabled": true,
+    "dev_mode_expiration": "10d",
+    "dev_mode_waiting": true,
+    "debug_token_installed": false,
+    "debug_token_validation_error": "no debug token found",
+    "device_settings_changed": false,
+    "password_persisted": false,
+    "deployData_unchanged": true
+  },
+  "bar": {
+    "install_status": "TEST_BAR_INSTALL_PASS",
+    "launch_status": "PASS",
+    "uninstall_status": "PASS",
+    "package_name": "com.RetroArch.m9test",
+    "package_id": "testDev_Arch_m9teste9b1b405",
+    "application_id": "testDev_Arch_m9teste9b1b405",
+    "version": "1.3.6.9",
+    "actual_dname": "com.RetroArch.m9test.testDev_Arch_m9teste9b1b405",
+    "development_mode": true,
+    "install_attempts": 1,
+    "retry_attempted": false,
+    "install_result": "success",
+    "installed_files": {
+      "retroarch_size": 1847285,
+      "retroarch_cksum": "1976603840 1847285",
+      "vmrp_size": 306731,
+      "nano_j2me_size": 2957635
+    },
+    "launch": {
+      "first_run_permission_dialog": true,
+      "manual_user_interaction_required": true,
+      "ui_visible_confirmed_by_user": true,
+      "process_starts": [
+        {"pid": 223400180, "started": "2026-12-23T10:37:34", "stopped": "2026-12-23T10:40:19"},
+        {"pid": 224239860, "started": "2026-12-23T10:40:20", "stopped": "2026-12-23T10:41:55"},
+        {"pid": 224592116, "started": "2026-12-23T10:41:57", "stopped": "2026-12-23T10:42:04"}
+      ],
+      "evidence": [
+        "logs/bar-launch-after-manual.txt",
+        "logs/bar-running-check.txt",
+        "logs/bar-after-two-exits.txt",
+        "logs/bar-app-first-run.log",
+        "logs/bar-app-last-run.log"
+      ]
+    },
+    "uninstall": {
+      "result": "success",
+      "app_absent": true,
+      "appdata_absent": true,
+      "evidence": [
+        "logs/bar-uninstall.log",
+        "logs/bar-uninstall-post-device.txt"
+      ]
+    },
+    "password_env_supplied": true,
+    "password_in_argv": false,
+    "password_persisted": false,
+    "not_for_release": true
+  },
+  "mrp": {
+    "multicycle": {
+      "status": "FAIL",
+      "classification": "KNOWN_FAILURE",
+      "cycles_requested": 2,
+      "cycle1": {
+        "result": "PASS",
+        "active_backend_initial": 0,
+        "active_backend_loaded": "109d9a28",
+        "active_backend_unload": 0,
+        "deinit_cleared": 1,
+        "frames": 120,
+        "video_frames": 120,
+        "audio_frames": 88200
+      },
+      "cycle2": {
+        "result": "FAIL",
+        "error": "bridge_insert() failed 0x280004 exists.",
+        "rc": 1,
+        "cause": "pre-existing bridgeHashTable cleanup between freeVmrp/bridge_init; bridge.c not modified"
+      },
+      "evidence": [
+        "logs/mrp-multicycle.log",
+        "logs/mrp-multicycle.stdout",
+        "logs/mrp-multicycle-device-output.txt"
+      ]
+    },
+    "br_mr_exit_direct": {
+      "status": "PASS",
+      "fixture": "fixtures/m10_mr_exit_probe_cfunction.ext",
+      "fixture_sha256": "a7685e3a2a1776af4ba7b9fdb1c0fc6aa9f3c284f5b12cbaffb89944c3ec3221",
+      "fixture_size": 332164,
+      "fixture_source_sha256": "8f85e3cf8f0ed4a8e09eb658f9daba566989fbc06c510e4e76cd474dd275cad5",
+      "fixture_source_size": 332116,
+      "fixture_rebuild_identical": true,
+      "debug_core_sha256": "d1a3ebebbc01ada3085a0c9b8913047ab05de1793a2440585a39e4cf071fb121",
+      "debug_run": {
+        "content": "wavtest_love.mrp",
+        "evidence": "logs/mr-exit-probe.log",
+        "stdout": "logs/mr-exit-probe.stdout",
+        "rc": 0,
+        "key_lines": [
+          "ext call mr_exit()",
+          "mythroad exit.",
+          "VMRP: game exit requested",
+          "VMRP: game ended; frontend shutdown suppressed",
+          "FRONTEND_DONE"
+        ]
+      },
+      "production_candidate_run": {
+        "core": "mrp_midi",
+        "content": "gxcb_n.mrp",
+        "evidence": "logs/mr-exit-prod.log",
+        "stdout": "logs/mr-exit-prod.stdout",
+        "rc": 0,
+        "key_lines": [
+          "VMRP: game exit requested",
+          "VMRP: game ended; frontend shutdown suppressed",
+          "FRONTEND_DONE"
+        ],
+        "r0_assertion": "MR_SUCCESS else udf #0"
+      }
+    },
+    "midi_audible": {
+      "status": "NOT_TESTED",
+      "note": "M9 PCM/WAV evidence retained; no speaker recording in M10"
+    }
+  },
+  "integrity": {
+    "testroots": [
+      "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031",
+      "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-mr-exit-prod-20261223-1110"
+    ],
+    "testroots_cleaned": true,
+    "shmem_temp_removed": true,
+    "test_processes_absent": true,
+    "m9test_app_absent": true,
+    "m9test_appdata_absent": true,
+    "user_data_preserved": true,
+    "baseline_manifest": "artifacts/validation/q10/m9-mrp-fix/device/post/post-manifest.txt",
+    "post_manifest": "post/post-manifest.txt",
+    "post_manifest_lines": 484,
+    "checksum_lines_total": 378,
+    "checksum_lines_identical": 378,
+    "manifest_diff_lines": 2,
+    "manifest_diff_only": ["DATE", "shared/misc directory mtime"],
+    "formal_app_unchanged": true,
+    "formal_app_cksum": "3321294276 1841654",
+    "device_bar_unchanged": true,
+    "device_bar_cksum": "3095863513 83994399",
+    "host_baseline_unchanged": true,
+    "m9_evidence_unchanged": true,
+    "m8_evidence_unchanged": true,
+    "historical_bars_unchanged": true,
+    "protected_paths_newer_count": 0,
+    "deployData": {
+      "size": 30,
+      "mtime": 1797953214,
+      "sha256": "ce673593b59acb5cc0425a5b99bf6bd4cfe6ac238257af4822d32a3716ebacaa",
+      "unchanged": true
+    }
+  },
+  "reviewer": {
+    "verdict": "PASS_WITH_NOTES",
+    "evidence": "M10-REVIEWER-RESULT.md",
+    "must_fix": [],
+    "should_fix_resolved": [
+      "reviewer status reconciled from PENDING to PASS_WITH_NOTES in M10-RESULT-MANIFEST.json and checks/m10-matrix.json"
+    ]
+  }
+}

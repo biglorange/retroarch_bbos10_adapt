@@ -1,0 +1,351 @@
+--- a/bridge.c
++++ b/bridge.c
+@@ -422,13 +422,30 @@
+     LOG("ext call %s()\n", o->name);
+ }
+ 
++static BridgeExitCallback exit_callback;
++
++void bridge_set_exit_callback(BridgeExitCallback cb) {
++    exit_callback = cb;
++}
++
+ static void br_exit(BridgeMap *o, uc_engine *uc) {
+     // void (*exit)(void);
+     LOG("ext call %s()\n", o->name);
+     puts("mythroad exit.\n");
++    if (exit_callback) {
++        exit_callback();
++        return;
++    }
+     exit(0);
+ }
+ 
++/* Mythroad's mr_exit() is an int32 API; the guest may keep executing after the
++ * bridge returns, so provide the usual MR_SUCCESS value as well. */
++static void br_mr_exit(BridgeMap *o, uc_engine *uc) {
++    br_exit(o, uc);
++    SET_RET_V(MR_SUCCESS);
++}
++
+ static void br_srand(BridgeMap *o, uc_engine *uc) {
+     // void (*srand)(uint32 seed);
+     LOG("ext call %s()\n", o->name);
+@@ -1194,7 +1211,7 @@
+     BRIDGE_FUNC_MAP(0xCC, MAP_FUNC, mr_findStart, NULL, NULL, 0),
+     BRIDGE_FUNC_MAP(0xD0, MAP_FUNC, mr_findGetNext, NULL, NULL, 0),
+     BRIDGE_FUNC_MAP(0xD4, MAP_FUNC, mr_findStop, NULL, NULL, 0),
+-    BRIDGE_FUNC_MAP(0xD8, MAP_FUNC, mr_exit, NULL, NULL, 0),
++    BRIDGE_FUNC_MAP(0xD8, MAP_FUNC, mr_exit, NULL, br_mr_exit, 0),
+     BRIDGE_FUNC_MAP(0xDC, MAP_FUNC, mr_startShake, NULL, NULL, 0),
+     BRIDGE_FUNC_MAP(0xE0, MAP_FUNC, mr_stopShake, NULL, NULL, 0),
+     BRIDGE_FUNC_MAP(0xE4, MAP_FUNC, mr_playSound, NULL, NULL, 0),
+--- a/header/bridge.h
++++ b/header/bridge.h
+@@ -41,6 +41,12 @@
+ extern int32 editRelease(int32 edit);
+ extern char *editGetText(int32 edit);
+ 
++typedef void (*BridgeExitCallback)(void);
++
++/* Optional host hook for MRP's exit().  When set, br_exit() notifies the
++ * host instead of terminating the process. */
++void bridge_set_exit_callback(BridgeExitCallback cb);
++
+ int bridge_init(ArmRuntime *runtime);
+ int bridge_ext_init(ArmRuntime *runtime);
+ bool bridge_dispatch(ArmRuntime *runtime, uint32_t address);
+--- a/frontends/libretro/libretro.c
++++ b/frontends/libretro/libretro.c
+@@ -14,6 +14,7 @@
+ #include <string.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
++#include <time.h>
+ #include <unistd.h>
+ 
+ #include "libretro.h"
+@@ -37,6 +38,14 @@
+ #define VMRP_SAMPLE_RATE 44100
+ #define VMRP_FRAMES_PER_RUN (VMRP_SAMPLE_RATE / VMRP_FPS)
+ 
++/* The guest screen is 240x320.  On the square Q10 panel the 1.3.6 frontend
++ * does not reliably apply the 0.75 aspect ratio, so letterbox inside the core:
++ * output 320x320 with 40px black bars on each side.  The frontend can then
++ * present a plain square image and still show the correct 540x720 game area. */
++#define OUT_WIDTH 320
++#define OUT_HEIGHT 320
++#define OUT_XOFF ((OUT_WIDTH - SCREEN_WIDTH) / 2)
++
+ static retro_environment_t env_cb;
+ static retro_video_refresh_t video_cb;
+ static retro_audio_sample_batch_t audio_batch_cb;
+@@ -44,11 +53,13 @@
+ static retro_input_state_t input_state_cb;
+ static retro_log_printf_t log_cb;
+ 
+-static uint16_t video_buffer[SCREEN_WIDTH * SCREEN_HEIGHT];
++static uint16_t video_buffer[OUT_WIDTH * OUT_HEIGHT];
+ 
+ static char runtime_dir[4096];
+ static char original_cwd[4096];
+ static bool game_loaded;
++static bool game_exit_requested;
++static bool game_exit_message_sent;
+ 
+ #if VMRP_ENABLE_MIDI
+ static mj_player *midi_player;
+@@ -71,6 +82,61 @@
+     va_end(ap);
+ }
+ 
++static void request_game_exit(void) {
++    game_exit_requested = true;
++    log_msg(RETRO_LOG_INFO, "VMRP: game exit requested\n");
++}
++
++/*
++ * Mythroad derives application-internal paths from the MRP filename and
++ * converts every path from GB2312/GBK to UTF-8 itself (dsm.c
++ * get_filename(), FLAG_USE_UTF8_FS).  Passing a UTF-8 filename from the
++ * libretro frontend therefore transcodes it twice and the file cannot be
++ * opened.  Keep plain ASCII names untouched (no behavioural change for the
++ * existing games) and map every non-ASCII name to a stable ASCII id.
++ */
++static uint32_t ascii_id_hash(const char *s) {
++    uint32_t h = 2166136261u; /* FNV-1a 32-bit */
++    while (*s) {
++        h ^= (uint8_t)*s++;
++        h *= 16777619u;
++    }
++    return h;
++}
++
++static bool ascii_name_is_safe(const char *s) {
++    if (!s || !*s)
++        return false;
++    for (; *s; ++s) {
++        unsigned char c = (unsigned char)*s;
++        if (c < 0x20 || c >= 0x7f)
++            return false;
++        if (c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' ||
++            c == '"' || c == '<' || c == '>' || c == '|')
++            return false;
++    }
++    return true;
++}
++
++static void make_app_name(const char *base, char *out, size_t out_size) {
++    const char *ext;
++
++    if (ascii_name_is_safe(base) && base[0] != '*' && base[0] != '%' &&
++        base[0] != '#' && strlen(base) + 1 < out_size) {
++        snprintf(out, out_size, "%s", base);
++        return;
++    }
++
++    /* Keep a plain ASCII extension when the source has one, otherwise use
++     * .mrp.  The hash only depends on the original name, so the generated
++     * application id (and therefore its saves) is stable across runs. */
++    ext = strrchr(base, '.');
++    if (!ext || ext == base || strlen(ext) > 8 || !ascii_name_is_safe(ext + 1))
++        ext = ".mrp";
++    snprintf(out, out_size, "game_%08x%s",
++             (unsigned)ascii_id_hash(base), ext);
++}
++
+ #if VMRP_AUDIO_DEBUG
+ static void audio_trace(const char *fmt, ...) {
+     char path[4096];
+@@ -253,8 +319,14 @@
+     /* The Mythroad bridge always passes the full 240x320 RGB565 screen
+      * buffer here, regardless of the dirty rectangle arguments.  The SDL
+      * frontend mirrors that behaviour as well. */
+-    if (bmp)
+-        memcpy(video_buffer, bmp, sizeof(video_buffer));
++    if (bmp) {
++        int row;
++        for (row = 0; row < SCREEN_HEIGHT; row++) {
++            memcpy(&video_buffer[row * OUT_WIDTH + OUT_XOFF],
++                   bmp + row * SCREEN_WIDTH,
++                   SCREEN_WIDTH * sizeof(uint16_t));
++        }
++    }
+ }
+ 
+ /* ------------------------------------------------------------------ */
+@@ -646,8 +718,8 @@
+     int16_t py = (int16_t)input_state_cb(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
+     bool down = input_state_cb(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED) != 0;
+ 
+-    int x = ((int)px + 32768) * SCREEN_WIDTH / 65536;
+-    int y = ((int)py + 32768) * SCREEN_HEIGHT / 65536;
++    int x = ((int)px + 32768) * OUT_WIDTH / 65536 - OUT_XOFF;
++    int y = ((int)py + 32768) * OUT_HEIGHT / 65536;
+     if (x < 0) x = 0;
+     if (y < 0) y = 0;
+     if (x >= SCREEN_WIDTH) x = SCREEN_WIDTH - 1;
+@@ -669,7 +741,7 @@
+     pointer_down = down;
+ }
+ 
+-static void poll_input(void) {
++static void poll_input(bool deliver) {
+     bool down[MR_KEY_NONE] = {false};
+ 
+     if (input_poll_cb)
+@@ -694,10 +766,14 @@
+         poll_keyboard(down);
+     }
+ 
+-    for (int i = 0; i < MR_KEY_NONE; ++i)
+-        send_key(i, down[i]);
+-
+-    poll_pointer();
++    /* Always drain frontend input so BB10's QNX event queue and the menu
++     * hotkey keep working; never deliver input to a guest that called exit(). */
++    if (deliver) {
++        for (int i = 0; i < MR_KEY_NONE && !game_exit_requested; ++i)
++            send_key(i, down[i]);
++        if (!game_exit_requested)
++            poll_pointer();
++    }
+ }
+ 
+ /* ------------------------------------------------------------------ */
+@@ -723,6 +799,7 @@
+     struct retro_log_callback log;
+     if (env_cb && env_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log))
+         log_cb = log.log;
++    bridge_set_exit_callback(request_game_exit);
+ #if VMRP_ENABLE_MIDI
+     log_msg(RETRO_LOG_INFO, "VMRP: MIDI synth enabled\n");
+ #endif
+@@ -751,11 +828,11 @@
+ 
+ void retro_get_system_av_info(struct retro_system_av_info *info) {
+     memset(info, 0, sizeof(*info));
+-    info->geometry.base_width = SCREEN_WIDTH;
+-    info->geometry.base_height = SCREEN_HEIGHT;
+-    info->geometry.max_width = SCREEN_WIDTH;
+-    info->geometry.max_height = SCREEN_HEIGHT;
+-    info->geometry.aspect_ratio = (float)SCREEN_WIDTH / (float)SCREEN_HEIGHT;
++    info->geometry.base_width = OUT_WIDTH;
++    info->geometry.base_height = OUT_HEIGHT;
++    info->geometry.max_width = OUT_WIDTH;
++    info->geometry.max_height = OUT_HEIGHT;
++    info->geometry.aspect_ratio = 1.0f;
+     info->timing.fps = VMRP_FPS;
+     info->timing.sample_rate = VMRP_SAMPLE_RATE;
+ }
+@@ -775,25 +852,54 @@
+         return;
+ 
+     ++audio_frame;
+-    poll_input();
+-    pollVmrpEvent();
++    ++audio_frame;
++    /* Always drain frontend input; only deliver it while the guest runs. */
++    poll_input(!game_exit_requested);
+ 
+-    timer_accum_ms += 1000.0 / VMRP_FPS;
+-    if (timer_interval_ms) {
+-        int guard = 0;
+-        while (timer_accum_ms >= timer_interval_ms && guard++ < 4) {
+-            timer_accum_ms -= timer_interval_ms;
+-            timer();
++    if (!game_exit_requested) {
++        pollVmrpEvent();
++
++        /* The guest may call exit() inside pollVmrpEvent(). */
++        if (!game_exit_requested) {
++            timer_accum_ms += 1000.0 / VMRP_FPS;
++            if (timer_interval_ms) {
++                int guard = 0;
++                while (timer_accum_ms >= timer_interval_ms &&
++                       guard++ < 4 && !game_exit_requested) {
++                    timer_accum_ms -= timer_interval_ms;
++                    timer();
++                }
++            }
+         }
+     }
+ 
+     int16_t audio[VMRP_FRAMES_PER_RUN * 2];
+-    audio_render(audio, VMRP_FRAMES_PER_RUN);
++    if (game_exit_requested) {
++        /* Guest called exit().  Keep the frontend alive; present a black,
++         * silent frame and let the user open the menu / Close Content. */
++        memset(audio, 0, sizeof(audio));
++        memset(video_buffer, 0, sizeof(video_buffer));
++    } else {
++        audio_render(audio, VMRP_FRAMES_PER_RUN);
++    }
++
+     if (audio_batch_cb)
+         audio_batch_cb(audio, VMRP_FRAMES_PER_RUN);
+ 
+     if (video_cb)
+-        video_cb(video_buffer, SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_WIDTH * sizeof(uint16_t));
++        video_cb(video_buffer, OUT_WIDTH, OUT_HEIGHT, OUT_WIDTH * sizeof(uint16_t));
++
++    if (game_exit_requested && !game_exit_message_sent) {
++        game_exit_message_sent = true;
++        log_msg(RETRO_LOG_INFO,
++                "VMRP: game ended; frontend shutdown suppressed\n");
++        if (env_cb) {
++            struct retro_message msg;
++            msg.msg = "Game ended. Open the RetroArch menu and choose Close Content.";
++            msg.frames = 300;
++            (void)env_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &msg);
++        }
++    }
+ }
+ 
+ size_t retro_serialize_size(void) { return 0; }
+@@ -838,6 +944,9 @@
+     if (!game)
+         return false;
+ 
++    game_exit_requested = false;
++    game_exit_message_sent = false;
++
+     if (env_cb) {
+         enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_RGB565;
+         if (!env_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
+@@ -877,7 +986,10 @@
+     }
+ 
+     /* Mythroad applications use their own filename as an application id, so
+-     * keep the original name instead of renaming everything to game.mrp. */
++     * keep the original name when it is ASCII instead of renaming everything
++     * to game.mrp.  Non-ASCII names (UTF-8 from RetroArch, or GBK stored on
++     * the SD card) are mapped to a stable ASCII id because the Mythroad
++     * runtime re-encodes every internal path as GBK. */
+     const char *src_path = game->path ? game->path : "game.mrp";
+     const char *base = src_path;
+     for (const char *p = src_path; *p; ++p) {
+@@ -887,7 +999,13 @@
+     if (!*base)
+         base = "game.mrp";
+     char game_name[512];
+-    snprintf(game_name, sizeof(game_name), "%s", base);
++    make_app_name(base, game_name, sizeof(game_name));
++    if (strcmp(game_name, base) != 0) {
++        log_msg(RETRO_LOG_INFO,
++                "VMRP: content name '%.120s' mapped to ASCII id '%s' "
++                "(Mythroad expects a GB2312 pack name)\n",
++                base, game_name);
++    }
+ 
+     char game_path[4096];
+     snprintf(game_path, sizeof(game_path), "%s/%s", runtime_dir, game_name);
+@@ -970,6 +1088,8 @@
+     if (!game_loaded)
+         return;
+     freeVmrp();
++    game_exit_requested = false;
++    game_exit_message_sent = false;
+     wav_stop();
+ #if VMRP_ENABLE_MIDI
+     if (midi_player)

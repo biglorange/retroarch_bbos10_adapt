@@ -1,0 +1,600 @@
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+   -> bridge: br_get_uptime_ms_init() 0x280278[2622072]
+   -> bridge: br_readdir_init() 0x2802B0[2622128]
+-----> mr_extHelper:0xA4178 len:20
+   -> bridge: ext call mr_malloc(0x25D4[9684]) ret=0x2803FC[2622460]
+-----> r9:0x280400
+   -> bridge: ext call get_uptime_ms(): 0x22[34]
+ARM runtime initialized at PC=0x90DC8
+   -> bridge: ext call mem_get()
+   -> bridge: ext call mkDir(mythroad/)
+   -> bridge: ext call mkDir(mythroad/disk/)
+   -> bridge: ext call mkDir(mythroad/disk/a/)
+   -> bridge: ext call mkDir(mythroad/disk/b/)
+   -> bridge: ext call mkDir(mythroad/disk/x/)
+   -> bridge: ext call open(0x27FE78[mythroad/system/gb16.uc2], 0x1): 1
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FD80[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FE98, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2ADD2C, 11966): 11966
+   -> bridge: ext call seek(2, 12223, 0x0): 0
+   -> bridge: ext call read(2, 0x2ADD2C, 1873): 1873
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call seek(1, 923424, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1600, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FBB0[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCC8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2B2174, 11966): 11966
+   -> bridge: ext call seek(2, 14119, 0x0): 0
+   -> bridge: ext call read(2, 0x2AC8C4, 211): 211
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FB90[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCA8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2B2174, 11966): 11966
+   -> bridge: ext call seek(2, 275777, 0x0): 0
+   -> bridge: ext call read(2, 0x2B2174, 118835): 118835
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FD08[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 68, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call seek(2, 192, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call seek(2, 196, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FAA8[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 16, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBBC, 11): 11
+   -> bridge: ext call seek(2, 28, 0x0): 0
+   -> bridge: ext call read(2, 0x2B22B4, 24): 24
+   -> bridge: ext call seek(2, 68, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB8, 4): 4
+   -> bridge: ext call seek(2, 192, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB8, 4): 4
+   -> bridge: ext call seek(2, 196, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB8, 4): 4
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBA8[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 200, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD04, 20): 20
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FB88[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCA0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2BADA8, 11966): 11966
+   -> bridge: ext call seek(2, 274754, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE708, 1001): 1001
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FB88[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 200, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCCC, 20): 20
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call seek(1, 640320, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x86[134]
+   -> bridge: ext call seek(1, 676864, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 676864, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1175456, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1175456, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 640416, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 640416, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1472, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call mkDir(mythroad/gxcb)
+   -> bridge: ext call remove(mythroad/gxcb/mgb2312.dzkout)
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FC98, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2BB7D8, 11966): 11966
+   -> bridge: ext call seek(2, 38877, 0x0): 0
+   -> bridge: ext call read(2, 0x2BB7D8, 19234): 19234
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBC8[mythroad/gxcb/mgb2312.dzkout], 0xC): 2
+   -> bridge: ext call seek(2, 0, 0x0): 0
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC98, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2BB7D8, 11966): 11966
+   -> bridge: ext call seek(3, 75635, 0x0): 0
+   -> bridge: ext call read(3, 0x2AE708, 644): 644
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBC8[mythroad/gxcb/mgb2312.dzkout], 0xC): 2
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC98, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2BBC18, 11966): 11966
+   -> bridge: ext call seek(3, 103363, 0x0): 0
+   -> bridge: ext call read(3, 0x2AE7A8, 322): 322
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC98, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2C0880, 11966): 11966
+   -> bridge: ext call seek(3, 21089, 0x0): 0
+   -> bridge: ext call read(3, 0x2C0880, 1108): 1108
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB78[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC90, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2C0880, 11966): 11966
+   -> bridge: ext call seek(3, 229824, 0x0): 0
+   -> bridge: ext call read(3, 0x2C0880, 3669): 3669
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB78[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC90, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CAE50, 11966): 11966
+   -> bridge: ext call seek(3, 228536, 0x0): 0
+   -> bridge: ext call read(3, 0x2C0880, 1272): 1272
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB10[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC28, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CAE50, 11966): 11966
+   -> bridge: ext call seek(3, 175771, 0x0): 0
+   -> bridge: ext call read(3, 0x2ACA18, 61): 61
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB10[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC28, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CAE50, 11966): 11966
+   -> bridge: ext call seek(3, 95511, 0x0): 0
+   -> bridge: ext call read(3, 0x2AE7A8, 357): 357
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB10[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC28, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CAE50, 11966): 11966
+   -> bridge: ext call seek(3, 104500, 0x0): 0
+   -> bridge: ext call read(3, 0x2AE7A8, 246): 246
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB10[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC28, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CAE50, 11966): 11966
+   -> bridge: ext call seek(3, 239828, 0x0): 0
+   -> bridge: ext call read(3, 0x2C0A40, 629): 629
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27F6F0[mythroad/gxcb/gxcb.sav], 0x1): 0
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC98, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CC118, 11966): 11966
+   -> bridge: ext call seek(3, 248881, 0x0): 0
+   -> bridge: ext call read(3, 0x2CC118, 9265): 9265
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call open(0x27FB80[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC98, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CC118, 11966): 11966
+   -> bridge: ext call seek(3, 264199, 0x0): 0
+   -> bridge: ext call read(3, 0x2CC118, 2972): 2972
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FAF8[mythroad/gxcb_n.mrp], 0x1): 3
+   -> bridge: ext call read(3, 0x27FC10, 16): 16
+   -> bridge: ext call seek(3, 224, 0x1): 0
+   -> bridge: ext call read(3, 0x2CC114, 11966): 11966
+   -> bridge: ext call seek(3, 221084, 0x0): 0
+   -> bridge: ext call read(3, 0x2C1374, 848): 848VMRP: start_dsm returned 0x0
+
+   -> bridge: ext call close(3): 0
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0xD1[209]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+bridge_dsm_mr_start_dsm('gxcb_n.mrp','start.mr','NULL'): 0x0
+   -> bridge: ext call get_uptime_ms(): 0xDF[223]
+   -> bridge: ext call get_uptime_ms(): 0xDF[223]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xEF[239]
+   -> bridge: ext call get_uptime_ms(): 0xEF[239]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x100[256]
+   -> bridge: ext call get_uptime_ms(): 0x100[256]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x111[273]
+   -> bridge: ext call get_uptime_ms(): 0x111[273]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x121[289]
+   -> bridge: ext call get_uptime_ms(): 0x121[289]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x133[307]
+   -> bridge: ext call get_uptime_ms(): 0x133[307]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x143[323]
+   -> bridge: ext call get_uptime_ms(): 0x143[323]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x153[339]
+   -> bridge: ext call get_uptime_ms(): 0x153[339]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x165[357]
+   -> bridge: ext call get_uptime_ms(): 0x165[357]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x175[373]
+   -> bridge: ext call get_uptime_ms(): 0x175[373]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x186[390]
+   -> bridge: ext call get_uptime_ms(): 0x186[390]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x197[407]
+   -> bridge: ext call get_uptime_ms(): 0x197[407]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1A7[423]
+   -> bridge: ext call get_uptime_ms(): 0x1A7[423]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1B8[440]
+   -> bridge: ext call get_uptime_ms(): 0x1B8[440]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1C8[456]
+   -> bridge: ext call get_uptime_ms(): 0x1C8[456]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1D8[472]
+   -> bridge: ext call get_uptime_ms(): 0x1D8[472]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call open(0x27F770[mythroad/gxcb/gxcb.sav], 0x1): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30AA48, 11966): 11966
+   -> bridge: ext call seek(2, 173488, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 1943): 1943
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30E5D0, 11966): 11966
+   -> bridge: ext call seek(2, 20826, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 247): 247
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30E5D0, 11966): 11966
+   -> bridge: ext call seek(2, 67851, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 136): 136
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30E5D0, 11966): 11966
+   -> bridge: ext call seek(2, 75054, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 133): 133
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30E5D0, 11966): 11966
+   -> bridge: ext call seek(2, 60630, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 125): 125
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30E5D0, 11966): 11966
+   -> bridge: ext call seek(2, 97094, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 541): 541
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x30FC58, 11966): 11966
+   -> bridge: ext call seek(2, 96166, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 904): 904
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3112E0, 11966): 11966
+   -> bridge: ext call seek(2, 97659, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1017): 1017
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x312968, 11966): 11966
+   -> bridge: ext call seek(2, 260282, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 987): 987
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3143B0, 11966): 11966
+   -> bridge: ext call seek(2, 259262, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 996): 996
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x315A38, 11966): 11966
+   -> bridge: ext call seek(2, 258170, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1068): 1068
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3170C0, 11966): 11966
+   -> bridge: ext call seek(2, 263183, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 994): 994
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x318748, 11966): 11966
+   -> bridge: ext call seek(2, 139575, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1014): 1014
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x319BF0, 11966): 11966
+   -> bridge: ext call seek(2, 140613, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1330): 1330
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x31B098, 11966): 11966
+   -> bridge: ext call seek(2, 141968, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1372): 1372
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x31C540, 11966): 11966
+   -> bridge: ext call seek(2, 143365, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1408): 1408
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x31D9E8, 11966): 11966
+   -> bridge: ext call seek(2, 209318, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1486): 1486
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x31F070, 11966): 11966
+   -> bridge: ext call seek(2, 211815, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1320): 1320
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x320338, 11966): 11966
+   -> bridge: ext call seek(2, 136851, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1368): 1368
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x321600, 11966): 11966
+   -> bridge: ext call seek(2, 138244, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1307): 1307
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3228C8, 11966): 11966
+   -> bridge: ext call seek(2, 238531, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1280): 1280
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x323B90, 11966): 11966
+   -> bridge: ext call seek(2, 240767, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 922): 922
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x324E58, 11966): 11966
+   -> bridge: ext call seek(2, 34859, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 1039): 1039
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x326120, 11966): 11966
+   -> bridge: ext call seek(2, 33899, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 935): 935
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3273E8, 11966): 11966
+   -> bridge: ext call seek(2, 36201, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 607): 607
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3286B0, 11966): 11966
+   -> bridge: ext call seek(2, 35923, 0x0): 0
+   -> bridge: ext call read(2, 0x2CDE28, 253): 253
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x3286B0, 11966): 11966
+   -> bridge: ext call seek(2, 36912, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 245): 245
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FC00[mythroad/gxcb_n.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD18, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x329108, 11966): 11966
+   -> bridge: ext call seek(2, 36833, 0x0): 0
+   -> bridge: ext call read(2, 0x2CCA80, 54): 54
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBB8[mythroad/gxcb/mgb2312.dzkout], 0xC): 2
+   -> bridge: ext call seek(2, 63024, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call seek(2, 83208, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call seek(2, 38568, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call seek(2, 26136, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call seek(2, 59184, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call seek(2, 18216, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCD0, 24): 24
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0x250[592]
+   -> bridge: ext call get_uptime_ms(): 0x250[592]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x261[609]
+   -> bridge: ext call get_uptime_ms(): 0x261[609]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x272[626]
+   -> bridge: ext call get_uptime_ms(): 0x272[626]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x284[644]
+   -> bridge: ext call get_uptime_ms(): 0x284[644]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x294[660]
+   -> bridge: ext call get_uptime_ms(): 0x294[660]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2A6[678]
+   -> bridge: ext call get_uptime_ms(): 0x2A6[678]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2B9[697]
+   -> bridge: ext call get_uptime_ms(): 0x2B9[697]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2DE[734]
+   -> bridge: ext call get_uptime_ms(): 0x2DE[734]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2FF[767]
+   -> bridge: ext call get_uptime_ms(): 0x2FF[767]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x320[800]
+   -> bridge: ext call get_uptime_ms(): 0x320[800]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x340[832]
+   -> bridge: ext call get_uptime_ms(): 0x340[832]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x364[868]
+   -> bridge: ext call get_uptime_ms(): 0x364[868]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x387[903]
+   -> bridge: ext call get_uptime_ms(): 0x387[903]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x3A8[936]
+   -> bridge: ext call get_uptime_ms(): 0x3A8[936]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x3C7[967]
+   -> bridge: ext call get_uptime_ms(): 0x3C7[967]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+M9_RC=0

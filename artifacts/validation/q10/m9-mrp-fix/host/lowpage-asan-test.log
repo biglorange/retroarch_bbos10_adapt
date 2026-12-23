@@ -1,0 +1,34 @@
+ok: LDRB r0,[r6,r4] (Mahjong fault)
+ok: LDR r0,[r6,r4] (word form)
+ok: I=0 immediate offset
+ok: P=0 post-index
+ok: U=0 subtract
+ok: W=1 writeback
+ok: L=0 store
+ok: shift type=1 (LSR)
+ok: bit4=1 register shift
+ok: Rn=PC
+ok: Rd=PC
+ok: Rm=PC
+ok: Rd=SP
+ok: Rd=LR
+ok: cond=NE (not AL)
+ok: LDRH (extra load class)
+ok: LDM
+ok: multiply
+ok: branch
+ok: data processing
+ok: byte at 0
+ok: aligned word at 0
+ok: base+offset matches
+ok: last low byte
+ok: fault mismatch
+ok: at low-page end
+ok: word crosses low-page end
+ok: unaligned word
+ok: low host mapped
+ok: fixed low mapping
+ok: address overflow
+ok: ARM pc 0x1000 aligned
+ok: unaligned ARM pc rejected
+RESULT: PASS

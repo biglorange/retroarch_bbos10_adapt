@@ -1,0 +1,2 @@
+FRONTEND_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx_nomidi.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/Mrp/gxcb_n.mrp frames=60 ff_supported=1 state_test=0
+INIT api=1 name=VMRP version=1.0 av=320x320 fps=60.00 rate=44100.00

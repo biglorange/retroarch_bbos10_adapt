@@ -1,0 +1,804 @@
+{
+  "schema": 1,
+  "description": "BB10 RetroArch / Java / MRP / NanoCoat toolchain registry. Generated from existing scripts, historical successful M11 validation records and current host inspection on 2026-12-23.",
+  "status_legend": {
+    "LOCKED": "Exact version confirmed and locked",
+    "VERSION_RANGE_LOCKED": "Acceptable version range validated",
+    "HOST_PROVIDED": "Host tool with explicit version check",
+    "LOCAL_ONLY": "Local machine only, never committed",
+    "OPTIONAL": "Not required for default build",
+    "RESEARCH_ONLY": "Research/comparison use only",
+    "ABANDONED_UNAVAILABLE": "Explicitly abandoned, never retried",
+    "UNCONFIRMED": "Not yet confirmed",
+    "UNAVAILABLE": "Currently unavailable"
+  },
+  "build_profiles": {
+    "production": "QNX/QCC 4.6.3 + fixed Python FreeType venv + fixed JDK 17 + BBNDK BAR tools",
+    "production-host": "Host-side build support tools explicitly version-checked",
+    "host-validation": "Host GCC/CMake/CTest/ASan/UBSan for host-only tests; never mixed with QNX production",
+    "research": "Clang/LLD 19 Docker image (not default, not required)",
+    "deploy": "Q10 deployment scripts/tools (no device operations in consolidation)",
+    "abandoned": "Docker GCC 9 = ABANDONED_UNAVAILABLE"
+  },
+  "tools": [
+    {
+      "tool_name": "qnx-bbndk",
+      "category": "qnx",
+      "vendor": "BlackBerry/QNX",
+      "version": "10.3.1.12 host / 10.3.1.995 target",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 host -> armle-v7 target",
+      "purpose": "BB10/QNX SDK, sysroot and host packaging tools",
+      "consumers": [
+        "retroarch",
+        "java",
+        "mrp"
+      ],
+      "invocation": "$QNX_SDP_ROOT/toolchain layout via tools/build/env/qnx.sh",
+      "required": true,
+      "build_profile": "production",
+      "installation_source": "Local ignored toolchain/bbndk; BlackBerry NDK 10.3.1",
+      "checksum": null,
+      "environment_variables": [
+        "QNX_SDP_ROOT",
+        "QNX_HOST",
+        "QNX_TARGET",
+        "PATH",
+        "LD_LIBRARY_PATH"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "qcc-gcc-4.6.3",
+      "category": "qnx",
+      "vendor": "QNX/GCC",
+      "version": "4.6.3,gcc_ntoarmv7le",
+      "version_policy": "LOCKED",
+      "architecture": "ARMv7le ELF32 EABI5 softfp",
+      "purpose": "C/C++ cross compiler for production binary",
+      "consumers": [
+        "retroarch",
+        "java",
+        "mrp"
+      ],
+      "invocation": "qcc -Vgcc_ntoarmv7le",
+      "required": true,
+      "build_profile": "production",
+      "installation_source": "BBNDK host_10_3_1_12",
+      "checksum": null,
+      "environment_variables": [
+        "QNX_HOST",
+        "QNX_TARGET"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/checks/qnx-midi-build-committed.log"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "ntoarmv7-ld",
+      "category": "qnx",
+      "vendor": "GNU Binutils",
+      "version": "2.24",
+      "version_policy": "LOCKED",
+      "architecture": "ARMv7le",
+      "purpose": "QNX target linker/ar/ranlib/strip/objcopy",
+      "consumers": [
+        "retroarch",
+        "java",
+        "mrp"
+      ],
+      "invocation": "ntoarmv7-ld / qcc link stage",
+      "required": true,
+      "build_profile": "production",
+      "installation_source": "BBNDK host_10_3_1_12",
+      "checksum": null,
+      "environment_variables": [
+        "QNX_HOST",
+        "QNX_TARGET"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/retroarch/checks/toolchain-versions.txt"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "qnx-sysroot-libs",
+      "category": "native-library",
+      "vendor": "BlackBerry/QNX",
+      "version": "libfreetype 2.5.3, zlib 1.2.8, libpng 1.6.2, EGL/GLESv2/OpenAL/asound/bps/packageinfo/screen",
+      "version_policy": "LOCKED",
+      "architecture": "armle-v7",
+      "purpose": "Target sysroot headers and shared libraries",
+      "consumers": [
+        "retroarch",
+        "java",
+        "mrp"
+      ],
+      "invocation": "qcc default sysroot search",
+      "required": true,
+      "build_profile": "production",
+      "installation_source": "BBNDK target_10_3_1_995",
+      "checksum": null,
+      "environment_variables": [
+        "QNX_TARGET"
+      ],
+      "historical_success_evidence": [
+        "docs/BUILD-ENVIRONMENT.md"
+      ],
+      "status": "LOCKED",
+      "notes": "Never substitute host Linux libraries."
+    },
+    {
+      "tool_name": "python-freetype-venv",
+      "category": "python",
+      "vendor": "CPython",
+      "version": "3.14.10",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "Isolated Python for FreeType/font fixture tooling",
+      "consumers": [
+        "java tests/build"
+      ],
+      "invocation": ".venv/freetype/bin/python (explicit path)",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host CPython /usr/bin/python3.14 + uv venv",
+      "checksum": null,
+      "environment_variables": [
+        "VIRTUAL_ENV if activated; scripts call explicit path"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/java/checks/toolchain-versions.txt"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "pillow",
+      "category": "python-package",
+      "vendor": "Pillow project",
+      "version": "13.0.0",
+      "version_policy": "LOCKED",
+      "architecture": "cp314 manylinux_2_27 x86_64",
+      "purpose": "Font/PNG test fixture generation and validation",
+      "consumers": [
+        "java host tests"
+      ],
+      "invocation": ".venv/freetype/bin/python -c 'import PIL'",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "requirements-freetype.lock via uv",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "projects/java/docs/BB10-ADAPTATION.md"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "pillow-freetype",
+      "category": "native-library",
+      "vendor": "Pillow bundled FreeType",
+      "version": "2.14.3 (libfreetype .so.6.20.6)",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "FreeType used by Pillow for TTF tests",
+      "consumers": [
+        "java host tests"
+      ],
+      "invocation": ".venv/freetype/lib/python3.14/site-packages/pillow.libs/libfreetype-57f805ba.so.6.20.6",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Pillow 13.0.0 wheel",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "projects/java/docs/BB10-ADAPTATION.md"
+      ],
+      "status": "LOCKED",
+      "notes": "System FreeType 2.15.0 is not used for pinned tests."
+    },
+    {
+      "tool_name": "uv",
+      "category": "host-tool",
+      "vendor": "Astral",
+      "version": "0.14.0",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "Create/install the pinned FreeType venv",
+      "consumers": [
+        "freeType env setup"
+      ],
+      "invocation": "uv venv / uv pip install",
+      "required": false,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/uv",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "tools/build/setup-freetype-env.sh"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "java-jdk-17",
+      "category": "java",
+      "vendor": "Arch Linux OpenJDK",
+      "version": "17.0.21.1+2",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "Host javac for fixtures and Java-based BBNDK packaging tools",
+      "consumers": [
+        "java fixtures",
+        "bar packaging"
+      ],
+      "invocation": "$JAVA_HOME/bin/java, javac",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/lib/jvm/java-17-openjdk",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA_HOME",
+        "PATH"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/bar/barchecker.log"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "java8-legacy-runtime",
+      "category": "java",
+      "vendor": "Arch Linux OpenJDK 8",
+      "version": "1.8.0_514-b01",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "Legacy TLSv1 BarDeploy sideload helper only",
+      "consumers": [
+        "tools/deploy/install-bar-136.sh"
+      ],
+      "invocation": "/usr/lib/jvm/java-8-openjdk/jre/bin/java",
+      "required": false,
+      "build_profile": "deploy-legacy",
+      "installation_source": "Host package /usr/lib/jvm/java-8-openjdk",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA8_LEGACY_HOME"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/releases/ra136-release-BB10-1.3.6.3-ES2-M11-20261223/final/install-bar-136.sh"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": "Not a build/compiler requirement; no Q10 operation performed."
+    },
+    {
+      "tool_name": "gradle",
+      "category": "java-build-tool",
+      "vendor": "Gradle",
+      "version": "7.6.6",
+      "version_policy": "LOCKED",
+      "architecture": "host java",
+      "purpose": "Upstream SquirrelJME tooling retained",
+      "consumers": [
+        "nanocoat optional"
+      ],
+      "invocation": "toolchain/gradle/gradle-7.6.6/bin/gradle",
+      "required": false,
+      "build_profile": "optional",
+      "installation_source": "Local ignored toolchain/gradle",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA_HOME"
+      ],
+      "historical_success_evidence": [
+        "bb10-nanocoat docs history"
+      ],
+      "status": "OPTIONAL",
+      "notes": "Current NanoCoat CMake build does not invoke Gradle."
+    },
+    {
+      "tool_name": "blackberry-nativepackager",
+      "category": "bar-tool",
+      "vendor": "BlackBerry/QNX",
+      "version": "BBNDK 10.3.1 BarPackager.jar (2014)",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Java",
+      "purpose": "Native BAR packaging host tool",
+      "consumers": [
+        "bar toolchain"
+      ],
+      "invocation": "blackberry-nativepackager (uses JAVA_HOME java)",
+      "required": false,
+      "build_profile": "optional-package",
+      "installation_source": "BBNDK host_10_3_1_12/usr/bin",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA_HOME",
+        "PATH"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "blackberry-deploy",
+      "category": "deploy-tool",
+      "vendor": "BlackBerry/QNX",
+      "version": "BBNDK 10.3.1 BarDeploy.jar",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Java",
+      "purpose": "Device install/uninstall/launch host utility (not executed in consolidation)",
+      "consumers": [
+        "deploy"
+      ],
+      "invocation": "blackberry-deploy",
+      "required": false,
+      "build_profile": "deploy",
+      "installation_source": "BBNDK host_10_3_1_12/usr/bin",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA_HOME",
+        "PATH"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/bar/install.log"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "blackberry-barchecker",
+      "category": "bar-tool",
+      "vendor": "BlackBerry/QNX",
+      "version": "BBNDK 10.3.1 BarChecker.jar (2014-08-08)",
+      "version_policy": "LOCKED",
+      "architecture": "x86_64 Java",
+      "purpose": "Validate BAR metadata and contents",
+      "consumers": [
+        "bar packaging check"
+      ],
+      "invocation": "blackberry-barchecker <bar>",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "BBNDK host_10_3_1_12/usr/lib/BarChecker.jar",
+      "checksum": null,
+      "environment_variables": [
+        "JAVA_HOME",
+        "PATH"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/bar/barchecker.log"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "python-repack-tools",
+      "category": "build-script-runtime",
+      "vendor": "Project (stdlib only)",
+      "version": "CPython 3.14.10 + tools/build/repack-bar-136.py, repack-bar-frontend.py, repack_bar.py",
+      "version_policy": "LOCKED",
+      "architecture": "host",
+      "purpose": "BAR manifest rebuild and payload injection",
+      "consumers": [
+        "bar packaging"
+      ],
+      "invocation": "python3 tools/build/repack-bar-136.py ...",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "tools/build",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md"
+      ],
+      "status": "LOCKED",
+      "notes": ""
+    },
+    {
+      "tool_name": "docker-engine",
+      "category": "container-runtime",
+      "vendor": "Docker",
+      "version": "29.10.2 build 57d3ebd50e (Compose 5.8.1)",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64 Linux",
+      "purpose": "Container runtime retained only for research Clang/LLD environment",
+      "consumers": [
+        "research"
+      ],
+      "invocation": "docker (research only)",
+      "required": false,
+      "build_profile": "research",
+      "installation_source": "Host package",
+      "checksum": null,
+      "environment_variables": [
+        "DOCKER_CONFIG"
+      ],
+      "historical_success_evidence": [
+        "docs/archive/research/toolchain-comparison/TOOLCHAIN-COMPARISON-REPORT.md"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": "Not required for default production build."
+    },
+    {
+      "tool_name": "xiazy-clang19-lld",
+      "category": "alternative-compiler",
+      "vendor": "XIAZY / LLVM",
+      "version": "clang 19.1.7 (3+b1), LLD 19.1.7, binutils 2.45 (Debian trixie)",
+      "version_policy": "LOCKED",
+      "architecture": "amd64 container -> ARMv7",
+      "purpose": "Research/alternative toolchain; not production",
+      "consumers": [
+        "research"
+      ],
+      "invocation": "docker image ghcr.io/xiazy/blackberry10-toolchain@sha256:66e1ff0f8d994bf560ba7dd180c2bef9e595b3fde2a97dd45e6f809ee1ee5feb",
+      "required": false,
+      "build_profile": "research",
+      "installation_source": "Local Docker image ghcr.io/xiazy/blackberry10-toolchain:latest (2026-10-11, digest above)",
+      "checksum": "sha256:66e1ff0f8d994bf560ba7dd180c2bef9e595b3fde2a97dd45e6f809ee1ee5feb",
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "docs/archive/research/toolchain-comparison/TOOLCHAIN-COMPARISON-REPORT.md"
+      ],
+      "status": "RESEARCH_ONLY",
+      "notes": "No Q10 runtime validation; never auto-selected by production build."
+    },
+    {
+      "tool_name": "gnu-make",
+      "category": "host-build",
+      "vendor": "GNU",
+      "version": "4.4.1",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Makefile evaluation",
+      "consumers": [
+        "mrp",
+        "root"
+      ],
+      "invocation": "make",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/make",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation/mrp/qnx-native-build.log"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "cmake",
+      "category": "host-build",
+      "vendor": "Kitware",
+      "version": "3.31.6",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Configure Java/NanoCoat cross builds",
+      "consumers": [
+        "java",
+        "nanocoat"
+      ],
+      "invocation": "cmake",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/cmake",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation/retroarch/checks/toolchain-versions.txt"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "ninja",
+      "category": "host-build",
+      "vendor": "Ninja",
+      "version": "1.13.2",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "CMake generator",
+      "consumers": [
+        "java",
+        "nanocoat"
+      ],
+      "invocation": "ninja / cmake -G Ninja",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/ninja",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation/retroarch/checks/toolchain-versions.txt"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "gcc-host",
+      "category": "host-validation",
+      "vendor": "GCC",
+      "version": "16.2.1",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Host unit tests and ASan/UBSan validation only",
+      "consumers": [
+        "mrp host tests",
+        "midi-synth",
+        "host validation"
+      ],
+      "invocation": "gcc",
+      "required": false,
+      "build_profile": "host-validation",
+      "installation_source": "Host package /usr/bin/gcc",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/host/bridge-lifecycle-pass.log"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": "Never used for QNX target binaries."
+    },
+    {
+      "tool_name": "git",
+      "category": "vcs",
+      "vendor": "Git",
+      "version": "2.98.0",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Independent project Git repositories and recovery",
+      "consumers": [
+        "all repos"
+      ],
+      "invocation": "git",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/git",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "docs/RECOVERY.md"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "tar-zstd",
+      "category": "archive",
+      "vendor": "GNU tar / Zstandard",
+      "version": "GNU tar 1.35 / zstd 1.6.0",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Backup and restoration",
+      "consumers": [
+        "backup/recovery"
+      ],
+      "invocation": "tar --zstd",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host packages",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "external backup report"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "patch",
+      "category": "host-build",
+      "vendor": "GNU patch",
+      "version": "2.8.1",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Apply source patches in legacy build variants",
+      "consumers": [
+        "retroarch legacy"
+      ],
+      "invocation": "patch -p1",
+      "required": false,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/patch",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "projects/retroarch/bb10-adapt/patches"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "coreutils-sha256sum",
+      "category": "archive",
+      "vendor": "GNU coreutils",
+      "version": "9.12",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "SHA256 integrity verification",
+      "consumers": [
+        "build/recovery"
+      ],
+      "invocation": "sha256sum",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host package /usr/bin/sha256sum",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "artifacts/validation"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "rsync",
+      "category": "host-tool",
+      "vendor": "rsync",
+      "version": "3.5.2",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Optional file synchronization",
+      "consumers": [
+        "development"
+      ],
+      "invocation": "rsync",
+      "required": false,
+      "build_profile": "optional",
+      "installation_source": "Host package /usr/bin/rsync",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "docs/RECOVERY.md"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "zip-unzip",
+      "category": "archive",
+      "vendor": "Info-ZIP",
+      "version": "zip 3.0 / unzip 6.00",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "BAR/archive inspection",
+      "consumers": [
+        "bar check",
+        "development"
+      ],
+      "invocation": "zip/unzip",
+      "required": false,
+      "build_profile": "optional",
+      "installation_source": "Host packages",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "tools/build/check-bar-toolchain.sh"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "perl",
+      "category": "host-tool",
+      "vendor": "Perl",
+      "version": "5.44.0",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Misc build scripts",
+      "consumers": [
+        "misc"
+      ],
+      "invocation": "perl",
+      "required": false,
+      "build_profile": "optional",
+      "installation_source": "Host package",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "docs/BUILD-ENVIRONMENT.md"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "sed-awk",
+      "category": "host-tool",
+      "vendor": "GNU sed / gawk",
+      "version": "sed 4.10 / gawk 5.4.2",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Shell text processing",
+      "consumers": [
+        "all scripts"
+      ],
+      "invocation": "sed/awk",
+      "required": true,
+      "build_profile": "production-host",
+      "installation_source": "Host packages",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "tools/build/build-all.sh"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "host-binutils",
+      "category": "host-build",
+      "vendor": "GNU Binutils",
+      "version": "2.47",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Host ar/ranlib/strip/objcopy",
+      "consumers": [
+        "host tests",
+        "build"
+      ],
+      "invocation": "ar/ranlib/strip/objcopy",
+      "required": false,
+      "build_profile": "host-validation",
+      "installation_source": "Host package",
+      "checksum": null,
+      "environment_variables": [],
+      "historical_success_evidence": [
+        "docs/BUILD-ENVIRONMENT.md"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "tool_name": "putty-plink-pscp",
+      "category": "deploy-tool",
+      "vendor": "PuTTY",
+      "version": "0.85-1",
+      "version_policy": "VERSION_RANGE_LOCKED",
+      "architecture": "x86_64",
+      "purpose": "Q10 SSH/SCP transport for deploy scripts (not executed)",
+      "consumers": [
+        "deploy"
+      ],
+      "invocation": "plink/pscp -batch -hostkey ...",
+      "required": false,
+      "build_profile": "deploy",
+      "installation_source": "Host package /usr/bin/plink /usr/bin/pscp",
+      "checksum": null,
+      "environment_variables": [
+        "Q10_HOST",
+        "Q10_USER",
+        "Q10_KEY",
+        "Q10_HOSTKEY"
+      ],
+      "historical_success_evidence": [
+        "artifacts/validation/q10/m11-bridge-lifecycle/checks/deploy-check.stdout"
+      ],
+      "status": "HOST_PROVIDED",
+      "notes": ""
+    },
+    {
+      "name": "docker-gcc9",
+      "category": "abandoned-toolchain",
+      "status": "ABANDONED_UNAVAILABLE",
+      "enabled": false,
+      "required": false,
+      "default_build": false,
+      "reason": "Previously investigated and confirmed unavailable; explicitly abandoned by user.",
+      "revisit": false,
+      "notes": "Historical record only. No check, setup, install or recovery script is provided. Never use in default build."
+    }
+  ]
+}

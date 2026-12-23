@@ -1,0 +1,90 @@
+=== repo identity ===
+path=$PROJECT_ROOT/projects/retroarch
+branch=bb10-lfs64
+head=93adc9c27a333cbacbe120d8de4f9c6a2012e164
+tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+staged=0 unstaged=0 untracked=0 status_lines=0
+index_sha256=f1a8f4a99d64a181bd5acf79094f097f4722e16bd806165c140f7a53600f6678
+config_sha256=2c6a90ac9e4a6e0d364fb893893eb9942f19d3297a2bef716422d0e400f610ce
+=== remotes ===
+origin	https://github.com/biglorange/RetroArchBBOS10.git (fetch)
+origin	https://github.com/biglorange/RetroArchBBOS10.git (push)
+=== refs ===
+refs/heads/bb10-lfs64 93adc9c27a333cbacbe120d8de4f9c6a2012e164
+refs/heads/master f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d
+refs/remotes/origin/bb10-lfs64 9e8edbef3db95885574eed245fb696ecbaba5698
+refs/remotes/origin/master f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d
+=== DAG relation ===
+local=93adc9c27a333cbacbe120d8de4f9c6a2012e164 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+origin_bb10_lfs64=9e8edbef3db95885574eed245fb696ecbaba5698 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+merge_base=f6ebcebfea83894a6f3aff6e98e6da6a7d00b23d
+local_ancestor_of_remote=NO
+remote_ancestor_of_local=NO
+local_only_commits=94
+remote_only_commits=1
+trees_equal=YES
+commits_equal=NO
+local_parent_of_head=79bfcb19cef9a937dea337bc56dbf23a25bde2a2
+head_parent_equals_baseline=YES
+baseline_ancestor_of_head=YES
+baseline_to_head_commits=1
+baseline_to_head_diff:
+ gfx/drivers_context/qnx_ctx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== remote log ===
+9e8edbef3 (origin/bb10-lfs64) Sync QNX/BB10 baseline to upstream 79bfcb19 with P03 fix
+f6ebcebfe (origin/master, master) playlist.c - cleanup
+9d9a5e71a (XMB) Set fullpath dir for each node entry
+51504286b revert flush flug for positive OSD progress
+d1d97e9d9 Set shader pipeline to wallpaper mode when setting a menu wallpaper
+=== local log ===
+93adc9c27 (HEAD -> bb10-lfs64) qnx: pass video_info to video_monitor_get_fps (P03)
+79bfcb19c Merge pull request #4389 from ShiftyAxel/qnx-bb10
+a620e1f89 Add cores folder to QNX .gitignore
+42bf55fb2 Fixup preprocessor defines for momentics project, increment bar descriptor build ID
+453d823d2 Fix jsonsax compilation on QNX, 'index' appears to be a reserved symbol
+=== merge base log ===
+f6ebcebfe (origin/master, master) playlist.c - cleanup
+9d9a5e71a (XMB) Set fullpath dir for each node entry
+51504286b revert flush flug for positive OSD progress
+=== push prediction (no push executed) ===
+push_to_existing_origin_bb10_lfs64_would_be_non_fast_forward=YES
+=== forbidden writes check pre-build ===
+retroarch_status_lines=0
+=== .gitmodules/submodules ===
+NO_GITMODULES
+gitlinks=0
+=== P03 ===
+commit 93adc9c27a333cbacbe120d8de4f9c6a2012e164
+Author:     orange <orange@localhost>
+AuthorDate: Mon Dec 21 16:48:10 2026 +0800
+Commit:     orange <orange@localhost>
+CommitDate: Mon Dec 21 16:48:10 2026 +0800
+
+    qnx: pass video_info to video_monitor_get_fps (P03)
+
+ gfx/drivers_context/qnx_ctx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/gfx/drivers_context/qnx_ctx.c b/gfx/drivers_context/qnx_ctx.c
+index f39f42cc9..977a65122 100644
+--- a/gfx/drivers_context/qnx_ctx.c
++++ b/gfx/drivers_context/qnx_ctx.c
+@@ -320,17 +320,17 @@ static bool gfx_ctx_qnx_set_resize(void *data,
+ 
+ static void gfx_ctx_qnx_update_window_title(void *data, video_frame_info_t video_info)
+ {
+    char buf[128];
+    char buf_fps[128];
+ 
+    buf[0] = buf_fps[0] = '\0';
+ 
+-   video_monitor_get_fps(buf, sizeof(buf),
++   video_monitor_get_fps(video_info, buf, sizeof(buf),
+          buf_fps, sizeof(buf_fps));
+    if (video_info.fps_show)
+       runloop_msg_queue_push(buf_fps, 1, 1, false);
+ }
+ 
+ static bool gfx_ctx_qnx_set_video_mode(void *data,
+       unsigned width, unsigned height,
+       bool fullscreen)

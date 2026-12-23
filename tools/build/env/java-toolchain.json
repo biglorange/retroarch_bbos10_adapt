@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "profiles": {
+    "host-jdk-17": {
+      "purpose": "nano_j2me host fixture generation (javac) and BBNDK Java-based host tools (blackberry-nativepackager, blackberry-barchecker, blackberry-deploy)",
+      "vendor": "Arch Linux OpenJDK",
+      "version": "17.0.21.1+2",
+      "architecture": "x86_64",
+      "java_home": "/usr/lib/jvm/java-17-openjdk",
+      "java": "openjdk 17.0.21.1 2026-11-17 (build 17.0.21.1+2)",
+      "javac": "javac 17.0.21.1",
+      "compile_target": "host fixture class files (javac default, no --release pinned in project CMake; fixtures are test data, not shipped runtime)",
+      "required_for_build": true,
+      "required_for_host_fixtures": true,
+      "status": "LOCKED"
+    },
+    "legacy-java8-deploy": {
+      "purpose": "install-bar-136.sh device side-load via BarDeploy TLSv1 legacy service only (Q10 operation not run in this consolidation)",
+      "vendor": "Arch Linux OpenJDK 8",
+      "version": "1.8.0_514-b01",
+      "architecture": "x86_64",
+      "java_home": "/usr/lib/jvm/java-8-openjdk",
+      "required_for_build": false,
+      "status": "HOST_PROVIDED",
+      "notes": "Only the JRE binary is required; not used for compilation or BAR packaging. Official signing service is permanently unavailable."
+    }
+  },
+  "build_tools": {
+    "gradle": {"version": "7.6.6", "path": "toolchain/gradle/gradle-7.6.6", "required_for_build": false, "status": "OPTIONAL", "notes": "Not invoked by current NanoCoat CMake build or nano_j2me CMake build; retained local upstream tooling."}
+  },
+  "environment_variables": {"JAVA_HOME": "/usr/lib/jvm/java-17-openjdk", "PATH": "$JAVA_HOME/bin:$PATH", "JAVA8_LEGACY_HOME": "/usr/lib/jvm/java-8-openjdk"}
+}

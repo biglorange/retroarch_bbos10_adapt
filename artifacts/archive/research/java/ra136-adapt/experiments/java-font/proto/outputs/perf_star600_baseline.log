@@ -1,0 +1,43 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running X (heap 128 MB, device nokia6230)
+av after load: 320x320 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+[harness] frame 0 hash -> d065f3e04ae28383
+[harness] frame 26 hash -> 78d25bdd599c843b
+str = 18#106677667944000\n\n\n\n1.5元\nYXG15 HKN H0015购买成功继续游戏，手机上g3gg.com下载更多美女游戏\n\n\ntrue\ntrue\nfalse\n更多游戏\nhttp://155.cn/com.php?id=XPYBPofR%2BPng\n
+TOM.COM 互联网在线集团
+明日在线 今日
+再现
+www.tom.com
+客服电话：010-67868800
+javaservice@tomonline-inc.com
+内容提供：
+HaKuNa inc.
+\n56\n!\n发送短信获得!每条短信收费1.5元,不含通信费\nfalse\n
+
+gatewayID[0] = 106677667944000
+
+port[0] = 
+
+gatewayID[1] = 
+
+port[1] = 
+
+price = 1.5元
+
+netID = 0
+
+[harness] frame 183 hash -> 610eb1ff17af1b83
+[harness] frame 187 hash -> c88fe8285bd276b0
+[harness] frame 283 hash -> 28ef8b5b3766f1de
+[harness] frame 387 hash -> 56bad8df23e3f7fc
+frames=600 audio_frames=441008 peak=0 hash_changes=6 hash=56bad8df23e3f7fc
+[nano_j2me] run ended: the frontend unloaded the core

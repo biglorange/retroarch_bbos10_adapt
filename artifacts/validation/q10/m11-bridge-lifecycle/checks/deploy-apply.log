@@ -1,0 +1,33 @@
+app ids: 89:10192
+backup: /accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364
+backup done
+vmrp_libretro_qnx.so      | 4 kB |   4.0 kB/s | ETA: 00:01:13 |   1%vmrp_libretro_qnx.so      | 299 kB | 299.9 kB/s | ETA: 00:00:00 | 100%
+nano_j2me_libretro_qnx.so | 4 kB |   4.0 kB/s | ETA: 00:12:01 |   0%nano_j2me_libretro_qnx.so | 448 kB | 448.0 kB/s | ETA: 00:00:05 |  15%nano_j2me_libretro_qnx.so | 708 kB | 354.0 kB/s | ETA: 00:00:06 |  24%nano_j2me_libretro_qnx.so | 832 kB | 277.3 kB/s | ETA: 00:00:07 |  28%nano_j2me_libretro_qnx.so | 852 kB | 213.0 kB/s | ETA: 00:00:09 |  29%nano_j2me_libretro_qnx.so | 1504 kB | 300.8 kB/s | ETA: 00:00:04 |  52%nano_j2me_libretro_qnx.so | 2272 kB | 378.7 kB/s | ETA: 00:00:01 |  78%nano_j2me_libretro_qnx.so | 2888 kB | 481.4 kB/s | ETA: 00:00:00 | 100%
+unchanged: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/vmrp_libretro.info
+unchanged: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/nano_j2me_libretro.info
+current.cfg               | 32 kB |  32.0 kB/s | ETA: 00:00:00 |  63%current.cfg               | 50 kB |  50.3 kB/s | ETA: 00:00:00 | 100%
+merged.cfg                | 4 kB |   4.0 kB/s | ETA: 00:00:11 |   7%merged.cfg                | 50 kB |  50.6 kB/s | ETA: 00:00:00 | 100%
+core-options.cfg          | 2 kB |   2.9 kB/s | ETA: 00:00:00 | 100%
+unchanged: /accounts/1000/shared/misc/retroarch/retroarch-core-options.cfg
+unchanged: /accounts/1000/shared/misc/retroarch/fceumm_libretro_qnx.so.cfg
+unchanged: /accounts/1000/shared/misc/retroarch/vmrp_libretro_qnx.so.cfg
+unchanged: /accounts/1000/shared/misc/retroarch/nano_j2me_libretro_qnx.so.cfg
+unchanged: /accounts/1000/shared/misc/retroarch/system/cfunction.ext
+gb12.uc2                  | 4 kB |   4.0 kB/s | ETA: 00:04:46 |   0%gb12.uc2                  | 212 kB | 212.0 kB/s | ETA: 00:00:04 |  18%gb12.uc2                  | 644 kB | 322.0 kB/s | ETA: 00:00:01 |  55%gb12.uc2                  | 1032 kB | 344.0 kB/s | ETA: 00:00:00 |  89%gb12.uc2                  | 1151 kB | 384.0 kB/s | ETA: 00:00:00 | 100%
+gb16.uc2                  | 4 kB |   4.0 kB/s | ETA: 00:08:31 |   0%gb16.uc2                  | 544 kB | 544.0 kB/s | ETA: 00:00:02 |  26%gb16.uc2                  | 1608 kB | 804.0 kB/s | ETA: 00:00:00 |  78%gb16.uc2                  | 2048 kB | 1024.0 kB/s | ETA: 00:00:00 | 100%
+flaengine.mrp             | 4 kB |   4.0 kB/s | ETA: 00:00:24 |   3%flaengine.mrp             | 100 kB | 100.8 kB/s | ETA: 00:00:00 | 100%
+netpay.mrp                | 4 kB |   4.0 kB/s | ETA: 00:00:30 |   3%netpay.mrp                | 127 kB | 127.2 kB/s | ETA: 00:00:00 | 100%
+brwcore.mrp               | 4 kB |   4.0 kB/s | ETA: 00:00:23 |   4%brwcore.mrp               | 97 kB |  97.0 kB/s | ETA: 00:00:00 | 100%
+installed: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so (2095846700 307122)
+installed: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so (1050676609 2957635)
+installed: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/vmrp_libretro.info (3600107247 171)
+installed: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/info/nano_j2me_libretro.info (3181001093 1645)
+installed: /accounts/1000/shared/misc/retroarch/fceumm_libretro_qnx.so.cfg (365449718 606)
+installed: /accounts/1000/shared/misc/retroarch/vmrp_libretro_qnx.so.cfg (1346761646 506)
+installed: /accounts/1000/shared/misc/retroarch/nano_j2me_libretro_qnx.so.cfg (1346761646 506)
+installed: /accounts/1000/shared/misc/retroarch/retroarch-core-options.cfg (2923845768 2959)
+installed: /accounts/1000/shared/misc/retroarch/retroarch.cfg (3300759480 51799)
+
+rollback:
+  ra136-adapt/scripts/deploy-136.sh --restore /accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364
+deploy-136: apply host=100.74.248.99 result=ok backup=/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364 log=/tmp/opencode/deploy-136-logs/deploy-136-20261223-115856-1398364.log

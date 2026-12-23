@@ -1,0 +1,34 @@
+== M8 device manifest full comparison ==
+pre_sha256=1b76b280ab569faff89b5680050a2bf01a704ea894105a79afdc99a7f9d96913
+post_sha256=38fda1cb137b237869adcba911c6e8bf8aacfae5acf82a11ddadb57688d8c8a8
+pre_lines=484 post_lines=484
+diff_rc=
+
+== full unified diff ==
+--- /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/device-pre/pre-manifest.txt	2026-12-23 01:27:51.899074594 +0800
++++ /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/device-post/post-manifest.txt	2026-12-23 02:11:17.802746256 +0800
+@@ -3,7 +3,7 @@
+ ---os.version
+ 10.3.3.3216
+ ===DATE
+-Wed Dec 23 01:27:40 HKT 2026
++Wed Dec 23 02:11:05 HKT 2026
+ time_epoch=%s
+ ===APP
+ -r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+@@ -465,7 +465,7 @@
+ sh: <stdin>[25]: head: cannot execute - No such file or directory
+ ===SHARED_TOP
+ total 104
+-drwxrwx---+ 13 root      1000_shared      4096 Dec 10 01:06 .
++drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .
+ drwxr-xr-x  20 root      1000           4096 Feb 22  2018 ..
+ -rw-r-----   1 root      1000_shared         0 Feb 22  2018 .metadata_never_index
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 books
+
+== verification ==
+line_counts_equal True
+raw_differing_lines 2
+line 6: PRE='Wed Dec 23 01:27:40 HKT 2026' POST='Wed Dec 23 02:11:05 HKT 2026'
+line 468: PRE='drwxrwx---+ 13 root      1000_shared      4096 Dec 10 01:06 .' POST='drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .'
+pre_cksum_lines 378 post_cksum_lines 378 identical_cksum_lines True

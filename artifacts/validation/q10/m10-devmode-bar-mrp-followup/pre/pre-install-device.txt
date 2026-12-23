@@ -1,0 +1,13 @@
+== pre-install device state ==
+Wed Dec 23 10:17:56 HKT 2026
+== m9test existence ==
+m9test_app=ABSENT
+m9test_appdata=ABSENT
+== formal app ==
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== shared bar ==
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+3095863513   83994399 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== processes ==
+== storage ==
+/dev/emmc/user0              13G      5.8G      7.3G      45%  /               

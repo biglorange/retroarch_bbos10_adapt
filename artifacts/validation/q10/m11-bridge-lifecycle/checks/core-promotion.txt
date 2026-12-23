@@ -1,0 +1,6 @@
+== M11 formal core promotion (ra136-adapt/cores) ==
+old vmrp_libretro_qnx.so: 306639 B sha256 93f7635a868e3140d3186c1bae3af724d558b8e58ec90970836faba22eab82b4 (RC 2026-12-07; preserved in historical BARs)
+new vmrp_libretro_qnx.so: 307122 B sha256 b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5 (M11 commit 72124d92d3be2abb53f1d9ff253959f347c0da34)
+old nano_j2me_libretro_qnx.so: 2895899 B sha256 98872a93e1ec13924e9d5b90bdba690f2a0c770a66b6a47b8628fc30930fe7dd (RC 2026-12-07)
+new nano_j2me_libretro_qnx.so: 2957635 B sha256 d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa (M7 commit 308dc496ddfda5f1d2504b807ab922289d5aa47a)
+info files unchanged: vmrp 87f58e64268972d2c1e3c806c75059aa69f782642f854e595e657ca003339d9f; nano 0fd98c8d2000842d1f2c4c4597ddf510de1c9c66a916e7b9e56ebe0681732888

@@ -1,0 +1,374 @@
+=== static source evidence: D4 ===
+   174	            faces[slot] = nj_ttf_open(mem, face_bytes, data, len, em);
+   175	            if (faces[slot] == NULL) {
+   176	                return 0;
+   177	            }
+   178	            nj_ttf_enable_coverage_boost(faces[slot]);
+   179	            built++;
+   180	        }
+   158	    int default_adv;
+   159	    int loca_long;
+   160	    int style;          /* the NJ_FONT_STYLE_* the cache was built for */
+   161	    int coverage_boost; /* MIDP face: 125% coverage gain for readability */
+   162	
+   163	    ttf_slice cmap;
+  1560	        for (q = 0; q < w; q++) {
+  1561	            /* rowacc is in 1/32 px: NJ_TTF_SUBSCAN full pixels = 512 units. */
+  1562	            nj_u4 cov = (t->rowacc[q] * 255u + 256u) /
+  1563	                        (nj_u4)(NJ_TTF_SUBSCAN * NJ_TTF_ONE);
+  1564	            if (t->coverage_boost && cov > 0u && cov < 255u) {
+  1565	                /* 125% coverage gain, rounded; thin-stroke visibility at
+  1566	                 * MIDP text sizes without moving or expanding the glyph box. */
+  1567	                cov = (cov * 5u + 2u) / 4u;
+  1568	                if (cov > 255u) cov = 255u;
+  1569	            }
+  1570	            dst[(nj_size)r * (nj_size)w + (nj_size)q] = (nj_u1)cov;
+  1571	        }
+  2110	}
+  2111	
+  2112	void nj_ttf_enable_coverage_boost(nj_ttf *t)
+  2113	{
+  2114	    if (t) {
+  2115	        t->coverage_boost = 1;
+  2116	    }
+  2117	}
+  2118	
+    98	int nj_ttf_font(nj_ttf *t, nj_font *out, int style, int size);
+    99	
+   100	/* Enable a mild (125%) coverage gain on rasterised glyph rows for this face.
+   101	 * Used by the MIDP TTF fontset to improve thin-stroke visibility at small
+   102	 * logical sizes; the raw nj_ttf API leaves this disabled. Glyph boxes,
+   103	 * advances and metrics are unchanged. */
+   104	void nj_ttf_enable_coverage_boost(nj_ttf *t);
+   105	
+   106	/* Enable lazy physical-size rerasterisation in nj_font instances produced
+=== static source evidence: QNX math guard + HD ===
+    49	#include <math.h>
+    50	#if defined(__QNX__)
+    51	/* QNX math.h turns these libm names into function-like macros, which collide
+    52	 * with the plain declarations in nj_libc.h and with nj_port::log(). */
+    53	#  undef log
+    54	#  undef log10
+    55	#  undef sin
+    56	#  undef cos
+    57	#  undef sinh
+    58	#  undef cosh
+    59	#  ifdef log2
+    60	#    undef log2
+    61	#  endif
+    62	#endif
+    63	#include <stdarg.h>
+    64	#include <stdint.h>
+    65	#include <stdio.h>
+    66	#include <stdlib.h>
+    67	#include <string.h>
+    68	
+    69	#if !defined(_WIN32)
+    70	#  include <unistd.h>
+    71	#endif
+    72	
+    73	#if defined(__QNX__)
+    74	#  include <sys/neutrino.h>
+    75	#  include <sys/syspage.h>
+    76	#endif
+   304	#define LR_TEXT_INPUT_MAX  512
+   305	/* Physical-resolution mirror output (plan A): 2x logical glyph raster. */
+   306	#define LR_HD_SCALE        2
+   307	
+   308	#ifndef NJ_LR_DEFAULT_LETTERBOX
+   309	#  define NJ_LR_DEFAULT_LETTERBOX "disabled"
+   310	#endif
+  2088	        s->heap_mb = atoi(v);
+  2089	        if (s->heap_mb < 8)   s->heap_mb = 8;
+  2090	        if (s->heap_mb > 512) s->heap_mb = 512;
+  2091	    }
+  2092	
+  2093	    v = lr_option(s, "nano_j2me_font", "auto");
+  2094	    s->font_mode = strcmp(v, "builtin") == 0 ? 2 :
+  2095	                   (strcmp(v, "system") == 0 ? 1 : 0);
+  2096	    s->letterbox = strcmp(lr_option(s, "nano_j2me_letterbox",
+  2097	                                    NJ_LR_DEFAULT_LETTERBOX), "enabled") == 0;
+  2098	    s->hd_scale = LR_HD_SCALE;
+  2099	    s->sound = strcmp(lr_option(s, "nano_j2me_sound", "enabled"), "disabled") != 0;
+  2100	    s->pointer = strcmp(lr_option(s, "nano_j2me_pointer", "enabled"),
+  2101	                        "disabled") != 0;
+  2102	    s->sleep_realtime =
+  2321	static inline nj_u2 lr_argb_to_565(nj_u4 c)
+  2322	{
+  2323	    return (nj_u2)((((c >> 19) & 0x1Fu) << 11) |
+  2324	                   (((c >> 10) & 0x3Fu) << 5) |
+  2325	                   ((c >> 3) & 0x1Fu));
+  2326	}
+  2327	
+  2328	/* Convert a row of ARGB8888 pixels to tightly packed RGB565.  The caller
+  2329	 * guarantees 4-byte aligned source and 2-byte aligned destination rows; the
+  2330	 * row loop keeps all stores direct instead of calling a per-pixel helper. */
+  2331	static void lr_565_row_from_argb(nj_u2 *dp, const nj_u4 *sp, int n)
+  2332	{
+  2333	    int t = 0;
+  2334	
+  2335	#if defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+  2336	    for (; t + 1 < n; t += 2) {
+  2337	        nj_u8 pair = (nj_u8)sp[t] | ((nj_u8)sp[t + 1] << 32);
+  2338	        nj_u8 v = ((pair >> 8) & 0x0000F8000000F800ull) |
+  2339	                  ((pair >> 5) & 0x000007E0000007E0ull) |
+  2340	                  ((pair >> 3) & 0x0000001F0000001Full);
+  2341	        dp[t] = (nj_u2)(v & 0xFFFFu);
+  2342	        dp[t + 1] = (nj_u2)((v >> 32) & 0xFFFFu);
+  2343	    }
+  2344	#endif
+  2345	    for (; t < n; ++t)
+  2346	        dp[t] = lr_argb_to_565(sp[t]);
+  2347	}
+  2348	
+  2349	/* Rebuild hd_front from the logical back buffer: 2x nearest expansion with
+  2350	 * the same rotation and letterbox geometry as lr_display_hd().  Used by the
+  2351	 * display_present fallback and by save-state restore.  Caller holds lock. */
+  2352	static void lr_hd_from_logical_locked(nj_lr *s)
+  2353	{
+  2354	    int k = s->hd_scale;
+  2355	    int W = s->fb_w, H = s->fb_h;
+  2356	    int gx = s->game_x * k, gy = s->game_y * k;
+  2357	    size_t bpp = (size_t)s->bpp;
+  2358	    size_t out_row = (size_t)s->out_w * bpp;
+  2359	    int x, y;
+  2360	
+  2361	    if (!s->hd_front || !s->back) return;
+  2362	    memset(s->hd_front, 0, out_row * (size_t)s->out_h);
+  2363	
+  2364	    if (s->rotation == 0) {
+  2365	        for (y = 0; y < H; ++y) {
+  3615	static void lr_display_hd(void *ud, const nj_surface *frame)
+  3616	{
+  3617	    nj_lr *s = (nj_lr *)ud;
+  3618	    int k, W, H, x, y, gx, gy;
+  3619	    size_t bpp, out_row;
+  3620	
+  3621	    if (!s || !frame || !frame->pixels || !s->hd_front || s->hd_scale <= 1)
+  3622	        return;
+  3623	    if (frame->format != NJ_PIXFMT_ARGB8888) return;
+  3624	    k = s->hd_scale;
+  3625	    W = s->fb_w * k;
+  3626	    H = s->fb_h * k;
+  3627	    if (frame->width != W || frame->height != H ||
+  3628	        frame->stride < W * 4 || (frame->stride & 3) != 0 ||
+  3629	        ((uintptr_t)frame->pixels & 3u) != 0)
+  3630	        return;
+  3631	
+  3632	    bpp = (size_t)s->bpp;
+  3633	    out_row = (size_t)s->out_w * bpp;
+  3634	    gx = s->game_x * k;
+  3635	    gy = s->game_y * k;
+=== symbol presence in build artifacts ===
+000005fd T nj_fontset_use_ttf
+00000195 t nj_fontset_use_ttf.part.0.constprop.2
+         U nj_ttf_enable_coverage_boost
+000033b1 T nj_ttf_enable_coverage_boost
+000362e5 t lr_display_hd
+00034a7d t lr_hd_from_logical_locked
+00145fd1 T nj_ttf_enable_coverage_boost
+=== HD bpp=2/4 implementation excerpts (closure of reviewer evidence gap) ===
+--- lr_hd_from_logical_locked ---
+  2352	static void lr_hd_from_logical_locked(nj_lr *s)
+  2353	{
+  2354	    int k = s->hd_scale;
+  2355	    int W = s->fb_w, H = s->fb_h;
+  2356	    int gx = s->game_x * k, gy = s->game_y * k;
+  2357	    size_t bpp = (size_t)s->bpp;
+  2358	    size_t out_row = (size_t)s->out_w * bpp;
+  2359	    int x, y;
+  2360	
+  2361	    if (!s->hd_front || !s->back) return;
+  2362	    memset(s->hd_front, 0, out_row * (size_t)s->out_h);
+  2363	
+  2364	    if (s->rotation == 0) {
+  2365	        for (y = 0; y < H; ++y) {
+  2366	            const unsigned char *src = s->back +
+  2367	                (size_t)y * (size_t)s->fb_stride;
+  2368	            unsigned char *dst = s->hd_front +
+  2369	                (size_t)(gy + y * k) * out_row + (size_t)gx * bpp;
+  2370	            int j;
+  2371	            if (bpp == 2) {
+  2372	                const nj_u2 *s16 = (const nj_u2 *)src;
+  2373	                nj_u2 *d16 = (nj_u2 *)dst;
+  2374	                for (x = 0; x < W; ++x) {
+  2375	                    nj_u2 v = s16[x];
+  2376	                    d16[(size_t)x * 2u] = v;
+  2377	                    d16[(size_t)x * 2u + 1u] = v;
+  2378	                }
+  2379	            } else {
+  2380	                const nj_u4 *s32 = (const nj_u4 *)src;
+  2381	                nj_u4 *d32 = (nj_u4 *)dst;
+  2382	                for (x = 0; x < W; ++x) {
+  2383	                    nj_u4 v = s32[x];
+  2384	                    d32[(size_t)x * 2u] = v;
+  2385	                    d32[(size_t)x * 2u + 1u] = v;
+  2386	                }
+  2387	            }
+  2388	            for (j = 1; j < k; ++j)
+  2389	                memcpy(dst + (size_t)j * out_row, dst,
+  2390	                       (size_t)(W * k) * bpp);
+  2391	        }
+  2392	        return;
+  2393	    }
+  2394	
+  2395	    for (y = 0; y < H; ++y) {
+  2396	        for (x = 0; x < W; ++x) {
+  2397	            int dx, dy, i, j;
+  2398	            switch (s->rotation) {
+  2399	            case 90:  dx = H - 1 - y; dy = x; break;
+  2400	            case 180: dx = W - 1 - x; dy = H - 1 - y; break;
+  2401	            default:  dx = y; dy = W - 1 - x; break;
+  2402	            }
+  2403	            if (bpp == 2) {
+  2404	                const nj_u2 *s16 = (const nj_u2 *)(s->back +
+  2405	                    (size_t)y * (size_t)s->fb_stride);
+  2406	                nj_u2 v = s16[x];
+  2407	                for (j = 0; j < k; ++j) {
+  2408	                    nj_u2 *d = (nj_u2 *)(s->hd_front +
+  2409	                        (size_t)(gy + dy * k + j) * out_row +
+  2410	                        ((size_t)gx + (size_t)dx * (size_t)k) * bpp);
+  2411	                    for (i = 0; i < k; ++i) d[i] = v;
+  2412	                }
+  2413	            } else {
+  2414	                const nj_u4 *s32 = (const nj_u4 *)(s->back +
+  2415	                    (size_t)y * (size_t)s->fb_stride);
+  2416	                nj_u4 v = s32[x];
+  2417	                for (j = 0; j < k; ++j) {
+  2418	                    nj_u4 *d = (nj_u4 *)(s->hd_front +
+  2419	                        (size_t)(gy + dy * k + j) * out_row +
+  2420	                        ((size_t)gx + (size_t)dx * (size_t)k) * bpp);
+  2421	                    for (i = 0; i < k; ++i) d[i] = v;
+  2422	                }
+  2423	            }
+  2424	        }
+  2425	    }
+  2426	}
+  2427	
+  2428	static void lr_copy_pixel(unsigned char *dst, const unsigned char *src, int bpp)
+  2429	{
+  2430	    switch (bpp) {
+  2431	    case 2: {
+  2432	        uint16_t v;
+  2433	        memcpy(&v, src, 2);
+  2434	        memcpy(dst, &v, 2);
+  2435	        break;
+  2436	    }
+  2437	    case 3:
+  2438	        dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2];
+  2439	        break;
+  2440	    default: {
+  2441	        uint32_t v;
+  2442	        memcpy(&v, src, 4);
+  2443	        memcpy(dst, &v, 4);
+  2444	        break;
+  2445	    }
+  2446	    }
+  2447	}
+--- lr_display_hd ---
+  3615	static void lr_display_hd(void *ud, const nj_surface *frame)
+  3616	{
+  3617	    nj_lr *s = (nj_lr *)ud;
+  3618	    int k, W, H, x, y, gx, gy;
+  3619	    size_t bpp, out_row;
+  3620	
+  3621	    if (!s || !frame || !frame->pixels || !s->hd_front || s->hd_scale <= 1)
+  3622	        return;
+  3623	    if (frame->format != NJ_PIXFMT_ARGB8888) return;
+  3624	    k = s->hd_scale;
+  3625	    W = s->fb_w * k;
+  3626	    H = s->fb_h * k;
+  3627	    if (frame->width != W || frame->height != H ||
+  3628	        frame->stride < W * 4 || (frame->stride & 3) != 0 ||
+  3629	        ((uintptr_t)frame->pixels & 3u) != 0)
+  3630	        return;
+  3631	
+  3632	    bpp = (size_t)s->bpp;
+  3633	    out_row = (size_t)s->out_w * bpp;
+  3634	    gx = s->game_x * k;
+  3635	    gy = s->game_y * k;
+  3636	
+  3637	    lr_mutex_lock(&s->lock);
+  3638	    memset(s->hd_front, 0, out_row * (size_t)s->out_h);
+  3639	    if (s->rotation == 0) {
+  3640	        for (y = 0; y < H; ++y) {
+  3641	            const unsigned char *src =
+  3642	                (const unsigned char *)frame->pixels +
+  3643	                (size_t)y * (size_t)frame->stride;
+  3644	            unsigned char *dst = s->hd_front +
+  3645	                (size_t)(gy + y) * out_row + (size_t)gx * bpp;
+  3646	            if (bpp == 2)
+  3647	                lr_565_row_from_argb((nj_u2 *)dst,
+  3648	                                     (const nj_u4 *)src, W);
+  3649	            else
+  3650	                memcpy(dst, src, (size_t)W * 4u);
+  3651	        }
+  3652	    } else if (s->rotation == 180) {
+  3653	        for (y = 0; y < H; ++y) {
+  3654	            const unsigned char *src =
+  3655	                (const unsigned char *)frame->pixels +
+  3656	                (size_t)y * (size_t)frame->stride;
+  3657	            unsigned char *dst = s->hd_front +
+  3658	                (size_t)(gy + (H - 1 - y)) * out_row +
+  3659	                (size_t)gx * bpp;
+  3660	            if (bpp == 2) {
+  3661	                const nj_u4 *s32 = (const nj_u4 *)src;
+  3662	                nj_u2 *d16 = (nj_u2 *)dst;
+  3663	                for (x = 0; x < W; ++x)
+  3664	                    d16[W - 1 - x] = lr_argb_to_565(s32[x]);
+  3665	            } else {
+  3666	                const nj_u4 *s32 = (const nj_u4 *)src;
+  3667	                nj_u4 *d32 = (nj_u4 *)dst;
+  3668	                for (x = 0; x < W; ++x)
+  3669	                    d32[W - 1 - x] = s32[x];
+  3670	            }
+  3671	        }
+  3672	    } else if (s->rotation == 90) {
+  3673	        /* dx = H-1-y, dy = x: each source column writes one forward row. */
+  3674	        const nj_u4 *p32 = (const nj_u4 *)frame->pixels;
+  3675	        size_t stride32 = (size_t)frame->stride / 4u;
+  3676	        for (x = 0; x < W; ++x) {
+  3677	            if (bpp == 2) {
+  3678	                nj_u2 *d16 = (nj_u2 *)(s->hd_front +
+  3679	                    (size_t)(gy + x) * out_row + (size_t)gx * bpp);
+  3680	                int col = 0;
+  3681	                for (y = H - 1; y >= 0; --y)
+  3682	                    d16[col++] = lr_argb_to_565(
+  3683	                        p32[(size_t)y * stride32 + (size_t)x]);
+  3684	            } else {
+  3685	                nj_u4 *d32 = (nj_u4 *)(s->hd_front +
+  3686	                    (size_t)(gy + x) * out_row + (size_t)gx * bpp);
+  3687	                int col = 0;
+  3688	                for (y = H - 1; y >= 0; --y)
+  3689	                    d32[col++] = p32[(size_t)y * stride32 + (size_t)x];
+  3690	            }
+  3691	        }
+  3692	    } else { /* 270: dx = y, dy = W-1-x */
+  3693	        const nj_u4 *p32 = (const nj_u4 *)frame->pixels;
+  3694	        size_t stride32 = (size_t)frame->stride / 4u;
+  3695	        for (x = 0; x < W; ++x) {
+  3696	            if (bpp == 2) {
+  3697	                nj_u2 *d16 = (nj_u2 *)(s->hd_front +
+  3698	                    (size_t)(gy + (W - 1 - x)) * out_row +
+  3699	                    (size_t)gx * bpp);
+  3700	                int col = 0;
+  3701	                for (y = 0; y < H; ++y)
+  3702	                    d16[col++] = lr_argb_to_565(
+  3703	                        p32[(size_t)y * stride32 + (size_t)x]);
+  3704	            } else {
+  3705	                nj_u4 *d32 = (nj_u4 *)(s->hd_front +
+  3706	                    (size_t)(gy + (W - 1 - x)) * out_row +
+  3707	                    (size_t)gx * bpp);
+  3708	                int col = 0;
+  3709	                for (y = 0; y < H; ++y)
+  3710	                    d32[col++] = p32[(size_t)y * stride32 + (size_t)x];
+  3711	            }
+  3712	        }
+  3713	    }
+  3714	    /* Keep the logical front current for save-state compatibility. */
+  3715	    lr_blit(s, 0, 0, s->fb_w, s->fb_h);
+  3716	    s->posted++;
+  3717	    lr_cond_broadcast(&s->cond);
+  3718	    lr_mutex_unlock(&s->lock);
+  3719	}
+  3720	

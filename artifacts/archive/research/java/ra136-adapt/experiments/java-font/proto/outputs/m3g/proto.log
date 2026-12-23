@@ -1,0 +1,20 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running M3GDemo (heap 128 MB, device generic)
+av after load: 640x640 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+thrown: java/lang/IllegalArgumentException at javax/microedition/m3g/Object3D.getReferences([Ljavax/microedition/m3g/Object3D;)I pc=0: references array is too small
+thrown: java/lang/IllegalArgumentException at javax/microedition/m3g/VertexArray.set(II[S)V pc=0: invalid vertex range
+[harness] frame 0 hash -> 93fcaeec50b30383
+thrown: java/io/IOException at javax/microedition/m3g/Loader.load(Ljava/lang/String;)[Ljavax/microedition/m3g/Object3D; pc=0: /nope.m3g
+M3G checks=148 failures=0 first=-
+
+[nano_j2me] run ended: the MIDlet called notifyDestroyed()
+frames=90 audio_frames=66151 peak=0 hash_changes=1 hash=93fcaeec50b30383

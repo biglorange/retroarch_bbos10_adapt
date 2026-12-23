@@ -1,0 +1,93 @@
+[1/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_native.c.o
+[2/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_engine.c.o
+[3/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_string.c.o
+[4/85] Building C object CMakeFiles/nj2me.dir/src/port/common/nj_system_amr.c.o
+[5/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_cheat.c.o
+[6/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit.c.o
+[7/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_avcodec.c.o
+[8/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_rv32.c.o
+[9/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_arm64.c.o
+[10/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_x86_64.c.o
+[11/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_thread.c.o
+[12/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_builtins.c.o
+[13/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_heap.c.o
+[14/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_device.c.o
+[15/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_detect.c.o
+[16/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_app.c.o
+[17/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_math.c.o
+[18/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_system.c.o
+[19/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_thread.c.o
+[20/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_vm.c.o
+[21/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_class.c.o
+[22/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_object.c.o
+[23/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_pim.c.o
+[24/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_samsung.c.o
+[25/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_string.c.o
+[26/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sprint.c.o
+[27/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_immersion.c.o
+[28/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_pki.c.o
+[29/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_boxing.c.o
+[30/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_siemens.c.o
+[31/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_http.c.o
+[32/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_socket.c.o
+[33/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_datagram.c.o
+[34/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_save.c.o
+[35/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sensor.c.o
+[36/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_hd_surfaces.c.o
+[37/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_io.c.o
+[38/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_midlet.c.o
+[39/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_bt.c.o
+[40/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_util.c.o
+[41/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_rms.c.o
+$PROJECT_ROOT/ra136-adapt/experiments/java-font/proto/src/src/midp/nj_lib_rms.c: In function ‘rs_path’:
+$PROJECT_ROOT/ra136-adapt/experiments/java-font/proto/src/src/midp/nj_lib_rms.c:566:17: warning: unused variable ‘orig’ [-Wunused-variable]
+  566 |     const char *orig = name;
+      |                 ^~~~
+[42/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mp4.c.o
+[43/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_game.c.o
+[44/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_midi.c.o
+[45/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_amr_mp4.c.o
+[46/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_content.c.o
+[47/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_h263.c.o
+[48/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sax.c.o
+[49/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_media.c.o
+[50/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_wireless.c.o
+[51/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_fc.c.o
+[52/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mp3.c.o
+[53/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_nokia.c.o
+[54/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_amr.c.o
+[55/85] Building C object CMakeFiles/nj2me.dir/src/core/nj_interp.c.o
+[56/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_m4v.c.o
+[57/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_location.c.o
+[58/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx_raster.c.o
+[59/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx_triangles.c.o
+[60/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_anim.c.o
+[61/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_text.c.o
+[62/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_font_ttf.c.o
+[63/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_font.c.o
+[64/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_model.c.o
+[65/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_raster.c.o
+[66/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_codec.c.o
+[67/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_png.c.o
+[68/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_lcdui.c.o
+[69/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gif.c.o
+[70/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_mascot.c.o
+[71/85] Building C object CMakeFiles/nj2me.dir/src/zip/nj_zip.c.o
+[72/85] Building C object CMakeFiles/nj2me.dir/src/zip/nj_inflate.c.o
+[73/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_ttf.c.o
+[74/85] Building C object CMakeFiles/nj2me.dir/src/port/fsr2/nj_fsr2_stub.c.o
+[75/85] Building C object CMakeFiles/nj2me.dir/src/runner/nj_run.c.o
+[76/85] Building C object CMakeFiles/nj2me.dir/src/client/nj_client_config.c.o
+[77/85] Building C object CMakeFiles/nj2me.dir/src/client/nj_library.c.o
+[78/85] Building C object CMakeFiles/nj2me.dir/src/port/posix/nj_port_headless.c.o
+[79/85] Building C object CMakeFiles/nano_j2me_libretro.dir/src/port/libretro/nj_port_libretro.c.o
+[80/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_jpeg.c.o
+[81/85] Building C object CMakeFiles/nj2me.dir/src/client/nj_client_ui.c.o
+[82/85] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx.c.o
+[83/85] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_m3g.c.o
+$PROJECT_ROOT/ra136-adapt/experiments/java-font/proto/src/src/midp/nj_lib_m3g.c: In function ‘nj_m3g_flush_why’:
+$PROJECT_ROOT/ra136-adapt/experiments/java-font/proto/src/src/midp/nj_lib_m3g.c:18111:38: warning: unused parameter ‘why’ [-Wunused-parameter]
+18111 | void nj_m3g_flush_why(nj_vm *vm, int why)
+      |                                  ~~~~^~~
+[84/85] Linking C static library libnj2me.a
+[85/85] Linking C shared library libretro/nano_j2me_libretro.so

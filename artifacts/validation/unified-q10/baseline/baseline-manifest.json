@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "unified-q10-baseline",
+  "frozen_at": "2026-12-22T23:21:04+08:00",
+  "toolchain": {
+    "bbndk": "10.3.1",
+    "qnx": "7.1",
+    "qcc": "4.6.3",
+    "target_flags": "-Vgcc_ntoarmv7le",
+    "qnx_host": "bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86",
+    "qnx_target": "bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6",
+    "sysroot_libs": [
+      "libsocket.so.3",
+      "libm.so.2",
+      "libc.so.3"
+    ]
+  },
+  "projects": [
+    {
+      "project": "java",
+      "source_repo": "$PROJECT_ROOT/projects/java",
+      "candidate_branch": "bb10-clean",
+      "candidate_head": "16221d753b63a95883bc1190f79a69f948594a97",
+      "candidate_tree": "1f429738664ff087ab7b6c9b61ce733ca7fe7b15",
+      "candidate_worktree": "$WORKTREES_ROOT/java-bb10-clean",
+      "build_configuration": "CMake 3.31.6/Ninja 1.13.2, toolchain bb10-qnx.cmake, QCC 4.6.3 -Vgcc_ntoarmv7le -D_QNX_SOURCE, Release; NJ_BUILD_CLI=ON/NJ_BUILD_LIBRETRO=OFF (native); NJ_BUILD_LIBRETRO=ON with NJ_LIBRETRO_LETTERBOX=enabled/NJ_LIBRETRO_NO_SHUTDOWN=OFF (libretro); D4/HD 2x retained",
+      "artifacts": [
+        {
+          "path": "$PROJECT_ROOT/artifacts/validation/java/qnx/native/nj2me",
+          "size": 2950777,
+          "sha256": "31f18717328724fc14010b6a24dad9b70738f31d267674ff3f09dad5422bdd40",
+          "mtime": "2026-12-22T22:23:34+08:00"
+        },
+        {
+          "path": "$PROJECT_ROOT/artifacts/validation/java/qnx/libretro/nano_j2me_libretro.so",
+          "size": 2961811,
+          "sha256": "5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85",
+          "mtime": "2026-12-22T22:23:59+08:00"
+        }
+      ],
+      "warnings": {
+        "native": 36,
+        "libretro": 36,
+        "errors": 0
+      },
+      "logs": {
+        "native_build": "artifacts/validation/java/qnx/native/build.log",
+        "libretro_build": "artifacts/validation/java/qnx/libretro/build.log",
+        "native_configure": "artifacts/validation/java/qnx/native/configure.log",
+        "libretro_configure": "artifacts/validation/java/qnx/libretro/configure.log"
+      },
+      "validation_report": "docs/validation/java/JAVA-INDEPENDENT-VALIDATION.md",
+      "status": "FROZEN_FOR_Q10"
+    },
+    {
+      "project": "mrp",
+      "source_repo": "$PROJECT_ROOT/projects/mrp",
+      "candidate_branch": "bb10-clean",
+      "candidate_head": "25dd5762ac8fc41c37d3da5d1531fcccd468f7fe",
+      "candidate_tree": "f408a1e5b4df4daa365131d44db8e56b111afbeb",
+      "candidate_worktree": "$WORKTREES_ROOT/mrp-bb10-clean",
+      "build_configuration": "GNU make -f Makefile.qnx.native, CC=qcc explicit, -Vgcc_ntoarmv7le -D_QNX_SOURCE -fPIC, VMRP_ENABLE_NATIVE_ARM, VMRP_ENABLE_MIDI=1 (candidate), MIDI_DIR=$PROJECT_ROOT/modules/midi-synth; no-MIDI variant VMRP_ENABLE_MIDI=0",
+      "artifacts": [
+        {
+          "path": "$PROJECT_ROOT/artifacts/validation/mrp/qnx-native/vmrp_libretro_qnx.so",
+          "size": 306695,
+          "sha256": "35993172f3c021a1f412792d6be5acb1491ba60f17282e150ea4f86701889d14",
+          "mtime": "2026-12-22T22:37:29+08:00"
+        },
+        {
+          "path": "$PROJECT_ROOT/artifacts/validation/mrp/qnx-native-nomidi/vmrp_libretro_qnx.so",
+          "size": 274572,
+          "sha256": "ba08e3e7718f46d471933e5d3aa5abe00aed152cf944a45387acafdc6c555193",
+          "mtime": "2026-12-22T22:39:40+08:00"
+        }
+      ],
+      "warnings": {
+        "with_midi": 116,
+        "no_midi": null,
+        "errors": 0,
+        "linker_warning": "creating a DT_TEXTREL in a shared object"
+      },
+      "logs": {
+        "with_midi_build": "artifacts/validation/mrp/qnx-native/build.log",
+        "no_midi_build": "artifacts/validation/mrp/qnx-native-nomidi-build.log"
+      },
+      "validation_report": "docs/validation/mrp/MRP-INDEPENDENT-VALIDATION.md",
+      "status": "FROZEN_FOR_Q10"
+    },
+    {
+      "project": "retroarch",
+      "source_repo": "$PROJECT_ROOT/projects/retroarch",
+      "candidate_branch": "bb10-lfs64",
+      "candidate_head": "93adc9c27a333cbacbe120d8de4f9c6a2012e164",
+      "candidate_tree": "4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3",
+      "candidate_worktree": "$PROJECT_ROOT/projects/retroarch",
+      "build_configuration": "pkg/qnx Momentics ES2-Release single-TU griffin.c; QCC 4.6.3 -Vgcc_ntoarmv7le; -O2 -fstack-protector-strong -mfloat-abi=softfp -mfpu=vfpv3-d16 -mthumb -marm -mcpu=cortex-a9 -mfpu=neon -std=gnu99 -fPIE -pie; -D_FILE_OFFSET_BITS=64; video_driver=gl, audio_driver=openal; QNX context P03 committed; HAVE_OPENGL/OPENGLES/OPENGLES2/EGL/NEON/THREADS",
+      "artifacts": [
+        {
+          "path": "$PROJECT_ROOT/artifacts/validation/retroarch/qnx-release-lfs64/RetroArch",
+          "size": 1846769,
+          "sha256": "239c49dfac160764a9278c884a68d176187b2d38d2dbb7f3e5680c2377342548",
+          "mtime": "2026-12-22T22:55:36+08:00"
+        }
+      ],
+      "warnings": {
+        "warnings": 0,
+        "errors": 0
+      },
+      "logs": {
+        "build": "artifacts/validation/retroarch/qnx-release-lfs64/build.log",
+        "build_rc": "artifacts/validation/retroarch/checks/build-rc.txt"
+      },
+      "validation_report": "docs/validation/retroarch/RETROARCH-INDEPENDENT-VALIDATION.md",
+      "status": "FROZEN_FOR_Q10"
+    }
+  ],
+  "original_repositories": {
+    "java": {
+      "repo": "projects/java",
+      "branch": "bb10",
+      "head": "9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e",
+      "status": "unchanged_original_not_candidate"
+    },
+    "mrp": {
+      "repo": "projects/mrp",
+      "branch": "bb10",
+      "head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
+      "dirty_files": [
+        "BB10-ADAPTATION.md",
+        "Makefile.libretro",
+        "Makefile.qnx",
+        "Makefile.qnx.native",
+        "frontends/libretro/libretro.c"
+      ],
+      "status": "unchanged_original_not_candidate"
+    },
+    "retroarch": {
+      "repo": "projects/retroarch",
+      "branch": "bb10-lfs64",
+      "head": "93adc9c27a333cbacbe120d8de4f9c6a2012e164",
+      "tree": "4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3",
+      "status": "candidate_formal"
+    }
+  },
+  "mrp_midi_module": {
+    "path": "modules/midi-synth",
+    "status": "present_no_git_unchanged"
+  },
+  "device_baseline": {
+    "host": "192.168.123.108",
+    "precheck_log": "artifacts/validation/unified-q10/baseline/device-preflight-readonly.log",
+    "installed_app_binary_size": 1841654,
+    "installed_app_elf_sha256": null,
+    "precheck": "deploy-136 --check result=ok warnings=0"
+  },
+  "notes": [
+    "Candidate artifacts must be checked against report hashes before install",
+    "No historical BAR overwrite",
+    "Q10 tests use isolated test data/config; do not reset user data"
+  ]
+}

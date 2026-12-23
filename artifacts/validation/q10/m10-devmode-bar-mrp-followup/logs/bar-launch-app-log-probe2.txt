@@ -1,0 +1,20 @@
+== time ==
+Wed Dec 23 10:39:02 HKT 2026
+== app slog ==
+== proc threads ==
+223400180   1 p/native/RetroArch  10r RECEIVE     2                           
+223400180   2 p/native/RetroArch  10r CONDVAR     (0x11222f80)                
+223400180   3 p/native/RetroArch  10r REPLY       3592240                     
+223400180   4 p/native/RetroArch  19r CONDVAR     (0x10d21b2c)                
+223400180   5 p/native/RetroArch  10r REPLY       3489838                     
+223400180   6 p/native/RetroArch  10r REPLY       198648049                   
+223400180   7 p/native/RetroArch  10r RECEIVE     7                           
+== nav state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== logs dir ==
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/logs/log

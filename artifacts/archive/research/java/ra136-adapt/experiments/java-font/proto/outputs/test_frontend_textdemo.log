@@ -1,0 +1,225 @@
+[nano_j2me libretro mock frontend harness]
+[info] core=/home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/proto/build/libretro/nano_j2me_libretro.so
+[info] jar=/home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/textdemo.jar
+[info] save_dir=/tmp/opencode/proto_state
+[info] frames_per_cycle=30 pace_us=1000 cycles=no input_check=no audio_required=no visual_required=yes expect_load_fail=no multitouch_check=no
+[info] cheat check: no
+[info] serialize timing runs: 0
+[info] core option overrides: nano_j2me_font=auto nano_j2me_heap=16
+[info] watchdog armed for 30 seconds
+PASS required_symbols: 0 required libretro symbol(s) missing
+[env] unsupported environment command 44 (returning false)
+[env] input descriptor: port=0 device=1 index=0 id=4 desc=D-Pad Up
+[env] input descriptor: port=0 device=1 index=0 id=5 desc=D-Pad Down
+[env] input descriptor: port=0 device=1 index=0 id=6 desc=D-Pad Left
+[env] input descriptor: port=0 device=1 index=0 id=7 desc=D-Pad Right
+[env] input descriptor: port=0 device=1 index=0 id=8 desc=Button A (Fire)
+[env] input descriptor: port=0 device=1 index=0 id=0 desc=Button B (Soft Right)
+[env] input descriptor: port=0 device=1 index=0 id=9 desc=Button X (Soft Left)
+[env] input descriptor: port=0 device=1 index=0 id=1 desc=Button Y (Clear)
+[env] input descriptor: port=0 device=1 index=0 id=10 desc=Button L (Game A)
+[env] input descriptor: port=0 device=1 index=0 id=11 desc=Button R (Game B)
+[env] input descriptor: port=0 device=1 index=0 id=2 desc=Button Select
+[env] input descriptor: port=0 device=1 index=0 id=3 desc=Button Start
+[env] input descriptor: port=0 device=1 index=0 id=12 desc=Button L2 (Key 1)
+[env] input descriptor: port=0 device=1 index=0 id=13 desc=Button R2 (Key 3)
+[env] input descriptor: port=0 device=1 index=0 id=14 desc=Button L3 (Skill 7)
+[env] input descriptor: port=0 device=1 index=0 id=15 desc=Button R3 (Skill 9)
+[env] input descriptor: port=0 device=6 index=0 id=0 desc=Pointer X
+[env] input descriptor: port=0 device=6 index=0 id=1 desc=Pointer Y
+[env] input descriptor: port=0 device=6 index=0 id=2 desc=Pointer press
+[nano_j2me] frontend has no rumble interface
+[coreopt] key=nano_j2me_device default=generic values=generic,nokia6230,sonyericsson-k750,motorola-e398,samsung-sgh-e700,siemens-s65
+[coreopt] key=nano_j2me_rotation default=0 values=0,90,180,270
+[coreopt] key=nano_j2me_screen default=240x320 values=240x320,176x208,128x160,320x240
+[coreopt] key=nano_j2me_locale default=auto values=auto,en-US,zh-CN,zh-TW,ja-JP,ko-KR,de-DE,fr-FR,es-ES,ru-RU
+[coreopt] key=nano_j2me_heap default=auto values=auto,16,32,64,128
+[coreopt] key=nano_j2me_fps default=60 values=15,20,30,60,0
+[coreopt] key=nano_j2me_sleep default=realtime values=realtime,frame
+[coreopt] key=nano_j2me_fastload default=always values=loading,always,disabled
+[coreopt] key=nano_j2me_deterministic default=disabled values=enabled,disabled
+[coreopt] key=nano_j2me_font default=auto values=auto,system,builtin
+[coreopt] key=nano_j2me_letterbox default=enabled values=enabled,disabled
+[coreopt] key=nano_j2me_sound default=enabled values=enabled,disabled
+[coreopt] key=nano_j2me_pointer default=enabled values=enabled,disabled
+[coreopt] key=nano_j2me_btn_a default=5 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_b default=SOFT_RIGHT values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_x default=SOFT_LEFT values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_y default=STAR values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_l default=9 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_r default=3 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_select default=0 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_start default=5 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_l3 default=0 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_r3 default=POUND values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_l2 default=1 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[coreopt] key=nano_j2me_btn_r2 default=7 values=NONE,FIRE,UP,DOWN,LEFT,RIGHT,0,1,2,3,4,5,6,7,8,9,STAR,POUND,SOFT_LEFT,SOFT_RIGHT,CLEAR,GAME_A,GAME_B,GAME_C,...
+[core][info] [nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+PASS api_version: retro_api_version()=1 expected 1
+[info] system_info: name='nano_j2me' version='0.5.65' extensions='jar' need_fullpath=1 block_extract=1
+PASS sysinfo_library_name: library_name is set
+PASS sysinfo_need_fullpath: need_fullpath=1 expected true
+PASS sysinfo_valid_extensions_has_jar: valid_extensions='jar' expected to contain 'jar'
+PASS sysinfo_block_extract: block_extract=1 expected true
+
+[info] === cycle 1: retro_load_game(/home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/textdemo.jar) ===
+[core][info] [nano_j2me] frame rate limit: 60 fps
+[core][warn] [nano_j2me] font: unsupported or invalid TrueType font: /usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+[core][info] [nano_j2me] font: no supported external font; using built-in OFL bitmap fonts
+[core][info] [nano_j2me] running TextDemo (heap 16 MB, device generic)
+PASS load_game: cycle=1 path=/home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/textdemo.jar (need_fullpath; core reads the file itself)
+PASS av_info_load_lifecycle: cycle=1 SET_SYSTEM_AV_INFO outside retro_run=0 (initial A/V must use retro_get_system_av_info)
+[info] av_info: base=640x640 max=640x640 fps=60.000000 sample_rate=44100.000 aspect_ratio=1.000000
+FAIL av_base_geometry_240x320: base=640x640 expected 240x320 (rotated 320x240 accepted when the core rotates internally for --rotation 90/270)
+PASS av_max_geometry_at_least_base: max=640x640 base=640x640
+[core][info] TEXT "iii" width=24 chars=3
+[core][info] 
+PASS av_fps_positive: fps=60.000000
+PASS av_sample_rate_44100: sample_rate=44100.000 expected 44100
+PASS env_pixel_format_rgb565: SET_PIXEL_FORMAT called=1 value=2 (RGB565=2)
+[info] env summary: pixel_format_set=1(2) rotation=0(0) keyboard_cb=1 input_descriptors=19 support_no_game=1 perf_level=1 core_options_v2=1 variable_queries=25 hits=25 misses=0 set_geometry=0 set_av_info=0 shutdown=0 log_lines=8
+PASS memory_data_system_ram: retro_get_memory_data(SYSTEM_RAM) returned NULL
+PASS memory_size_system_ram: retro_get_memory_size(SYSTEM_RAM)=16777216 outside the expected range
+PASS memory_unknown_id_null: unknown memory id must not be exposed
+PASS memory_size_unknown_zero: unknown memory id must report size 0
+PASS memory_window_readable: first byte=48
+PASS memory_maps_published: the core must publish a memory map for cheat search
+PASS memory_maps_single_system_ram: exactly one SYSTEM_RAM descriptor expected, got 1
+PASS memory_maps_descriptor: descriptor must match the SYSTEM_RAM window and flag SYSTEM_RAM
+[core][info] TEXT "WWW" width=24 chars=3
+[core][info] 
+[core][info] TEXT "WAVE 0123" width=72 chars=9
+[core][info] 
+[core][info] TEXT "Il1|" width=32 chars=4
+[core][info] 
+[core][info] TEXT "你好，世界" width=60 chars=5
+[core][info] 
+[core][info] TEXT "中文English混排" width=104 chars=11
+[core][info] 
+[core][info] TEXT probe 'i' width=8
+[core][info] 
+[core][info] TEXT probe 'W' width=8
+[core][info] 
+[core][info] TEXT probe 'm' width=8
+[core][info] 
+[core][info] TEXT probe 'M' width=8
+[core][info] 
+[core][info] TEXT probe ' ' width=8
+[core][info] 
+[core][info] TEXT probe '.' width=8
+[core][info] 
+[core][info] TEXT probe '|' width=8
+[core][info] 
+[core][info] TEXT probe '1' width=8
+[core][info] 
+[core][info] TEXT probe 'x' width=8
+[core][info] 
+[core][info] TEXT probe hanzi width=12
+[core][info] 
+[core][info] TEXT probe space width=8
+[core][info] 
+[core][info] TEXT bold "WWW" width=24 plain=24
+[core][info] 
+[core][info] TEXT size=0 height=13 baseline=10
+[core][info] 
+[core][info] TEXT size=1 height=16 baseline=12
+[core][info] 
+[core][info] TEXT size=2 height=20 baseline=16
+[core][info] 
+[core][info] TEXT height plain=16 bold=16
+[core][info] 
+[core][info] [nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+PASS memory_data_stable: the arena pointer must not move across frames
+PASS memory_size_stable: the arena size must not change across frames
+[info] serialize_size=25473088 (save states supported)
+PASS serialize_size_stable: size at load=25473088 after frames=25473088
+[info] serialize roundtrip with 25473088 bytes
+PASS serialize_small_buffer_refused: undersized output must be refused without writing
+PASS serialize_null_refused: NULL output must be refused
+PASS unserialize_null_refused: NULL input must be refused
+PASS serialize_writes_state: retro_serialize(25473088) returned 1
+[core][info] [nano_j2me] resumed from a save state
+PASS unserialize_restores_state: retro_unserialize(25473088) returned 1
+[core][warn] [nano_j2me] save-state request refused (-7); the game continues
+PASS unserialize_rejects_version: corrupted version must be rejected (returned 0)
+[core][warn] [nano_j2me] save-state request refused (-7); the game continues
+PASS unserialize_rejects_payload: corrupted payload must be rejected (returned 0)
+[core][warn] [nano_j2me] save-state request refused (-7); the game continues
+PASS unserialize_rejects_other_font: valid-checksum state with different font identity must be refused
+[core][info] [nano_j2me] resumed from a save state
+PASS unserialize_accepts_resigned_state: restoring original font identity and checksum must succeed
+[core][warn] [nano_j2me] save-state request refused (-7); the game continues
+PASS unserialize_rejects_truncation: truncated payload must be rejected
+PASS unserialize_refusal_keeps_running: the session must remain active after refused states
+PASS serialize_after_refused_restore: the live VM must remain saveable after refused states
+[core][info] [nano_j2me] run ended: the frontend unloaded the core
+[core][info] [nano_j2me] frame rate limit: 60 fps
+[core][warn] [nano_j2me] font: unsupported or invalid TrueType font: /usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc
+[core][info] [nano_j2me] font: no supported external font; using built-in OFL bitmap fonts
+[core][info] [nano_j2me] running TextDemo (heap 16 MB, device generic)
+[core][info] TEXT "iii" width=24 chars=3
+[core][info] 
+[core][info] TEXT "WWW" width=24 chars=3
+[core][info] 
+[core][info] TEXT "WAVE 0123" width=72 chars=9
+[core][info] 
+[core][info] TEXT "Il1|" width=32 chars=4
+[core][info] 
+[core][info] TEXT "你好，世界" width=60 chars=5
+[core][info] 
+[core][info] TEXT "中文English混排" width=104 chars=11
+[core][info] 
+[core][info] TEXT probe 'i' width=8
+[core][info] 
+[core][info] TEXT probe 'W' width=8
+[core][info] 
+[core][info] TEXT probe 'm' width=8
+[core][info] 
+[core][info] TEXT probe 'M' width=8
+[core][info] 
+[core][info] TEXT probe ' ' width=8
+[core][info] 
+[core][info] TEXT probe '.' width=8
+[core][info] 
+[core][info] TEXT probe '|' width=8
+[core][info] 
+[core][info] TEXT probe '1' width=8
+[core][info] 
+[core][info] TEXT probe 'x' width=8
+[core][info] 
+[core][info] TEXT probe hanzi width=12
+[core][info] 
+[core][info] TEXT probe space width=8
+[core][info] 
+[core][info] TEXT bold "WWW" width=24 plain=24
+[core][info] 
+[core][info] TEXT size=0 height=13 baseline=10
+[core][info] 
+[core][info] TEXT size=1 height=16 baseline=12
+[core][info] 
+[core][info] TEXT size=2 height=20 baseline=16
+[core][info] 
+[core][info] TEXT height plain=16 bold=16
+[core][info] 
+[core][info] [nano_j2me] resumed from a save state
+PASS unserialize_after_reset: same-content state must load into a fresh VM after reset
+PASS serialize_size_after_restore: serialization upper bound must remain stable after restore
+PASS memory_maps_after_restore: memory map must be republished after a state restore
+[core][info] [nano_j2me] run ended: the frontend unloaded the core
+[info] session 1: runs=47 video_calls=47
+PASS video_one_frame_per_run: runs=47 video_calls=47 (exactly one non-NULL presentation per retro_run expected)
+PASS video_frame_nonnull: 0 NULL frame callback(s)
+PASS video_pitch_width_times_2: 0 frame(s) with pitch != width*2 for RGB565
+PASS video_frame_geometry: 0 frame(s) did not match av_info 640x640
+[info] content: non-black pixels per frame in [0, 304528] of 409600; frames_with_content=43/47; distinct_frame_hashes=2/47
+[info] last sampled frame hash=b80edb61ce3f084b
+PASS visual_nonblack: max non-black pixels=304528 (threshold 1, frame is 409600 px)
+SKIP visual_animation: static frames accepted (--static-ok)
+[info] audio: batch_calls=47 sample_calls=0 frames=10113 nonzero_samples=0 peak=0
+[info] audio frame budget: 10113 emitted for 47 runs (expected ~34545 at 44100 Hz / 60 fps; not asserted because the API allows variable batch sizes)
+PASS rumble_absent_is_silent: 0 warning/error log line(s) mention rumble
+PASS av_info_lifecycle: SET_SYSTEM_AV_INFO outside retro_run=0 across init/load/reset/unload/deinit
+
+[info] totals: frames=47 video_calls=47 audio_frames=10113 audio_nonzero=0 core_log_lines=107
+[summary] checks=46 failed=1 skipped=1
+[result] FAIL (1 check(s) failed)

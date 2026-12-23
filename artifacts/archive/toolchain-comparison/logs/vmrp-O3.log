@@ -1,0 +1,154 @@
+make: Entering directory '/home/orange/Work/00_Code/01_BB10/bb10-mrp/vmrp-miyooflip'
+mkdir -p /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c network.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/network.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c fileLib.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/fileLib.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c vmrp.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/vmrp.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c utils.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/utils.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c rbtree.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/rbtree.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c bridge.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/bridge.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c memory.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/memory.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c cJSON.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/cJSON.o
+utils.c: In function 'dumpMemStr':
+utils.c:93:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: In function 'br__mr_c_function_new':
+bridge.c:151:46: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_malloc':
+bridge.c:169:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_free':
+bridge.c:183:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_memcpy':
+bridge.c:193:34: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_memset':
+bridge.c:206:34: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_drawBitmap':
+bridge.c:240:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_open':
+bridge.c:256:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_close':
+bridge.c:267:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_write':
+bridge.c:276:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_read':
+bridge.c:289:35: warning: unused parameter 'o' [-Wunused-parameter]
+fileLib.c: In function 'my_close':bridge.c: In function 'br_mr_seek':
+
+bridge.c:302:35: warning: unused parameter 'o' [-Wunused-parameter]
+fileLib.c:46:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: In function 'br_mr_getLen':
+bridge.c:313:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_remove':
+bridge.c:322:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_rename':
+bridge.c:331:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_mkDir':
+bridge.c:342:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_rmDir':
+bridge.c:351:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_get_uptime_ms_init':
+bridge.c:361:46: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_get_uptime_ms':
+bridge.c:367:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_log':
+bridge.c:374:31: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:374:45: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_mem_get':
+bridge.c:378:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mem_free':
+bridge.c:395:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_timerStop':
+bridge.c:406:37: warning: unused parameter 'o' [-Wunused-parameter]
+fileLib.c: In function 'my_closedir':
+fileLib.c:183:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: In function 'br_timerStart':
+bridge.c:412:38: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_test':
+bridge.c:420:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:420:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_exit':
+bridge.c:425:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:425:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_srand':
+bridge.c:432:33: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_rand':
+bridge.c:440:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_sleep':
+bridge.c:446:33: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_info':
+bridge.c:455:32: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_opendir':
+bridge.c:463:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_readdir_init':
+bridge.c:473:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_readdir':
+bridge.c:480:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_closedir':
+bridge.c:496:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_getDatetime':
+bridge.c:504:39: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_initNetwork':
+bridge.c:514:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_socket':
+bridge.c:524:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_connect':
+bridge.c:534:38: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_closeSocket':
+bridge.c:545:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_closeNetwork':
+bridge.c:553:43: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_getHostByName':
+bridge.c:559:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_sendto':
+bridge.c:569:37: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_send':
+bridge.c:581:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_recvfrom':
+bridge.c:591:39: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_recv':
+bridge.c:607:35: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_getSocketState':
+bridge.c:633:45: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_playSound':
+bridge.c:701:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_stopSound':
+bridge.c:792:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_startShake':
+bridge.c:837:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_stopShake':
+bridge.c:855:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogCreate':
+bridge.c:891:43: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogRelease':
+bridge.c:912:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_dialogRefresh':
+bridge.c:938:44: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textCreate':
+bridge.c:972:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textRelease':
+bridge.c:993:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_textRefresh':
+bridge.c:1011:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editCreate':
+bridge.c:1051:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editRelease':
+bridge.c:1073:42: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_editGetText':
+bridge.c:1095:42: warning: unused parameter 'o' [-Wunused-parameter]
+network.c: In function 'parseHostPort':
+network.c:69:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+network.c: In function 'my_recvfrom':
+network.c:535:50: warning: pointer targets in passing argument 6 of 'recvfrom' differ in signedness [-Wpointer-sign]
+/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/usr/include/sys/socket.h:600:9: note: expected 'socklen_t * restrict' but argument is of type 'int *'
+bridge.c: In function 'hooks_init':
+bridge.c:1435:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: At top level:
+bridge.c:127:12: warning: 'bridge_mem_read' defined but not used [-Wunused-function]
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c guest_memory.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/guest_memory.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c arm_runtime.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/arm_runtime.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c backend_native_arm.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/backend_native_arm.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c compat_qnx.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/compat_qnx.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c frontends/libretro/libretro.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/frontends/libretro/libretro.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c backend_native_arm.S -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/backend_native_arm_asm.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -I../midi-synth/include -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -c ../midi-synth/src/midi_player.c -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/midi_player.o
+python3 /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/scripts/qcc_opt.py -Vgcc_ntoarmv7le -D_QNX_SOURCE -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -Vgcc_ntoarmv7le -D_QNX_SOURCE -shared -o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/vmrp_libretro_qnx.so /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/network.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/fileLib.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/vmrp.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/utils.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/rbtree.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/bridge.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/memory.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/cJSON.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/guest_memory.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/arm_runtime.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/backend_native_arm.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/compat_qnx.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/frontends/libretro/libretro.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/backend_native_arm_asm.o /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/toolchain-compare-20261217/build/vmrp-O3/obj/midi_player.o -lsocket -lm
+/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/usr/bin/ntoarm-ld: warning: creating a DT_TEXTREL in a shared object.
+make: Leaving directory '/home/orange/Work/00_Code/01_BB10/bb10-mrp/vmrp-miyooflip'

@@ -1,0 +1,31 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running TheMidlet (heap 128 MB, device generic)
+av after load: 640x640 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+thrown: javax/microedition/rms/RecordStoreNotFoundException at javax/microedition/rms/RecordStore.openRecordStore(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore; pc=0: (no message)
+ReadException... javax.microedition.rms.RecordStoreNotFoundException
+
+thrown: javax/microedition/rms/InvalidRecordIDException at javax/microedition/rms/RecordStore.setRecord(I[BII)V pc=0: (no message)
+[harness] frame 0 hash -> 93fcaeec50b30383
+[harness] frame 3 hash -> d1052c695a156383
+[harness] frame 15 hash -> 68f156629a749883
+[harness] frame 16 hash -> 00a643da179bfa03
+[harness] frame 19 hash -> 5fa0c5c5495f6e03
+[harness] frame 22 hash -> 7fedc63117df0c83
+[harness] frame 25 hash -> 59ce14b943ee4583
+[harness] frame 28 hash -> ce341788d3e86b03
+[harness] frame 31 hash -> 37da0081adc78b03
+[harness] frame 34 hash -> 22523c249ae8eb03
+[harness] frame 37 hash -> 04835eb8580a4b03
+[harness] frame 40 hash -> 13604894e52bab03
+[harness] frame 43 hash -> ea0fda12424d0b03
+frames=45 audio_frames=33075 peak=0 hash_changes=13 hash=ea0fda12424d0b03
+[nano_j2me] run ended: the frontend unloaded the core

@@ -1,0 +1,5 @@
+== compile griffin.c ==
+== link ==
+BUILD_RC=0
+/tmp/bb10-retroarch-validation/build-release-lfs64/RetroArch 1846769
+/tmp/bb10-retroarch-validation/build-release-lfs64/griffin.o 2328140

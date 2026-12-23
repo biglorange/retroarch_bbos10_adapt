@@ -1,0 +1,27 @@
+== content files modified in last 90 min ==
+== saves files modified in last 90 min ==
+== states files modified in last 90 min ==
+== config managed keys ==
+system_directory = "/accounts/1000/shared/misc/retroarch/system"
+libretro_path = "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so"
+libretro_info_path = "~/info"
+screenshot_directory = "/accounts/1000/shared/misc/retroarch/screenshots"
+savefile_directory = "/accounts/1000/shared/misc/retroarch/saves"
+savestate_directory = "/accounts/1000/shared/misc/retroarch/states"
+input_toggle_fast_forward = "g"
+input_slowmotion = "b"
+input_menu_toggle = "shift"
+core_specific_config = "true"
+input_menu_toggle = "shift"
+libretro_directory = "~/cores"
+assets_directory = "~/assets"
+xmb_font = "~/assets/fonts/MHeiM.ttf"
+video_font_path = "~/assets/fonts/MHeiM.ttf"
+== backup ==
+drwxr-sr-x   6 root      1000_shared      4096 Dec 23 11:59 /accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364
+-rw-rw-rw-   1 devuser   dev0          51508 Dec 23 10:42 /accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364/retroarch.cfg
+
+/accounts/1000/shared/misc/retroarch/.ra136-adapt-backup-20261223-115902-1398364/cores:
+total 6256
+-rwxr-xr-x   1 apps      10192       2895899 Dec 21 15:30 nano_j2me_libretro_qnx.so
+-rwxr-xr-x   1 apps      10192        306639 Dec 08 01:53 vmrp_libretro_qnx.so

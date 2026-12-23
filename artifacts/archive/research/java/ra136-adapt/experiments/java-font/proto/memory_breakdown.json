@@ -1,0 +1,30 @@
+{
+  "core": {
+    "back_logical_unchanged": 153600,
+    "front_logical_unchanged": 153600,
+    "send_old": 204800,
+    "send_new": 819200,
+    "send_delta": 614400,
+    "hd_front_new": 819200,
+    "physical_screen_mirror_ARGB8888_new": 1228800,
+    "core_delta_excluding_scaled_faces": 2662400,
+    "ttf_scaled_face_one": 157696,
+    "ttf_scaled_face_worst_6": 946176,
+    "core_delta_worst_with_scaled_faces": 3608576
+  },
+  "frontend_retroarch_136_gles2": {
+    "max_geometry": 640,
+    "input_scale": 4,
+    "tex_w": 1024,
+    "textures_old": 2097152,
+    "textures_new": 8388608,
+    "textures_delta": 6291456,
+    "empty_conv_buffers_old": 2097152,
+    "empty_conv_buffers_new": 8388608,
+    "buffers_delta": 6291456,
+    "frontend_delta": 12582912,
+    "frontend_total_new": 16777216
+  },
+  "total_delta_excluding_scaled_faces": 15245312,
+  "total_delta_worst_with_scaled_faces": 16191488
+}

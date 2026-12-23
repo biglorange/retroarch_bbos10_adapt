@@ -1,0 +1,35 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running GOFMIDlet (heap 128 MB, device generic)
+av after load: 640x640 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+[harness] frame 0 hash -> 93fcaeec50b30383
+[harness] frame 2 hash -> d1052c695a156383
+thrown: javax/microedition/rms/RecordStoreNotFoundException at javax/microedition/rms/RecordStore.openRecordStore(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore; pc=0: (no message)
+thrown: javax/microedition/rms/RecordStoreNotFoundException at javax/microedition/rms/RecordStore.openRecordStore(Ljava/lang/String;Z)Ljavax/microedition/rms/RecordStore; pc=0: (no message)
+[harness] frame 17 hash -> 772f9529a677f483
+[harness] frame 28 hash -> 82f8fcac4df9606b
+[harness] frame 29 hash -> 689841d370f0d30b
+[harness] frame 30 hash -> 7b370aa33f36286b
+[harness] frame 31 hash -> b6d02b7682ae2d6b
+[harness] frame 32 hash -> ba1970e1601c268b
+[harness] frame 33 hash -> b6d02b7682ae2d6b
+[harness] frame 34 hash -> 7b370aa33f36286b
+[harness] frame 35 hash -> 689841d370f0d30b
+[harness] frame 36 hash -> 82f8fcac4df9606b
+[harness] frame 38 hash -> 689841d370f0d30b
+[harness] frame 39 hash -> 7b370aa33f36286b
+[harness] frame 40 hash -> b6d02b7682ae2d6b
+[harness] frame 41 hash -> ba1970e1601c268b
+[harness] frame 42 hash -> b6d02b7682ae2d6b
+[harness] frame 43 hash -> 7b370aa33f36286b
+[harness] frame 44 hash -> 689841d370f0d30b
+frames=45 audio_frames=33075 peak=0 hash_changes=19 hash=689841d370f0d30b
+[nano_j2me] run ended: the frontend unloaded the core

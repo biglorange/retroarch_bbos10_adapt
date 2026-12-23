@@ -1,0 +1,38 @@
+=== PROCS
+=== SSH_RPC
+ssh_ok=YES host=192.168.123.108 user=root device=BLACKBERRY-3959
+=== DEVICE_APPS
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+=== TESTROOT_CHECK
+ls: No such file or directory (/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739)
+=== DEVICE_TIME
+Wed Dec 23 02:11:22 HKT 2026
+host_time=2026-12-23T02:11:22+08:00
+=== NAV
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::idle
+[n]isDeviceLocked::screenLocked
+[n]orientation::top_up
+[n]windows_size:n:1
+=== SHARED_TOP
+total 104
+drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .
+drwxr-xr-x  20 root      1000           4096 Feb 22  2018 ..
+-rw-r-----   1 root      1000_shared         0 Feb 22  2018 .metadata_never_index
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 books
+drwxrws---   2 root      1000_shared      4096 Dec 20 14:13 camera
+drwxrws---   3 root      1000_shared      4096 Dec 09 01:40 documents
+drwxrws---   6 root      1000_shared      4096 Dec 19 10:36 downloads
+drwxrws---+  5 root      1000_shared      4096 Dec 20 12:41 misc
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 music
+drwxrws---   2 root      1000_shared      4096 Dec 22 18:15 photos
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 print
+drwxr-s---   2 root      protected_media      4096 Feb 22  2018 protected_media
+-rw-r--r--   1 root      nto               0 Dec 10 00:58 ra-backup-20261210.tar.gz
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 videos
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 voice
+=== STORAGE
+/dev/emmc/user0              13G      5.7G      7.4G      44%  /               

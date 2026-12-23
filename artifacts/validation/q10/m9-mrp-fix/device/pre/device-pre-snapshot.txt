@@ -1,0 +1,49 @@
+===IDENT
+BLACKBERRY-3959
+QNX BLACKBERRY-3959 8.0.0 2018/02/21-10:54:19EST MSM8960_V3.2.1.1_F_R084_Rev:12 armle
+10.3.3.3216
+Wed Dec 23 08:25:15 HKT 2026
+===STORAGE
+/dev/emmc/user0              13G      5.7G      7.4G      44%  /               
+===PROCS
+===APP
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+===BARS_SHARED
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+===NAV
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::idle
+[n]isDeviceLocked::passwordLocked
+[n]orientation::top_up
+[n]windows_size:n:1
+===PPS_DEVICE
+/pps/services/deviceproperties
+===PPS_SECURITY
+authentication
+bbauth
+certmgr
+certmgr_server
+device-publisher
+deviceLocale
+deviceproperties
+devmon
+javadevicemigration
+===INSTALL_SERVICES
+ 9584813   1 /bin/TunnelManager  10r RECEIVE     2                           
+ 9584813   2 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+ 9584813   3 /bin/TunnelManager  12r SIGWAITINFO                             
+ 9584813   4 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+ 9584813   5 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+13865164   1 ystem/bin/installd  10r REPLY       5292100                     
+14102761   1 usr/sbin/sshd       10r SIGWAITINFO                             
+87298284   1 ve/BBTunnelService  10r RECEIVE     2                           
+87298284   2 ve/BBTunnelService  10r RECEIVE     8                           
+87298284   3 ve/BBTunnelService  10r RECEIVE     14                          
+87298284   4 ve/BBTunnelService  10r SIGWAITINFO                             
+88432734   1 eld-boot/bbtunneld  10r SIGWAITINFO                             
+182849767   1 usr/sbin/sshd       10r SIGWAITINFO                             
+===DEVUSER
+drwxr-x---   6 apps      10192          4096 Dec 08 01:55 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas
+drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 /accounts/1000/shared

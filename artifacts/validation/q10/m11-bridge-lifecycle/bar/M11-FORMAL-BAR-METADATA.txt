@@ -1,0 +1,59 @@
+== M11 formal BAR metadata ==
+bar_path=/home/orange/Work/m11-formal-bar-build/RetroArch-1_3_6_3-ES2-ra136-20261223.bar
+bar_size=84046266
+bar_sha256=9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf
+package_name=com.RetroArch
+package_id=gYABgCVlRf6IPt9rEjoC-3ISxas
+application_id=gYADgMobTIqp-TvouZryOWvoiGg
+application_version=1.3.6.3
+application_development_mode=false
+signing=UNSIGNED_RELEASE_MODE_SIDELOAD (historical formal flow; no signing keys/debug token used)
+base=ra136-adapt/dist/RetroArch-1_3_6_3-ES2.bar
+frontend=artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+java_core=artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so
+mrp_core=/tmp/opencode/m11-mrp-build/midi/vmrp_libretro_qnx.so (M11 commit 72124d92d3be2abb53f1d9ff253959f347c0da34)
+payload_sha256:
+  22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f 1847285 native/RetroArch
+  b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5 307122 native/assets/cores/vmrp_libretro_qnx.so
+  d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa 2957635 native/assets/cores/nano_j2me_libretro_qnx.so
+  87f58e64268972d2c1e3c806c75059aa69f782642f854e595e657ca003339d9f 171 native/assets/info/vmrp_libretro.info
+  0fd98c8d2000842d1f2c4c4597ddf510de1c9c66a916e7b9e56ebe0681732888 1645 native/assets/info/nano_j2me_libretro.info
+  7a6d8ddfe6e3b5a1f19975be401733c5b06508658731edd30e4def8936646dbe 403 native/assets/info/fceu_next_libretro.info
+  144150c72d17b564915e74336e4c596bbd620dea708c5e37d8a1f2bb9db60cf1 404 native/assets/info/snes9x_next_libretro.info
+  57133c311b1d525394d759b99d71d102d7a3160fac4d1cc96ff77958babf72ca 7673868 native/assets/assets/glui/font.ttf
+  57133c311b1d525394d759b99d71d102d7a3160fac4d1cc96ff77958babf72ca 7673868 native/assets/assets/fonts/MHeiM.ttf
+entry_count=2987
+signature_files=['META-INF/MANIFEST.MF']
+--- manifest header ---
+Archive-Manifest-Version: 1.5
+Archive-Created-By: BlackBerry Elf BAR Packager 1.11
+
+Package-Type: application
+Package-Author: Shifty Studio
+Package-Author-Id: gYAAgMhybGmYnNnP28meToPtppA
+Package-Name: com.RetroArch
+Package-Id: gYABgCVlRf6IPt9rEjoC-3ISxas
+Package-Version: 1.3.6.3
+Package-Version-Id: gYACgFkLmLzpqMb2eC2R_5W3K5c
+Package-Architecture: armle-v7
+Package-Author-Certificate-Hash: rYZBcLoiKa0k0p35QcNcpBGjqOOaV6zmIxESxPzNObkLmkMpAcxLOA7Ox1ToutV8WpSWwdWvulih2CXOuKInpg
+Package-Issue-Date: 2017-01-07T23:10:34Z
+
+Application-Name: RetroArch
+Application-Id: gYADgMobTIqp-TvouZryOWvoiGg
+Application-Description: Cross-platform entertainment system
+Application-Version: 1.3.6.3
+Application-Version-Id: gYAEgGvEPIABhaAsp_p4xBjJl5Y
+Application-Category: core.games
+Application-Requires-System: BlackBerry 10/10.3.1.0
+Application-Development-Mode: false
+
+Entry-Point-Name: RetroArch
+Entry-Point-Key: e1
+Entry-Point: LD_LIBRARY_PATH=app/native/lib app/native/RetroArch
+Entry-Point-Type: Qnx/Elf
+Entry-Point-Icon: native/retroarch-96x96.png
+Entry-Point-Splash-Screen: {960x720}native/canvas.png
+Entry-Point-Orientation: auto
+Entry-Point-User-Actions: use_gamepad,access_shared,access_internet
+Entry-Point-System-Actions: run_native

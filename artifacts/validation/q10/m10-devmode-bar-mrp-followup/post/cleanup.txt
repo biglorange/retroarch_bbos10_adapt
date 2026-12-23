@@ -1,0 +1,27 @@
+== cleanup start ==
+Wed Dec 23 11:08:05 HKT 2026
+CLEANED_ABSENT[/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031]=1
+CLEANED_RC[/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-mr-exit-prod-20261223-1110]=0
+testroot_after[/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031]=ABSENT
+testroot_after[/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-mr-exit-prod-20261223-1110]=ABSENT
+shmem_after=ABSENT
+== m9test dirs ==
+m9test_appdata=ABSENT
+m9test_app=ABSENT
+== procs ==
+NO_TEST_PROCS
+== formal app ==
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== shared BAR ==
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+3095863513   83994399 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== nav ==
+[n]curr_window::none
+[n]ePage::RunningApps
+[n]fullscreen::224592116
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== storage ==
+/dev/emmc/user0              13G      5.8G      7.3G      45%  /               

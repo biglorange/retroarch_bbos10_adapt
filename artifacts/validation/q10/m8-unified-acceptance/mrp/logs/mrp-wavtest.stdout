@@ -1,0 +1,43 @@
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+
+Process 116560116 (m8_libretro_probe) terminated SIGSEGV code=1 fltno=11 ip=78019cd0(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so@vmrp_native_arm_call+0x50) mapaddr=0000dcd0. ref=00000000
+Memory fault (core dumped) 
+MRP_RC=139

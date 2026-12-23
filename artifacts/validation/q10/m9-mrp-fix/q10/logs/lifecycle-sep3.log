@@ -1,0 +1,11 @@
+LIFECYCLE_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/cores/vmrp_libretro_qnx.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737/content/Mrp/wavtest_love.mrp cycles=1 active_backend_initial=0
+VMRP: MIDI synth enabled
+
+CYCLE 1 INIT active_backend=0
+VMRP: loaded <éçØDxÄäç
+
+CYCLE 1 LOADED active_backend=10be7a28
+CYCLE 1 RUN frames=120 video_frames=120 audio_frames=88200 active_backend=10be7a28
+CYCLE 1 UNLOAD active_backend=0
+CYCLE 1 DEINIT active_backend_cleared=1
+LIFECYCLE_DONE cycles=1

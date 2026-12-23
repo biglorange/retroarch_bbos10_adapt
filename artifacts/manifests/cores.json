@@ -1,0 +1,23 @@
+{
+  "note": "Long-term validated core binaries promoted from M11 (see artifacts/validation/q10/m11-bridge-lifecycle/M11-REPORT.md).",
+  "cores": [
+    {
+      "path": "artifacts/cores/vmrp_libretro_qnx.so",
+      "size": 307122,
+      "sha256": "b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5",
+      "source_project": "mrp",
+      "source_commit": "72124d92d3be2abb53f1d9ff253959f347c0da34",
+      "corresponds_to_m11_bar": true,
+      "rebuildable": true
+    },
+    {
+      "path": "artifacts/cores/nano_j2me_libretro_qnx.so",
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "source_project": "java",
+      "source_commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "corresponds_to_m11_bar": true,
+      "rebuildable": true
+    }
+  ]
+}

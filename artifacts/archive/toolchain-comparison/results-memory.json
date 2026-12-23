@@ -1,0 +1,32 @@
+[
+  {
+    "name": "ra_compile",
+    "rc": 0,
+    "wall_s": 19.4,
+    "children_maxrss_kb": 290724
+  },
+  {
+    "name": "ra_link",
+    "rc": 0,
+    "wall_s": 0.0,
+    "children_maxrss_kb": 290724
+  },
+  {
+    "name": "nano_configure",
+    "rc": 0,
+    "wall_s": 0.2,
+    "children_maxrss_kb": 290724
+  },
+  {
+    "name": "nano_build",
+    "rc": 0,
+    "wall_s": 12.8,
+    "children_maxrss_kb": 290724
+  },
+  {
+    "name": "vmrp_build",
+    "rc": 0,
+    "wall_s": 0.6,
+    "children_maxrss_kb": 290724
+  }
+]

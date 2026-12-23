@@ -1,0 +1,26 @@
+P2 Round 5 - Audio and core switching
+Date: 2026-12-07
+
+Results:
+- nano (Java 星辰变) audio: PASS
+- Exit nano game: no residual sound: PASS
+- Re-enter nano: audio restored: PASS
+- Switch to VMRP/MRP game: audio present: PASS
+- Switch back to nano: audio present: PASS
+- No audio residue after exit.
+
+Known/deferred behavior:
+- Java game exit returns to RetroArch UI normally.
+- MRP game exit leaves a black screen; user must press left Shift, open the RA
+  menu, then Close Content to return.
+- Current VMRP design intentionally avoids RETRO_ENVIRONMENT_SHUTDOWN and
+  redirects guest br_exit/mr_exit to a host callback (black/silent frame +
+  message) to avoid killing RetroArch / invoking Voice Assistant.
+- Treat MRP exit-to-UI alignment as a future improvement, not a P2 blocker.
+
+MIDI:
+- xingchenbian.mrp BGM is MIDI (bg.mid/bg1.mid); playback and >1 min loop
+  passed.
+- The approximately 1s old-BGM tail on a no-BGM scene switch is
+  N/A - pending attribution (game fade / RA output buffering); mj_stop is a
+  hard kill.

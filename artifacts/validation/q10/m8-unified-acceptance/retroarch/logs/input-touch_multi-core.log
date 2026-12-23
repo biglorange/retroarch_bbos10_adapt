@@ -1,0 +1,32 @@
+INIT target_frames=1200 shutdown=1
+LOAD_GAME path=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/content/m8_dummy.bin
+PTR frame=1 idx=0 pressed=0 x=0 y=0
+PTR frame=1 idx=1 pressed=0 x=0 y=0
+PTR frame=1 idx=2 pressed=0 x=0 y=0
+PTR frame=1 idx=3 pressed=0 x=0 y=0
+PTR frame=1 idx=4 pressed=0 x=0 y=0
+PTR frame=1 idx=5 pressed=0 x=0 y=0
+PTR frame=1 idx=6 pressed=0 x=0 y=0
+PTR frame=1 idx=7 pressed=0 x=0 y=0
+PTR frame=1 idx=8 pressed=0 x=0 y=0
+PTR frame=1 idx=9 pressed=0 x=0 y=0
+PTR frame=1 idx=10 pressed=0 x=0 y=0
+PTR frame=1 idx=11 pressed=0 x=0 y=0
+PTR frame=1 idx=12 pressed=0 x=0 y=0
+PTR frame=1 idx=13 pressed=0 x=0 y=0
+PTR frame=1 idx=14 pressed=0 x=0 y=0
+PTR frame=1 idx=15 pressed=0 x=0 y=0
+PTR frame=127 idx=0 pressed=1 x=-14564 y=-5462
+PTR frame=135 idx=1 pressed=1 x=14563 y=-5462
+PTR frame=143 idx=0 pressed=1 x=-12743 y=-3641
+PTR frame=152 idx=1 pressed=1 x=12742 y=-3641
+PTR frame=166 idx=2 pressed=1 x=0 y=10922
+PTR frame=180 idx=2 pressed=1 x=0 y=9101
+PTR frame=196 idx=2 pressed=0 x=0 y=9101
+PTR frame=213 idx=1 pressed=0 x=12742 y=-3641
+PTR frame=230 idx=0 pressed=0 x=-12743 y=-3641
+PTR frame=263 idx=0 pressed=1 x=-5462 y=-911
+PTR frame=277 idx=0 pressed=0 x=-5462 y=-911
+TARGET frame=1200
+UNLOAD_GAME frame=1200
+DEINIT frame=1200

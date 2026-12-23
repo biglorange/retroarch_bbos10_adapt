@@ -1,0 +1,50 @@
+== shared top ==
+total 104
+drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .
+drwxr-xr-x  20 root      1000           4096 Feb 22  2018 ..
+-rw-r-----   1 root      1000_shared         0 Feb 22  2018 .metadata_never_index
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 books
+drwxrws---   2 root      1000_shared      4096 Dec 20 14:13 camera
+drwxrws---   3 root      1000_shared      4096 Dec 09 01:40 documents
+drwxrws---   6 root      1000_shared      4096 Dec 19 10:36 downloads
+drwxrws---+  5 root      1000_shared      4096 Dec 23 10:10 misc
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 music
+drwxrws---   2 root      1000_shared      4096 Dec 22 18:15 photos
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 print
+drwxr-s---   2 root      protected_media      4096 Feb 22  2018 protected_media
+-rw-r--r--   1 root      nto               0 Dec 10 00:58 ra-backup-20261210.tar.gz
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 videos
+drwxrws---   2 root      1000_shared      4096 Feb 22  2018 voice
+== find devmode names ==
+== certmgr/installd procs ==
+ 5918800   1 r/sbin/certmgr_pps  10r SIGWAITINFO                             
+ 6242386   1 bin/certmgr_server  10r DEAD                                    
+ 6242386   2 bin/certmgr_server  10r RECEIVE     1                           
+ 6242386   3 bin/certmgr_server  10r SIGWAITINFO                             
+ 6242386   4 bin/certmgr_server  10r RECEIVE     3                           
+ 6242386   5 bin/certmgr_server  10r RECEIVE     3                           
+ 6242386   6 bin/certmgr_server  10r RECEIVE     9                           
+ 6242386   7 bin/certmgr_server  10r RECEIVE     3                           
+ 6242386   8 bin/certmgr_server  10r RECEIVE     9                           
+ 6242386   9 bin/certmgr_server  10r RECEIVE     6                           
+ 6242386  11 bin/certmgr_server  10r RECEIVE     6                           
+ 6242386  12 bin/certmgr_server  10r RECEIVE     3                           
+13865164   1 ystem/bin/installd  10r REPLY       5292100                     
+== package/install pps dirs ==
+total 1
+-rw-rw----+  1 root      nto             181 Dec 22 18:11 deviceproperties
+total 4
+drwxrwxr-x   2 root      nto               8 Dec 23 10:13 change
+-rw-rw----+  1 root      nto              12 Dec 23 10:13 control
+drwxr-xr-x   2 root      nto              18 Dec 23 10:13 parental-control
+drwxrwxr-x   2 root      nto              10 Dec 23 10:13 validate
+total 1
+-rw-rw----+  1 root      nto              12 Dec 22 18:11 control
+total 5
+-rw-rw----+  1 certmgr   certmgr           9 Dec 23 09:13 control
+-rw-rw-rw-   1 certmgr   certmgr          16 Dec 22 18:11 control_public
+-rw-rw----   1 certmgr   certmgr          21 Dec 23 10:13 control_third_party
+-rw-r-----   1 certmgr   certmgr         142 Dec 22 18:11 migration_status
+-rw-r--r--   1 certmgr   certmgr          26 Dec 23 10:13 status
+== time ==
+Wed Dec 23 10:15:06 HKT 2026

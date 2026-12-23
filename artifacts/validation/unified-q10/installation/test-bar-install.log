@@ -1,0 +1,2 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=$PROJECT_ROOT/ra136-adapt/scripts/java8-legacy.security -Djdk.tls.client.protocols=TLSv1 -Dhttps.protocols=TLSv1
+Error: Authentication failed. There have been 1 of 5 failed attempts

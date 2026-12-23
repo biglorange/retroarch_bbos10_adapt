@@ -1,0 +1,536 @@
+=== exit callback implementation ===
+   425	static BridgeExitCallback exit_callback;
+   426	
+   427	void bridge_set_exit_callback(BridgeExitCallback cb) {
+   428	    exit_callback = cb;
+   429	}
+   430	
+   431	static void br_exit(BridgeMap *o, uc_engine *uc) {
+   432	    // void (*exit)(void);
+   433	    LOG("ext call %s()\n", o->name);
+   434	    puts("mythroad exit.\n");
+   435	    if (exit_callback) {
+   436	        exit_callback();
+   437	        return;
+   438	    }
+   439	    exit(0);
+   440	}
+   441	
+   442	/* Mythroad's mr_exit() is an int32 API; the guest may keep executing after the
+   443	 * bridge returns, so provide the usual MR_SUCCESS value as well. */
+   444	static void br_mr_exit(BridgeMap *o, uc_engine *uc) {
+   445	    br_exit(o, uc);
+   446	    SET_RET_V(MR_SUCCESS);
+   447	}
+=== br_exit/mr_exit maps ===
+  1208	    BRIDGE_FUNC_MAP(0xC0, MAP_FUNC, mr_rename, NULL, NULL, 0),
+  1209	    BRIDGE_FUNC_MAP(0xC4, MAP_FUNC, mr_mkDir, NULL, NULL, 0),
+  1210	    BRIDGE_FUNC_MAP(0xC8, MAP_FUNC, mr_rmDir, NULL, NULL, 0),
+  1211	    BRIDGE_FUNC_MAP(0xCC, MAP_FUNC, mr_findStart, NULL, NULL, 0),
+  1212	    BRIDGE_FUNC_MAP(0xD0, MAP_FUNC, mr_findGetNext, NULL, NULL, 0),
+  1213	    BRIDGE_FUNC_MAP(0xD4, MAP_FUNC, mr_findStop, NULL, NULL, 0),
+  1214	    BRIDGE_FUNC_MAP(0xD8, MAP_FUNC, mr_exit, NULL, br_mr_exit, 0),
+  1215	    BRIDGE_FUNC_MAP(0xDC, MAP_FUNC, mr_startShake, NULL, NULL, 0),
+  1216	    BRIDGE_FUNC_MAP(0xE0, MAP_FUNC, mr_stopShake, NULL, NULL, 0),
+  1217	    BRIDGE_FUNC_MAP(0xE4, MAP_FUNC, mr_playSound, NULL, NULL, 0),
+  1218	    BRIDGE_FUNC_MAP(0xE8, MAP_FUNC, mr_stopSound, NULL, NULL, 0),
+  1305	    BRIDGE_FUNC_MAP(0x244, MAP_FUNC, mr_platDrawChar, NULL, NULL, 0),
+  1306	};
+  1307	
+  1308	static BridgeMap dsm_require_funcs_funcMap[] = {
+  1309	    BRIDGE_FUNC_MAP(0x0, MAP_FUNC, test, NULL, br_test, 0),
+  1310	    BRIDGE_FUNC_MAP(0x4, MAP_FUNC, log, NULL, br_log, 0),
+  1311	    BRIDGE_FUNC_MAP(0x8, MAP_FUNC, exit, NULL, br_exit, 0),
+  1312	    BRIDGE_FUNC_MAP(0xc, MAP_FUNC, srand, NULL, br_srand, 0),
+  1313	    BRIDGE_FUNC_MAP(0x10, MAP_FUNC, rand, NULL, br_rand, 0),
+  1314	    BRIDGE_FUNC_MAP(0x14, MAP_FUNC, mem_get, NULL, br_mem_get, 0),
+  1315	    BRIDGE_FUNC_MAP(0x18, MAP_FUNC, mem_free, NULL, br_mem_free, 0),
+=== libretro exit registration/run/init/unload ===
+   104	static void request_game_exit(void) {
+   105	    game_exit_requested = true;
+   106	    log_msg(RETRO_LOG_INFO, "VMRP: game exit requested\n");
+   107	}
+   108	
+   849	unsigned retro_api_version(void) { return RETRO_API_VERSION; }
+   850	
+   851	void retro_init(void) {
+   852	    struct retro_log_callback log;
+   853	    if (env_cb && env_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log))
+   854	        log_cb = log.log;
+   855	    bridge_set_exit_callback(request_game_exit);
+   856	#if VMRP_ENABLE_MIDI
+   857	    log_msg(RETRO_LOG_INFO, "VMRP: MIDI synth enabled\n");
+   858	#endif
+   859	}
+   860	
+   861	void retro_deinit(void) {
+   862	    if (game_loaded)
+   863	        retro_unload_game();
+   864	    wav_stop();
+   865	#if VMRP_ENABLE_MIDI
+   866	    if (midi_player) {
+   867	        mj_destroy(midi_player);
+   868	        midi_player = NULL;
+   869	    }
+   870	#endif
+   871	}
+   898	void retro_reset(void) {
+   899	    /* Restarting a Mythroad application is safest by unloading/reloading in
+   900	     * the frontend.  Keep the current frame as-is. */
+   901	}
+   902	
+   903	void retro_run(void) {
+   904	    if (!game_loaded)
+   905	        return;
+   906	
+   907	    ++audio_frame;
+   908	    ++audio_frame;
+   909	    /* Always drain frontend input; only deliver it while the guest runs. */
+   910	    poll_input(!game_exit_requested);
+   911	
+   912	    if (!game_exit_requested) {
+   913	        pollVmrpEvent();
+   914	
+   915	        /* The guest may call exit() inside pollVmrpEvent(). */
+   916	        if (!game_exit_requested) {
+   917	            timer_accum_ms += 1000.0 / VMRP_FPS;
+   918	            if (timer_interval_ms) {
+   919	                int guard = 0;
+   920	                while (timer_accum_ms >= timer_interval_ms &&
+   921	                       guard++ < 4 && !game_exit_requested) {
+   922	                    timer_accum_ms -= timer_interval_ms;
+   923	                    timer();
+   924	                }
+   925	            }
+   926	        }
+   927	    }
+   928	
+   929	    int16_t audio[VMRP_FRAMES_PER_RUN * 2];
+   930	    if (game_exit_requested) {
+   931	        /* Guest called exit().  Keep the frontend alive; present a black,
+   932	         * silent frame and let the user open the menu / Close Content. */
+   933	        memset(audio, 0, sizeof(audio));
+   934	        memset(video_buffer, 0, sizeof(video_buffer));
+   935	    } else {
+   936	        audio_render(audio, VMRP_FRAMES_PER_RUN);
+   937	    }
+   938	
+   939	    if (audio_batch_cb)
+   940	        audio_batch_cb(audio, VMRP_FRAMES_PER_RUN);
+   941	
+   942	    if (video_cb)
+   943	        video_cb(video_buffer, OUT_WIDTH, OUT_HEIGHT, OUT_WIDTH * sizeof(uint16_t));
+   944	
+   945	    if (game_exit_requested && !game_exit_message_sent) {
+   946	        game_exit_message_sent = true;
+   947	        log_msg(RETRO_LOG_INFO,
+   948	                "VMRP: game ended; frontend shutdown suppressed\n");
+   949	        if (env_cb) {
+   950	            struct retro_message msg;
+   951	            msg.msg = "Game ended. Open the RetroArch menu and choose Close Content.";
+   952	            msg.frames = 300;
+   953	            (void)env_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &msg);
+   954	        }
+   955	    }
+   956	}
+   995	
+   996	bool retro_load_game(const struct retro_game_info *game) {
+   997	    if (!game)
+   998	        return false;
+   999	
+  1000	    vmrp_diag("L1 retro_load_game enter path=%s data=%p size=%u",
+  1001	              game->path ? game->path : "(null)", game->data,
+  1002	              (unsigned)game->size);
+  1003	
+  1004	    game_exit_requested = false;
+  1005	    game_exit_message_sent = false;
+  1006	
+  1007	    if (env_cb) {
+  1008	        enum retro_pixel_format fmt = RETRO_PIXEL_FORMAT_RGB565;
+  1009	        if (!env_cb(RETRO_ENVIRONMENT_SET_PIXEL_FORMAT, &fmt)) {
+  1010	            log_msg(RETRO_LOG_ERROR, "VMRP: RGB565 video is not supported\n");
+  1158	void retro_unload_game(void) {
+  1159	    if (!game_loaded)
+  1160	        return;
+  1161	    freeVmrp();
+  1162	    game_exit_requested = false;
+  1163	    game_exit_message_sent = false;
+  1164	    wav_stop();
+  1165	#if VMRP_ENABLE_MIDI
+  1166	    if (midi_player)
+  1167	        mj_unload(midi_player);
+  1168	#endif
+  1169	    game_loaded = false;
+  1170	    if (original_cwd[0])
+  1171	        chdir(original_cwd);
+  1172	}
+=== MIDI frontend integration ===
+    48	#else
+    49	#define vmrp_diag(...) ((void)0)
+    50	#endif
+    51	
+    52	#if VMRP_ENABLE_MIDI
+    53	#include "midi_player.h"
+    54	#endif
+    55	
+    56	#define VMRP_FPS 60
+   510	
+   511	#if VMRP_ENABLE_MIDI
+   512	static bool midi_ensure(void)
+   513	{
+   514	    if (midi_player)
+   515	        return true;
+   516	
+   517	    mj_config cfg;
+   518	    cfg.sample_rate = VMRP_SAMPLE_RATE;
+   519	    cfg.max_voices = 0;
+   520	    cfg.gain = 0.35f;
+   521	    midi_player = mj_create(&cfg);
+   522	    if (!midi_player)
+   523	        log_msg(RETRO_LOG_ERROR, "VMRP: cannot create MIDI player\n");
+   524	    return midi_player != NULL;
+   525	}
+   526	#endif
+   527	
+   528	int32_t vmrp_audio_play(int32_t type, const void *data, uint32_t data_len, int32_t loop) {
+   529	    int32_t rc;
+   530	
+   550	        case VMRP_AUDIO_PCM: {
+   551	            /* Mythroad PCM is signed 16-bit mono at 8 kHz. */
+   552	            if (!wav_convert((const uint8_t *)data, data_len, 8000, 1, 16, loop != 0))
+   553	                rc = MR_FAILED;
+   554	            else
+   555	                rc = MR_SUCCESS;
+   556	            break;
+   557	        }
+   558	
+   559	        case VMRP_AUDIO_MIDI:
+   560	#if VMRP_ENABLE_MIDI
+   561	            if (!midi_ensure()) {
+   562	                rc = MR_FAILED;
+   563	                break;
+   564	            }
+   565	            audio_trace("f=%llu MIDI-BEFORE-LOAD playing=%d active=%d score_ms=%.1f err=%s",
+   566	                        (unsigned long long)audio_frame,
+   567	                        mj_playing(midi_player), mj_active(midi_player),
+   568	                        mj_score_ms(midi_player),
+   569	                        mj_error(midi_player) ? mj_error(midi_player) : "(none)");
+   570	            if (mj_load(midi_player, data, data_len) != 0) {
+   571	                audio_trace("f=%llu MIDI-LOAD-FAIL rc!=0 playing=%d active=%d err=%s",
+   572	                            (unsigned long long)audio_frame,
+   573	                            mj_playing(midi_player), mj_active(midi_player),
+   574	                            mj_error(midi_player) ? mj_error(midi_player) : "(none)");
+   575	                log_msg(RETRO_LOG_WARN, "VMRP: bad MIDI data: %s\n",
+   576	                        mj_error(midi_player) ? mj_error(midi_player)
+   577	                                              : "parse error");
+   578	                rc = MR_FAILED;
+   579	                break;
+   580	            }
+   581	#if VMRP_AUDIO_DEBUG
+   582	            {
+   583	                mj_info info;
+   584	                mj_get_info(midi_player, &info);
+   585	                audio_trace("f=%llu MIDI-AFTER-LOAD fmt=%d tracks=%d div=%u events=%u notes=%u/%u progs=%u ctrl=%u tempo=%u score_ms=%.1f",
+   586	                            (unsigned long long)audio_frame,
+   587	                            info.format, info.tracks, (unsigned)info.division,
+   588	                            (unsigned)info.events, (unsigned)info.note_on,
+   589	                            (unsigned)info.note_off, (unsigned)info.programs,
+   590	                            (unsigned)info.controllers,
+   591	                            (unsigned)info.tempo_changes, mj_score_ms(midi_player));
+   592	            }
+   593	#endif
+   594	            mj_start(midi_player, loop != 0);
+   595	            audio_trace("f=%llu MIDI-AFTER-START playing=%d active=%d score_ms=%.1f err=%s",
+   596	                        (unsigned long long)audio_frame,
+   597	                        mj_playing(midi_player), mj_active(midi_player),
+   598	                        mj_score_ms(midi_player),
+   599	                        mj_error(midi_player) ? mj_error(midi_player) : "(none)");
+   600	            log_msg(RETRO_LOG_INFO, "VMRP: MIDI %u bytes, %.1f s, loop=%d\n",
+   601	                    data_len, mj_score_ms(midi_player) / 1000.0, (int)loop);
+   602	            rc = MR_SUCCESS;
+   603	#else
+   604	            log_msg(RETRO_LOG_WARN, "VMRP: MIDI support is disabled at build time\n");
+   605	            rc = MR_FAILED;
+   622	int32_t vmrp_audio_stop(int32_t type) {
+   623	    audio_trace("f=%llu STOP type=%d\n",
+   624	                (unsigned long long)audio_frame, (int)type);
+   625	    switch (type) {
+   626	        case VMRP_AUDIO_MIDI:
+   627	#if VMRP_ENABLE_MIDI
+   628	            if (midi_player) {
+   629	                audio_trace("f=%llu MIDI-BEFORE-STOP playing=%d active=%d score_ms=%.1f",
+   630	                            (unsigned long long)audio_frame,
+   631	                            mj_playing(midi_player), mj_active(midi_player),
+   632	                            mj_score_ms(midi_player));
+   633	                mj_stop(midi_player);
+   634	                audio_trace("f=%llu MIDI-AFTER-STOP playing=%d active=%d",
+   635	                            (unsigned long long)audio_frame,
+   636	                            mj_playing(midi_player), mj_active(midi_player));
+   637	            }
+   638	#endif
+   680	     * a previous frame or a stopped song are mixed in.  Keep rendering while
+   681	     * the score is running even if no voice is active (rests still advance
+   682	     * the event clock), and finish release tails after it ends. */
+   683	    if (midi_player && (mj_playing(midi_player) || mj_active(midi_player))) {
+   684	        uint32_t done = 0;
+   685	        while (done < frames) {
+   686	            uint32_t n = frames - done;
+   687	            if (n > VMRP_FRAMES_PER_RUN)
+   688	                n = VMRP_FRAMES_PER_RUN;
+   689	
+   690	            mj_render(midi_player, midi_scratch, n);
+   691	            for (uint32_t i = 0; i < n; ++i) {
+   692	                int32_t l = out[(done + i) * 2 + 0] + midi_scratch[i * 2 + 0];
+   693	                int32_t r = out[(done + i) * 2 + 1] + midi_scratch[i * 2 + 1];
+   694	                if (l > 32767) l = 32767;
+   695	                if (l < -32768) l = -32768;
+   696	                if (r > 32767) r = 32767;
+   697	                if (r < -32768) r = -32768;
+   698	                out[(done + i) * 2 + 0] = (int16_t)l;
+   699	                out[(done + i) * 2 + 1] = (int16_t)r;
+   700	            }
+   701	            done += n;
+   702	        }
+   703	    }
+  1124	    timer_accum_ms = 0.0;
+  1125	    wav_stop();
+  1126	#if VMRP_ENABLE_MIDI
+  1127	    if (midi_player)
+  1128	        mj_unload(midi_player);
+  1129	#endif
+  1163	    game_exit_message_sent = false;
+  1164	    wav_stop();
+  1165	#if VMRP_ENABLE_MIDI
+  1166	    if (midi_player)
+  1167	        mj_unload(midi_player);
+  1168	#endif
+=== QNX backend low-read / signal / destroy ===
+     1	#include "./arm_runtime_internal.h"
+     2	
+     3	#if !defined(__arm__)
+     4	#error "backend_native_arm.c requires an ARM32 compiler"
+     5	#endif
+     6	
+     7	#include <setjmp.h>
+     8	#include <signal.h>
+     9	#include <stdio.h>
+    10	#include <stdlib.h>
+    11	#include <string.h>
+    12	#if defined(__QNX__)
+    13	#include <ucontext.h>
+    14	#else
+    15	#include <sys/ucontext.h>
+    16	#endif
+    17	#include <sys/mman.h>
+    18	
+    19	/* QNX stores the ARM register set under uc_mcontext.cpu.gpr[]. */
+    20	#if defined(__QNX__)
+    21	#define MC_R0   uc_mcontext.cpu.gpr[0]
+    22	#define MC_R1   uc_mcontext.cpu.gpr[1]
+    23	#define MC_R2   uc_mcontext.cpu.gpr[2]
+    24	#define MC_R3   uc_mcontext.cpu.gpr[3]
+    25	#define MC_R4   uc_mcontext.cpu.gpr[4]
+    26	#define MC_R5   uc_mcontext.cpu.gpr[5]
+    27	#define MC_R6   uc_mcontext.cpu.gpr[6]
+    28	#define MC_R7   uc_mcontext.cpu.gpr[7]
+    29	#define MC_R8   uc_mcontext.cpu.gpr[8]
+    30	#define MC_R9   uc_mcontext.cpu.gpr[9]
+    31	#define MC_R10  uc_mcontext.cpu.gpr[10]
+    32	#define MC_FP   uc_mcontext.cpu.gpr[11]
+    33	#define MC_IP   uc_mcontext.cpu.gpr[12]
+    34	#define MC_SP   uc_mcontext.cpu.gpr[13]
+    35	#define MC_LR   uc_mcontext.cpu.gpr[14]
+    36	#define MC_PC   uc_mcontext.cpu.gpr[15]
+    37	#define MC_CPSR uc_mcontext.cpu.spsr
+    38	#else
+    39	#define MC_R0   uc_mcontext.arm_r0
+    40	#define MC_R1   uc_mcontext.arm_r1
+    41	#define MC_R2   uc_mcontext.arm_r2
+    42	#define MC_R3   uc_mcontext.arm_r3
+    43	#define MC_R4   uc_mcontext.arm_r4
+    44	#define MC_R5   uc_mcontext.arm_r5
+    45	#define MC_R6   uc_mcontext.arm_r6
+    46	#define MC_R7   uc_mcontext.arm_r7
+    47	#define MC_R8   uc_mcontext.arm_r8
+    48	#define MC_R9   uc_mcontext.arm_r9
+    49	#define MC_R10  uc_mcontext.arm_r10
+    50	#define MC_FP   uc_mcontext.arm_fp
+    51	#define MC_IP   uc_mcontext.arm_ip
+    52	#define MC_SP   uc_mcontext.arm_sp
+    53	#define MC_LR   uc_mcontext.arm_lr
+    54	#define MC_PC   uc_mcontext.arm_pc
+    55	#define MC_CPSR uc_mcontext.arm_cpsr
+    56	#endif
+    57	
+    58	typedef struct NativeHook {
+    59	    GuestAddr begin, end;
+    60	    ArmCodeHook callback;
+    61	    void *user_data;
+    62	    GuestAddr dispatch_address;
+    63	    struct NativeHook *next;
+    64	} NativeHook;
+    65	
+    66	typedef struct NativeContext {
+    67	    uint32_t regs[16];
+    68	    uint32_t cpsr;
+    69	    uint32_t host_sp;
+    70	    uint32_t start;
+    71	} NativeContext;
+    72	
+    73	typedef struct NativeBackend {
+    74	    NativeContext context;
+    75	    NativeHook *hooks;
+    76	    sigjmp_buf escape;
+    77	    ArmRuntime *runtime;
+    78	    volatile sig_atomic_t running;
+   123	static bool emulate_thumb_low_read(NativeBackend *backend, ucontext_t *uc,
+   124	                                   uint32_t pc, uintptr_t fault_address) {
+   125	    if (!(uc->MC_CPSR & (1u << 5)) || fault_address >= 0x80000u) return false;
+   126	    uint16_t insn = *(const volatile uint16_t *)(uintptr_t)pc;
+   127	    unsigned long *regs[] = {
+   128	        &uc->MC_R0, &uc->MC_R1,
+   129	        &uc->MC_R2, &uc->MC_R3,
+   130	        &uc->MC_R4, &uc->MC_R5,
+   131	        &uc->MC_R6, &uc->MC_R7,
+   132	    };
+   133	    const unsigned op = insn & 0xF800u;
+   134	    const unsigned rn = (insn >> 3) & 7u;
+   135	    const unsigned rt = insn & 7u;
+   136	    uint32_t address;
+   137	    size_t size;
+   138	    if (op == 0x6800u) {          /* LDR Rt, [Rn, #imm5*4] */
+   139	        address = *regs[rn] + ((insn >> 4) & 0x7Cu); size = 4;
+   140	    } else if (op == 0x7800u) {   /* LDRB Rt, [Rn, #imm5] */
+   141	        address = *regs[rn] + ((insn >> 6) & 0x1Fu); size = 1;
+   142	    } else if (op == 0x8800u) {   /* LDRH Rt, [Rn, #imm5*2] */
+   143	        address = *regs[rn] + ((insn >> 5) & 0x3Eu); size = 2;
+   144	    } else {
+   145	        return false;
+   146	    }
+   147	    if (address != fault_address || address + size > 0x80000u) return false;
+   148	    /* Low guest RAM is zero-filled. Address zero cannot be dereferenced by
+   149	     * this kernel, but reads from it have the same zero result. */
+   150	    *regs[rt] = 0;
+   151	    uc->MC_PC = pc + 2;
+   152	    context_from_signal(&backend->context, uc);
+   153	    return true;
+   154	}
+   155	
+   156	static bool emulate_arm_low_read(NativeBackend *backend, ucontext_t *uc,
+   157	                                 uint32_t pc, uintptr_t fault_address) {
+   158	    if ((uc->MC_CPSR & (1u << 5)) || fault_address >= 0x80000u) return false;
+   159	    const uint32_t insn = *(const volatile uint32_t *)(uintptr_t)pc;
+   160	    /* ARM A1 immediate single-data-transfer: LDR/LDRB, pre-indexed without
+   161	     * writeback. This covers the old-runtime null-string probes seen in MRP. */
+   162	    if ((insn & 0x0E100000u) != 0x04100000u || /* bits 27:26=01, I=0, L=1 */
+   163	        !(insn & (1u << 24)) ||               /* P=1 */
+   164	        (insn & (1u << 21))) {                /* W=0 */
+   165	        return false;
+   166	    }
+   167	    unsigned long *regs[] = {
+   168	        &uc->MC_R0, &uc->MC_R1,
+   169	        &uc->MC_R2, &uc->MC_R3,
+   170	        &uc->MC_R4, &uc->MC_R5,
+   171	        &uc->MC_R6, &uc->MC_R7,
+   172	        &uc->MC_R8, &uc->MC_R9,
+   173	        &uc->MC_R10, &uc->MC_FP,
+   174	        &uc->MC_IP, &uc->MC_SP,
+   175	        &uc->MC_LR, &uc->MC_PC,
+   176	    };
+   177	    const unsigned rn = (insn >> 16) & 15u;
+   178	    const unsigned rt = (insn >> 12) & 15u;
+   179	    const uint32_t offset = insn & 0xFFFu;
+   180	    const uint32_t base = rn == 15 ? pc + 8 : (uint32_t)*regs[rn];
+   181	    const uint32_t address = (insn & (1u << 23)) ? base + offset : base - offset;
+   182	    const size_t size = (insn & (1u << 22)) ? 1 : 4;
+   183	    if (rt == 15 || address != fault_address || address + size > 0x80000u) return false;
+   184	    *regs[rt] = 0;
+   185	    uc->MC_PC = pc + 4;
+   186	    context_from_signal(&backend->context, uc);
+   187	    return true;
+   188	}
+   189	
+   190	static void native_signal(int sig, siginfo_t *info, void *opaque) {
+   190	static void native_signal(int sig, siginfo_t *info, void *opaque) {
+   191	    NativeBackend *backend = active_backend;
+   192	    ucontext_t *uc = opaque;
+   193	    if (!backend || !backend->running) return;
+   194	    const uint32_t pc = uc->MC_PC;
+   195	    if (sig == SIGSEGV) {
+   196	        const uintptr_t fault_address = (uintptr_t)info->si_addr;
+   197	        if (emulate_thumb_low_read(backend, uc, pc, fault_address) ||
+   198	            emulate_arm_low_read(backend, uc, pc, fault_address)) {
+   199	            return;
+   200	        }
+   201	    }
+   202	    context_from_signal(&backend->context, uc);
+   203	    NativeHook *hook = sig == SIGILL ? find_hook(backend, pc) : NULL;
+   204	    if (hook) {
+   205	        const GuestAddr dispatch = hook->dispatch_address ? hook->dispatch_address : pc;
+   206	        if (hook->callback(backend->runtime, dispatch, 4, hook->user_data)) {
+   207	            context_to_signal(&backend->context, uc);
+   208	            return;
+   209	        }
+   210	    }
+   211	    backend->result.reason = sig == SIGILL ? ARM_STOP_INVALID_INSTRUCTION : ARM_STOP_INVALID_MEMORY;
+   212	    backend->result.pc = pc;
+   213	    backend->result.fault_address = (GuestAddr)(uintptr_t)info->si_addr;
+   214	    backend->result.backend_error = sig;
+   215	    backend->result.message = sig == SIGILL ? "native ARM illegal instruction" : "native ARM memory fault";
+   216	    uint32_t instruction = 0;
+   217	    guest_memory_read(arm_runtime_memory(backend->runtime), pc & ~3u,
+   218	                      &instruction, sizeof(instruction));
+   219	    fprintf(stdout,
+   220	            "Native ARM fault: signal=%d pc=%08X address=%08X instruction=%08X "
+   221	            "cpsr=%08X sp=%08X lr=%08X\n",
+   222	            sig, pc, backend->result.fault_address, instruction,
+   223	            backend->context.cpsr, backend->context.regs[13], backend->context.regs[14]);
+   224	    fflush(stdout);
+   225	    backend->running = 0;
+   226	    siglongjmp(backend->escape, 1);
+   227	}
+   228	
+   229	static void Destroy(ArmRuntime *runtime) {
+   230	    NativeBackend *b = arm_runtime_backend_data(runtime);
+   231	    sigaction(SIGILL, &b->old_ill, NULL); sigaction(SIGSEGV, &b->old_segv, NULL);
+   232	    sigaction(SIGBUS, &b->old_bus, NULL);
+   233	    while (b->hooks) { NativeHook *next = b->hooks->next; free(b->hooks); b->hooks = next; }
+   234	    if (active_backend == b) active_backend = NULL;
+   235	    if (b->stub_area) munmap(b->stub_area, b->stub_capacity * sizeof(uint32_t));
+   236	    free(b);
+   237	}
+   238	
+   239	static bool RegRead(ArmRuntime *r, ArmRegister reg, uint32_t *v) {
+   240	    NativeBackend *b = arm_runtime_backend_data(r); if (!v) return false;
+   306	ArmRuntime *arm_runtime_create_native(GuestMemory *memory) {
+   307	    NativeBackend *b = calloc(1, sizeof(*b)); if (!b) return NULL;
+   308	    ArmRuntime *r = arm_runtime_alloc(&ops, ARM_BACKEND_NATIVE, memory, b); if (!r) { free(b); return NULL; }
+   309	    b->runtime = r; b->context.cpsr = 0x400001D3; active_backend = b;
+   310	    b->stub_capacity = 4096;
+   311	    b->stub_area = mmap(NULL, b->stub_capacity * sizeof(uint32_t),
+   312	                        PROT_READ | PROT_WRITE | PROT_EXEC,
+   313	                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+   314	    if (b->stub_area == MAP_FAILED) {
+   315	        b->stub_area = NULL;
+   316	        arm_runtime_destroy(r);
+   317	        return NULL;
+   318	    }
+   319	    struct sigaction sa = {.sa_sigaction = native_signal, .sa_flags = SA_SIGINFO | SA_NODEFER};
+   320	    sigemptyset(&sa.sa_mask);
+   321	    sigaction(SIGILL, &sa, &b->old_ill); sigaction(SIGSEGV, &sa, &b->old_segv); sigaction(SIGBUS, &sa, &b->old_bus);
+   322	    return r;
+   323	}
+=== Dynarmic gitlink / Makefile absence ===
+gitlink:
+160000 commit e77b1ba0b7da7cbe93021b01a663acfe7c4dd516	third_party/dynarmic
+dynarmic_dir:
+total 0
+drwxr-xr-x 2 orange wheel  6 Dec 22 17:05 .
+drwxr-xr-x 3 orange wheel 22 Dec 22 17:05 ..
+gitmodules_exists=no
+qnx_native_dynarmic_refs=0
+qnx_native_backend_flags:
+$WORKTREES_ROOT/mrp-bb10-clean/Makefile.qnx.native:10:          -DVMRP_ENABLE_NATIVE_ARM $(QNX_FLAGS)
+$WORKTREES_ROOT/mrp-bb10-clean/vmrp.c:41:#ifdef VMRP_ENABLE_NATIVE_ARM
+$WORKTREES_ROOT/mrp-bb10-clean/vmrp.c:47:#elif defined(VMRP_ENABLE_DYNARMIC)
+$WORKTREES_ROOT/mrp-bb10-clean/vmrp.c:60:#ifndef VMRP_ENABLE_NATIVE_ARM

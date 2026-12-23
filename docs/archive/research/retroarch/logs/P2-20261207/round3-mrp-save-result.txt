@@ -1,0 +1,22 @@
+P2 Round 3 - MRP save/load
+Date: 2026-12-07
+Game: xingchenbian.mrp (VMRP)
+
+Steps:
+- Entered game, advanced to identifiable progress, used in-game Save.
+- Fully exited RetroArch.
+- Cold started RetroArch, reopened xingchenbian.mrp.
+- Used in-game Load.
+
+Result:
+- PASS: save loaded, progress restored.
+- File changes observed under saves/vmrp (xingchenbian.mrp and mythroad runtime),
+  directory permissions apps:10188 / 2775.
+- BGM present in normal gameplay.
+
+Separate audio observation:
+- Scene switch: previous BGM continues for about 1 second, then stops.
+- Later scene switches have no BGM.
+- Staying in one scene >1 minute has no obvious BGM problem.
+- xingchenbian.mrp contains bg.mid and bg1.mid, so BGM is MIDI.
+- Under investigation.

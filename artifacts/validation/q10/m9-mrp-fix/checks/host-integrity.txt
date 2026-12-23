@@ -1,0 +1,41 @@
+== M9 host integrity ==
+time=2026-12-23T10:00:24+08:00
+root_branch=master
+root_head=26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197
+root_tree=824c17bd6ffb4136351b534589838858738a685e
+root_staged=0
+root_status_lines=96
+root_index_sha=bc512f0a28ce28f44ec4366369ca94dee1bee0dc970270e11ae14454dbb01966
+root_config_sha=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe
+--- /home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes
+branch=fix/bb10-retroarch-qnx-hardening head=244c8a9ced5f22af911df64dbeb5809280172e4a tree=66e02ff2051337892780928b37f97e50666afdaf dirty=0 staged=0
+--- /home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes
+branch=fix/bb10-mrp-qnx-pic head=5b0918963a262da80d63433f3cbdbd585e79d5c9 tree=27dca3d2705375800b44229aec31549ee03c25ad dirty=0 staged=0
+--- /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes
+branch=fix/bb10-java-libretro-environment head=308dc496ddfda5f1d2504b807ab922289d5aa47a tree=8a17ee8dde6b7b72a2ad597102bfb7840d969fc9 dirty=0 staged=0
+== M8 evidence SHA256SUMS ==
+./tools/m8_libretro_probe.c: OK
+./tools/m8_probe_core.c: OK
+./tools/run_input_case.sh: OK
+./tools/run_ra_timed.sh: OK
+./tools/testroot_m8_exit.cfg: OK
+M8_SUMS_LINES=83
+M8_SUMS_SHA256=aba05e0050f77e463365981c50e945bd5783988d1e1e2319bc60539e91632904
+== M7 finalized candidates ==
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/retroarch/RetroArch
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so
+d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so
+== historical BARs ==
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  /home/orange/Work/00_Code/01_BB10/ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== protected paths newer than M9 start (2026-12-23 08:24) ==
+bb10-mrp newer=0
+bb10-nanocoat newer=0
+q10-root newer=0
+Games/Java newer=0
+.upstream-git newer=0
+.opencode newer=0
+ra136-adapt/docs/research/java-font-display/stage-d newer=0
+== root untracked diffs mention M9 only? ==
+?? artifacts/validation/q10/m9-mrp-fix/

@@ -1,0 +1,3 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=/home/orange/Work/00_Code/01_BB10/ra136-adapt/scripts/java8-legacy.security -Djdk.tls.client.protocols=TLSv1 -Dhttps.protocols=TLSv1
+blackberry-barchecker version 1.0
+Copyright (C) 2010-2014 BlackBerry Limited

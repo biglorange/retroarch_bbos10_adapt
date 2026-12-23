@@ -1,0 +1,41 @@
+# Upstream git histories and protected paths (never tracked)
+/.upstream-git/
+/q10-root/
+/Games/
+/.opencode/
+/SquirrelJME/
+/ra136-adapt/
+
+# Independent project repositories (each has its own .git)
+/projects/retroarch/
+/projects/java/
+/projects/mrp/
+/projects/nanocat/
+/projects/nanocoat/
+
+# Local toolchains, virtual environments and secrets
+/toolchain/
+/.venv/
+/.env.local
+/.deployData
+
+# Build outputs and BARs are local only
+/out/
+*.bar
+
+# Local build artifacts
+modules/midi-synth/out/
+modules/midi-synth/midi_render
+modules/midi-synth/midi_render_san
+modules/midi-synth/state_test
+modules/midi-synth/state_test_san
+*.o
+*.obj
+*.d
+.DS_Store
+__pycache__/
+
+# Keep project build tools tracked even if a global ignore file matches "build"
+!/tools/build/
+!/tools/build/**
+/tools/build/__pycache__/

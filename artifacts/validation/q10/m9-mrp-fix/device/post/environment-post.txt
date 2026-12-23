@@ -1,0 +1,23 @@
+===PROCS
+===APP
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+===BARS_SHARED
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+===M9TEST
+m9test_appdata=ABSENT
+m9test_app=ABSENT
+===TESTROOT
+testroot=ABSENT
+===NAV
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::idle
+[n]isDeviceLocked::screenLocked
+[n]orientation::top_up
+[n]windows_size:n:1
+===STORAGE
+/dev/emmc/user0              13G      5.8G      7.3G      45%  /               
+Wed Dec 23 09:46:50 HKT 2026
+BLACKBERRY-3959
+QNX BLACKBERRY-3959 8.0.0 2018/02/21-10:54:19EST MSM8960_V3.2.1.1_F_R084_Rev:12 armle

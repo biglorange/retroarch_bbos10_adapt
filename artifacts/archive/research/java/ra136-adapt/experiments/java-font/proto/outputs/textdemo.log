@@ -1,0 +1,60 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running TextDemo (heap 128 MB, device nokia6230)
+av after load: 640x640 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+TEXT "iii" width=6 chars=3
+
+TEXT "WWW" width=30 chars=3
+
+TEXT "WAVE 0123" width=58 chars=9
+
+TEXT "Il1|" width=14 chars=4
+
+TEXT "你好，世界" width=55 chars=5
+
+TEXT "中文English混排" width=78 chars=11
+
+TEXT probe 'i' width=2
+
+TEXT probe 'W' width=10
+
+TEXT probe 'm' width=9
+
+TEXT probe 'M' width=9
+
+TEXT probe ' ' width=3
+
+TEXT probe '.' width=3
+
+TEXT probe '|' width=3
+
+TEXT probe '1' width=6
+
+TEXT probe 'x' width=5
+
+TEXT probe hanzi width=11
+
+TEXT probe space width=3
+
+TEXT bold "WWW" width=30 plain=30
+
+TEXT size=0 height=13 baseline=10
+
+TEXT size=1 height=16 baseline=12
+
+TEXT size=2 height=20 baseline=16
+
+TEXT height plain=16 bold=16
+
+[harness] frame 0 hash -> 93fcaeec50b30383
+[harness] frame 8 hash -> 82b8286f7d0227d7
+frames=20 audio_frames=14700 peak=0 hash_changes=2 hash=82b8286f7d0227d7
+[nano_j2me] run ended: the frontend unloaded the core

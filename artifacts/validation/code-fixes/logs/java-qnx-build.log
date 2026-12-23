@@ -1,0 +1,147 @@
+[1/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_native.c.o
+[2/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_engine.c.o
+[3/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_string.c.o
+[4/86] Building C object CMakeFiles/nj2me.dir/src/port/common/nj_system_amr.c.o
+[5/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_cheat.c.o
+[6/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_avcodec.c.o
+[7/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit.c.o
+[8/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_rv32.c.o
+[9/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_mips32.c.o
+[10/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_x86_64.c.o
+[11/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_jit_arm64.c.o
+[12/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_builtins.c.o
+[13/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_device.c.o
+[14/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_thread.c.o
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/core/nj_thread.c: In function 'nj_clock_init':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/core/nj_thread.c:123:5: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/core/nj_thread.c:123:5: warning: (near initialization for 'dt.month') [-Wmissing-field-initializers]
+[15/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_heap.c.o
+[16/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_detect.c.o
+[17/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_app.c.o
+[18/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_math.c.o
+[19/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_system.c.o
+[20/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_vm.c.o
+[21/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_thread.c.o
+[22/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_class.c.o
+[23/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_object.c.o
+[24/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_pim.c.o
+[25/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_string.c.o
+[26/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_samsung.c.o
+[27/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sprint.c.o
+[28/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_lib_boxing.c.o
+[29/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_immersion.c.o
+[30/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_pki.c.o
+[31/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_siemens.c.o
+[32/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_http.c.o
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c: In function 'http_send':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_http.c:49:16: warning: array subscript is above array bounds [-Warray-bounds]
+[33/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_socket.c.o
+[34/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_datagram.c.o
+[35/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_hd_surfaces.c.o
+[36/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sensor.c.o
+[37/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_io.c.o
+[38/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_save.c.o
+[39/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_midlet.c.o
+[40/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_bt.c.o
+[41/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_util.c.o
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_util.c: In function 'rnd_nextGaussian':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_util.c:1881:18: warning: 'u2' may be used uninitialized in this function [-Wuninitialized]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_util.c:1880:18: warning: 'u1' may be used uninitialized in this function [-Wuninitialized]
+[42/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_rms.c.o
+[43/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mp4.c.o
+[44/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_game.c.o
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_game.c: In function 'tl_load':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_game.c:1390:5: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_game.c:1390:5: warning: (near initialization for '(anonymous).height') [-Wmissing-field-initializers]
+[45/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_midi.c.o
+[46/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_amr_mp4.c.o
+[47/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_content.c.o
+[48/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mp3.c.o
+[49/86] Building C object CMakeFiles/nj2me.dir/src/core/nj_interp.c.o
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/core/nj_interp.c: In function 'nj_interp_run':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/core/nj_interp.c:2109:9: warning: unknown option after '#pragma GCC diagnostic' kind [-Wpragmas]
+[50/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_sax.c.o
+[51/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_wireless.c.o
+[52/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_fc.c.o
+[53/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_media.c.o
+[54/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_h263.c.o
+[55/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_m4v.c.o
+[56/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_anim.c.o
+[57/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_amr.c.o
+[58/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_location.c.o
+[59/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_nokia.c.o
+[60/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx_raster.c.o
+[61/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx_triangles.c.o
+[62/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_text.c.o
+[63/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_model.c.o
+[64/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_font_ttf.c.o
+[65/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_mascot_raster.c.o
+[66/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_png.c.o
+[67/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_codec.c.o
+[68/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gif.c.o
+[69/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_lcdui.c.o
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_lcdui.c:315:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/lcdui/graphics.inc: In function 'gfx_reset':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/lcdui/graphics.inc:225:5: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/lcdui/graphics.inc:225:5: warning: (near initialization for '(anonymous).width') [-Wmissing-field-initializers]
+[70/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_ttf.c.o
+[71/86] Building C object CMakeFiles/nj2me.dir/src/zip/nj_zip.c.o
+[72/86] Building C object CMakeFiles/nj2me.dir/src/zip/nj_inflate.c.o
+[73/86] Building C object CMakeFiles/nj2me.dir/src/runner/nj_run.c.o
+[74/86] Building C object CMakeFiles/nj2me.dir/src/client/nj_client_config.c.o
+[75/86] Building C object CMakeFiles/nj2me.dir/src/port/fsr2/nj_fsr2_stub.c.o
+[76/86] Building C object CMakeFiles/nj2me.dir/src/client/nj_library.c.o
+[77/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_mascot.c.o
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_mascot.c:1618:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc: In function 'mascot_scene_figure':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:738:17: warning: passing argument 3 of 'm3_model_polygons' from incompatible pointer type [enabled by default]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:622:12: note: expected 'const nj_s4 (*)[6]' but argument is of type 'nj_s4 (*)[6]'
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:741:17: warning: passing argument 3 of 'm3_model_polygons' from incompatible pointer type [enabled by default]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:622:12: note: expected 'const nj_s4 (*)[6]' but argument is of type 'nj_s4 (*)[6]'
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_mascot.c:1618:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc: In function 'm3_scene_primitives':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:807:9: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_scene.inc:807:9: warning: (near initialization for 'v[0].y') [-Wmissing-field-initializers]
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_mascot.c:1619:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_commands.inc: In function 'm3_cmd_lines':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_commands.inc:206:9: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_mascot_commands.inc:206:9: warning: (near initialization for 'v[0].y') [-Wmissing-field-initializers]
+[78/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_jpeg.c.o
+[79/86] Building C object CMakeFiles/nj2me.dir/src/port/posix/nj_port_headless.c.o
+[80/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_font.c.o
+[81/86] Building C object CMakeFiles/nj2me.dir/src/gfx/nj_gfx.c.o
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx.c:2564:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc: In function 'hd_filter_bitmap':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc:204:9: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc:204:9: warning: (near initialization for 'l.r') [-Wmissing-field-initializers]
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx.c:2566:0:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_fsr1_asset.inc: In function 'hd_fsr1_bitmap':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc:20:46: warning: '*((void *)&l+12)' may be used uninitialized in this function [-Wuninitialized]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_fsr1_asset.inc:560:32: note: '*((void *)&l+12)' was declared here
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc:20:27: warning: '*((void *)&l+8)' may be used uninitialized in this function [-Wuninitialized]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_fsr1_asset.inc:560:32: note: '*((void *)&l+8)' was declared here
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_asset_filter.inc:19:46: warning: '*((void *)&l+4)' may be used uninitialized in this function [-Wuninitialized]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_fsr1_asset.inc:560:32: note: '*((void *)&l+4)' was declared here
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/gfx/nj_gfx_fsr1_asset.inc:578:27: warning: 'l.a' may be used uninitialized in this function [-Wuninitialized]
+[82/86] Building C object CMakeFiles/nj2me.dir/src/client/nj_client_ui.c.o
+[83/86] Building C object CMakeFiles/nano_j2me_libretro.dir/src/port/libretro/nj_port_libretro.c.o
+[84/86] Building C object CMakeFiles/nj2me.dir/src/midp/nj_lib_m3g.c.o
+In file included from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/raster.inc:690:0,
+                 from /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/nj_lib_m3g.c:11189:
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/triangle.inc: In function 'sw_tri_band':
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/triangle.inc:15:5: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/triangle.inc:15:5: warning: (near initialization for 'plane.dx') [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/triangle.inc:359:5: warning: missing initializer [-Wmissing-field-initializers]
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes/src/midp/m3g/triangle.inc:359:5: warning: (near initialization for '(anonymous).fixed') [-Wmissing-field-initializers]
+[85/86] Linking C static library libnj2me.a
+[86/86] Linking C shared library libretro/nano_j2me_libretro.so

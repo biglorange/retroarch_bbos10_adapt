@@ -1,0 +1,20 @@
+--- /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/device-pre/pre-manifest.txt	2026-12-23 01:27:51.899074594 +0800
++++ /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/device-post/post-manifest.txt	2026-12-23 02:11:17.802746256 +0800
+@@ -3,7 +3,7 @@
+ ---os.version
+ 10.3.3.3216
+ ===DATE
+-Wed Dec 23 01:27:40 HKT 2026
++Wed Dec 23 02:11:05 HKT 2026
+ time_epoch=%s
+ ===APP
+ -r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+@@ -465,7 +465,7 @@
+ sh: <stdin>[25]: head: cannot execute - No such file or directory
+ ===SHARED_TOP
+ total 104
+-drwxrwx---+ 13 root      1000_shared      4096 Dec 10 01:06 .
++drwxrwx---+ 13 root      1000_shared      4096 Dec 23 01:35 .
+ drwxr-xr-x  20 root      1000           4096 Feb 22  2018 ..
+ -rw-r-----   1 root      1000_shared         0 Feb 22  2018 .metadata_never_index
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 books

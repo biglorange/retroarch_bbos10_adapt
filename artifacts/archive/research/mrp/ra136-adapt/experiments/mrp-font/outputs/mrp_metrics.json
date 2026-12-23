@@ -1,0 +1,283 @@
+{
+  "verification": {
+    "asm_mrp_lines": [
+      {
+        "text": "hello LittleEndian!",
+        "x": 0,
+        "y": 0,
+        "glyph_bits": 2432,
+        "mismatched_bits": 0,
+        "exact": true
+      },
+      {
+        "text": "65539 * 65539 = 65542",
+        "x": 0,
+        "y": 22,
+        "glyph_bits": 2688,
+        "mismatched_bits": 0,
+        "exact": true
+      },
+      {
+        "text": "hello cLittleEndian!",
+        "x": 0,
+        "y": 100,
+        "glyph_bits": 2560,
+        "mismatched_bits": 0,
+        "exact": true
+      },
+      {
+        "text": "code=5001, p0=2808188, p1=0",
+        "x": 0,
+        "y": 50,
+        "glyph_bits": 3456,
+        "mismatched_bits": 0,
+        "exact": true
+      }
+    ],
+    "asm_unique_colors": 3,
+    "gs2_prompt_lines": [
+      {
+        "text": "是否开启声音?",
+        "x": 68,
+        "y": 152,
+        "glyph_bits": 1664,
+        "mismatched_bits": 0,
+        "exact": true
+      },
+      {
+        "text": "开启",
+        "x": 5,
+        "y": 299,
+        "glyph_bits": 512,
+        "mismatched_bits": 0,
+        "exact": true
+      },
+      {
+        "text": "关闭",
+        "x": 203,
+        "y": 299,
+        "glyph_bits": 512,
+        "mismatched_bits": 0,
+        "exact": true
+      }
+    ],
+    "gs2_prompt_unique_colors": 2
+  },
+  "metrics": {
+    "mrp_gb16_hard__med_dark": {
+      "ink_px": 1927,
+      "ink_frac": 0.15294,
+      "mean_cover_ink": 1.0,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "grad_rms": 0.4999,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "roi": [
+        103,
+        108,
+        383,
+        153
+      ],
+      "scheme": "gb16.uc2 16x16 1bpp hard pixels, 320x320 letterbox -> 720x720 GL_NEAREST 2.25x"
+    },
+    "mrp_gb16_hard__med_line2": {
+      "ink_px": 1877,
+      "ink_frac": 0.14897,
+      "mean_cover_ink": 1.0,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "grad_rms": 0.5065,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "roi": [
+        103,
+        153,
+        383,
+        198
+      ],
+      "scheme": "gb16.uc2 16x16 1bpp hard pixels, 320x320 letterbox -> 720x720 GL_NEAREST 2.25x"
+    },
+    "mrp_actual_gs2_prompt": {
+      "ink_px": 2069,
+      "ink_frac": 0.19956,
+      "mean_cover_ink": 1.0,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "grad_rms": 0.4827,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "roi": [
+        243,
+        342,
+        531,
+        378
+      ],
+      "scheme": "real gs2_prompt_320 capture, 320x320 letterbox -> 720x720 GL_NEAREST 2.25x"
+    }
+  },
+  "captures": {},
+  "comparison_rows": [
+    {
+      "variant": "java_ttf_medium_default",
+      "family": "Java TTF auto (8bpp AA, em=12)",
+      "roi": "med_dark",
+      "ink_px": 1992,
+      "core_frac_ink": 0.0422,
+      "mid_frac_ink": 0.8183,
+      "mean_cover_ink": 0.4671,
+      "grad_rms": 0.2572,
+      "mid_run_px_mean": 6.439,
+      "mid_run_px_p90": 14.0,
+      "edge_ramp_px_mean": 8.63,
+      "edge_ramp_px_p90": 19.0,
+      "note": "actual default Q10 path: core 320x320 -> 720x720 2.25x nearest"
+    },
+    {
+      "variant": "java_ttf_medium_default",
+      "family": "Java TTF auto (8bpp AA, em=12)",
+      "roi": "med_line2",
+      "ink_px": 2147,
+      "core_frac_ink": 0.0,
+      "mid_frac_ink": 0.9166,
+      "mean_cover_ink": 0.4174,
+      "grad_rms": 0.2209,
+      "mid_run_px_mean": 7.983,
+      "mid_run_px_p90": 20.0,
+      "edge_ramp_px_mean": 10.06,
+      "edge_ramp_px_p90": 21.0,
+      "note": "same string as MRP fixture line2: 开启音乐?是否"
+    },
+    {
+      "variant": "java_ttf_small_default",
+      "family": "Java TTF auto (8bpp AA, em=10)",
+      "roi": "small_dark",
+      "ink_px": 1530,
+      "core_frac_ink": 0.0026,
+      "mid_frac_ink": 0.8843,
+      "mean_cover_ink": 0.4218,
+      "grad_rms": 0.22,
+      "mid_run_px_mean": 6.691,
+      "mid_run_px_p90": 16.0,
+      "edge_ramp_px_mean": 9.29,
+      "edge_ramp_px_p90": 19.0,
+      "note": "actual default Q10 path"
+    },
+    {
+      "variant": "java_ttf_large_default",
+      "family": "Java TTF auto (8bpp AA, em=16)",
+      "roi": "large_dark",
+      "ink_px": 3224,
+      "core_frac_ink": 0.1126,
+      "mid_frac_ink": 0.7633,
+      "mean_cover_ink": 0.5094,
+      "grad_rms": 0.2827,
+      "mid_run_px_mean": 6.084,
+      "mid_run_px_p90": 13.0,
+      "edge_ramp_px_mean": 8.1,
+      "edge_ramp_px_p90": 19.0,
+      "note": "actual default Q10 path"
+    },
+    {
+      "variant": "java_builtin_aa_medium_ref",
+      "family": "Java builtin 2bpp AA",
+      "roi": "med_dark",
+      "ink_px": 2226,
+      "core_frac_ink": 0.1447,
+      "mid_frac_ink": 0.8553,
+      "mean_cover_ink": 0.5727,
+      "grad_rms": 0.2715,
+      "mid_run_px_mean": 5.814,
+      "mid_run_px_p90": 13.0,
+      "edge_ramp_px_mean": 6.48,
+      "edge_ramp_px_p90": 15.0,
+      "note": "reference only, not default Q10 path"
+    },
+    {
+      "variant": "java_builtin_1bpp_mono_ref",
+      "family": "Java builtin 1bpp mono",
+      "roi": "med_dark",
+      "ink_px": 1509,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "mean_cover_ink": 1.0,
+      "grad_rms": 0.4444,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "note": "reference only: proves 1bpp has core=1, ramp=1 under same 2.25x nearest"
+    },
+    {
+      "variant": "java_schemeA_proto",
+      "family": "Java TTF 2x HD prototype (em=24)",
+      "roi": "med_dark",
+      "ink_px": 1528,
+      "core_frac_ink": 0.3187,
+      "mid_frac_ink": 0.5798,
+      "mean_cover_ink": 0.6211,
+      "grad_rms": 0.4099,
+      "mid_run_px_mean": 2.105,
+      "mid_run_px_p90": 3.0,
+      "edge_ramp_px_mean": 3.11,
+      "edge_ramp_px_p90": 5.0,
+      "note": "host HD prototype, 640x640 -> 720x720 1.125x nearest"
+    },
+    {
+      "variant": "mrp_gb16_hard",
+      "family": "MRP gb16.uc2 16x16 1bpp",
+      "roi": "med_dark",
+      "ink_px": 1927,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "mean_cover_ink": 1.0,
+      "grad_rms": 0.4999,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "note": "controlled MRP fixture, same string/ROI as FontMatrix MEDIUM line1"
+    },
+    {
+      "variant": "mrp_gb16_hard",
+      "family": "MRP gb16.uc2 16x16 1bpp",
+      "roi": "med_line2",
+      "ink_px": 1877,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "mean_cover_ink": 1.0,
+      "grad_rms": 0.5065,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "note": "controlled MRP fixture, same string/ROI as FontMatrix MEDIUM line2"
+    },
+    {
+      "variant": "mrp_actual_gs2_prompt",
+      "family": "MRP gb16.uc2 16x16 1bpp",
+      "roi": "prompt",
+      "ink_px": 2069,
+      "core_frac_ink": 1.0,
+      "mid_frac_ink": 0.0,
+      "mean_cover_ink": 1.0,
+      "grad_rms": 0.4827,
+      "mid_run_px_mean": 0.0,
+      "mid_run_px_p90": 0.0,
+      "edge_ramp_px_mean": 1.0,
+      "edge_ramp_px_p90": 1.0,
+      "note": "real captured game frame 是否开启声音?; white on black"
+    }
+  ],
+  "figure_labels_top_to_bottom": [
+    "Java TTF MEDIUM default (AA, 320->720 2.25x)",
+    "Java scheme A prototype (2x HD, 640->720 1.125x)",
+    "MRP gb16.uc2 16x16 1bpp hard (320->720 2.25x)"
+  ]
+}

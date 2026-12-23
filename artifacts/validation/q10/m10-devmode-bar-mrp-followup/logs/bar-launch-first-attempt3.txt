@@ -1,0 +1,38 @@
+== control perms ==
+-rw-rw----+  1 apps      nto              12 Dec 23 10:25 /pps/system/navigator/control
+== launch exact echo ==
+== state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== procs ==
+== navlog ==
+Dec 23 10:25:57.223              navigator.8208511              general  18800  event - 1 from core_hide_navigator [eventHandler:WinManager.cpp:300]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  win:NavMain(Active) request Inactive/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  newMode:Inactive [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  NavMain Inactive 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  win:Wallpaper(Active) request Inactive/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  newMode:Inactive [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  Wallpaper Inactive 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  nav: [a11y] processing modal low/non modal state. [navigator.cpp:346]
+Dec 23 10:25:57.224              navigator.8208511              general  18800  rotating: 0 rotationLock: 0 angle: 0 devOrient: 0 flat: 1 [apphandler_transition_rotation_check:apphandler.cpp:1002]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:59.110              navigator.8208511              general  18800  waypoint stop [power.cpp:632]
+Dec 23 10:26:30.605              navigator.8208511              general  18800  ! [pool_validate_apps:pool.cpp:424]
+Dec 23 10:26:30.606              navigator.8208511              general  18800  send msg:get_app_status dat:8700046 id:8700046 [launcher.cpp:121]
+Dec 23 10:26:30.606              navigator.8208511              general  18800  send msg:get_app_status dat:87982172 id:87982172 [launcher.cpp:121]
+Dec 23 10:26:30.606              navigator.8208511              general  18800  send msg:get_app_status dat:89014484 id:89014484 [launcher.cpp:121]
+Dec 23 10:26:35.300              navigator.8208511              general  18800  received from [219885816] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:26:35.300              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:26:35.301              navigator.8208511              general  18800  rejecting/ignoring launch (application is currently opening) [core_queue_launch_handle_process_starting:core.cpp:5613]
+Dec 23 10:26:35.301              navigator.8208511              general  18800  reply: @control.121612218872056
+res::launchApp
+dat::
+id::
+err::failed: in transition
+errstr::application is opening [navcontrol.cpp:2381]
+== appdata ==

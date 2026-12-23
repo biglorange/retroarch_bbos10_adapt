@@ -1,0 +1,14 @@
+=== NAV_STATE_BEFORE_INJECT ===
+[n]curr_window::none
+[n]fullscreen::0
+[n]isDeviceLocked::notLocked
+[n]orientation::top_up
+[n]windows_size:n:1
+=== FOCUSINFO_BEFORE_INJECT ===
+ctx rc=0 flags=2
+displays=2
+disp0 focus r=0 w=10cf5050
+  group= pid=0 vis=-1 size=-1x-1 pos=-1,-1 z=-1
+disp0 mtouch focus r=0 w=0
+disp1 focus r=0 w=0
+disp1 mtouch focus r=0 w=0

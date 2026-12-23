@@ -1,0 +1,17 @@
+== before launch ==
+Wed Dec 23 10:25:56 HKT 2026
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== launch request ==
+== after 5s navigator ==
+Wed Dec 23 10:26:01 HKT 2026
+[n]curr_window::none
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== processes ==
+== appdata ==

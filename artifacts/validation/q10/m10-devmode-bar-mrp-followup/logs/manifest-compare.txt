@@ -1,0 +1,192 @@
+== test app META-INF ==
+total 1182
+drwxrwx---   2 apps      dev7           4096 Dec 23 10:20 .
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 ..
+-rw-rw----   1 apps      dev7         596723 Dec 23 10:20 MANIFEST.MF
+Package-Type: application
+Package-Author: Team Libretro
+Package-Author-Id: testVGVhbSBMaWJyZXRybyAgICA
+Package-Name: com.RetroArch.m9test
+Package-Id: testDev_Arch_m9teste9b1b405
+Package-Version: 1.3.6.9
+Package-Version-Id: testMS4zLjYuOSAgICAgICAgICA
+Package-Architecture: armle-v7
+Application-Name: RetroArch M9 Test
+Application-Id: testDev_Arch_m9teste9b1b405
+Application-Description: M9 MRP fix test package (not formal release)
+Application-Version: 1.3.6.9
+Application-Version-Id: testMS4zLjYuOSAgICAgICAgICA
+Application-Category: core.games
+Application-Requires-System: BlackBerry 10/10.0.9.0
+Application-Development-Mode: true
+Entry-Point-Name: RetroArch M9 Test
+Entry-Point-Key: e1
+Entry-Point: LD_LIBRARY_PATH=app/native/lib app/native/RetroArch
+Entry-Point-Type: Qnx/Elf
+Entry-Point-Icon: native/retroarch-96x96.png
+Entry-Point-Splash-Screen: {960x720}native/canvas.png
+Entry-Point-Orientation: auto
+Entry-Point-User-Actions: use_gamepad,access_shared,access_internet
+Entry-Point-System-Actions: run_native
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+    <id>com.RetroArch.m9test</id>
+    <versionNumber>1.3.6</versionNumber>
+    <buildId>9</buildId>
+    <description>M9 MRP fix test package (not formal release)</description>
+    <author>Team Libretro</author>
+    <initialWindow>
+        <autoOrients>true</autoOrients>
+        <systemChrome>none</systemChrome>
+    </initialWindow>
+    <name>RetroArch M9 Test</name>
+    <icon>
+       <image>retroarch-96x96.png</image>
+    </icon>
+    <splashScreens>
+       <image>canvas.png</image>
+    </splashScreens>
+    <category>core.games</category>
+    <asset path="assets">assets</asset>
+    <asset path="retroarch-96x96.png">retroarch-96x96.png</asset>
+    <asset path="canvas.png">canvas.png</asset>
+    <configuration name="ES2-Release">
+       <platformArchitecture>armle-v7</platformArchitecture>
+       <asset path="RetroArch" entry="true" type="Qnx/Elf">RetroArch</asset>
+    </configuration>
+    <permission>use_gamepad</permission>
+    <permission>access_shared</permission>
+    <permission>access_internet</permission>
+    <env var="LD_LIBRARY_PATH" value="app/native/lib"/>
+</qnx>
+== formal app META-INF ==
+total 1182
+drwxr-x---   2 apps      10192          4096 Dec 10 02:16 .
+drwxr-xr-x   5 apps      10192          4096 Dec 10 02:17 ..
+-rw-r-----   1 apps      10192        596853 Dec 10 02:16 MANIFEST.MF
+Package-Type: application
+Package-Author: Shifty Studio
+Package-Author-Id: gYAAgMhybGmYnNnP28meToPtppA
+Package-Name: com.RetroArch
+Package-Id: gYABgCVlRf6IPt9rEjoC-3ISxas
+Package-Version: 1.3.6.3
+Package-Version-Id: gYACgFkLmLzpqMb2eC2R_5W3K5c
+Package-Architecture: armle-v7
+Package-Author-Certificate-Hash: rYZBcLoiKa0k0p35QcNcpBGjqOOaV6zmIxESxPzNObkLmkMpAcxLOA7Ox1ToutV8WpSWwdWvulih2CXOuKInpg
+Package-Issue-Date: 2017-01-07T23:10:34Z
+Application-Name: RetroArch
+Application-Id: gYADgMobTIqp-TvouZryOWvoiGg
+Application-Description: Cross-platform entertainment system
+Application-Version: 1.3.6.3
+Application-Version-Id: gYAEgGvEPIABhaAsp_p4xBjJl5Y
+Application-Category: core.games
+Application-Requires-System: BlackBerry 10/10.3.1.0
+Application-Development-Mode: false
+Entry-Point-Name: RetroArch
+Entry-Point-Key: e1
+Entry-Point: LD_LIBRARY_PATH=app/native/lib app/native/RetroArch
+Entry-Point-Type: Qnx/Elf
+Entry-Point-Icon: native/retroarch-96x96.png
+Entry-Point-Splash-Screen: {960x720}native/canvas.png
+Entry-Point-Orientation: auto
+Entry-Point-User-Actions: use_gamepad,access_shared,access_internet
+Entry-Point-System-Actions: run_native
+Archive-Asset-Name: native/RetroArch
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+Archive-Asset-Type: Qnx/Elf
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+
+    <id>com.RetroArch</id>
+    <versionNumber>1.3.6</versionNumber>
+    <buildId>3</buildId>
+    <description>Cross-platform entertainment system</description>
+    <author>Team Libretro</author>
+    <initialWindow>
+        <autoOrients>true</autoOrients>
+        <systemChrome>none</systemChrome>
+    </initialWindow>
+    <name>RetroArch</name>
+    <icon>
+       <image>retroarch-96x96.png</image>
+    </icon>
+    <splashScreens>
+       <image>canvas.png</image>
+    </splashScreens>
+    <category>core.games</category>
+    <asset path="${workspace_loc:/RetroArch_/media/assets}">assets/assets</asset>
+    <asset path="${workspace_loc:/RetroArch_/media/overlays}">assets/overlays</asset>
+    <asset path="../../../dist/info">assets/info</asset>
+    <asset path="cores">assets/cores</asset>
+    <asset path="${workspace_loc:/RetroArch_/media/retroarch-96x96.png}">retroarch-96x96.png</asset>
+    <asset path="${workspace_loc:/RetroArch_/media/canvas.png}">canvas.png</asset>
+    <configuration name="ES2-Debug">
+       <platformArchitecture>armle-v7</platformArchitecture>
+       <asset path="ES2-Debug/RetroArch" entry="true" type="Qnx/Elf">RetroArch</asset>
+    </configuration>
+    <configuration name="ES3-Debug">
+       <platformArchitecture>armle-v7</platformArchitecture>
+       <asset path="ES3-Debug/RetroArch" entry="true" type="Qnx/Elf">RetroArch</asset>
+    </configuration>
+    <configuration name="ES2-Release">
+       <platformArchitecture>armle-v7</platformArchitecture>
+       <asset path="ES2-Release/RetroArch" entry="true" type="Qnx/Elf">RetroArch</asset>
+    </configuration>
+    <configuration name="ES3-Release">
+       <platformArchitecture>armle-v7</platformArchitecture>
+       <asset path="ES3-Release/RetroArch" entry="true" type="Qnx/Elf">RetroArch</asset>
+    </configuration>
+
+
+    <permission>use_gamepad</permission>
+    <permission>access_shared</permission>
+    <permission>access_internet</permission>
+
+    <!-- Ensure that shared libraries in the package are found at run-time. -->
+    <env var="LD_LIBRARY_PATH" value="app/native/lib"/>
+
+</qnx>
+== public dirs ==
+total 24
+drwxrwxr-x   3 apps      dev7           4096 Dec 23 10:21 .
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 ..
+drwxrwxr-x   2 apps      dev7           4096 Dec 23 10:21 native
+total 57
+drwxrwxr-x   2 apps      dev7           4096 Dec 23 10:21 .
+drwxrwxr-x   3 apps      dev7           4096 Dec 23 10:21 ..
+-rw-rw-r--   2 apps      dev7          18243 Dec 23 10:21 canvas.png
+-rw-rw-r--   2 apps      dev7           2258 Dec 23 10:21 retroarch-96x96.png
+total 24
+drwxr-xr-x   3 apps      10192          4096 Dec 10 02:17 .
+drwxr-xr-x   5 apps      10192          4096 Dec 10 02:17 ..
+drwxr-xr-x   2 apps      10192          4096 Dec 10 02:17 native
+total 57
+drwxr-xr-x   2 apps      10192          4096 Dec 10 02:17 .
+drwxr-xr-x   3 apps      10192          4096 Dec 10 02:17 ..
+-rw-r--r--   2 apps      10192         18243 Dec 10 02:16 canvas.png
+-rw-r--r--   2 apps      10192          2258 Dec 10 02:16 retroarch-96x96.png

@@ -1,0 +1,9 @@
+== qnx_input touch/trackpad regression ==
+QNX_INPUT_REGRESSION_PASS
+== qnx_ctx lifecycle/failure-injection regression ==
+QNX_CTX_REGRESSION_PASS
+== alsa_qsa failure/success regression ==
+ALSA_QSA_REGRESSION_PASS
+== platform_qnx safe asset copy/path regression ==
+PLATFORM_QNX_REGRESSION_PASS
+== QNX_HOST_REGRESSIONS_PASS ==

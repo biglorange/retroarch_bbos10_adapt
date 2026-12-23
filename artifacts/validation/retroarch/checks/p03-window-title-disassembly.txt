@@ -1,0 +1,57 @@
+
+/tmp/bb10-retroarch-validation/build-release-lfs64/RetroArch:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+000afca8 <gfx_ctx_qnx_update_window_title>:
+   afca8:	e24dd010 	sub	sp, sp, #16
+   afcac:	e92d47f0 	push	{r4, r5, r6, r7, r8, r9, sl, lr}
+   afcb0:	e24ddf52 	sub	sp, sp, #328	; 0x148
+   afcb4:	e28d0f5b 	add	r0, sp, #364	; 0x16c
+   afcb8:	e28dc024 	add	ip, sp, #36	; 0x24
+   afcbc:	e1a05000 	mov	r5, r0
+   afcc0:	e1a0900c 	mov	r9, ip
+   afcc4:	e880000e 	stm	r0, {r1, r2, r3}
+   afcc8:	e28da034 	add	sl, sp, #52	; 0x34
+   afccc:	e59f809c 	ldr	r8, [pc, #156]	; afd70 <gfx_ctx_qnx_update_window_title+0xc8>
+   afcd0:	e3a04000 	mov	r4, #0
+   afcd4:	e28def52 	add	lr, sp, #328	; 0x148
+   afcd8:	e3a07080 	mov	r7, #128	; 0x80
+   afcdc:	e8b5000f 	ldm	r5!, {r0, r1, r2, r3}
+   afce0:	e28d60c4 	add	r6, sp, #196	; 0xc4
+   afce4:	e08f8008 	add	r8, pc, r8
+   afce8:	e8ac000f 	stmia	ip!, {r0, r1, r2, r3}
+   afcec:	e59f3080 	ldr	r3, [pc, #128]	; afd74 <gfx_ctx_qnx_update_window_title+0xcc>
+   afcf0:	e8950007 	ldm	r5, {r0, r1, r2}
+   afcf4:	e88c0007 	stm	ip, {r0, r1, r2}
+   afcf8:	e7985003 	ldr	r5, [r8, r3]
+   afcfc:	e89a0007 	ldm	sl, {r0, r1, r2}
+   afd00:	e5953000 	ldr	r3, [r5]
+   afd04:	e56e4104 	strb	r4, [lr, #-260]!	; 0x104
+   afd08:	e88d0007 	stm	sp, {r0, r1, r2}
+   afd0c:	e58d3144 	str	r3, [sp, #324]	; 0x144
+   afd10:	e899000f 	ldm	r9, {r0, r1, r2, r3}
+   afd14:	e5cd40c4 	strb	r4, [sp, #196]	; 0xc4
+   afd18:	e58de00c 	str	lr, [sp, #12]
+   afd1c:	e58d7010 	str	r7, [sp, #16]
+   afd20:	e58d6014 	str	r6, [sp, #20]
+   afd24:	e58d7018 	str	r7, [sp, #24]
+   afd28:	ebffef8b 	bl	abb5c <video_monitor_get_fps>
+   afd2c:	e5dd3030 	ldrb	r3, [sp, #48]	; 0x30
+   afd30:	e1530004 	cmp	r3, r4
+   afd34:	0a000004 	beq	afd4c <gfx_ctx_qnx_update_window_title+0xa4>
+   afd38:	e3a01001 	mov	r1, #1
+   afd3c:	e1a00006 	mov	r0, r6
+   afd40:	e1a02001 	mov	r2, r1
+   afd44:	e1a03004 	mov	r3, r4
+   afd48:	ebffffa8 	bl	afbf0 <runloop_msg_queue_push>
+   afd4c:	e59d2144 	ldr	r2, [sp, #324]	; 0x144
+   afd50:	e5953000 	ldr	r3, [r5]
+   afd54:	e1520003 	cmp	r2, r3
+   afd58:	1a000003 	bne	afd6c <gfx_ctx_qnx_update_window_title+0xc4>
+   afd5c:	e28ddf52 	add	sp, sp, #328	; 0x148
+   afd60:	e8bd47f0 	pop	{r4, r5, r6, r7, r8, r9, sl, lr}
+   afd64:	e28dd010 	add	sp, sp, #16
+   afd68:	e12fff1e 	bx	lr
+   afd6c:	ebfd5b78 	bl	6b54 <_init+0x514>

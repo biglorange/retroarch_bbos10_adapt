@@ -1,0 +1,36 @@
+# Project structure
+
+```
+01_BB10/
+├── README.md, AGENTS.md, PROJECT-STATE.md, TASK_STATE.md
+├── build.sh, Makefile, .gitignore, .gitattributes
+├── docs/                     unified documentation + validation + research archive
+├── projects/
+│   ├── README.md, repositories.json
+│   ├── retroarch/            independent Git (BB10 RetroArch source + bb10-adapt)
+│   ├── java/                 independent Git (nano_j2me source + bb10-adapt)
+│   ├── mrp/                  independent Git (VMRP source + bb10-adapt/tools/docs)
+│   └── nanocoat/             independent Git (SquirrelJME NanoCoat BB10 port)
+├── modules/midi-synth/       shared MIDI module (no separate .git)
+├── tools/
+│   ├── build/                build orchestration, env manifests/checks, BAR repack
+│   ├── deploy/               deploy-136.sh, q10ctl, selfcheck, legacy BAR install helper
+│   └── recovery/             clone-projects.sh
+├── config/                   RetroArch cfg, per-core cfg, extra info, core info
+├── artifacts/
+│   ├── cores/                M11 validated cores + info + manifest (artifacts/manifests/cores.json)
+│   ├── baselines/            frozen baseline-20261207 / baseline-20261207-rc1 (incl. font)
+│   ├── validation/           M8–M11 validation evidence, release evidence
+│   ├── archive/              research archive + toolchain-comparison evidence
+│   └── manifests/            research-archive, integration, cores manifests
+├── out/                      LOCAL ONLY (git-ignored): cores releases manifests logs tmp archive
+├── toolchain/                LOCAL ONLY (git-ignored): bbndk, gradle
+├── .venv/freetype/           LOCAL ONLY (git-ignored): pinned Python FreeType env
+└── protected (not managed):  q10-root/ Games/ .upstream-git/ .opencode/ ra136-adapt/docs/research/java-font-display/stage-d/ (+ retained protected evidence dirs)
+```
+
+Boundary rules:
+- Root repo does not track any path under `projects/*`, does not track gitlinks and has no `.gitmodules`.
+- Root repo tracks only project registry files (`projects/README.md`, `projects/repositories.json`).
+- Old directories `bb10-mrp/`, `bb10-nanocoat/`, `SquirrelJME/` and unprotected `ra136-adapt/` content were migrated; remaining original working copies are archived locally under `out/archive/legacy/` (and in the external backup). Only protected `ra136-adapt/` subtrees remain in place untouched and ignored.
+- `modules/midi-synth/` is shared source tracked by the root repo; its build outputs are ignored.

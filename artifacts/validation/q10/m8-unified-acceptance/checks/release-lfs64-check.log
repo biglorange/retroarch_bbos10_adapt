@@ -1,0 +1,4 @@
+== release-lfs64 source precheck: mode=clean-expected head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3
+== check: P03 already verified
+== verified release-lfs64 source: clean tree 4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3 (HEAD 93adc9c27a333cbacbe120d8de4f9c6a2012e164)
+== check only: release-lfs64 source validation passed

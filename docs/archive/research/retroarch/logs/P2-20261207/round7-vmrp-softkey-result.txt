@@ -1,0 +1,33 @@
+P2 Round 7 - VMRP keyboard soft-key aliases
+Date: 2026-12-07
+
+Reported issue:
+- E was an extra trigger for the MRP right soft key; pressing W could
+  accidentally hit E.
+- The right soft key is already covered by Y (input_player1_b ->
+  map_joypad(B) -> MR_KEY_SOFTRIGHT).
+
+ChatGPT decision:
+- Remove the redundant keyboard aliases:
+  RETROK_e -> MR_KEY_SOFTRIGHT
+  RETROK_q -> MR_KEY_SOFTLEFT
+- Keep joypad mappings:
+  B/Y -> MR_KEY_SOFTRIGHT
+  X/Q -> MR_KEY_SOFTLEFT
+- E becomes completely idle.
+- No per-core config change needed.
+
+Implemented:
+- VMRP poll_keyboard table no longer maps E/Q to soft keys.
+- Release core rebuilt and deployed:
+  cksum 2524938555, size 306639.
+
+Verification required:
+- [x] MRP: E does nothing.
+- [x] MRP: Y triggers right soft key.
+- [x] MRP: Q triggers left soft key (via joypad X mapping).
+- [x] MRP: W only moves up; no right soft key.
+- [x] MRP: other menu/action keys unchanged.
+- [x] Java: Space attack and other keys unchanged.
+
+Result: PASS (reported 2026-12-07).

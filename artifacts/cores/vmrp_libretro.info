@@ -1,0 +1,7 @@
+display_name = "Mythroad (VMRP)"
+supported_extensions = "mrp"
+corename = "VMRP"
+manufacturer = "Mythroad"
+systemname = "Mythroad / MRP"
+license = "GPLv3"
+permissions = ""

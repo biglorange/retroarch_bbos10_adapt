@@ -1,0 +1,391 @@
+{
+  "schema": "m9-mrp-fix-matrix-v1",
+  "generated": "2026-12-23T09:50:00+08:00",
+  "overall_mrp_status": "M9_MRP_FIXED_Q10_PARTIAL",
+  "overall_bar_status": "TEST_BAR_INSTALL_BLOCKED",
+  "formal_bar_released": false,
+  "device": {
+    "model": "Q10",
+    "hostname": "BLACKBERRY-3959",
+    "ip_initial": "192.168.123.108",
+    "ip_final": "100.74.248.99",
+    "os": "QNX 8.0.0 / OS 10.3.3.3216",
+    "arch": "armle",
+    "testroot": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m9-mrp-fix-20261223-083737",
+    "testroot_cleaned": true
+  },
+  "candidates": {
+    "MRP_MIDI": {
+      "commit": "5b0918963a262da80d63433f3cbdbd585e79d5c9",
+      "tree": "27dca3d2705375800b44229aec31549ee03c25ad",
+      "size": 306731,
+      "sha256": "d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987",
+      "production_fix_commit": "3bbc842f92bcf2d98d31d701e295b884296b3804"
+    },
+    "MRP_NOMIDI": {
+      "commit": "5b0918963a262da80d63433f3cbdbd585e79d5c9",
+      "tree": "27dca3d2705375800b44229aec31549ee03c25ad",
+      "size": 274603,
+      "sha256": "53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555",
+      "production_fix_commit": "3bbc842f92bcf2d98d31d701e295b884296b3804"
+    },
+    "RetroArch": {
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "size": 1847285
+    },
+    "Java": {
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "size": 2957635
+    }
+  },
+  "items": [
+    {
+      "id": "M9-ENV-01",
+      "project": "Environment",
+      "scope": "Q10 preflight",
+      "status": "PASS",
+      "actions": "Read-only Q10 identity/OS/storage/process/app/user-data snapshot; create isolated M9 testroot.",
+      "expected": "Q10 reachable; no M9 process/testroot conflict; installed app/user data baseline captured.",
+      "actual": "Q10 BLACKBERRY-3959/QNX 8.0.0/OS 10.3.3.3216/armle; pre-manifest 484 lines, 378 cksum lines; no M9/RetroArch/vmrp processes; installed RetroArch cksum 3321294276 1841654.",
+      "evidence": [
+        "device/pre/pre-manifest.txt",
+        "device/pre/device-pre-snapshot.txt",
+        "device/pre/environment-extra.txt"
+      ],
+      "notes": "Device initially on 192.168.123.108 then offline; user provided Tailscale address 100.74.248.99, same host key/device verified."
+    },
+    {
+      "id": "M9-BASE-01",
+      "project": "Baseline",
+      "scope": "Host/protected baseline",
+      "status": "PASS",
+      "actions": "Snapshot root Git state, M7/M8 feature worktrees, M8 SHA256SUMS, finalized candidates and historical BARs.",
+      "expected": "Baselines recorded and unchanged before edits.",
+      "actual": "root HEAD 26e16ed14ea4cf528c9f9b4d7d3cb1b318f79197/tree 824c17bd...; M8 SHA256SUMS 83/83 OK; MRP base f9a96f1e...; historical BAR SHA256 fd222763.../73a063e7...; protected paths unchanged.",
+      "evidence": [
+        "checks/pre-test-host.txt",
+        "device/pre/pre-manifest.txt"
+      ],
+      "notes": "No push/fetch/merge/rebase/cherry-pick/tag."
+    },
+    {
+      "id": "M9-BUILD-01",
+      "project": "MRP",
+      "scope": "QNX MIDI build from committed tree",
+      "status": "PASS",
+      "actions": "Build vmrp_libretro_qnx.so from final M9 MRP HEAD (production fix 3bbc842f92bcf2d98d31d701e295b884296b3804, test hardening 5b0918963a262da80d63433f3cbdbd585e79d5c9) with Makefile.qnx.native, QCC ARMv7le, MIDI_DIR=modules/midi-synth; inspect ELF.",
+      "expected": "0 errors; no DT_TEXTREL/text relocs; two ldr lr,[lr]; 25 retro exports + 14 mj exports; candidate hash recorded.",
+      "actual": "306,731 B; SHA256 d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987; 68 warnings/0 errors; text_relocs=0; no DT_TEXTREL; ldr lr,[lr] at dcb8/dcbc; 25 retro_*, 14 mj_*; rebuild byte-identical.",
+      "evidence": [
+        "checks/qnx-midi-build-final.log",
+        "checks/qnx-midi-build-committed.log",
+        "checks/qnx-midi-build-verify.log",
+        "checks/elf-checks.txt",
+        "candidates/vmrp_libretro_qnx.so"
+      ],
+      "notes": "Build dir /tmp/opencode/m9-mrp-build/midi; active_backend relocations remain non-text .data/GOT."
+    },
+    {
+      "id": "M9-BUILD-02",
+      "project": "MRP",
+      "scope": "QNX no-MIDI build from committed tree",
+      "status": "PASS",
+      "actions": "Build VMRP_ENABLE_MIDI=0 variant from final M9 MRP HEAD; inspect ELF.",
+      "expected": "0 errors; no DT_TEXTREL/text relocs; two ldr lr,[lr]; 25 retro exports + 0 mj exports; candidate hash recorded.",
+      "actual": "274,603 B; SHA256 53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555; 68 warnings/0 errors; text_relocs=0; no DT_TEXTREL; ldr lr,[lr] at d3d0/d3d4; 25 retro_*, 0 mj_*; rebuild byte-identical.",
+      "evidence": [
+        "checks/qnx-nomidi-build-final.log",
+        "checks/qnx-nomidi-build-committed.log",
+        "checks/qnx-nomidi-build-verify.log",
+        "checks/elf-checks.txt",
+        "candidates/vmrp_libretro_qnx_nomidi.so"
+      ],
+      "notes": "Build dir /tmp/opencode/m9-mrp-build/nomidi."
+    },
+    {
+      "id": "M9-HOST-01",
+      "project": "MRP",
+      "scope": "Host ARM trampoline regression",
+      "status": "PASS",
+      "actions": "Assemble ARM trampoline test with old M7 asm and fixed asm; run qemu-arm-static.",
+      "expected": "Old assembly fails; fixed assembly passes pointer dereference/context/SP/callee-saved/switch/clear checks.",
+      "actual": "Old: SIGSEGV rc=139 (ARM_NATIVE_TRAMPOLINE_TEST_FAIL); new: PASS rc=0 (ARM_NATIVE_TRAMPOLINE_TEST_PASS); runner rejecting non-empty /tmp/opencode path rc=2 and no rm -rf of caller-selected path.",
+      "evidence": [
+        "host/trampoline-old-fail.log",
+        "host/trampoline-new-pass.log",
+        "host/trampoline-runner-guard.log",
+        "/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/tests/run_arm_trampoline_test.sh"
+      ],
+      "notes": "Old asm temp file /tmp/opencode/m9-old-backend_native_arm.S not committed."
+    },
+    {
+      "id": "M9-HOST-02",
+      "project": "MRP",
+      "scope": "Host lowpage/ASan regression",
+      "status": "PASS",
+      "actions": "Run existing lowpage decoder test and ASan/UBSan build/test.",
+      "expected": "33/33 PASS and sanitizer PASS.",
+      "actual": "lowpage 33/33 PASS; ASan/UBSan PASS; no sanitizer diagnostics.",
+      "evidence": [
+        "host/lowpage-test.log",
+        "host/lowpage-asan-test.log"
+      ],
+      "notes": "Existing tests unchanged."
+    },
+    {
+      "id": "M9-MRP-01",
+      "project": "MRP",
+      "scope": "Q10 candidate hash verification",
+      "status": "PASS",
+      "actions": "Upload committed candidates and run device-side m9_sha256.",
+      "expected": "Device hashes match host candidate hashes exactly.",
+      "actual": "MIDI d2f97b76... == host; no-MIDI 53f72c76... == host.",
+      "evidence": [
+        "q10/logs/device-candidate-sha256.txt"
+      ],
+      "notes": "Device lacks sha256sum; custom cross-compiled m9_sha256 used."
+    },
+    {
+      "id": "M9-MRP-02",
+      "project": "MRP",
+      "scope": "Q10 MIDI core gxcb_n load/run",
+      "status": "PASS",
+      "actions": "Run MIDI candidate with gxcb_n.mrp for 300 frames in isolated testroot.",
+      "expected": "Load/init/loadCode/bridge_ext_init/start_dsm succeed; video frames; no SIGSEGV; RC=0.",
+      "actual": "initVmrp/loadCode/runCode/bridge_ext_init/start_dsm=0; VIDEO_FIRST 320x320; RUN_END frames=300 video_frames=300 audio_frames=220500; FRONTEND_DONE; M9_RC=0; no SIGSEGV.",
+      "evidence": [
+        "q10/logs/gxcb-probe.log",
+        "q10/logs/gxcb-probe.stdout"
+      ],
+      "notes": "audio_nonzero=0 for this run; actual MIDI PCM verified separately by M9-MRP-05. Corrupt bytes in loaded-name log are pre-existing log varargs issue."
+    },
+    {
+      "id": "M9-MRP-03",
+      "project": "MRP",
+      "scope": "Q10 no-MIDI core gxcb_n load/run",
+      "status": "PASS",
+      "actions": "Run no-MIDI candidate with gxcb_n.mrp for 300 frames.",
+      "expected": "Load/init/run succeed; no SIGSEGV; RC=0.",
+      "actual": "initVmrp/loadCode/bridge_ext_init/start_dsm=0; VIDEO_FIRST 320x320; RUN_END frames=300 audio_frames=220500; FRONTEND_DONE; M9_RC=0; no SIGSEGV.",
+      "evidence": [
+        "q10/logs/nomidi-gxcb.log",
+        "q10/logs/nomidi-gxcb.stdout"
+      ],
+      "notes": "no-MIDI core has no mj_* exports; same frame hash as MIDI gxcb run."
+    },
+    {
+      "id": "M9-MRP-04",
+      "project": "MRP",
+      "scope": "Q10 content coverage (wavtest_love/mixed1/mixed2)",
+      "status": "PASS",
+      "actions": "Run 360-frame baseline and 600-frame scripted input tests on three wavtest contents.",
+      "expected": "Load/run/video frames/input callback delivered; no crash; RC=0.",
+      "actual": "Each content 360 frames FRONTEND_DONE/M9_RC=0; 600-frame input tests input_hits=63, audio_frames=441000, FRONTEND_DONE, M9_RC=0; no crash.",
+      "evidence": [
+        "q10/logs/p-wavtest_love.log",
+        "q10/logs/p-wavtest_mixed1.log",
+        "q10/logs/p-wavtest_mixed2.log",
+        "q10/logs/in-wavtest_love.log",
+        "q10/logs/in-wavtest_mixed1.log",
+        "q10/logs/in-wavtest_mixed2.log"
+      ],
+      "notes": "audio_nonzero=0 for these content runs; not claimed as content audio PASS. Frame dumps in q10/frames/."
+    },
+    {
+      "id": "M9-MRP-05",
+      "project": "MRP",
+      "scope": "Q10 MIDI actual PCM lifecycle",
+      "status": "PASS",
+      "actions": "Run m9_midi_probe: direct mj_create/load/start/render/stop/resume/unload/destroy and integrated core MIDI play/stop/replay/stop.",
+      "expected": "Non-zero PCM during playing phases, zero after stop/unload, WAV output produced.",
+      "actual": "MJ_INFO format=0 tracks=1 division=480 events=34 note_on=16 note_off=16 score_ms=4500; START nonzero=88194/88200 peak=7854; STOP zero; RESUME nonzero=88196; UNLOAD zero; integrated PLAY nonzero=132292/132300; STOP/STOP2 zero; REPLAY nonzero=132292; MIDI_PROBE_DONE; midi-probe.wav 764,444 B.",
+      "evidence": [
+        "q10/logs/midi-probe.log",
+        "q10/logs/midi-probe.stdout",
+        "q10/logs/midi-probe.wav",
+        "fixtures/m9_test_midi.mid"
+      ],
+      "notes": "Log text 'VMRP: MIDI ...' is partially corrupted by pre-existing libretro log_msg varargs mismatch; PCM stats/WAV are authoritative. Audible speaker output not recorded/captured; this is PCM generation evidence."
+    },
+    {
+      "id": "M9-MRP-06",
+      "project": "MRP",
+      "scope": "Q10 RetroArch frontend + M9 core launch",
+      "status": "PASS",
+      "actions": "Launch finalized RetroArch with M9 MIDI core and gxcb_n.mrp in isolated testroot for 8s.",
+      "expected": "Core loads/starts, process remains alive without SIGSEGV; test may stop with SIGKILL after observation.",
+      "actual": "Log: Loading dynamic libretro core ...vmrp_libretro_qnx.so; loadCode ok; bridge_ext_init ok; start_dsm 0x0; ALIVE_AFTER_8s=YES; KILLED_BY_TEST=YES RA_RC=137; no SIGSEGV.",
+      "evidence": [
+        "q10/logs/ra-mrp-gxcb.log",
+        "q10/logs/ra-mrp-gxcb.log.meta"
+      ],
+      "notes": "Launch/run smoke only; graceful frontend shutdown with MRP content was not observed because MRP intentionally suppresses RETRO_ENVIRONMENT_SHUTDOWN and test force-stopped process. M8 verified RetroArch graceful shutdown with probe core."
+    },
+    {
+      "id": "M9-MRP-07",
+      "project": "MRP",
+      "scope": "Q10 br_exit dynamic content trigger",
+      "status": "PASS",
+      "actions": "Run wavtest_love with scripted input (400 frames) using debug-instrumented M9 core to observe bridge exit call.",
+      "expected": "Content invokes guest exit; br_exit routes to libretro exit callback, logs game exit requested, suppresses frontend shutdown, returns without process exit(0)/exit(1).",
+      "actual": "ext call exit(); mythroad exit.; VMRP: game exit requested; VMRP: game ended; frontend shutdown suppressed; RUN_END frames=400 ... input_hits=70; FRONTEND_DONE; M9_RC=0.",
+      "evidence": [
+        "q10/logs/exit-love.log",
+        "q10/logs/exit-love.stdout",
+        "q10/logs/exit-debug400.log",
+        "checks/exit-debug400-extract.txt"
+      ],
+      "notes": "Debug core built from same committed source with -DDEBUG + dump_trace stub for logging; not a release candidate. This exercises br_exit via guest exit()."
+    },
+    {
+      "id": "M9-MRP-08",
+      "project": "MRP",
+      "scope": "Q10 br_mr_exit direct dynamic trigger",
+      "status": "NOT_TESTED",
+      "actions": "Attempt to observe content directly invoking guest mr_exit API; inspect bridge implementation static path.",
+      "expected": "If triggered, br_mr_exit calls br_exit then returns MR_SUCCESS.",
+      "actual": "No tested content invoked guest mr_exit directly; br_mr_exit shares br_exit and adds SET_RET_V(MR_SUCCESS). Static source inspection only.",
+      "evidence": [
+        "/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes/bridge.c",
+        "q10/logs/exit-love.log"
+      ],
+      "notes": "Not a regression of the M9 trampoline fix; recorded as uncovered dynamic subpath/limitation."
+    },
+    {
+      "id": "M9-MRP-09",
+      "project": "MRP",
+      "scope": "Q10 single lifecycle load/unload/deinit",
+      "status": "PASS",
+      "actions": "Run m9_mrp_lifecycle (wavtest_love, 120 frames) in 3 separate processes; check active_backend before/after.",
+      "expected": "active_backend 0->non-null after load, non-null during run, 0 after unload, cleared after deinit; RC=0.",
+      "actual": "Three independent processes each: active_backend_initial=0; LOADED non-null; RUN frames=120 video_frames=120 audio_frames=88200; UNLOAD active_backend=0; DEINIT active_backend_cleared=1; LIFECYCLE_DONE; M9_RC=0.",
+      "evidence": [
+        "q10/logs/lifecycle-sep1.log",
+        "q10/logs/lifecycle-sep2.log",
+        "q10/logs/lifecycle-sep3.log"
+      ],
+      "notes": "Confirms M9 active_backend clear on unload/deinit across independent launches."
+    },
+    {
+      "id": "M9-MRP-10",
+      "project": "MRP",
+      "scope": "Q10 same-process repeated load/unload/deinit cycles",
+      "status": "FAIL",
+      "actions": "Run m9_mrp_lifecycle with --cycles 3 in one process.",
+      "expected": "3 load/run/unload/deinit cycles succeed without state pollution.",
+      "actual": "Cycle 1 succeeds (LOADED/UNLOAD active_backend=0/DEINIT cleared=1); cycle 2 fails during bridge_init with existing message 'bridge_insert() failed 0x280004 exists.' and exits RC=1; no full 3-cycle completion.",
+      "evidence": [
+        "q10/logs/lifecycle-midi.log",
+        "q10/logs/lifecycle-midi.stdout"
+      ],
+      "notes": "Root cause is pre-existing static BridgeHashTable not reset between init cycles in bridge.c (global array/pointers), not introduced by M9 two-ldr change; M9 source scope authorized only backend_native_arm.S/tests, so bracket-documented as limitation rather than patched. Independent-process 3x lifecycle does PASS (M9-MRP-09)."
+    },
+    {
+      "id": "M9-MRP-11",
+      "project": "MRP",
+      "scope": "Q10 wavtest_mahjong content",
+      "status": "FAIL",
+      "actions": "Run MIDI candidate with wavtest_mahjong.mrp for 360 frames.",
+      "expected": "Load/run like other wavtest content; no native ARM memory fault.",
+      "actual": "Load/start_dsm succeeded, then native ARM fault signal=11 pc=002BB542 address=08410859 instruction=69801C02 LR=002BAD43; M9_RC=1; content-specific fault not the M8 vmrp_native_arm_call+0x50 active_backend crash.",
+      "evidence": [
+        "q10/logs/p-wavtest_mahjong.log",
+        "q10/logs/p-wavtest_mahjong.stdout"
+      ],
+      "notes": "Content-specific native ARM fault persists outside M9 fix objective; not analyzed/fixed in M9 and does not hide the other content passes."
+    },
+    {
+      "id": "M9-BAR-01",
+      "project": "BAR",
+      "scope": "Dedicated M9 test BAR packaging/validation",
+      "status": "PASS",
+      "actions": "Create unique dev-mode BAR from M7 RetroArch/Java + M9 MRP core; run nativepackager, barchecker, signer verify; record metadata.",
+      "expected": "Unique package/application ID; barchecker rc=0; clearly unsigned/dev/not-formal; historical BARs untouched.",
+      "actual": "BAR SHA256 fe07cdde... (84,093,936 B); package com.RetroArch.m9test; package/app id testDev_Arch_m9teste9b1b405; version 1.3.6.9; Application-Development-Mode true; barchecker rc=0; signer verify reports not RDK/AUTHOR signed; metadata recorded.",
+      "evidence": [
+        "bar/M9-TEST-BAR-METADATA.txt",
+        "bar/MANIFEST-HEADER.txt",
+        "bar/barchecker.log",
+        "bar/signer-verify.log",
+        "bar/nativepackager-build.log"
+      ],
+      "notes": "BAR itself stored at /home/orange/Work/m9-bar-work/... (large, not committed); no signing keys found/used; not formal/released."
+    },
+    {
+      "id": "M9-BAR-02",
+      "project": "BAR",
+      "scope": "Q10 BarDeploy authentication/install attempt",
+      "status": "BLOCKED",
+      "actions": "Single controlled install attempt with Q10_PASSWORD env injected into SafeDeploy (memory cookie store), unique test BAR on 100.74.248.99; no retry.",
+      "expected": "If device permits dev install, install/launch/verify/uninstall; if blocked, record exact reason and leave device unchanged.",
+      "actual": "Authentication passed; BarDeploy sent INSTALL; device returned 'Device is not in the Development Mode. Switch to Development Mode from Security settings on the device.'; install did not occur; no launch/uninstall; no retry; m9test appdata/app remain ABSENT; formal app unchanged; host .deployData hash unchanged; no password persisted/echoed.",
+      "evidence": [
+        "bar/install-test.log",
+        "bar/post-install-check.txt",
+        "device/pre-bar.txt"
+      ],
+      "notes": "Status TEST_BAR_INSTALL_BLOCKED; toggling Developer Mode/certs/keys forbidden without separate authorization."
+    },
+    {
+      "id": "M9-INTEGRITY-01",
+      "project": "Integrity",
+      "scope": "Device cleanup and user-data preservation",
+      "status": "PASS",
+      "actions": "Delete only M9 testroot; compare pre/post manifest and installed app/BAR; verify no processes.",
+      "expected": "Testroot absent; all user cksum lines identical; installed app/BAR unchanged; no process residue.",
+      "actual": "CLEANED_RC=0/testroot ABSENT; 484 lines each; 378/378 checksum lines identical; diff only date, CONTENT shell path prefix, storage stats; app ELF cksum 3321294276 1841654; no processes.",
+      "evidence": [
+        "device/post/cleanup.txt",
+        "device/post/post-manifest.txt",
+        "device/post/manifest-diff.txt",
+        "device/post/environment-post.txt",
+        "checks/manifest-verification.txt"
+      ],
+      "notes": "Device screen returned to normal screenLocked/idle."
+    },
+    {
+      "id": "M9-INTEGRITY-02",
+      "project": "Integrity",
+      "scope": "Host baseline preservation",
+      "status": "PASS",
+      "actions": "Verify root Git/worktrees/M8 evidence/M7 candidates/historical BARs/protected paths.",
+      "expected": "No baseline mutation outside M9 evidence/docs and MRP feature commit.",
+      "actual": "Root HEAD/tree/index/config unchanged; MRP worktree clean at 5b0918963a262da80d63433f3cbdbd585e79d5c9 (production fix + test runner hardening commits); RetroArch/Java commits unchanged; M8 SHA256SUMS 83/83 OK; M7 finalized hashes unchanged; historical BARs unchanged; protected newer=0; no push/fetch/etc.",
+      "evidence": [
+        "checks/host-integrity.txt",
+        "checks/pre-test-host.txt"
+      ],
+      "notes": "Final root docs/evidence commit performed after reviewer; exact staged paths recorded in final report."
+    },
+    {
+      "id": "M9-LIMIT-01",
+      "project": "Limits",
+      "scope": "Large file >2GiB tests",
+      "status": "DEFERRED_BY_USER",
+      "actions": "None",
+      "expected": "No >2GiB file creation/testing under task boundary.",
+      "actual": "Deferred by user; no large files created; M9 work unaffected.",
+      "evidence": [
+        "M9-PRE-TEST-SNAPSHOT.md"
+      ],
+      "notes": "Do not test."
+    },
+    {
+      "id": "M9-REVIEW-01",
+      "project": "Review",
+      "scope": "Independent Reviewer final review",
+      "status": "PASS",
+      "actions": "Independent read-only reviewer inspected source commits/tests, candidate/ELF hashes, Q10 raw logs, BAR logs/credential handling, integrity checks and root doc diffs; main agent verified remaining manifest/credential/JSON items.",
+      "expected": "No remaining MUST_FIX; verdict PASS or PASS_WITH_NOTES; claims match evidence and statuses justified.",
+      "actual": "Reviewer verdict PASS_WITH_NOTES; 1 MUST_FIX (test runner rm -rf caller path) resolved by commit 5b091896...; no remaining MUST_FIX; reviewer notes verified by main agent. Reviewer-only unverified manifest/credential/JSON items independently checked by main agent.",
+      "evidence": [
+        "M9-REVIEWER-RESULT.md",
+        "checks/manifest-verification.txt",
+        "checks/host-integrity.txt"
+      ],
+      "notes": "Reviewer temp files only in /tmp/opencode; no repo/device changes."
+    }
+  ]
+}

@@ -1,0 +1,4083 @@
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+   -> bridge: br_get_uptime_ms_init() 0x280278[2622072]
+   -> bridge: br_readdir_init() 0x2802B0[2622128]
+-----> mr_extHelper:0xA4178 len:20
+   -> bridge: ext call mr_malloc(0x25D4[9684]) ret=0x2803FC[2622460]
+-----> r9:0x280400
+   -> bridge: ext call get_uptime_ms(): 0x25[37]
+ARM runtime initialized at PC=0x90DC8
+   -> bridge: ext call mem_get()
+   -> bridge: ext call mkDir(mythroad/)
+   -> bridge: ext call mkDir(mythroad/disk/)
+   -> bridge: ext call mkDir(mythroad/disk/a/)
+   -> bridge: ext call mkDir(mythroad/disk/b/)
+   -> bridge: ext call mkDir(mythroad/disk/x/)
+   -> bridge: ext call open(0x27FE78[mythroad/system/gb16.uc2], 0x1): 1
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FD80[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FE98, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2ADD34, 1640): 1640
+   -> bridge: ext call seek(2, 1897, 0x0): 0
+   -> bridge: ext call read(2, 0x2ADD34, 1752): 1752
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call seek(1, 923424, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1600, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FBB0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCC8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AC8CC, 1640): 1640
+   -> bridge: ext call seek(2, 224983, 0x0): 0
+   -> bridge: ext call read(2, 0x2B1E74, 83499): 83499
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FD08[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 68, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call seek(2, 192, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call seek(2, 196, 0x0): 0
+   -> bridge: ext call read(2, 0x27FD10, 4): 4
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FAA0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 16, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB4, 11): 11
+   -> bridge: ext call seek(2, 28, 0x0): 0
+   -> bridge: ext call read(2, 0x2B271C, 24): 24
+   -> bridge: ext call seek(2, 68, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB0, 4): 4
+   -> bridge: ext call seek(2, 192, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB0, 4): 4
+   -> bridge: ext call seek(2, 196, 0x0): 0
+   -> bridge: ext call read(2, 0x27FBB0, 4): 4
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBA0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 200, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCFC, 20): 20
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FB90[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCA8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE690, 1640): 1640
+   -> bridge: ext call seek(2, 224597, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE690, 275): 275
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FB68[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call seek(2, 200, 0x0): 0
+   -> bridge: ext call read(2, 0x27FCAC, 20): 20
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call info()
+   -> bridge: ext call mkDir(mythroad/gjbs)
+   -> bridge: ext call info()
+   -> bridge: ext call getDatetime()
+   -> bridge: ext call info()
+   -> bridge: ext call open(0x27FC20[mythroad/gjbs/gjbs.i], 0xA): 2
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0x92[146]
+   -> bridge: ext call timerStop()
+   -> bridge: exVMRP: start_dsm returned 0x0
+t call timerStart()
+bridge_dsm_mr_start_dsm('wavtest_mixed2.mrp','start.mr','NULL'): 0x0
+   -> bridge: ext call get_uptime_ms(): 0x9C[156]
+   -> bridge: ext call get_uptime_ms(): 0x9C[156]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call open(0x27FBE8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD00, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE900, 1640): 1640
+   -> bridge: ext call seek(2, 21175, 0x0): 0
+   -> bridge: ext call read(2, 0x2B3280, 15498): 15498
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0xA5[165]
+   -> bridge: ext call get_uptime_ms(): 0xA5[165]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xA9[169]
+   -> bridge: ext call get_uptime_ms(): 0xA9[169]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xAD[173]
+   -> bridge: ext call get_uptime_ms(): 0xAD[173]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xB2[178]
+   -> bridge: ext call get_uptime_ms(): 0xB2[178]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xB6[182]
+   -> bridge: ext call get_uptime_ms(): 0xB6[182]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xBA[186]
+   -> bridge: ext call get_uptime_ms(): 0xBA[186]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xBE[190]
+   -> bridge: ext call get_uptime_ms(): 0xBF[191]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xC3[195]
+   -> bridge: ext call get_uptime_ms(): 0xC3[195]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xC7[199]
+   -> bridge: ext call get_uptime_ms(): 0xC7[199]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xCB[203]
+   -> bridge: ext call get_uptime_ms(): 0xCB[203]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xCF[207]
+   -> bridge: ext call get_uptime_ms(): 0xCF[207]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xD4[212]
+   -> bridge: ext call get_uptime_ms(): 0xD4[212]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xD8[216]
+   -> bridge: ext call get_uptime_ms(): 0xD8[216]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0xDC[220]
+   -> bridge: ext call get_uptime_ms(): 0xDC[220]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call open(0x27FBE8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD00, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE900, 1640): 1640
+   -> bridge: ext call seek(2, 221633, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE900, 2854): 2854
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE900, 1640): 1640
+   -> bridge: ext call seek(2, 5808, 0x0): 0
+   -> bridge: ext call read(2, 0x2B74B0, 12164): 12164
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCE8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE900, 1640): 1640
+   -> bridge: ext call seek(2, 116822, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE690, 151): 151
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCE8, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 175605, 0x0): 0
+   -> bridge: ext call read(2, 0x2B74B0, 7604): 7604
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 17992, 0x0): 0
+   -> bridge: ext call read(2, 0x2B74B0, 3159): 3159
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 60790, 0x0): 0
+   -> bridge: ext call read(2, 0x2B74B0, 3339): 3339
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 58222, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE988, 2551): 2551
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 38005, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE988, 1966): 1966
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 36695, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE988, 1288): 1288
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 116988, 0x0): 0
+   -> bridge: ext call read(2, 0x2B90D8, 3355): 3355
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 39992, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE988, 392): 392
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBD8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FCF0, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2AE988, 1640): 1640
+   -> bridge: ext call seek(2, 97582, 0x0): 0
+   -> bridge: ext call read(2, 0x2AE988, 420): 420
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call open(0x27FBF0[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD08, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2B9BC8, 1640): 1640
+   -> bridge: ext call seek(2, 96096, 0x0): 0
+   -> bridge: ext call read(2, 0x2B9BC8, 1470): 1470
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0x10E[270]
+   -> bridge: ext call get_uptime_ms(): 0x10E[270]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x113[275]
+   -> bridge: ext call get_uptime_ms(): 0x113[275]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x117[279]
+   -> bridge: ext call get_uptime_ms(): 0x117[279]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x11C[284]
+   -> bridge: ext call get_uptime_ms(): 0x11C[284]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x120[288]
+   -> bridge: ext call get_uptime_ms(): 0x120[288]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x124[292]
+   -> bridge: ext call get_uptime_ms(): 0x124[292]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x128[296]
+   -> bridge: ext call get_uptime_ms(): 0x128[296]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x12C[300]
+   -> bridge: ext call get_uptime_ms(): 0x12D[301]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x131[305]
+   -> bridge: ext call get_uptime_ms(): 0x131[305]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x135[309]
+   -> bridge: ext call get_uptime_ms(): 0x135[309]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x139[313]
+   -> bridge: ext call get_uptime_ms(): 0x139[313]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x13D[317]
+   -> bridge: ext call get_uptime_ms(): 0x13D[317]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x141[321]
+   -> bridge: ext call get_uptime_ms(): 0x141[321]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x145[325]
+   -> bridge: ext call get_uptime_ms(): 0x146[326]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x14A[330]
+   -> bridge: ext call get_uptime_ms(): 0x14A[330]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x14E[334]
+   -> bridge: ext call get_uptime_ms(): 0x14E[334]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call open(0x27FBE8[mythroad/wavtest_mixed2.mrp], 0x1): 2
+   -> bridge: ext call read(2, 0x27FD00, 16): 16
+   -> bridge: ext call seek(2, 224, 0x1): 0
+   -> bridge: ext call read(2, 0x2B3280, 1640): 1640
+   -> bridge: ext call seek(2, 113277, 0x0): 0
+   -> bridge: ext call read(2, 0x2B3280, 3528): 3528
+   -> bridge: ext call close(2): 0
+   -> bridge: ext call get_uptime_ms(): 0x156[342]
+   -> bridge: ext call get_uptime_ms(): 0x156[342]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x15B[347]
+   -> bridge: ext call get_uptime_ms(): 0x15B[347]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x15F[351]
+   -> bridge: ext call get_uptime_ms(): 0x160[352]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x165[357]
+   -> bridge: ext call get_uptime_ms(): 0x165[357]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x16A[362]
+   -> bridge: ext call get_uptime_ms(): 0x16A[362]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x16F[367]
+   -> bridge: ext call get_uptime_ms(): 0x16F[367]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x174[372]
+   -> bridge: ext call get_uptime_ms(): 0x174[372]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x178[376]
+   -> bridge: ext call get_uptime_ms(): 0x178[376]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x17D[381]
+   -> bridge: ext call get_uptime_ms(): 0x17D[381]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x182[386]
+   -> bridge: ext call get_uptime_ms(): 0x182[386]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x187[391]
+   -> bridge: ext call get_uptime_ms(): 0x187[391]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x18B[395]
+   -> bridge: ext call get_uptime_ms(): 0x18B[395]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x190[400]
+   -> bridge: ext call get_uptime_ms(): 0x190[400]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x194[404]
+   -> bridge: ext call get_uptime_ms(): 0x194[404]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x199[409]
+   -> bridge: ext call get_uptime_ms(): 0x199[409]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x19F[415]
+   -> bridge: ext call get_uptime_ms(): 0x19F[415]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1A3[419]
+   -> bridge: ext call get_uptime_ms(): 0x1A3[419]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1A8[424]
+   -> bridge: ext call get_uptime_ms(): 0x1A8[424]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1AC[428]
+   -> bridge: ext call get_uptime_ms(): 0x1AC[428]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1B1[433]
+   -> bridge: ext call get_uptime_ms(): 0x1B1[433]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1B5[437]
+   -> bridge: ext call get_uptime_ms(): 0x1B5[437]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1BB[443]
+   -> bridge: ext call get_uptime_ms(): 0x1BB[443]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1BF[447]
+   -> bridge: ext call get_uptime_ms(): 0x1BF[447]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1C4[452]
+   -> bridge: ext call get_uptime_ms(): 0x1C4[452]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1C8[456]
+   -> bridge: ext call get_uptime_ms(): 0x1C8[456]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1CD[461]
+   -> bridge: ext call get_uptime_ms(): 0x1CD[461]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1D2[466]
+   -> bridge: ext call get_uptime_ms(): 0x1D2[466]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1D7[471]
+   -> bridge: ext call get_uptime_ms(): 0x1D7[471]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1DC[476]
+   -> bridge: ext call get_uptime_ms(): 0x1DC[476]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1E1[481]
+   -> bridge: ext call get_uptime_ms(): 0x1E1[481]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1E5[485]
+   -> bridge: ext call get_uptime_ms(): 0x1E5[485]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1EA[490]
+   -> bridge: ext call get_uptime_ms(): 0x1EA[490]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1EF[495]
+   -> bridge: ext call get_uptime_ms(): 0x1EF[495]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1F4[500]
+   -> bridge: ext call get_uptime_ms(): 0x1F4[500]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1F9[505]
+   -> bridge: ext call get_uptime_ms(): 0x1F9[505]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x1FC[508]
+   -> bridge: ext call get_uptime_ms(): 0x1FE[510]
+   -> bridge: ext call get_uptime_ms(): 0x1FE[510]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x209[521]
+   -> bridge: ext call get_uptime_ms(): 0x209[521]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x214[532]
+   -> bridge: ext call get_uptime_ms(): 0x215[533]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x220[544]
+   -> bridge: ext call get_uptime_ms(): 0x220[544]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x22D[557]
+   -> bridge: ext call get_uptime_ms(): 0x22D[557]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x238[568]
+   -> bridge: ext call get_uptime_ms(): 0x238[568]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x243[579]
+   -> bridge: ext call get_uptime_ms(): 0x243[579]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x24F[591]
+   -> bridge: ext call get_uptime_ms(): 0x24F[591]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x25A[602]
+   -> bridge: ext call get_uptime_ms(): 0x25A[602]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x266[614]
+   -> bridge: ext call get_uptime_ms(): 0x266[614]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x271[625]
+   -> bridge: ext call get_uptime_ms(): 0x271[625]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x27D[637]
+   -> bridge: ext call get_uptime_ms(): 0x27D[637]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x288[648]
+   -> bridge: ext call get_uptime_ms(): 0x288[648]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x294[660]
+   -> bridge: ext call get_uptime_ms(): 0x294[660]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x29F[671]
+   -> bridge: ext call get_uptime_ms(): 0x29F[671]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2AB[683]
+   -> bridge: ext call get_uptime_ms(): 0x2AB[683]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2B7[695]
+   -> bridge: ext call get_uptime_ms(): 0x2B7[695]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2C2[706]
+   -> bridge: ext call get_uptime_ms(): 0x2C2[706]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2CE[718]
+   -> bridge: ext call get_uptime_ms(): 0x2CE[718]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2D9[729]
+   -> bridge: ext call get_uptime_ms(): 0x2D9[729]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x2E5[741]
+   -> bridge: ext call get_uptime_ms(): 0x2E5[741]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2EA[746]
+   -> bridge: ext call get_uptime_ms(): 0x2EA[746]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2EF[751]
+   -> bridge: ext call get_uptime_ms(): 0x2EF[751]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2F3[755]
+   -> bridge: ext call get_uptime_ms(): 0x2F3[755]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2F8[760]
+   -> bridge: ext call get_uptime_ms(): 0x2F8[760]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x2FE[766]
+   -> bridge: ext call get_uptime_ms(): 0x2FE[766]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x302[770]
+   -> bridge: ext call get_uptime_ms(): 0x302[770]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x307[775]
+   -> bridge: ext call get_uptime_ms(): 0x307[775]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x30C[780]
+   -> bridge: ext call get_uptime_ms(): 0x30C[780]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x311[785]
+   -> bridge: ext call get_uptime_ms(): 0x311[785]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call get_uptime_ms(): 0x314[788]
+   -> bridge: ext call get_uptime_ms(): 0x316[790]
+   -> bridge: ext call get_uptime_ms(): 0x316[790]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x321[801]
+   -> bridge: ext call get_uptime_ms(): 0x321[801]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x32D[813]
+   -> bridge: ext call get_uptime_ms(): 0x32D[813]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x339[825]
+   -> bridge: ext call get_uptime_ms(): 0x339[825]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x345[837]
+   -> bridge: ext call get_uptime_ms(): 0x345[837]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x350[848]
+   -> bridge: ext call get_uptime_ms(): 0x350[848]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x35C[860]
+   -> bridge: ext call get_uptime_ms(): 0x35C[860]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x367[871]
+   -> bridge: ext call get_uptime_ms(): 0x367[871]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x373[883]
+   -> bridge: ext call get_uptime_ms(): 0x373[883]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x37E[894]
+   -> bridge: ext call get_uptime_ms(): 0x37E[894]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x389[905]
+   -> bridge: ext call get_uptime_ms(): 0x389[905]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x395[917]
+   -> bridge: ext call get_uptime_ms(): 0x395[917]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3A0[928]
+   -> bridge: ext call get_uptime_ms(): 0x3A0[928]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3AC[940]
+   -> bridge: ext call get_uptime_ms(): 0x3AC[940]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3B7[951]
+   -> bridge: ext call get_uptime_ms(): 0x3B7[951]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3C3[963]
+   -> bridge: ext call get_uptime_ms(): 0x3C3[963]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3CF[975]
+   -> bridge: ext call get_uptime_ms(): 0x3CF[975]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3DB[987]
+   -> bridge: ext call get_uptime_ms(): 0x3DB[987]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3E6[998]
+   -> bridge: ext call get_uptime_ms(): 0x3E6[998]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3F2[1010]
+   -> bridge: ext call get_uptime_ms(): 0x3F2[1010]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x3FD[1021]
+   -> bridge: ext call get_uptime_ms(): 0x3FD[1021]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x409[1033]
+   -> bridge: ext call get_uptime_ms(): 0x409[1033]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x414[1044]
+   -> bridge: ext call get_uptime_ms(): 0x414[1044]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x420[1056]
+   -> bridge: ext call get_uptime_ms(): 0x420[1056]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x42B[1067]
+   -> bridge: ext call get_uptime_ms(): 0x42B[1067]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x437[1079]
+   -> bridge: ext call get_uptime_ms(): 0x437[1079]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x442[1090]
+   -> bridge: ext call get_uptime_ms(): 0x442[1090]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x44E[1102]
+   -> bridge: ext call get_uptime_ms(): 0x44E[1102]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x459[1113]
+   -> bridge: ext call get_uptime_ms(): 0x459[1113]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x465[1125]
+   -> bridge: ext call get_uptime_ms(): 0x465[1125]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x471[1137]
+   -> bridge: ext call get_uptime_ms(): 0x471[1137]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x47C[1148]
+   -> bridge: ext call get_uptime_ms(): 0x47C[1148]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x488[1160]
+   -> bridge: ext call get_uptime_ms(): 0x488[1160]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x493[1171]
+   -> bridge: ext call get_uptime_ms(): 0x493[1171]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x49F[1183]
+   -> bridge: ext call get_uptime_ms(): 0x49F[1183]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x4AA[1194]
+   -> bridge: ext call get_uptime_ms(): 0x4AA[1194]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call get_uptime_ms(): 0x4B6[1206]
+   -> bridge: ext call get_uptime_ms(): 0x4B6[1206]
+   -> bridge: ext call timerStop()
+   -> bridge: ext call timerStart()
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 1233088, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 688672, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 666880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 639680, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 960896, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 879808, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 811552, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 803584, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 970880, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 853888, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 832224, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+   -> bridge: ext call seek(1, 751296, 0x0): 0
+   -> bridge: ext call read(1, 0x2824B4, 32): 32
+M9_RC=0

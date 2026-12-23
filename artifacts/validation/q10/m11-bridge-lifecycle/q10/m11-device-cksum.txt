@@ -1,0 +1,17 @@
+
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/bin:
+total 85
+-rwxrwxrwx   1 apps      10192         13974 Dec 23 11:38 m9_mrp_lifecycle
+-rwxrwxrwx   1 apps      10192         19560 Dec 23 11:43 m9_mrp_probe
+-rwxrwxrwx   1 apps      10192          9136 Dec 23 11:43 m9_sha256
+
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/cores:
+total 1738
+-rwxrwxrwx   1 apps      10192        307122 Dec 23 11:43 m11_midi.so
+-rwxrwxrwx   1 apps      10192        274994 Dec 23 11:43 m11_nomidi.so
+-rwxrwxrwx   1 apps      10192        306731 Dec 23 11:38 vmrp_libretro_qnx.so
+2095846700     307122 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/cores/m11_midi.so
+1667497314     274994 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/cores/m11_nomidi.so
+ 234281227     332164 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/probe_system/cfunction.ext
+ 175444991     309344 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/content/Mrp/wavtest_love.mrp
+2798663399     394612 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/content/Mrp/gxcb_n.mrp

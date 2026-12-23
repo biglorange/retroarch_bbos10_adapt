@@ -1,0 +1,10 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=/home/orange/Work/00_Code/01_BB10/ra136-adapt/scripts/java8-legacy.security -Djdk.tls.client.protocols=TLSv1 -Dhttps.protocols=TLSv1
+M11_DEPLOY_PASSWORD_ENV=supplied
+M11_DEPLOY_STEP_BEGIN=launch
+Info: Sending request: LAUNCH
+Info: Action: Launch
+Info: Launching com.RetroArch.gYABgCVlRf6IPt9rEjoC-3ISxas...
+result::49352908
+Info: done
+M11_DEPLOY_STEP_RC=launch:0
+M11_DEPLOY_DONE=1

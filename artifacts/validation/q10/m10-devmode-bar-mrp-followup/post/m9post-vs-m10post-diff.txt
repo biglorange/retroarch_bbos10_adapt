@@ -1,0 +1,20 @@
+--- artifacts/validation/q10/m9-mrp-fix/device/post/post-manifest.txt	2026-12-23 09:46:47.878900251 +0800
++++ /home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m10-devmode-bar-mrp-followup/post/post-manifest.txt	2026-12-23 11:08:22.258059090 +0800
+@@ -3,7 +3,7 @@
+ ---os.version
+ 10.3.3.3216
+ ===DATE
+-Wed Dec 23 09:46:33 HKT 2026
++Wed Dec 23 11:08:11 HKT 2026
+ time_epoch=%s
+ ===APP
+ -r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+@@ -472,7 +472,7 @@
+ drwxrws---   2 root      1000_shared      4096 Dec 20 14:13 camera
+ drwxrws---   3 root      1000_shared      4096 Dec 09 01:40 documents
+ drwxrws---   6 root      1000_shared      4096 Dec 19 10:36 downloads
+-drwxrws---+  5 root      1000_shared      4096 Dec 20 12:41 misc
++drwxrws---+  5 root      1000_shared      4096 Dec 23 10:10 misc
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 music
+ drwxrws---   2 root      1000_shared      4096 Dec 22 18:15 photos
+ drwxrws---   2 root      1000_shared      4096 Feb 22  2018 print

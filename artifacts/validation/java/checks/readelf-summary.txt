@@ -1,0 +1,291 @@
+=== files / hashes ===
+/tmp/bb10-java-validation/native-qnx/nj2me:                            ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx.so.2, BuildID[md5/uuid]=4815286cc32514b5dd302c386dc1b2b0, with debug_info, not stripped
+/tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a44e8196c9466834ecfa9f010a1f6fed, not stripped
+-rwxr-xr-x 1 orange wheel 2961811 Dec 22 22:23 /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so
+-rwxr-xr-x 1 orange wheel 2950777 Dec 22 22:23 /tmp/bb10-java-validation/native-qnx/nj2me
+31f18717328724fc14010b6a24dad9b70738f31d267674ff3f09dad5422bdd40  /tmp/bb10-java-validation/native-qnx/nj2me
+5462d0c9d8291ee6302691d28a72a86f79e8068b99e5a853c235cd9d1535dd85  /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so
+2532623916 2950777 /tmp/bb10-java-validation/native-qnx/nj2me
+2358031137 2961811 /tmp/bb10-java-validation/libretro-qnx/libretro/nano_j2me_libretro.so
+=== native ELF header ===
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x2b89c
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          2709388 (bytes into file)
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         9
+  Size of section headers:           40 (bytes)
+  Number of section headers:         38
+  Section header string table index: 35
+=== native dynamic ===
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+=== native ARM attributes ===
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7-A"
+  Tag_CPU_arch: v7
+  Tag_CPU_arch_profile: Application
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv3-D16
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: int
+  Tag_ABI_HardFP_use: Deprecated
+  Tag_DIV_use: Not allowed
+=== native undefined symbols (sample) ===
+         U access
+         U acos
+         U acosf
+         U __aeabi_d2lz
+         U __aeabi_f2lz
+         U __aeabi_idiv0
+         U __aeabi_ldiv0
+         U __aeabi_ldivmod
+         U __aeabi_uidiv
+         U __aeabi_uidivmod
+         U asin
+         U atan
+         U atan2
+         U atan2f
+         U atexit
+         U atoi
+         U bind@libsocket.so.2
+         U calloc
+         U cbrt
+         U ceil
+         U clock
+         U clock_gettime
+         U close
+         U closedir
+         w __cxa_finalize
+         w __deregister_frame_info
+         U errno
+         U exit
+         U exp
+         U expf
+         U fclose
+         U fcntl
+         U ferror
+         U fflush
+         U fgets
+         U _fini_array
+         U floor
+         U fmax
+         U fmaxf
+         U fmin
+         U fminf
+         U fmod
+         U fmodf
+         U fopen
+         U fprintf
+         U fputc
+         U fputs
+         U fread
+         U free
+         U freeaddrinfo@libsocket.so.2
+=== libretro ELF header ===
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Entry point address:               0x32008
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          2722336 (bytes into file)
+  Flags:                             0x5000202, Version5 EABI, soft-float ABI, <unknown>
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         6
+  Size of section headers:           40 (bytes)
+  Number of section headers:         30
+  Section header string table index: 27
+=== libretro dynamic ===
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+ 0x0000000e (SONAME)                     Library soname: [nano_j2me_libretro.so]
+=== libretro exported retro symbols ===
+0003a1d1 T retro_set_environment
+0003a4f9 T retro_set_video_refresh
+0003a505 T retro_set_audio_sample
+0003a511 T retro_set_audio_sample_batch
+0003a51d T retro_set_input_poll
+0003a529 T retro_set_input_state
+0003a535 T retro_init
+0003a5fd T retro_deinit
+0003a639 T retro_api_version
+0003a63d T retro_get_system_info
+0003a671 T retro_get_region
+0003a675 T retro_get_system_av_info
+0003a6e5 T retro_set_controller_port_device
+0003a6e9 T retro_reset
+0003a769 T retro_run
+0003bbfd T retro_load_game
+0003bcf9 T retro_unload_game
+0003bcfd T retro_load_game_special
+0003bd01 T retro_serialize_size
+0003bd29 T retro_serialize
+0003bdf5 T retro_unserialize
+0003be81 T retro_cheat_reset
+0003bed9 T retro_cheat_set
+0003bffd T retro_get_memory_data
+0003c075 T retro_get_memory_size
+=== libretro undefined symbols (sample) ===
+         U access
+         U acos
+         U acosf
+         U __aeabi_d2lz
+         U __aeabi_f2lz
+         U __aeabi_idiv0
+         U __aeabi_ldiv0
+         U __aeabi_ldivmod
+         U __aeabi_uidiv
+         U __aeabi_uidivmod
+         U asin
+         U atan
+         U atan2
+         U atan2f
+         U atoi
+         U bind@libsocket.so.2
+         U calloc
+         U cbrt
+         U ceil
+         U clock_gettime
+         U close
+         U closedir
+         w __cxa_finalize
+         w __deregister_frame_info
+         U exp
+         U expf
+         U fclose
+         U fcntl
+         U ferror
+         U fflush
+         U fgets
+         U floor
+         U fmax
+         U fmaxf
+         U fmin
+         U fminf
+         U fmod
+         U fmodf
+         U fopen
+         U fprintf
+         U fputs
+         U fread
+         U free
+         U freeaddrinfo@libsocket.so.2
+         U fseek
+         U _FSin
+         U fstat
+         U ftell
+         U ftruncate
+         U fwrite
+         U getaddrinfo@libsocket.so.2
+         U getenv
+         U __get_errno_ptr
+         U getsockname@libsocket.so.2
+         U __gnu_uldivmod_helper
+         w _Jv_RegisterClasses
+         U _LDclass
+         U _LDsign
+         U _Log
+         U malloc
+         U memchr
+         U memcmp
+         U memcpy
+         U memmove
+         U memset
+         U mkdir
+         U nanosleep
+         U open
+         U opendir
+         U pow
+         U pthread_cond_broadcast
+         U pthread_cond_destroy
+         U pthread_cond_init
+         U pthread_cond_timedwait
+         U pthread_cond_wait
+         U pthread_create
+         U pthread_join
+         U pthread_mutex_destroy
+         U pthread_mutex_init
+         U pthread_mutex_lock
+=== libretro ARM attributes ===
+Attribute Section: aeabi
+File Attributes
+  Tag_CPU_name: "7-A"
+  Tag_CPU_arch: v7
+  Tag_CPU_arch_profile: Application
+  Tag_ARM_ISA_use: Yes
+  Tag_THUMB_ISA_use: Thumb-2
+  Tag_FP_arch: VFPv3-D16
+  Tag_ABI_PCS_wchar_t: 4
+  Tag_ABI_FP_denormal: Needed
+  Tag_ABI_FP_exceptions: Needed
+  Tag_ABI_FP_number_model: IEEE 754
+  Tag_ABI_align_needed: 8-byte
+  Tag_ABI_enum_size: int
+  Tag_ABI_HardFP_use: Deprecated
+  Tag_DIV_use: Not allowed
+=== warnings/errors in build logs ===
+--- /tmp/bb10-java-validation/native-qnx/build.log ---
+errors=0 warnings=36
+     11 warning: array subscript is above array bounds [-Warray-bounds]
+      8 warning: missing initializer [-Wmissing-field-initializers]
+      2 warning: passing argument 3 of 'm3_model_polygons' from incompatible pointer type [enabled by default]
+      2 warning: (near initialization for 'v[0].y') [-Wmissing-field-initializers]
+      1 warning: '*((void *)&l+8)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: '*((void *)&l+4)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: '*((void *)&l+12)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: unknown option after '#pragma GCC diagnostic' kind [-Wpragmas]
+      1 warning: 'u2' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: 'u1' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: (near initialization for 'plane.dx') [-Wmissing-field-initializers]
+      1 warning: (near initialization for 'l.r') [-Wmissing-field-initializers]
+      1 warning: (near initialization for 'dt.month') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).width') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).height') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).fixed') [-Wmissing-field-initializers]
+      1 warning: 'l.a' may be used uninitialized in this function [-Wuninitialized]
+--- /tmp/bb10-java-validation/libretro-qnx/build.log ---
+errors=0 warnings=36
+     11 warning: array subscript is above array bounds [-Warray-bounds]
+      8 warning: missing initializer [-Wmissing-field-initializers]
+      2 warning: passing argument 3 of 'm3_model_polygons' from incompatible pointer type [enabled by default]
+      2 warning: (near initialization for 'v[0].y') [-Wmissing-field-initializers]
+      1 warning: '*((void *)&l+8)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: '*((void *)&l+4)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: '*((void *)&l+12)' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: unknown option after '#pragma GCC diagnostic' kind [-Wpragmas]
+      1 warning: 'u2' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: 'u1' may be used uninitialized in this function [-Wuninitialized]
+      1 warning: (near initialization for 'plane.dx') [-Wmissing-field-initializers]
+      1 warning: (near initialization for 'l.r') [-Wmissing-field-initializers]
+      1 warning: (near initialization for 'dt.month') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).width') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).height') [-Wmissing-field-initializers]
+      1 warning: (near initialization for '(anonymous).fixed') [-Wmissing-field-initializers]
+      1 warning: 'l.a' may be used uninitialized in this function [-Wuninitialized]

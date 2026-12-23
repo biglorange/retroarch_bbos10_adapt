@@ -1,0 +1,12 @@
+{
+  "mapping_320_to_720": {
+    "scale": 2.25,
+    "run_len_counts": {
+      "2": 240,
+      "3": 80
+    },
+    "min_run": 2,
+    "max_run": 3,
+    "mean_run": 2.25
+  }
+}

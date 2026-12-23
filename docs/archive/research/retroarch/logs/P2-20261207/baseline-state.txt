@@ -1,0 +1,14 @@
+timestamp: 2026-12-07T14:11:30+08:00
+== process
+114774229 com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas
+120324331 grep -i RetroArch
+== config
+9:config_save_on_exit = "true"
+20:video_aspect_ratio = "1.000000"
+120:input_player1_start_btn = "226"
+803:core_specific_config = "true"
+806:load_dummy_on_core_shutdown = "true"
+1
+== cores
+2370928065    2895899 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/nano_j2me_libretro_qnx.so
+3651638319     306621 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so

@@ -1,0 +1,157 @@
+=== git worktree states ===
+--- /home/orange/Work/00_Code/01_BB10
+branch=master head=738cda076c730873ed54744e4413adf3d53ff90d
+ M .gitignore
+ M AGENTS.md
+ M PROJECT-STATE.md
+ M README.md
+ M RELEASE-NOTES-1.3.6.3-ES2.md
+ M TASK_STATE.md
+ D TOOLCHAIN-COMPARISON-REPORT.md
+ M artifacts/manifests/research-archive-manifest.json
+ M bb10-mrp/dist/RetroArch-Cascades-1_0_2_10-mrp-java-unsigned.bar
+ M bb10-mrp/dist/nano-j2me/nano_j2me_libretro_qnx.so
+ M bb10-mrp/dist/vmrp_qnx/vmrp_libretro_qnx.so
+ M docs/BB10-DEVELOPMENT-WORKFLOW.md
+ M docs/archive/management/LOCAL-ENVIRONMENT-CHANGES.md
+ M docs/archive/management/MIGRATION_HANDOFF.md
+ M ra136-adapt/BAR-PACKAGING.md
+ M ra136-adapt/KNOWN-ISSUES.md
+ M ra136-adapt/README.md
+ D ra136-adapt/docs/archive/CHATGPT-REVIEW.md
+ D ra136-adapt/docs/archive/CHINESE-PATH-FIX.md
+ D ra136-adapt/docs/archive/NEXT-TASK-READDIR64.md
+ D ra136-adapt/docs/archive/PHASE2-PLAN.md
+ D ra136-adapt/docs/archive/tests.md
+ D ra136-adapt/logs/INDEX.md
+ D ra136-adapt/logs/P2-20261207/CHECKLIST.md
+ D ra136-adapt/logs/P2-20261207/ROUND-A-B.md
+ D ra136-adapt/logs/P2-20261207/baseline-state.txt
+ D ra136-adapt/logs/P2-20261207/mrp-saves-before.txt
+ D ra136-adapt/logs/P2-20261207/packaging-audit.txt
+ D ra136-adapt/logs/P2-20261207/round1-lifecycle-result.txt
+ D ra136-adapt/logs/P2-20261207/round2-java-save-result.txt
+ D ra136-adapt/logs/P2-20261207/round3-mrp-save-result.txt
+ D ra136-adapt/logs/P2-20261207/round4-vmrp-audio-midi-result.txt
+ D ra136-adapt/logs/P2-20261207/round5-audio-switch-result.txt
+ D ra136-adapt/logs/P2-20261207/round6-hotkeys-result.txt
+ D ra136-adapt/logs/P2-20261207/round7-vmrp-softkey-result.txt
+ D ra136-adapt/logs/P2-20261207/roundB-final-result.txt
+ D ra136-adapt/logs/P2-20261208/audio-investigation-archive.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava001-retest-plan.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava001-retest-result.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-ab-result.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-device-baseline.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-device-nfs-midi.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-host-sound-gate.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-midi-isolation-result.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-offline.md
+ D ra136-adapt/logs/P2-20261208/audio-kijava002-two-player-plan.md
+ D ra136-adapt/logs/P2-20261208/compat-batch1-result.md
+ D ra136-adapt/logs/P2-20261208/compat-batch2-result.md
+ D ra136-adapt/logs/P2-20261208/compat-matrix-batch1.md
+ D ra136-adapt/logs/P2-20261209/BUILD-REPRO-TASK.md
+ D ra136-adapt/logs/P2-20261209/FAT32-READDIR64-EVIDENCE.md
+ D ra136-adapt/logs/P2-20261209/FAT32-READDIR64-SUMMARY.md
+ D ra136-adapt/logs/P2-20261209/audit-manifest-20261209.md
+ D ra136-adapt/logs/P2-20261209/chatgpt-consult-20261209.md
+ D ra136-adapt/logs/P2-20261209/device-preflight-20261209.md
+ D ra136-adapt/logs/P2-20261209/device-verification-20261209.md
+ D ra136-adapt/logs/P2-20261209/reference-build-claims-20261209.md
+ D ra136-adapt/logs/P2-20261210/BUILD-INFO-PROVENANCE-FIX-20261210.md
+ D ra136-adapt/logs/P2-20261210/DEVICE-STATE-FINAL-20261210.md
+ D ra136-adapt/logs/P2-20261210/LFS64-EXPERIMENT-20261210.md
+ D ra136-adapt/logs/P2-20261210/LFS64-EXPERIMENT-CLOSURE.md
+ D ra136-adapt/logs/P2-20261210/O1-JAVA-FONT-20261210.md
+ M ra136-adapt/scripts/build-retroarch-136.sh
+ M ra136-adapt/source-inventory.md
+?? .opencode/.opencode/command/chatgpt.md
+?? .opencode/.opencode/commands/chatgpt.md
+?? .opencode/opencode.json
+?? Games/Java/README.md
+?? Games/Java/manifest.tsv
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/Brain Champion.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/By2\347\262\211\344\270\235\345\233\242.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/Canal Control.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/OPEN\345\260\217\345\260\206-\346\230\237\347\220\203\345\244\247\345\206\222\351\231\251.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/OPEN\345\260\217\345\260\206-\350\275\260\347\202\270\350\266\205\344\272\272.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\344\270\215\346\234\215\346\235\245\346\211\276\350\214\254-\345\256\240\347\211\251\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\344\270\215\346\234\215\346\235\245\346\211\276\350\214\254.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\344\272\262\345\255\220\350\261\206\350\205\220-\350\275\260\347\202\270\350\266\205\344\272\272.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\345\212\262\347\210\206\344\271\220\345\233\242-\345\205\250\346\230\216\346\230\237\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\345\247\254\347\210\206\346\227\240\345\217\214.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\345\274\200\345\277\203\346\260\264\346\227\217\347\256\261.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\201\213\347\210\261\350\276\276\344\272\272\345\277\203\347\220\206\346\265\213\351\252\214.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\231\272\345\212\233\346\226\271\345\235\227.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\244\215\347\211\251\345\244\247\346\210\230\345\203\265\345\260\270_240x320_\344\270\255\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\244\215\347\211\251\345\244\247\346\210\230\345\203\265\345\260\270_240x320_\350\213\261\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\244\215\347\211\251\345\244\247\346\210\230\345\203\265\345\260\270_320x240_\350\213\261\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\244\215\347\211\251\345\244\247\346\210\230\345\203\265\345\260\270_360x640_\344\270\255\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\244\215\347\211\251\345\244\247\346\210\230\345\203\265\345\260\270_360x640_\350\213\261\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\266\202\351\270\246\345\234\260\345\270\246.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\266\202\351\270\246\350\267\263\350\267\203\344\270\255\346\226\207\350\261\252\345\215\216\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\266\202\351\270\246\350\267\263\350\267\203\350\213\261\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\346\266\202\351\270\246\350\267\263\350\267\203\350\213\261\346\226\207\350\261\252\345\215\216\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\347\203\255\350\210\236\351\235\251\345\221\275 - Dance Dance Revolution Mobius.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\350\207\252\347\204\266\345\205\254\345\233\255.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\350\213\215\347\245\236\345\275\225-\350\213\215\347\245\236\346\226\271\345\235\227\351\230\265.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\350\264\252\345\220\203\350\233\2073.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\350\271\246\347\220\203\344\274\240\350\257\264.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\351\203\275\345\270\202\346\221\251\345\244\251\346\245\274-\346\210\221\347\232\204\345\237\216\345\270\202\344\270\255\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\351\203\275\345\270\202\346\221\251\345\244\251\346\245\274-\346\210\221\347\232\204\345\237\216\345\270\202\350\213\261\346\226\207\347\211\210.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\351\203\275\345\270\202\346\221\251\345\244\251\346\245\274.jar"
+?? "Games/Java/\344\274\221\351\227\262\347\233\212\346\231\272/\351\203\275\345\270\202\346\221\251\345\244\251\346\245\274\345\244\232\350\257\255\350\250\200\347\211\210.jar"
+--- /home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes
+branch=fix/bb10-retroarch-qnx-hardening head=93adc9c27a333cbacbe120d8de4f9c6a2012e164
+ M audio/drivers/alsa_qsa.c
+ M frontend/drivers/platform_qnx.c
+ M gfx/drivers_context/qnx_ctx.c
+ M input/drivers/qnx_input.c
+?? tests/qnx/alsa_qsa/mock/sys/asoundlib.h
+?? tests/qnx/alsa_qsa/test_alsa_qsa.c
+?? tests/qnx/ctx/mock/EGL/egl.h
+?? tests/qnx/ctx/mock/EGL/eglext.h
+?? tests/qnx/ctx/mock/GLES2/gl2.h
+?? tests/qnx/ctx/mock/bps/event.h
+?? tests/qnx/ctx/mock/bps/navigator.h
+?? tests/qnx/ctx/mock/bps/screen.h
+?? tests/qnx/ctx/mock/screen/screen.h
+?? tests/qnx/ctx/mock/sys/platform.h
+?? tests/qnx/ctx/test_qnx_ctx.c
+?? tests/qnx/input/mock/bps/event.h
+?? tests/qnx/input/mock/bps/navigator.h
+?? tests/qnx/input/mock/screen/screen.h
+?? tests/qnx/input/mock/sys/keycodes.h
+?? tests/qnx/input/test_qnx_input.c
+?? tests/qnx/platform_qnx/mock/bps/bps.h
+?? tests/qnx/platform_qnx/mock/packageinfo.h
+?? tests/qnx/platform_qnx/test_platform_qnx.c
+?? tests/qnx/run_host_regressions.sh
+--- /home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes
+branch=fix/bb10-mrp-qnx-pic head=25dd5762ac8fc41c37d3da5d1531fcccd468f7fe
+ M backend_native_arm.S
+ M backend_native_arm.c
+ M frontends/libretro/libretro.c
+--- /home/orange/Work/00_Code/01_BB10-worktrees/java-fixes
+branch=fix/bb10-java-libretro-environment head=16221d753b63a95883bc1190f79a69f948594a97
+ M docs/LIBRETRO.md
+ M src/port/libretro/nj_port_libretro.c
+ M tests/test_libretro_frontend.c
+ M tools/check_libretro_frontend.sh
+=== frozen source repos ===
+/home/orange/Work/00_Code/01_BB10/projects/java branch=bb10 head=9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e tree=cbc014cd5a058cbfa9349f2809357c5471e361f2 dirty=0
+/home/orange/Work/00_Code/01_BB10/projects/mrp branch=bb10 head=fd7d7949999ef942efcd668c05797536e1a4b8e4 tree=9252e76d7fa946a506d12be36b0f0c37b9905800 dirty=5
+/home/orange/Work/00_Code/01_BB10/projects/retroarch branch=bb10-lfs64 head=93adc9c27a333cbacbe120d8de4f9c6a2012e164 tree=4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3 dirty=0
+/home/orange/Work/00_Code/01_BB10-worktrees/java-bb10-clean branch=bb10-clean head=16221d753b63a95883bc1190f79a69f948594a97 tree=1f429738664ff087ab7b6c9b61ce733ca7fe7b15 dirty=0
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-bb10-clean branch=bb10-clean head=25dd5762ac8fc41c37d3da5d1531fcccd468f7fe tree=f408a1e5b4df4daa365131d44db8e56b111afbeb dirty=0
+=== historical BARs ===
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  /home/orange/Work/00_Code/01_BB10/ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  /home/orange/Work/00_Code/01_BB10/ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+=== root git ===
+branch=master head=738cda076c730873ed54744e4413adf3d53ff90d index=9c83566f6807220474abb23041244bb7998042d80db0ac27df65dd1efe98cd8d config=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe
+=== mrp original D1 files ===
+BB10-ADAPTATION.md
+Makefile.libretro
+Makefile.qnx
+Makefile.qnx.native
+frontends/libretro/libretro.c

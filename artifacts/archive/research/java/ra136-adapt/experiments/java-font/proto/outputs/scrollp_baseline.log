@@ -1,0 +1,44 @@
+core API version: 1
+core: nano_j2me 0.5.65, extensions: jar, need_fullpath: 1
+[nano_j2me] frontend has no rumble interface
+[nano_j2me] nano_j2me 0.5.65 libretro core (pacing rev 8: realtime clock + frame limit + audio backpressure + fast-forward + reflection + async load)
+av: 240x320 fps 60.000 audio 44100.0 Hz
+[nano_j2me] heap: automatic, 128 MB for this host
+[nano_j2me] frame rate limit: 60 fps
+[nano_j2me] deterministic timing: fixed 60 Hz virtual clock
+[nano_j2me] font: loaded /home/orange/Work/00_Code/01_BB10/ra136-adapt/experiments/java-font/fixtures/system/nano_j2me/font.ttf (crc 6bcea77f)
+[nano_j2me] running PerfScrollText (heap 128 MB, device generic)
+av after load: 320x320 fps 60.000
+[nano_j2me] no rumble interface and no Android vibrator (step 0); vibration requests are ignored
+[harness] frame 0 hash -> d065f3e04ae28383
+[harness] frame 16 hash -> 8ffaa701a5cad73f
+[harness] frame 18 hash -> a4e9cc770ff550bf
+[harness] frame 20 hash -> 7289d385f5a0a43f
+[harness] frame 22 hash -> aae94a720bfa07bf
+[harness] frame 24 hash -> 2529d4e21afa8d3f
+[harness] frame 26 hash -> ca806b6ca72d02bf
+[harness] frame 28 hash -> f3b15bd732ac243f
+[harness] frame 30 hash -> ecf44f796fc80dbf
+[harness] frame 32 hash -> 4cf9e69fc0be773f
+[harness] frame 34 hash -> 3be6e97d6b50f0bf
+[harness] frame 36 hash -> 0b8dd67424a4443f
+[harness] frame 38 hash -> 201e4ec7ec85a7bf
+[harness] frame 40 hash -> 1f685421559fa5a6
+[harness] frame 42 hash -> 46246c2236e02af8
+[harness] frame 44 hash -> 0c0240335548f969
+[harness] frame 46 hash -> 2f97d6c75499bf06
+[harness] frame 48 hash -> 90a87e65cc4708a4
+[harness] frame 50 hash -> 7a6e7866878bcbba
+[harness] frame 52 hash -> 06fa7d78d2405871
+[harness] frame 54 hash -> d94439984f5ad438
+[harness] frame 56 hash -> 0e4f6243501f8217
+[harness] frame 58 hash -> ffb4acb76edcb9d7
+[harness] frame 60 hash -> d3cdbcd63cce4117
+[harness] frame 62 hash -> 72ba93b7575c6dbf
+[harness] frame 64 hash -> 8ffaa701a5cad73f
+[harness] frame 67 hash -> a4e9cc770ff550bf
+[harness] frame 71 hash -> 7289d385f5a0a43f
+[harness] frame 75 hash -> aae94a720bfa07bf
+[harness] frame 79 hash -> 2529d4e21afa8d3f
+frames=80 audio_frames=58801 peak=0 hash_changes=30 hash=2529d4e21afa8d3f
+[nano_j2me] run ended: the frontend unloaded the core

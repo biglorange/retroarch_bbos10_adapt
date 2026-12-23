@@ -1,0 +1,12 @@
+-rw-r--r--   1 101921000 10192     2147495994 Dec 22 23:46 /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/lfs64/lfs64_probe_dir/big_sparse.bin
+sizeof(off_t)=8 sizeof(long)=4
+stat_size=2147495994
+lseek_big=2147495993 read_n=1 byte=88 ok=1 errno=0
+fopen_ok=1 fseek_end_rc=0 ftell_long=-2147471302
+PROBE_RC=0
+=== CLEANUP EXACT TEST FILE ===
+total 24
+drwxr-xr-x   3 101921000 10192          4096 Dec 22 23:42 .
+drwxr-xr-x  16 101921000 10192          4096 Dec 22 23:42 ..
+drwxr-xr-x   2 101921000 10192          4096 Dec 22 23:46 lfs64_probe_dir
+/dev/emmc/user0              13G      7.6G      5.4G      59%  /               

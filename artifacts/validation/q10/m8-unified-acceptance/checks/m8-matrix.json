@@ -1,0 +1,627 @@
+{
+  "schema": "m8-unified-acceptance-matrix-v1",
+  "generated": "2026-12-23T02:15:00+08:00",
+  "overall_status": "Q10_FAILED",
+  "overall_rationale": "Required MRP dynamic tests (MIDI and no-MIDI core load/run) FAIL with SIGSEGV at vmrp_native_arm_call+0x50 on Q10 in two independent frontends; MRP MIDI/exit lifecycle items BLOCKED by that crash; BAR install authentication remains BLOCKED (not retried); therefore not Q10_ACCEPTED and formal BAR not released. RetroArch dynamic/Q10 checks and Java Q10 dynamic checks passed their covered scopes; LFS64 safe runtime check passed with >2GiB sparse file BLOCKED.",
+  "formal_bar_released": false,
+  "device": {
+    "model": "Q10",
+    "hostname": "BLACKBERRY-3959",
+    "ip": "192.168.123.108",
+    "os": "QNX 8.0.0 / OS 10.3.3.3216",
+    "arch": "armle",
+    "testroot": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739",
+    "testroot_removed": true
+  },
+  "candidates": {
+    "RetroArch": {
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "size": 1847285
+    },
+    "MRP_MIDI": {
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "size": 306765
+    },
+    "MRP_NOMIDI": {
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "sha256": "291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e",
+      "size": 274637
+    },
+    "Java": {
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "size": 2957635
+    }
+  },
+  "items": [
+    {
+      "id": "M8-ENV-01",
+      "project": "Environment",
+      "scope": "Q10 preflight",
+      "commit": "N/A",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "SSH root access to Q10; no M8 testroot present; existing installed app/core/config intact.",
+      "actions": "Read-only identity, OS, storage, processes, installed app/core/config/content_history user-data cksum snapshot; check M8 testroot absent.",
+      "expected": "Device reachable; candidate artifacts hashes known; pre-test user-data snapshot captured; no M8 files/processes.",
+      "actual": "QNX/OS/arch/storage recorded; pre-manifest captured (46800 B); no RetroArch/Java/MRP/M8 process; testroot absent; candidate hashes verified on host before upload.",
+      "evidence": [
+        "device-pre/pre-manifest.txt",
+        "device-pre/environment-extra.txt",
+        "checks/m8-pre-state-summary.txt"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-RA-01",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Isolated testroot config + finalized RetroArch + m8_probe_libretro_qnx.so probe core; app UID execution; device unlocked.",
+      "actions": "Launch candidate RetroArch with probe core for 60-1200 frames; inspect EGL/GLES2/OpenAL init, core callbacks, audio/video path, return code.",
+      "expected": "QNX EGL/GLES2 context and OpenAL audio driver initialize; probe core runs; no fatal errors/segfault.",
+      "actual": "[EGL]: EGL version 1.4; [GL]: Vendor Qualcomm, Renderer Adreno 225, OpenGL ES 2.0; [OpenAL]: Using 11 buffers of 1024 bytes; freetype backend available when MHeiM asset present; probe core INIT/LOAD/TARGET/UNLOAD/DEINIT; RA_RC=0.",
+      "evidence": [
+        "retroarch/logs/context-run3.log",
+        "retroarch/logs/asset-copy-first.log",
+        "retroarch/logs/m8_probe_core3.log"
+      ],
+      "status": "PASS",
+      "notes": "OpenAL init and core audio callback path verified; actual speaker audible output was not independently captured."
+    },
+    {
+      "id": "M8-RA-02",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Fresh isolated data directory absent; synthetic app assets contain probe.txt, \"hello world.txt\", assets/sub dir/nested.txt.",
+      "actions": "First launch with absent data/assets; verify copy log and copied files/content; second launch with existing data/assets.",
+      "expected": "First launch logs Copying application assets.../Asset copy successful and copies all files including spaces/subdir; second launch skips copy.",
+      "actual": "First log lines 1-2: Copying application assets to data directory... / Asset copy successful; copied files data/assets/probe.txt, data/hello world.txt, data/assets/sub dir/nested.txt with matching content; second launch has no Copying/Asset copy lines; both RC=0.",
+      "evidence": [
+        "retroarch/logs/asset-copy-first.log",
+        "retroarch/logs/asset-copy-second.log",
+        "retroarch/logs/asset-core1.log",
+        "retroarch/logs/asset-core2.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-RA-03",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Isolated testroot config with load_dummy_on_core_shutdown=false so RETRO_ENVIRONMENT_SHUTDOWN exits process; no installed-app writes.",
+      "actions": "Probe core requests ENV_SHUTDOWN at frame target; observe process exit code, core UNLOAD/DEINIT, pidin cleanup; repeat across RetroArch launches.",
+      "expected": "Process exits normally with RC=0; core unloads/deinits; no RetroArch process remains.",
+      "actual": "context-run3.log has Environ SHUTDOWN and RC=0; core log TARGET frame=180 / UNLOAD_GAME / DEINIT; pidin shows no RetroArch; repeated launches across input/asset/Java/MRP runs all cleaned test processes.",
+      "evidence": [
+        "retroarch/logs/context-run3.log",
+        "retroarch/logs/m8_probe_core3.log",
+        "retroarch/logs/input-touch_single.log",
+        "retroarch/logs/asset-copy-second.log"
+      ],
+      "status": "PASS",
+      "notes": "Isolated config differs from production default only by load_dummy_on_core_shutdown=false to make core shutdown deterministic; production default true returns to menu/dummy core (observed in context-run1/2)."
+    },
+    {
+      "id": "M8-RA-04",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate RetroArch + probe core; screen_send_event targeted to candidate PID; device unlocked.",
+      "actions": "Inject single touch down(360,360 tid1)/move(420,380)/up; down(300,300 tid2)/up; duplicate up tid2; release unknown tid99.",
+      "expected": "Pointer pressed/coords update, release clears; duplicate/unknown release ignored without crash; clean exit.",
+      "actual": "Core log: PTR frame=111 idx=0 pressed=1 x=0 y=0; frame=130 pressed=1 x=5461 y=1820; frame=149 pressed=0; frame=169 pressed=1 x=-5462 y=-5462; frame=186 pressed=0; no extra pointer events for duplicate/unknown release; TARGET/UNLOAD/DEINIT; RA_RC=0.",
+      "evidence": [
+        "retroarch/logs/input-touch_single-core.log",
+        "retroarch/logs/input-touch_single-seq.log",
+        "retroarch/logs/seq_touch_single.txt",
+        "retroarch/logs/input-touch_single.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-RA-05",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate RetroArch + probe core; screen_send_event to PID; screen unlocked.",
+      "actions": "Inject 3-finger down tids 11/12/13, move each, release non-last 11 then 13 then 12, duplicate release 12, then new touch tid21 down/up.",
+      "expected": "Multi-touch state transitions without crash/OOB; releasing first/middle/last and duplicate release safe; final pointer count zero; new touch after empty works.",
+      "actual": "Core log shows idx0/idx1/idx2 pressed with translated coordinates (-14564,-5462; 14563,-5462; 0,10922), moves, release transitions at frames 196/213/230, duplicate release no change, new touch pressed at frame 263 and released at 277, all 16 indices unpressed at end; RA_RC=0.",
+      "evidence": [
+        "retroarch/logs/input-touch_multi-core.log",
+        "retroarch/logs/input-touch_multi-seq.log",
+        "retroarch/logs/seq_touch_multi.txt",
+        "retroarch/logs/input-touch_multi.log"
+      ],
+      "status": "PASS",
+      "notes": "Existing RETRO_DEVICE_POINTER presentation follows internal slot indices rather than compacted touch order (observed idx2 clears when count drops on non-last release; pre-existing behavior, M7 fix target is map/OOB safety). No crash or final stale state; no claim of compacted pointer indexing."
+    },
+    {
+      "id": "M8-RA-06",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate RetroArch + probe core; screen_send_event to PID; screen unlocked.",
+      "actions": "Inject 16 simultaneous touches tids 1..16, 17th tid98, release last tid16 twice, release first tid1, middle tid10, reuse freed slot with tid99, release remaining; run 1200 frames.",
+      "expected": "All 16 pointers become pressed; 17th ignored safely (MAX_TOUCH guard); release last/duplicate/non-last safe; slot reuse safe; all pointers released; no crash.",
+      "actual": "Core log frames126-130 idx0..15 pressed=1 with distinct coords; 17th tid98 caused no additional state; frame162 idx15 off (tid16 release), duplicate ignored; frame189 idx14 off, frame203 idx13 off; frame216 idx0 pressed=1 new coords with idx13 also pressed (slot reuse/count); frame237 idx13 off; remaining releases clear idx12..0; final all zero; TARGET/UNLOAD/DEINIT; RA_RC=0.",
+      "evidence": [
+        "retroarch/logs/input-touch_full-core.log",
+        "retroarch/logs/input-touch_full-seq.log",
+        "retroarch/logs/seq_touch_full.txt",
+        "retroarch/logs/input-touch_full.log"
+      ],
+      "status": "PASS",
+      "notes": "Same pre-existing slot-index pointer presentation observation as M8-RA-05; no crash/OOB and final pointer_count zero."
+    },
+    {
+      "id": "M8-RA-07",
+      "project": "RetroArch",
+      "scope": "Q10 dynamic",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate RetroArch + probe core; screen_send_event JOYSTICK displacement to PID; screen unlocked.",
+      "actions": "Inject joy -300,0 (left); +300,0 (right); 0,-300 (up); 0,+300 (down), buttons=0.",
+      "expected": "Trackpad keys map to LEFT/RIGHT/UP/DOWN once per threshold; no crash.",
+      "actual": "Core log: frame97 KEY code276 (LEFT), frame110 code275 (RIGHT), frame124 code273 (UP), frame137 code274 (DOWN), each down/up pair; plus code13 RETURN down/up per joystick event (existing qnx driver buttons==0 behavior); TARGET/UNLOAD/DEINIT; RA_RC=0.",
+      "evidence": [
+        "retroarch/logs/input-trackpad-core.log",
+        "retroarch/logs/input-trackpad-seq.log",
+        "retroarch/logs/seq_trackpad.txt",
+        "retroarch/logs/input-trackpad.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-RA-08",
+      "project": "RetroArch",
+      "scope": "Host/static check only (not Q10 PASS)",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "candidate_sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f",
+      "device_env": "Host Linux x86_64 workspace /home/orange/Work/00_Code/01_BB10; pre-test root HEAD aaf813d2862308810b5f496101ed2519b5abd8f8",
+      "preconditions": "M7 root script and finalized candidate RetroArch; no build or device write.",
+      "actions": "Run release-lfs64 --check; readelf check candidate ELF 64-bit file symbols and TEXTREL.",
+      "expected": "Source check rc=0; candidate imports 64-bit file APIs; no DT_TEXTREL.",
+      "actual": "check_rc=0 (clean tree 4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3); ELF32 ARM DYN; UND stat64/open64/lstat64/lseek64/readdir64/fopen64 present; no TEXTREL entry.",
+      "evidence": [
+        "checks/release-lfs64-check.log",
+        "checks/retroarch-lfs64-static.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-MRP-01",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized MIDI-enabled MRP core + custom libretro frontend + read-only gxcb_n.mrp copy + isolated save/system dirs.",
+      "actions": "Load core, retro_init/load_game gxcb_n.mrp, run up to 300 frames.",
+      "expected": "Core loads content and enters guest run without SIGSEGV/crash.",
+      "actual": "Log: VMRP: MIDI synth enabled; initVmrp ok; loadCode ok; bridge_ext_init: runCode start; then SIGSEGV at vmrp_native_arm_call+0x50 (ip offset 0xdcd0), ref=0, m8_libretro_probe RC=139; TARGET/LOADED never reached.",
+      "evidence": [
+        "mrp/logs/mrp-gxcb-probe.log",
+        "mrp/logs/mrp-gxcb-probe.stdout",
+        "mrp/root-cause-static.txt"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "M8-MRP-02",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized MIDI-enabled MRP core + custom libretro frontend + read-only wavtest_mixed2.mrp copy.",
+      "actions": "Load core, retro_init/load_game wavtest_mixed2.mrp, run up to 60 frames.",
+      "expected": "Core loads content and enters guest run; MIDI path available.",
+      "actual": "VMRP: MIDI synth enabled; initVmrp ok; loadCode ok; bridge_ext_init: runCode start; SIGSEGV vmrp_native_arm_call+0x50 (ip offset 0xdcd0) ref=0; RC=139.",
+      "evidence": [
+        "mrp/logs/mrp-wavtest.log",
+        "mrp/logs/mrp-wavtest.stdout",
+        "mrp/root-cause-static.txt"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "M8-MRP-03",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate finalized RetroArch + finalized MIDI MRP core + read-only gxcb_n.mrp copy; isolated testroot; device unlocked.",
+      "actions": "Launch candidate RetroArch with MRP core/content for 8s; inspect process alive, RC, logs.",
+      "expected": "Process remains alive and runs content; no SIGSEGV.",
+      "actual": "RA_PID=116134132; ALIVE_AFTER_8s=NO; RA_RC=139; log: VMRP: loadCode ok; bridge_ext_init: runCode start; Process terminated SIGSEGV code=1 ip vmrp_native_arm_call+0x50 mapaddr 0xdcd0 ref=0.",
+      "evidence": [
+        "mrp/logs/mrp-ra-gxcb.log",
+        "mrp/logs/mrp-ra-gxcb.log.meta",
+        "mrp/root-cause-static.txt"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "M8-MRP-04",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized no-MIDI MRP core + custom libretro frontend + read-only gxcb_n.mrp copy.",
+      "actions": "Load no-MIDI core, init/load_game gxcb_n.mrp, run up to 60 frames.",
+      "expected": "No-MIDI core loads/runs without crash and does not expose MIDI synthesis path.",
+      "actual": "INIT/VMRP initVmrp ok/loadCode ok; bridge_ext_init: runCode start; SIGSEGV vmrp_native_arm_call+0x50 (ip offset 0xd3e8) ref=0; RC=139.",
+      "evidence": [
+        "mrp/logs/mrp-nomidi.log",
+        "mrp/logs/mrp-nomidi.stdout",
+        "mrp/root-cause-static.txt"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "M8-MRP-05",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "MIDI-enabled candidate core must load/run; test content gxcb_n.mrp / wavtest_mixed2.mrp copies.",
+      "actions": "Attempt MIDI load/start/stop/resume/unload/multi-cycle and capture actual audio output evidence.",
+      "expected": "MIDI load/start/stop/resume/unload/multi-cycle complete; audio evidence collected for audible claim.",
+      "actual": "Not reachable: every candidate load crashes at vmrp_native_arm_call+0x50 before start/stop/resume/audio; no audible evidence captured; MIDI audible PASS not claimed.",
+      "evidence": [
+        "mrp/logs/mrp-gxcb-probe.stdout",
+        "mrp/logs/mrp-wavtest.stdout",
+        "mrp/logs/mrp-ra-gxcb.log"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "M8-MRP-06",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Safe synthetic/approved content that triggers br_exit, plus loadable candidate core.",
+      "actions": "Attempt dynamic br_exit probe; inspect callback/exit path, process survival, unload/reload.",
+      "expected": "br_exit reaches callback, process stays controlled/safe, no crash.",
+      "actual": "No safe synthetic exit fixture was generated/validated; additionally all tested real content crashes during initial load before any exit path; no br_exit runtime evidence.",
+      "evidence": [
+        "mrp/root-cause-static.txt",
+        "mrp/logs/mrp-gxcb-probe.stdout"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "M8-MRP-07",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Safe synthetic/approved content that triggers mr_exit, plus loadable candidate core.",
+      "actions": "Attempt dynamic mr_exit probe; inspect callback/exit path, process survival, unload/reload.",
+      "expected": "mr_exit reaches callback, process stays controlled/safe, no crash.",
+      "actual": "No safe synthetic exit fixture was generated/validated; additionally all tested real content crashes during initial load before any exit path; no mr_exit runtime evidence.",
+      "evidence": [
+        "mrp/root-cause-static.txt",
+        "mrp/logs/mrp-gxcb-probe.stdout"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "M8-MRP-08",
+      "project": "MRP",
+      "scope": "Q10 dynamic",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Loadable MRP core/content.",
+      "actions": "Attempt multiple load/unload/deinit cycles.",
+      "expected": "Repeated load/unload/deinit clean without crash/leak.",
+      "actual": "First load already crashes (SIGSEGV vmrp_native_arm_call+0x50); repeated cycles not reachable.",
+      "evidence": [
+        "mrp/logs/mrp-gxcb-probe.stdout",
+        "mrp/logs/mrp-nomidi.stdout",
+        "mrp/logs/mrp-wavtest.stdout"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "M8-JAVA-01",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom libretro frontend + read-only Xcb_49tj.jar copy; M8_FF_SUPPORTED=0.",
+      "actions": "Run 120 frames with frontend rejecting GET_FASTFORWARDING; count calls.",
+      "expected": "Unsupported query cached: ff_calls=1, not per-frame.",
+      "actual": "FRONTEND_START ... ff_supported=0; LOADED; running X; VIDEO_FIRST 640x640; RUN_END frames=120 ff_calls=1 ...; FRONTEND_DONE; RC=0.",
+      "evidence": [
+        "java/logs/java-ff_unsupported.log",
+        "java/logs/java-ff_unsupported.stdout"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-JAVA-02",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend + Xcb_49tj.jar copy; M8_FF_SUPPORTED=1.",
+      "actions": "Run 120 frames with frontend accepting GET_FASTFORWARDING; count calls.",
+      "expected": "Supported path continues to poll live (ff_calls tracks frames, >1).",
+      "actual": "RUN_END frames=120 ff_calls=120 ...; FRONTEND_DONE; RC=0.",
+      "evidence": [
+        "java/logs/java-ff_supported.log",
+        "java/logs/java-ff_supported.stdout"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-JAVA-03",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate finalized RetroArch -v + finalized Java core + Xcb_49tj.jar copy; isolated config/testroot; device unlocked.",
+      "actions": "Run verbose RetroArch with Java core/content for 12s; count Environ UNSUPPORTED (#65585) lines and check process alive.",
+      "expected": "Unsupported GET_FASTFORWARDING logged at most once (old baseline was ~3215 lines / thousands per minute).",
+      "actual": "ALIVE_AFTER_12s=YES; KILLED_BY_TEST=YES; total log lines=301; ff65585_count=1; content options read, SET_MEMORY_MAPS, SET_SYSTEM_AV_INFO, Video @1920x1920; no Java core crash.",
+      "evidence": [
+        "java/logs/java-ra-xcb.log",
+        "java/logs/java-ra-xcb.log.meta"
+      ],
+      "status": "PASS",
+      "notes": "Process was stopped by test after 12s because Java content has no core-initiated shutdown in this probe; other unsupported commands #65587/#52 appear once each and are unrelated."
+    },
+    {
+      "id": "M8-JAVA-04",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend + Xcb_49tj.jar copy + isolated save/system dirs.",
+      "actions": "Run 120/180 frames; inspect load, VM start, font, video/audio callbacks, clean unload/deinit.",
+      "expected": "Java core loads, starts X MIDlet, produces video frames, unloads cleanly.",
+      "actual": "INIT name=nano_j2me version=0.6.1 av=240x320; heap automatic 32 MB; frame rate limit 60 fps; font loaded .../system/nano_j2me/font.ttf (crc 6bcea77f); running X (heap 32 MB, device generic); LOADED; VIDEO_FIRST 640x640 pitch 1280; 120/180 video frames; run ended: frontend unloaded core; FRONTEND_DONE; RC=0.",
+      "evidence": [
+        "java/logs/java-probe1.log",
+        "java/logs/java-geometry.log"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-JAVA-05",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Candidate RetroArch + finalized Java core + Xcb_49tj.jar copy; isolated save/state dirs.",
+      "actions": "Launch RetroArch verbose with Java core/content; check content loading/options/AV info and process survival for 12s.",
+      "expected": "Core loads content and stays alive; no fatal/crash.",
+      "actual": "Log: Loading dynamic libretro core from testroot/cores/nano_j2me_libretro_qnx.so; Content loading skipped. Implementation will load it on its own.; core options read; SET_MEMORY_MAPS; SET_SYSTEM_AV_INFO; Video @1920x1920; process ALIVE_AFTER_12s=YES; stopped by test.",
+      "evidence": [
+        "java/logs/java-ra-xcb.log",
+        "java/logs/java-ra-xcb.log.meta"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-JAVA-06",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend; default options (nano_j2me_font=auto, letterbox enabled, HD 2x build); system font in isolated system dir.",
+      "actions": "Run geometry probe 120 frames; inspect font selection, AV info reported by core, first video callback geometry.",
+      "expected": "External TTF loaded; HD/letterbox geometry reported consistently (240x320 logical -> 640x640 square output); no crash.",
+      "actual": "font: loaded /.../system/nano_j2me/font.ttf (crc 6bcea77f); ENV_SYSTEM_AV_INFO base=640x640 max=640x640 fps=60.00 rate=44100.00; VIDEO_FIRST width=640 height=640 pitch=1280; video_frames=120; RC=0. RetroArch log also reports Video @1920x1920.",
+      "evidence": [
+        "java/logs/java-geometry.log",
+        "java/logs/java-ra-xcb.log"
+      ],
+      "status": "PASS",
+      "notes": "D4/HD static implementation/symbols were already verified in M7 HOST/static review and not redesigned; M8 dynamic check is geometry/font/AV log only; pixel-level screenshot comparison not performed."
+    },
+    {
+      "id": "M8-JAVA-07",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend + Xcb_49tj.jar copy; pointer/joypad input script available.",
+      "actions": "Inject RetroPad A (button id 8) pressed for frames 30..90 inclusive via frontend input callback; run 180 frames; count nonzero callback hits.",
+      "expected": "Core polls input and receives pressed state during requested range without crash.",
+      "actual": "input_hits=61 (frames 30..90 inclusive), frames=180, video_frames=180, LOADED/FRONTEND_DONE, RC=0; input path delivered.",
+      "evidence": [
+        "java/logs/java-input.log",
+        "java/logs/seq_java_input.txt"
+      ],
+      "status": "PASS",
+      "notes": "Frame hash remained the startup-screen hash during early 180 frames, so a game-level visual response to the button was not established; this item verifies core input callback delivery only."
+    },
+    {
+      "id": "M8-JAVA-08",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend + Xcb_49tj.jar copy + writable isolated save/state dir; M8_STATE_TEST=1.",
+      "actions": "Serialize state, write state file, advance, unserialize/load, advance, second save/restore; unload/deinit.",
+      "expected": "State size non-zero; save/load return success; repeated roundtrip succeeds; clean exit.",
+      "actual": "STATE_SIZE 44347456; STATE_SAVE ok=1 size=44347456 ms=35.25; STATE_FILE ...size=44347456; STATE_LOAD ok=1 size=44347456 ms=286.04; STATE_SAVE_2 size=44347456; STATE_LOAD_2 ok=1; STATE_SIZE_2 44347456; FRONTEND_DONE; RC=0.",
+      "evidence": [
+        "java/logs/java-state.log",
+        "java/logs/java-state.stdout"
+      ],
+      "status": "PASS",
+      "notes": "State hashes differ between first and second saves as expected after advancing frames; frame_hash stayed on the static startup screen, so visual equivalence verification is limited to API/roundtrip success."
+    },
+    {
+      "id": "M8-JAVA-09",
+      "project": "Java",
+      "scope": "Q10 dynamic",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "candidate_sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Finalized Java core + custom frontend / candidate RetroArch; isolated dirs.",
+      "actions": "Execute 6 independent custom-frontend starts (probe1/ff_unsupported/ff_supported/input/state/geometry) and candidate RetroArch Java start; inspect unload/deinit and clean exit.",
+      "expected": "All starts load/run/unload/deinit cleanly; no crash; multiple starts independent.",
+      "actual": "All 6 custom-frontend logs end with FRONTEND_DONE and RC=0 (including unload/deinit); RetroArch Java start stayed alive 12s and was intentionally stopped by test; no Java core crash observed.",
+      "evidence": [
+        "java/logs/java-probe1.log",
+        "java/logs/java-ff_unsupported.log",
+        "java/logs/java-ff_supported.log",
+        "java/logs/java-input.log",
+        "java/logs/java-state.log",
+        "java/logs/java-geometry.log",
+        "java/logs/java-ra-xcb.log.meta",
+        "java/logs/return-codes.txt"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-LFS64-01",
+      "project": "LFS64",
+      "scope": "Q10 dynamic",
+      "commit": "N/A (M7 RetroArch LFS64 candidate + QNX OS)",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Isolated testroot lfs64 dir; m8_lfs64_check built with -D_FILE_OFFSET_BITS=64; small probe file only; no >2GiB write.",
+      "actions": "Check sizeof(off_t/long), open/write/close small file, lseek to 0x80000001 (2GiB+1), rewind, stat/readdir64 equivalent, unlink.",
+      "expected": "off_t 8 bytes; lseek64 returns 2GiB+1; stat/readdir work; no storage allocation.",
+      "actual": "sizeof(off_t)=8; sizeof(long)=4; lseek_2gib=2147483649 errno=0; lseek_rewind=0; stat_size=5; readdir_found=1; LFS64_PROBE_DONE; RC=0; test file removed; storage after 5.8G used/7.3G avail.",
+      "evidence": [
+        "lfs64/logs/lfs64-check.log",
+        "checks/retroarch-lfs64-static.log"
+      ],
+      "status": "PASS",
+      "notes": "ELF imports of helper (and candidate RetroArch) map to open64/lseek64/stat64/fstat64/readdir64/ftruncate64; safe lseek checks runtime 64-bit offset handling."
+    },
+    {
+      "id": "M8-LFS64-02",
+      "project": "LFS64",
+      "scope": "Q10 dynamic",
+      "commit": "N/A",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "Isolated testroot lfs64 dir; attempt to create file extended beyond 2GiB without filling storage.",
+      "actions": "Attempted ftruncate(fd, 0x80000001) sparse file extension; observed storage usage and stopped/removed temporary file when filesystem allocated full 2GiB.",
+      "expected": "Sparse/limited >2GiB file creation and stat would complete without filling storage.",
+      "actual": "qnx6 did not sparsify this operation: temporary lfs64_probe.bin grew to 2,147,483,649 B and used ~2 GiB eMMC; process could not be interrupted until fs operation completed; temporary file removed and df returned to 5.8G used/7.3G avail. >2GiB actual-file test is not safe under M8 storage constraint.",
+      "evidence": [
+        "lfs64/SPARSE-ATTEMPT-NOTE.txt",
+        "device-post/environment-post.txt"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "id": "M8-BAR-01",
+      "project": "BAR authentication",
+      "scope": "Q10 read-only diagnosis (no install retry)",
+      "commit": "N/A",
+      "candidate_sha256": "N/A (no BAR built/signed/installed in M8)",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "M8 prohibits BAR creation/signing/installation and retry of failed BarDeploy authentication; only read-only inspection allowed.",
+      "actions": "Inspect install-bar-136.sh credential handling and prior test-bar-install.log; confirm Q10_PASSWORD absent; verify historical BARs and installed app unchanged; do not invoke BarDeploy.",
+      "expected": "Root cause/status documented without retrying auth or modifying device.",
+      "actual": "Script requires Q10_PASSWORD and invokes BarDeploy -installApp -device -password; prior log: Error: Authentication failed. There have been 1 of 5 failed attempts; Q10_PASSWORD_set=no; no retry attempted; installed app ELF and historical BARs unchanged.",
+      "evidence": [
+        "bar-auth/BAR-AUTH-DIAGNOSIS.txt",
+        "bar-auth/prior-test-bar-install.log",
+        "device-post/environment-post.txt"
+      ],
+      "status": "BLOCKED",
+      "notes": "Authentication failure cause is not established by read-only artifacts; a mismatched/outdated device password is a possible hypothesis only (UNKNOWN). No authorized current password or permission to reset/change it; retry would risk 5-attempt lockout. Requires user-provided/authorized Q10 credential and separate authorization before BAR install can be tested."
+    },
+    {
+      "id": "M8-INTEGRITY-01",
+      "project": "Integrity",
+      "scope": "Q10 post-test",
+      "commit": "N/A",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Q10 BLACKBERRY-3959 / QNX 8.0.0 / OS 10.3.3.3216 / armle; app UID 101921000:10192,1000,1001,10193,411; isolated testroot /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739 (removed after test); 2026-12-23 01:27-02:11 HKT",
+      "preconditions": "All M8 tests complete; M8 testroot exists only as isolated directory.",
+      "actions": "Remove M8 testroot only; verify no M8 processes; capture post manifest and compare with pre manifest; check storage/app/BAR.",
+      "expected": "All user config/cores/info/saves/states/content_history unchanged; M8 testroot gone; stored state restored; no processes.",
+      "actual": "CLEANED_RC=0; testroot absent; NO_M8_PROCS; manifest diff only timestamp and /accounts/1000/shared root mtime (temporary dir create/remove); all cksums match; app cksum 3321294276 1841654 unchanged; storage 5.7G used/7.4G avail; device screen returns locked (pre-existing idle behavior).",
+      "evidence": [
+        "device-pre/pre-manifest.txt",
+        "device-post/post-manifest.txt",
+        "device-post/manifest-diff.txt",
+        "device-post/environment-post.txt",
+        "device-pre/testroot-pre-cleanup.txt",
+        "checks/manifest-verification.txt"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-HOST-01",
+      "project": "Integrity",
+      "scope": "Host/static post-test",
+      "commit": "N/A",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Host Linux x86_64 workspace /home/orange/Work/00_Code/01_BB10; pre-test root HEAD aaf813d2862308810b5f496101ed2519b5abd8f8",
+      "preconditions": "M8 tests complete; no M8 docs edits/commit yet.",
+      "actions": "Verify finalized candidate hashes, finalized SHA256SUMS, historical BAR hashes, M7 feature worktrees clean/unchanged, root HEAD/tree/staged/index/config unchanged from pre-state; scan protected paths for files newer than M8 start.",
+      "expected": "All protected/host baselines unchanged; only M8 artifact directory new.",
+      "actual": "Candidates match pre hashes/sizes; finalized sums 30 OK; historical BARs unchanged; worktrees clean at M7 commits/trees; root HEAD aaf813d2862308810b5f496101ed2519b5abd8f8/tree ecf2e87af39ef36951a7d69a1d052617c1846d71/staged 0/index/config unchanged; untracked increased only by new M8 evidence; protected-path newer scan 0 (bb10-mrp/bb10-nanocoat/q10-root/Games/Java/.upstream-git/stage-d/jit-armv7). At check time root untracked diff pre=1104/current increased only by entries under artifacts/validation/q10/m8-unified-acceptance/ (47 new entries, outside=0; full list in checks/host-untracked-diff.txt).",
+      "evidence": [
+        "checks/host-integrity.txt",
+        "checks/m8-pre-state-summary.txt",
+        "checks/release-lfs64-check.log",
+        "checks/retroarch-lfs64-static.log",
+        "checks/host-untracked-diff.txt"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "M8-REVIEW-01",
+      "project": "Review",
+      "scope": "Independent review",
+      "commit": "N/A",
+      "candidate_sha256": "RA=22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f; MRP_MIDI=220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58; MRP_NOMIDI=291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e; JAVA=d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa",
+      "device_env": "Host independent Reviewer subagent (not main agent)",
+      "preconditions": "M8 report, matrix, evidence logs, static root-cause analysis available.",
+      "actions": "Independent Reviewer shall review M8 evidence/results and report PASS/PASS_WITH_NOTES/BLOCKED/FAIL; main agent verifies reviewer claims.",
+      "expected": "Reviewer result recorded and any MUST_FIX addressed or reported.",
+      "actual": "Final independent reviewer verdict PASS_WITH_NOTES; MUST_FIX none; one SHOULD_FIX on narrowing MRP mechanism claims resolved by main agent; notes on manifest 484 lines/2 differing/378 cksum lines identical, 6 Java starts JAVA_RC=0/FRONTEND_DONE, untracked additions confined to M8 evidence (outside=0), BAR cause kept HYPOTHESIS/UNKNOWN; main agent verified claims. Evidence: M8-REVIEWER-RESULT.md.",
+      "evidence": [
+        "M8-REVIEWER-RESULT.md"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

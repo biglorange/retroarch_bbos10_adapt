@@ -1,0 +1,8 @@
+P2 Round 1 - nano lifecycle / SHUTDOWN
+Date: 2026-12-07
+Tester observation:
+- Started a fresh RetroArch after old RA was exited.
+- Loaded Java game, exited via game flow: RA stayed running, no crash, no Voice Assistant.
+- Reloaded same core/game, ran again, exited: RA stayed running, no crash, no Voice Assistant.
+Result: PASS for the reported lifecycle checks.
+Note: Java 星辰变 save/load failure found separately and is under investigation.

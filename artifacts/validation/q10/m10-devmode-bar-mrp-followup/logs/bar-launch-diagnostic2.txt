@@ -1,0 +1,396 @@
+== app root listing ==
+total 48
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 .
+drwxrwx--x+ 253 apps      nto            8192 Dec 23 10:21 ..
+drwxrwx---   2 apps      dev7           4096 Dec 23 10:20 META-INF
+drwxrwx---   3 apps      dev7           4096 Dec 23 10:21 native
+drwxrwxr-x   3 apps      dev7           4096 Dec 23 10:21 public
+== formal app root listing ==
+total 48
+drwxr-xr-x   5 apps      10192          4096 Dec 10 02:17 .
+drwxrwx--x+ 253 apps      nto            8192 Dec 23 10:21 ..
+drwxr-x---   2 apps      10192          4096 Dec 10 02:16 META-INF
+drwxr-x---   3 apps      10192          4096 Dec 10 02:16 native
+drwxr-xr-x   3 apps      10192          4096 Dec 10 02:17 public
+== test app native listing ==
+total 3676
+drwxrwx---   3 apps      dev7           4096 Dec 23 10:21 .
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 ..
+-rwxrwxr-x   1 apps      dev7        1847285 Dec 23 10:21 RetroArch
+drwxrwx---   6 apps      dev7           4096 Dec 23 10:21 assets
+-rw-rw----   1 apps      dev7           1200 Dec 23 10:20 bar-descriptor.xml
+-rw-rw-r--   2 apps      dev7          18243 Dec 23 10:21 canvas.png
+-rw-rw-r--   2 apps      dev7           2258 Dec 23 10:21 retroarch-96x96.png
+== formal native listing ==
+total 3667
+drwxr-x---   3 apps      10192          4096 Dec 10 02:16 .
+drwxr-xr-x   5 apps      10192          4096 Dec 10 02:17 ..
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 RetroArch
+drwxr-x---   6 apps      10192          4096 Dec 10 02:17 assets
+-rw-r-----   1 apps      10192          2195 Dec 10 02:16 bar-descriptor.xml
+-rw-r--r--   2 apps      10192         18243 Dec 10 02:16 canvas.png
+-rw-r--r--   2 apps      10192          2258 Dec 10 02:16 retroarch-96x96.png
+== slogg buffers ==
+total 31056
+nrw-rw----+  2 android_system android_system     40960 Dec 22 18:15 AndroidPlayer.14594262
+nrw-rw----+  2 apps      cascades      36864 Dec 23 09:13 BBTunnel.so.196346102
+nrw-rw----+  2 101851000 10185         36864 Dec 23 09:13 BBTunnel.so.196346102..0
+nrw-rw----+  2 101851000 10185         20480 Dec 23 09:13 BBTunnel.so.196346102..1
+nrw-rw----+  2 100171000 10017         32768 Dec 22 18:13 CCL.10780883
+nrw-rw----+  2 root      nto           57344 Dec 22 18:11 CPU_DLL.1187875
+nrw-rw----+  2 context   context       36864 Dec 22 18:13 ContextCollection.10064066
+nrw-rw----+  2 root      nto           36864 Dec 22 18:11 ContextCollection.1720363
+nrw-rw----+  2 100131000 10013         32768 Dec 23 10:14 ContextCollection.216133881
+nrw-rw----+  2 root      nto           36864 Dec 22 18:11 ContextCollection.2535471
+nrw-rw----+  2 pim       pim           36864 Dec 22 18:13 ContextCollection.6152276
+nrw-rw----+  2 certmgr   certmgr       36864 Dec 22 18:13 ContextCollection.6242386
+nrw-rw----+  2 fsmon     filesystem     36864 Dec 22 18:11 ContextCollection.6459482
+nrw-rw----+  2 devb      Disk_Drivers     36864 Dec 22 18:11 ContextCollection.733212
+nrw-rw----+  2 100671000 10067         32768 Dec 22 18:13 ContextCollection.8679562
+nrw-rw----+  2 100541000 10054         32768 Dec 22 18:13 ContextCollection.8691852
+nrw-rw----+  2 100751000 10075         32768 Dec 22 18:13 ContextCollection.8700046
+nrw-rw----+  2 100381000 100381000     32768 Dec 23 00:16 ContextCollection.89014484
+nrw-rw----+  2 crypto    crypto        36864 Dec 22 18:13 ContextCollection.9318536
+nrw-rw----+  2 media     media         36864 Dec 22 18:21 ContextCollection.9732279
+nrw-rw----+  2 root      nto           36864 Dec 23 10:12 DMCLog.215126269
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 DNSP2P.9584816
+nrw-rw----+  2 100171000 10017        102400 Dec 22 18:15 EBMService.15499504
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 FLED.8523877
+nrw-rw----+  2 100401000 10040         36864 Dec 22 18:13 InvokeProxy.8765573
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 M9MO.8523877
+nrw-rw----+  2 apps      cascades      36864 Dec 23 00:15 NotificationsCard.so.87982172
+nrw-rw----+  2 100501000 100501000     36864 Dec 23 00:15 NotificationsCard.so.87982172..0
+nrw-rw----+  2 100501000 100501000     20480 Dec 23 00:15 NotificationsCard.so.87982172..1
+nrw-rw----+  2 100181000 10018         36864 Dec 23 10:12 PAT.215056635
+nrw-rw----+  2 root      nto           57344 Dec 22 18:11 PPS.3489838
+nrw-rw----+  2 apps      air_services     36864 Dec 22 18:13 Push_AIR_API.9314400
+nrw-rw----+  2 100171000 10017         36864 Dec 22 18:13 Push_API.10780883
+nrw-rw----+  2 apps      air_services     36864 Dec 22 18:13 Push_API.9314400
+nrw-rw----+  2 trustman  bp2p          40960 Dec 22 18:50 Push_API.9576623
+nrw-rw----+  2 dnsp2p    bp2p          40960 Dec 22 18:50 Push_API.9584816
+nrw-rw----+  2 100811000 10081        135168 Dec 22 18:14 SC.12779752
+nrw-rw----+  2 net       nto           40960 Dec 22 18:13 Tetherman.9851067
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 TrustMan.9576623
+nrw-rw----+  2 root      nto           73728 Dec 22 18:13 TunMan.9584813
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 _base_usr_bin_pnsagent.9605301
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 _base_usr_bin_pnsagent.9605302
+nrw-rw----+  2 100111000 10011          8192 Dec 22 18:14 android_core.13590733
+nrw-rw----+  2 100111000 10011         12288 Dec 22 18:14 android_core.13603034
+nrw-rw----+  2 100111000 10011          8192 Dec 22 18:14 android_core.13631712
+nrw-rw----+  2 100111000 10011         12288 Dec 22 18:14 android_core.13652193
+nrw-rw----+  2 android_root android_root     24576 Dec 22 18:14 android_klog.13406232
+nrw-rw----+  2 android_shell android_log    266240 Dec 22 18:14 android_logcat.13869215
+nrw-rw----+  2 100131000 10013         36864 Dec 22 18:14 appworld_service.12779743
+nrw-rw----+  2 root      nto           40960 Dec 22 18:12 audioman.7676020
+nrw-rw----+  2 net       nto           16384 Dec 23 09:15 autoipd.197071077
+nrw-rw----+  2 100131000 10013         36864 Dec 23 10:14 aw_downloader.216133881
+nrw-rw----+  2 net       nto           36864 Dec 23 10:27 awk.220348666
+nrw-rw----+  2 root      nto           69632 Dec 22 18:11 backlight.598037
+nrw-rw----+  2 root      nto           24576 Dec 22 18:11 battmgr.1253412
+nrw-rw----+  2 bbregistry bbregistry     40960 Dec 22 18:13 bb_a11y_registry.10731729
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 bbauthengine.3645493
+nrw-rw----+  2 100171000 10017         32768 Dec 22 18:13 bbidd_api.10780883
+nrw-rw----+  2 100131000 10013         32768 Dec 23 10:14 bbidd_api.216133881
+nrw-rw----+  2 trustman  bp2p          36864 Dec 22 18:13 bbidd_api.9576623
+nrw-rw----+  2 tunnelman bp2p          36864 Dec 22 18:13 bbidd_api.9584813
+nrw-rw----+  2 dnsp2p    bp2p          36864 Dec 22 18:13 bbidd_api.9584816
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bbio.10129607
+nrw-rw----+  2 101001000 10100         36864 Dec 22 18:13 bbio.10780885
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bbio.9339026
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bbio.9371804
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bbio.9412769
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bbio.9420963
+nrw-rw----+  2 100841000 10084         32768 Dec 22 18:14 bf_srv.12775624
+nrw-rw----+  2 root      nto           24576 Dec 22 18:11 bide_msm8x60.1720363
+nrw-rw----+  2 root      nto           24576 Dec 22 18:11 bide_msm8x60.1720363..0
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 bluegatt.9552037
+nrw-rw----+  2 blueman   bluetooth     40960 Dec 22 18:13 blueman.9552036
+nrw-rw----+  2 root      nto           40960 Dec 22 18:14 bozohttpd.12300518
+nrw-rw----+  2 root      nto           40960 Dec 22 18:14 bozohttpd.12308715
+nrw-rw----+  2 root      nto           73728 Dec 22 18:11 bslauncher.6402135
+nrw-rw----+  2 root      nto           73728 Dec 22 18:13 bt.9552036
+nrw-rw----+  2 100811000 10081         36864 Dec 22 18:14 btapi.12779752
+nrw-rw----+  2 android_bluetooth android_bluetooth     40960 Dec 22 18:15 btapi.15491310
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 22 18:11 btapi.4247613
+nrw-rw----+  2 bluegatt  bt_remotedevices     40960 Dec 22 18:13 btapi.9552037
+nrw-rw----+  2 root      nto           16384 Dec 22 18:14 camapi.10203337
+nrw-rw----+  2 android_media android_system     16384 Dec 22 18:14 camapi.13865157
+nrw-rw----+  2 100171000 10017         12288 Dec 22 18:15 camapi.15499504
+nrw-rw----+  2 camera    nto           16384 Dec 22 23:37 camapi.8536168
+nrw-rw----+  2 android_media android_system     24576 Dec 22 18:15 camapi_mmf.13865157
+nrw-rw----+  2 100171000 10017         20480 Dec 22 18:15 camapi_mmf.15499504
+nrw-rw----+  2 ims       radio         24576 Dec 22 18:14 camapi_mmf.8093822
+nrw-rw----+  2 root      nto          139264 Dec 22 18:12 camera2_qcom_QC.8523877
+nrw-rw----+  2 root      nto           16384 Dec 22 18:12 camera_memory_manager.8523877
+nrw-rw----+  2 root      nto           40960 Dec 22 18:12 camera_service.8523877
+nrw-rw----+  2 root      nto           40960 Dec 22 18:12 carrier_mgr.7430249
+nrw-rw----+  2 apps      cascades      36864 Dec 22 18:12 cascades.8597633
+nrw-rw----+  2 net       nto           36864 Dec 23 10:27 cat.220377333
+nrw-rw----+  2 root      nto          139264 Dec 22 18:12 cellular_control.8081497
+nrw-rw----+  2 root      nto           40960 Dec 22 18:12 cellular_restarter.8097924
+nrw-rw----+  2 root      nto           77824 Dec 22 18:12 cellular_services.8032386
+nrw-rw----+  2 root      nto           73728 Dec 22 18:13 cellular_voice_service.8872043
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..0
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..1
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..2
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..3
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..4
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..5
+nrw-rw----+  2 chat      pim           12288 Dec 22 18:12 chat.Storage.7721079..6
+nrw-rw----+  2 chat      pim           40960 Dec 22 18:12 chat_service.7721079
+nrw-rw----+  2 chat      pim           40960 Dec 22 18:12 chat_service.7721079..0
+nrw-rw----+  2 chat      pim           16384 Dec 22 18:13 chat_service.7721079..1
+nrw-rw----+  2 slogger2  logger       266240 Dec 22 18:11 console.40965
+nrw-rw----+  2 100541000 10054         36864 Dec 22 18:13 contacts.8691852
+nrw-rw----+  2 net       nto           24576 Dec 23 09:15 cpdd.197288183
+nrw-rw----+  2 bbiocore  bbiocore      16384 Dec 22 18:50 crypto.10129607
+nrw-rw----+  2 root      nto           16384 Dec 22 18:13 crypto.9318536
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 dashinfod.10203337
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 data_miner.9072787
+nrw-rw----+  2 root      nto          106496 Dec 22 18:12 deva.7454828
+nrw-rw----+  2 root      nto           40960 Dec 22 18:12 deva.7454828..0
+nrw-rw----+  2 root      nto           12288 Dec 22 18:12 deva_acoustic.7659632
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 devb_sdmmc_rim_msmsdcc.2338860
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 devb_sdmmc_rim_msmsdcc.2338860..0
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 devb_sdmmc_rim_msmsdcc.733212
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 devb_sdmmc_rim_msmsdcc.733212..0
+nrw-rw----+  2 root      nto           12288 Dec 22 18:11 devc_sermsm8x60.184330
+nrw-rw----+  2 root      nto           20480 Dec 22 18:11 devc_uartdm.1077280
+nrw-rw----+  2 root      nto           20480 Dec 22 18:11 devc_uartdm.1118241
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 22 18:11 devhbt.4247613
+nrw-rw----+  2 io-hid    io-hid        40960 Dec 22 18:11 devhbtle.4247613
+nrw-rw----+  2 root      nto           36864 Dec 22 18:11 dhal.3592240
+nrw-rw----+  2 root      nto           36864 Dec 22 18:11 dhal.598037
+nrw-rw----+  2 net       nto           40960 Dec 23 09:15 dhclient.197071079
+nrw-rw----+  2 net       nto           40960 Dec 23 09:15 dhclient.197071085
+nrw-rw----+  2 root      nto           16384 Dec 22 18:11 dispctrl.3592240
+nrw-rw----+  2 root      nto           16384 Dec 22 18:11 dispctrl.598037
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 display.3592240
+nrw-rw----+  2 101851000 10185         36864 Dec 23 00:15 doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4.87298284
+nrw-rw----+  2 root      nto           12288 Dec 22 18:12 dsapi.7966851
+nrw-rw----+  2 root      nto           12288 Dec 22 18:12 dsprofile.7966851
+nrw-rw----+  2 100111000 10011         36864 Dec 22 18:14 epolld.13619421
+nrw-rw----+  2 root      nto           12288 Dec 22 18:11 fsmon.6459482
+nrw-rw----+  2 rrm       radio         40960 Dec 22 18:12 geolocation.7966851
+nrw-rw----+  2 rimlocp   rimlocp       40960 Dec 22 18:13 geolocation.8925287
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 geolocation.9003151
+nrw-rw----+  2 root      nto           40960 Dec 22 18:13 geolocation.9068641
+nrw-rw----+  2 android_system android_system     16384 Dec 22 18:15 graphics.14594262
+nrw-rw----+  2 android_system android_system     16384 Dec 22 18:15 graphics.15282291
+nrw-rw----+  2 root      nto           12288 Dec 23 10:14 graphics.216101119
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 graphics_kernel.3592240
+nrw-rw----+  2 root      nto           36864 Dec 22 18:11 gtimer.1187875
+nrw-rw----+  2 root      nto           20480 Dec 23 10:13 hdcp2x.215290112
+nrw-rw----+  2 root      nto           36864 Dec 23 10:17 httpds.217567476
+nrw-rw----+  2 root      nto           36864 Dec 23 10:17 httpds.217637108
+nrw-rw----+  2 root      nto           36864 Dec 23 10:18 httpds.217882868
+nrw-rw----+  2 bozohttp  bozohttp      36864 Dec 23 10:18 httpds.217882872
+nrw-rw----+  2 root      nto           36864 Dec 23 10:18 httpds.217899252
+nrw-rw----+  2 bozohttp  bozohttp      36864 Dec 23 10:18 httpds.217899256
+nrw-rw----+  2 root      nto           36864 Dec 23 10:18 httpds.217968884
+nrw-rw----+  2 root      nto           40960 Dec 22 18:11 i2c_service.462871
+nrw-rw----+  2 backlight backlight     32768 Dec 22 18:11 illumination.598037
+== slog around launch ==
+Dec 23 10:25:55.335                     bt.9552036                 high      1  hfpgUt(603): 
+Dec 23 10:25:55.335                     bt.9552036                 high      1  <PII1>clnt(552): PPS Client Cmd: "msg::update_cell_info,id::1"
+Dec 23 10:25:55.336       cellular_control.8081497            high_rate   3080           radioctrl_from_client: Message(update_cell_info) from client(pid = 9552036 seqid = 23321):
+Dec 23 10:25:55.336                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:55.336                qct_rrm.7966851              default   1000             handle_radio_devctl: DCMD_RADIO_RADIO_CONTROL_CMD
+Dec 23 10:25:55.336                qct_rrm.7966851              default    560  QCCI TX: REQ txn: 0x315 msg_id: 0x43 len: 0 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:55.351                qct_rrm.7966851              default    560  QCCI RX: RESP txn: 0x315 msg_id: 0x43 len: 7 svc_id: 0x3 svc_addr: 0001:0000:0000
+Dec 23 10:25:55.351                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:55.351             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:55.352       cellular_control.8081497            high_rate   3080           notify_cell_info_bb10: write to status_private:
+Dec 23 10:25:55.353                     bt.9552036                 high      1  clnt(148): Reading /pps/services/cellular/radioctrl/control
+Dec 23 10:25:55.354                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] action 3
+Dec 23 10:25:55.354                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] setting SIGEV_NONE
+Dec 23 10:25:55.354                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] POLLARM 3 0x00008a95
+Dec 23 10:25:55.355                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: ocb_arm() [10a552f8 10863d20=@omadm] setting SIGEV_GET_TYPE(3)
+Dec 23 10:25:55.355                    PPS.3489838                minor      1  pps: msgpid 8081497: tid 1: coid 26: io_notify() [10a552f8 10863d20=@omadm] trig 0x00000000
+Dec 23 10:25:55.355                     bt.9552036                 high      1  <PII1>clnt(176): @control,res::update_cell_info,id::1
+Dec 23 10:25:55.355                     bt.9552036                 high      1  hfpgUt(660): [bars] attribute is missing in cell_info: [n]@status_private
+Dec 23 10:25:56.605              navigator.8208511              general  18800  received from [219627768] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  nav: [a11y] processing NAV state. [navigator.cpp:394]
+Dec 23 10:25:56.606              navigator.8208511              default     11  bb_a11y_ipc_participant_register_socket_plug: INVALID ARGUMENTS: 8208511, null
+Dec 23 10:25:56.607              navigator.8208511              general  18800  --- ready: 1 - called from core.cpp(1690): core_start_app [screen_disable_input_:screen.cpp:3510]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  (-1,300) [apphandler_scroll_to_thumbnail:apphandler.cpp:262]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  invalid thumbnail[-1], only 2 thumbnails exist in the grid [apphandler_scroll_to_thumbnail:apphandler.cpp:272]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  waypoint start [power.cpp:603]
+Dec 23 10:25:56.609              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash thread (splash-9) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:25:56.612              navigator.8208511              general  18800  (win-26) - splash window created [splash_new:splash.cpp:201]
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10b62ce8 CREATED: size=0x002b2000, vaddr=0x31466000, dvaddr=0x10c50e80, strides=[3840 0] BUFFER COUNT = 1
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateSourceFromImage:1978]USAGE: 0x7, WIDTHxHEIGHT: 960x720, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.620                display.3592240                   HI  10256  [51][wfdCreateSourceFromImage:2004]source=0x10c12ca8, nativeImage=0x10b62ce8, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.643              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  splash screen not ready - waiting (0 10 0) [apphandler_show_splash:apphandler.cpp:1904]
+Dec 23 10:25:56.659              navigator.8208511              general  18800  create splash window done [splash_new:splash.cpp:299]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:VISIBLE(51)=1 [screen_iset]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  win:dsplash (Splash,win-26) prop:ZORDER(54)=50 [screen_iset]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:56.694      sys.dialogservice.8364166              default   1234  connecting peer:@system-control.121530398289975.n0.p3682359.u505.g0 pid:8208511
+Dec 23 10:25:56.695      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - Message: show Id: perms-1 Peer: @system-control.121530398289975
+Dec 23 10:25:56.696      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.696   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Processed 0 events, processEvents calls 4,over the last 83685ms
+Dec 23 10:25:56.708      sys.dialogservice.8364166              default   1234  winId perms-8d0bccb67580db6097df145779f33b07a2259407 = hash( @system-control.121530398289975.#.perms-1 )
+Dec 23 10:25:56.723              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:104 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":true} [services_pps:services.cpp:122]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  nid=perms-8d0bccb67580db6097df145779f33b07a2259407 group=007fa08644533c849e66a690db33823ec0a5ca7c pid=8208511 modal=1 priority=0 [services_create_notification:services.cpp:691]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  services replying to client with: @notifications.14478343118982
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 104 Peer: @notifications
+Dec 23 10:25:56.724      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.728              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:105 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":false} [services_pps:services.cpp:122]
+Dec 23 10:25:56.728      sys.dialogservice.8364166              default   1234  Total dialogs shown: 1
+Dec 23 10:25:56.728              navigator.8208511              general  18800  received from sys.dialogservice (pid:8364166) [services_pps:services.cpp:133]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  services replying to client with: @notifications.14478343118982
+Dec 23 10:25:56.728              navigator.8208511              general  18800  showing dialog perms-8d0bccb67580db6097df145779f33b07a2259407 [services_open_notification:services.cpp:1708]~RTT
+Dec 23 10:25:56.728              navigator.8208511              general  18800  hid 0 from services.cpp(945)::services_show_notification [services_show_modal_low_group_:services.cpp:1910]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  win:ModalLowDialog(Inactive) request Active/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  newMode:Active [updateWindowData:WmWindowPrivate.cpp:301]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  ModalLowDialog Active 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  send: msg::servicesShowNotification
+Dec 23 10:25:56.728              navigator.8208511              general  18800  called from services_show_notification:services.cpp:977 [screen_clear_input_:screen.cpp:3402]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  --- ready: 0 - called from services.cpp(980): services_show_notification [screen_disable_input_:screen.cpp:3510]
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesAddNotification Id: 105 Peer: @notifications
+Dec 23 10:25:56.729      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesShowNotification Id: perms-8d0bccb67580db6097df145779f33b07a2259407 Peer: @notifications
+Dec 23 10:25:56.730   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Creating window ID perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  dat: {
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  WindowGroup::setSize() 007fa08644533c849e66a690db33823ec0a5ca7c initialize orientation 0
+Dec 23 10:25:56.731      sys.dialogservice.8364166              default   1234  services-bkgd-007fa08644533c849e66a690db33823ec0a5ca7c Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.732      sys.dialogservice.8364166              default   1234  window z 52
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Populated properties for window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-8d0bccb67580db6097df145779f33b07a2259407 created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::New window created
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.739      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered plug pid=8364166, chid=22, unique_id=window:354, accessible=42
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [156] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [156] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [156] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [156] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  EventManager::Starting key event processing with 0 buffered events.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [157] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [157] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [157] had no properties to update - skipping client round-trip.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [157] was not an orientation change - completed.
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::KeyboardInputMode: 0
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 2
+Dec 23 10:25:56.742   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Application window is visible, resuming rendering
+Dec 23 10:25:56.742      sys.dialogservice.8364166              default   1234  perms-8d0bccb67580db6097df145779f33b07a2259407 Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.744                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be1870 CREATED: size=0x00001000, vaddr=0x2e166000, dvaddr=0x10b18ac0, strides=[128 128] BUFFER COUNT = 2
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateWFDEGLImagesQNX:1587]nativeImage=0x10be11f0 CREATED: size=0x00001000, vaddr=0x2e379000, dvaddr=0x10c4fb00, strides=[128 128] BUFFER COUNT = 2
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 1x1, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c12d98, nativeImage=0x10be1870, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:1978]USAGE: 0x227, WIDTHxHEIGHT: 1x1, layer_id:0, ePixelFormat:6
+Dec 23 10:25:56.745                display.3592240                   HI  10256  [39][wfdCreateSourceFromImage:2004]source=0x10c125c8, nativeImage=0x10be11f0, BUFFER ADDR (PA) = 0x00000000
+Dec 23 10:25:56.757   sys.dialogservice.8364166..0        csuifw_server  15555  FrameDiscarderGL2::discard framebuffer extension NOT found
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene size and/or position differs from current window size and/or position
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Window: pos = [0.000000, 0.000000] size = [1.000000, 1.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowControl::Scene:  pos = [0.000000, 0.000000] size = [720.000000, 268.000000]
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [158] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [158] contained properties that were not changed - removing
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_ROTATION_ANGLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_TRANSPARENT = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VISIBLE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_X = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_POSITION_Y = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_VDPI = 330
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_REMOTE_TYPE = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_WIDTH = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_HEIGHT = 720
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_ID = 1
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GPU_ID = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_SEQUENCE_ID = 354
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_GLOBAL_SENSITIVITY = 0
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_OPACITY = 1.00
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  TouchKeyboardController::Rotation: 0, Orientation: 1
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111d0d78
+Dec 23 10:25:56.768      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:2): <screen_updater_destroy_surface_state:3507>: Destroyed surface state with UT_tid:19
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_WIDTH = 720
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_HEIGHT = 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Updating window size to width 720, height 268
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController:: -> WindowControllerDisplayUpdateRequest
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::run: Request [158] had no orientation switching - skipping client round-trip.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowUpdateRequest::onRequestCompleted: Request [158] was not an orientation change - completed.
+Dec 23 10:25:56.771   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::endRequest: No pending requests!
+Dec 23 10:25:56.773      sys.dialogservice.8364166              default     11  bb_a11y_ipc_participant_register_socket_plug: Registered socket pid=8364166, chid=22, unique_id=window:356, accessible=43
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [159] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::updateWindow: Window was updated.
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::==================================
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_MODE = 1
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::PROPERTY_ID_DISPLAY_PROXIMITY = 0
+== appdata test ==
+== process ==

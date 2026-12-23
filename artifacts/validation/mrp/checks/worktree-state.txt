@@ -1,0 +1,17 @@
+=== clean status pre/post build ===
+pre_dirty=0
+post_dirty=0
+bb10-clean
+25dd5762ac8fc41c37d3da5d1531fcccd468f7fe
+=== original mrp repo 5 modifications ===
+bb10
+fd7d7949999ef942efcd668c05797536e1a4b8e4
+ M BB10-ADAPTATION.md
+ M Makefile.libretro
+ M Makefile.qnx
+ M Makefile.qnx.native
+ M frontends/libretro/libretro.c
+=== root state ===
+master
+738cda076c730873ed54744e4413adf3d53ff90d
+staged=0 unstaged=63 untracked_top=24

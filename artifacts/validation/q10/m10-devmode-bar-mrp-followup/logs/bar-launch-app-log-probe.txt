@@ -1,0 +1,44 @@
+== time ==
+Wed Dec 23 10:38:48 HKT 2026
+== procs ==
+223400180   1 p/native/RetroArch  10r RECEIVE     2                           
+223400180   2 p/native/RetroArch  10r CONDVAR     (0x11222f80)                
+223400180   3 p/native/RetroArch  10r REPLY       3592240                     
+223400180   4 p/native/RetroArch  19r CONDVAR     (0x10d21b2c)                
+223400180   5 p/native/RetroArch  10r REPLY       3489838                     
+223400180   6 p/native/RetroArch  10r REPLY       198648049                   
+223400180   7 p/native/RetroArch  10r RECEIVE     7                           
+== slog buffers app ==
+com.RetroArch.m9test.testDev_Arch_m9teste9b1b405.223400180
+== app slog ==
+== nav state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== appdata top ==
+total 53
+drwxr-x---   6 apps      dev7           4096 Dec 23 10:37 .
+drwxr-x---+ 46 apps      1000           4096 Dec 23 10:37 ..
+lrwxrwxrwx   1 root      nto              65 Dec 23 10:38 app -> ../../../../apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+lrwxrwxrwx   1 root      nto              61 Dec 23 10:38 config -> ../../config/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+drwxrws---   9 apps      dev7           4096 Dec 23 10:38 data
+lrwxrwxrwx   1 root      nto               8 Dec 23 10:38 db -> ../../db
+drwxrwx---   2 apps      dev7           4096 Dec 23 10:37 logs
+lrwxrwxrwx   1 root      nto              75 Dec 23 10:38 pps -> /pps/accounts/1000/appserv/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+lrwxrwxrwx   1 root      nto              12 Dec 23 10:38 shared -> ../../shared
+drwxr-x---   2 apps      dev7           4096 Dec 23 10:37 sharewith
+drwxrwx---   2 apps      dev7           4096 Dec 23 10:37 tmp
+total 364
+drwxrws---   9 apps      dev7           4096 Dec 23 10:38 .
+drwxr-x---   6 apps      dev7           4096 Dec 23 10:37 ..
+-rw-rw----   1 devuser   dev7         141122 Dec 23 10:38 .assets.index
+drwxrwsrwx  10 devuser   dev7           4096 Dec 23 10:38 assets
+drwxrwsrwx   2 devuser   dev7           4096 Dec 23 10:38 autoconfig
+drwxrwsrwx   2 devuser   dev7           4096 Dec 23 10:37 cores
+drwxrwsrwx   4 devuser   dev7           4096 Dec 23 10:38 database
+drwxrwsrwx   2 devuser   dev7          12288 Dec 23 10:37 info
+drwxrwsrwx  10 devuser   dev7           4096 Dec 23 10:37 overlays
+drwxrwsrwx   2 devuser   dev7           4096 Dec 23 10:38 shaders

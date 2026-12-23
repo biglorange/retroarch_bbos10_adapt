@@ -1,0 +1,92 @@
+{
+  "fontmatrix": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "textdemo": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "star600": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "perf_statictext": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "perf_scrolltext": {
+    "equal": false,
+    "diff_px": 15906,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "perf_m3g": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "perf_star600": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "perf_rally3d": {
+    "equal": false,
+    "diff_px": 841,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "transformfontdemo": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  },
+  "m3gstilldemo": {
+    "equal": true,
+    "diff_px": 0,
+    "shape": [
+      320,
+      240,
+      3
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+  app        ok
+  config     ok
+  cores      DRIFT vmrp=306639/307122 nano_j2me=2895899/2957635
+  info       ok (2)
+  per-core   ok (3)
+  runtime    ok
+  font       ok (7673868)
+deploy-136: check host=100.74.248.99 result=warn warnings=1
+  missing: cores
+  full log: /tmp/opencode/m11-formal-logs/deploy-check.log

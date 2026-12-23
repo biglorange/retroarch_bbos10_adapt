@@ -1,0 +1,12 @@
+M8 LFS64 >2GiB file allocation attempt — operator note (2026-12-23 ~02:02-02:07 HKT)
+
+Action: ran m8_lfs64_check with sparse option implemented as ftruncate(fd, 0x80000001).
+Observed: process entered filesystem allocation and could not be interrupted by SIGKILL
+until the kernel operation completed; df -h / used increased by ~2 GiB
+(5.8G -> 7.8G used, 7.3G -> 5.3G avail); file lfs64_probe.bin was observed at
+2,147,483,649 bytes (2 GiB + 1) in the isolated M8 testroot. This shows qnx6 did
+not sparsify the extension for that operation and violated the M8 "do not fill
+storage" constraint, so the test was stopped and the file removed immediately.
+Post-removal df -h /: 5.8G used, 7.3G avail (45%). No user data was touched.
+The helper was rebuilt without ftruncate (safe lseek64-only test) and the
+safe result is in lfs64-check.log. >2GiB actual file/sparse test: BLOCKED.

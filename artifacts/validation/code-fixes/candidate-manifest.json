@@ -1,0 +1,745 @@
+{
+  "schema": "bb10-code-fix-candidate-manifest/v2",
+  "kind": "M7_FINALIZED_CODE_FIX_CANDIDATE",
+  "generated_at": "2026-12-23T01:05:59+08:00",
+  "overall_status": "CODE_FIXES_PASS_WITH_LIMITATIONS",
+  "git_finalization_status": "COMMITTED_AND_VERIFIED",
+  "q10_status": "Q10_PENDING",
+  "device_operations": false,
+  "bar_operations": false,
+  "git_remote_ops": false,
+  "git_history_rewrite": false,
+  "backup": {
+    "path": "/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-M6-CODE-FIXES-20261223-000701",
+    "logical_files": 36,
+    "manifest_sha256": "d47128a5eeda2b359cce8ea55b81d9903e89f3a837c8638969ae59597889153e",
+    "manifest_sums_sha256": "28d10adc6b70f5b23b94146a42940fc16dee6a4fce83e22e77675b045aed4efb",
+    "restore_status": "RESTORE_VERIFIED",
+    "restore_dir": "/tmp/bb10-m6-restore-final-20261223-001522",
+    "restored_files": 36,
+    "mismatches": 0
+  },
+  "frozen_baseline": {
+    "root_repo": {
+      "path": "/home/orange/Work/00_Code/01_BB10",
+      "branch": "master",
+      "head": "738cda076c730873ed54744e4413adf3d53ff90d"
+    },
+    "java_original": {
+      "path": "/home/orange/Work/00_Code/01_BB10/projects/java",
+      "branch": "bb10",
+      "head": "9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e",
+      "dirty": 0
+    },
+    "mrp_original": {
+      "path": "/home/orange/Work/00_Code/01_BB10/projects/mrp",
+      "branch": "bb10",
+      "head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
+      "dirty_files": 5
+    },
+    "retroarch_formal": {
+      "path": "/home/orange/Work/00_Code/01_BB10/projects/retroarch",
+      "branch": "bb10-lfs64",
+      "head": "93adc9c27a333cbacbe120d8de4f9c6a2012e164",
+      "tree": "4c1d83dca1d92c4f39b9198f06579d4aab0b8ba3",
+      "dirty": 0
+    },
+    "java_clean": {
+      "path": "/home/orange/Work/00_Code/01_BB10-worktrees/java-bb10-clean",
+      "head": "16221d753b63a95883bc1190f79a69f948594a97",
+      "tree": "1f429738664ff087ab7b6c9b61ce733ca7fe7b15",
+      "dirty": 0
+    },
+    "mrp_clean": {
+      "path": "/home/orange/Work/00_Code/01_BB10-worktrees/mrp-bb10-clean",
+      "head": "25dd5762ac8fc41c37d3da5d1531fcccd468f7fe",
+      "tree": "f408a1e5b4df4daa365131d44db8e56b111afbeb",
+      "dirty": 0
+    },
+    "mrp_midi_module": "/home/orange/Work/00_Code/01_BB10/modules/midi-synth (unmodified)"
+  },
+  "feature_commits": {
+    "retroarch": {
+      "path": "/home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes",
+      "branch": "fix/bb10-retroarch-qnx-hardening",
+      "base_head": "93adc9c27a333cbacbe120d8de4f9c6a2012e164",
+      "commit": "244c8a9ced5f22af911df64dbeb5809280172e4a",
+      "tree": "66e02ff2051337892780928b37f97e50666afdaf",
+      "pre_commit_diff_sha256": "9914c5a3ff2aa1cb880c47ddd4c80a763c19fd791079cb4ce1cb88f953b60ca6",
+      "dirty": false,
+      "untracked_files": [],
+      "committed_files": [
+        "audio/drivers/alsa_qsa.c",
+        "frontend/drivers/platform_qnx.c",
+        "gfx/drivers_context/qnx_ctx.c",
+        "input/drivers/qnx_input.c",
+        "tests/qnx/alsa_qsa/mock/sys/asoundlib.h",
+        "tests/qnx/alsa_qsa/test_alsa_qsa.c",
+        "tests/qnx/ctx/mock/EGL/egl.h",
+        "tests/qnx/ctx/mock/EGL/eglext.h",
+        "tests/qnx/ctx/mock/GLES2/gl2.h",
+        "tests/qnx/ctx/mock/bps/event.h",
+        "tests/qnx/ctx/mock/bps/navigator.h",
+        "tests/qnx/ctx/mock/bps/screen.h",
+        "tests/qnx/ctx/mock/screen/screen.h",
+        "tests/qnx/ctx/mock/sys/platform.h",
+        "tests/qnx/ctx/test_qnx_ctx.c",
+        "tests/qnx/input/mock/bps/event.h",
+        "tests/qnx/input/mock/bps/navigator.h",
+        "tests/qnx/input/mock/screen/screen.h",
+        "tests/qnx/input/mock/sys/keycodes.h",
+        "tests/qnx/input/test_qnx_input.c",
+        "tests/qnx/platform_qnx/mock/bps/bps.h",
+        "tests/qnx/platform_qnx/mock/packageinfo.h",
+        "tests/qnx/platform_qnx/test_platform_qnx.c",
+        "tests/qnx/run_host_regressions.sh"
+      ]
+    },
+    "mrp": {
+      "path": "/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes",
+      "branch": "fix/bb10-mrp-qnx-pic",
+      "base_head": "25dd5762ac8fc41c37d3da5d1531fcccd468f7fe",
+      "commit": "f9a96f1e8e7bfa2b7696d61e9687e519defd7924",
+      "tree": "a7623baf1b18eced04cca84a48a4aeaac30bb6ee",
+      "pre_commit_diff_sha256": "3d84c074fda0604a386a353d0ae15a670e307fd08c4bcb9800d5b3592cbab133",
+      "dirty": false,
+      "untracked_files": [],
+      "committed_files": [
+        "backend_native_arm.S",
+        "backend_native_arm.c",
+        "frontends/libretro/libretro.c"
+      ]
+    },
+    "java": {
+      "path": "/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes",
+      "branch": "fix/bb10-java-libretro-environment",
+      "base_head": "16221d753b63a95883bc1190f79a69f948594a97",
+      "commit": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
+      "tree": "8a17ee8dde6b7b72a2ad597102bfb7840d969fc9",
+      "pre_commit_diff_sha256": "6a40f0bce63a480ceacfc348b4dc59dcabda0a6049e5533fa321d8b1ffbc8a94",
+      "dirty": false,
+      "untracked_files": [],
+      "committed_files": [
+        "docs/LIBRETRO.md",
+        "src/port/libretro/nj_port_libretro.c",
+        "tests/test_libretro_frontend.c",
+        "tools/check_libretro_frontend.sh"
+      ]
+    }
+  },
+  "root_tooling": {
+    "path": "/home/orange/Work/00_Code/01_BB10",
+    "branch": "master",
+    "base_head": "738cda076c730873ed54744e4413adf3d53ff90d",
+    "commit": "8220879b253e79abc66f5c045d8dd7372cf5148e",
+    "tree": "6fe768e15bfdee5e41249679a63db6e92db97a0a",
+    "committed_files": [
+      "ra136-adapt/scripts/build-retroarch-136.sh",
+      "ra136-adapt/tests/code-fixes/test-build-retroarch-136.sh"
+    ],
+    "pre_commit_diff_sha256": "cb43597885f6d2d992cb25730430ac2baafdd4849304a55c7c973dcdcfe6b644",
+    "script_sha256": "60a2c8f827f2606f3647ed60f963761b364e78979da4b37cff5b5470239d799f"
+  },
+  "fix_status": {
+    "retroarch_touch_release_oob": "FIXED_AND_TESTED",
+    "retroarch_trackpad": "FIXED_AND_TESTED",
+    "retroarch_qnx_ctx_lifecycle": "FIXED_AND_TESTED",
+    "retroarch_alsa_qsa_failure": "FIXED_AND_TESTED",
+    "retroarch_platform_qnx_hardening": "FIXED_AND_TESTED",
+    "root_release_script_guard": "FIXED_AND_TESTED",
+    "mrp_textrel_elimination": "FIXED_BUILD_PASS",
+    "mrp_qnx_reg_ptr_types": "FIXED_BUILD_PASS",
+    "mrp_duplicate_audio_frame": "FIXED_BUILD_PASS",
+    "mrp_midi_exit_q10_strategy": "DEFERRED",
+    "java_get_fastforwarding_cache": "FIXED_AND_TESTED"
+  },
+  "active_candidate_artifacts": {
+    "retroarch": {
+      "path": "artifacts/validation/code-fixes/finalized/retroarch/RetroArch",
+      "size": 1847285,
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f"
+    },
+    "mrp_midi": {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so",
+      "size": 306740,
+      "sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58"
+    },
+    "mrp_nomidi": {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so",
+      "size": 274612,
+      "sha256": "291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e"
+    },
+    "java": {
+      "path": "artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so",
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/validation/code-fixes/SHA256SUMS.txt",
+      "size": 6624,
+      "sha256": "16d66e6ceb31b507ce3e6c82eef7f86147f37f1f1eb7fd9534c66c3429b7c11c"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/checks/REVIEWER-RESULT.md",
+      "size": 3036,
+      "sha256": "baef948338cec546f311f14dfa636e826ef0490dd7cfa715eb6d82a64cfd30df"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/checks/elf-and-symbols.txt",
+      "size": 2181,
+      "sha256": "212aa62a2743bf0d737aa7c2f7f29dc6e627ef7fef257ac88fa9f964204d62e3"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/checks/protected-integrity.txt",
+      "size": 965,
+      "sha256": "e091f95fbe34bcfcd1d03e95c0f548639a0eb056cb26738947fdb1a85cc03779"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/checks/test-files-sha256.txt",
+      "size": 3373,
+      "sha256": "c5d3a333678b5d476209d62dbb9f5ad776dc372e7f356c28351a2533a2da46b4"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/checks/worktree-and-baseline.txt",
+      "size": 11377,
+      "sha256": "641071db96505ea7e6129826fb56efb4825174b2df4a268a677a5b7edd5e3a87"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/SHA256SUMS.txt",
+      "size": 2986,
+      "sha256": "ad5745ea7f0988c0902cf26236aa0c270c3d448249d355f20d980c49e49a012d"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md",
+      "size": 4427,
+      "sha256": "ff3ebc1806a85e2c04847e3486fce6757536a7ebd4ef4b406aa027669a8e3665"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/final-candidate-commits.txt",
+      "size": 1811,
+      "sha256": "aab193b8d25f0ee71d2b15ff43e13a53e2fa30b4b07db44a2ba01ba662e6f0c7"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/historical-bars-sha256.txt",
+      "size": 342,
+      "sha256": "668cdd5d3231941a5ecc43b1075bd70c3429c199e0fab390deb147f6e544f489"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/java-m7-qnx-summary.txt",
+      "size": 766,
+      "sha256": "48d0477803c7c0899d1323e6b1e3dd9dbbc2e1223d192891b650d74e68babe1f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/java-m7-summary.txt",
+      "size": 1746,
+      "sha256": "01060fb47d0e1833a601e0a36f5843452b456fdf1fed704ac3395ddd4a7bd601"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/mrp-m7-summary.txt",
+      "size": 1894,
+      "sha256": "8aca7b0f99420edccaf4169536ab63e688602bc4ecd31edad25ee1dadb8a7347"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/protected-integrity-inherited-m5.txt",
+      "size": 965,
+      "sha256": "e091f95fbe34bcfcd1d03e95c0f548639a0eb056cb26738947fdb1a85cc03779"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/retroarch-m7-summary.txt",
+      "size": 2194,
+      "sha256": "7fd42387450f89a08fca91dc02068611e12041b964910e993dee152559a4476d"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so",
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-ff-supported.log",
+      "size": 12199,
+      "sha256": "68ce1bc74446c1e57aff0de0901afcb25ef68e4caeb4f0e2173ab9394fd95599"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-ff-unsupported.log",
+      "size": 12139,
+      "sha256": "13fd6717b667c17654041ddf8f3d0d11179a0a890abab8b28a9f6fda102f2293"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-build-all.log",
+      "size": 25248,
+      "sha256": "6df3ef46da7962886ccbb34b8b3ad5abfc4f9e1ce0623a976079c7cc4d35242f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-configure.log",
+      "size": 912,
+      "sha256": "4c2d985a518f4a06e7d903bd5823181915db4cc9386ad879db19b573ae8d6c68"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-ctest-full.log",
+      "size": 35955,
+      "sha256": "c2a30f595a2db395369c2adb10a99e147445a8c42a12461f342ff7b98e7b59ed"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-ctest-libretro-subset.log",
+      "size": 818,
+      "sha256": "36cf1762d1c398c7bc0b70666c25ab040ac55f38609062c1c93d50e940f83225"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-option-docs.log",
+      "size": 62,
+      "sha256": "5b5db97c8116dc80c9419df86acb47d6fb0f7314fe8f1777fd518664249cab67"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-qnx-build.log",
+      "size": 14846,
+      "sha256": "3a89c8de0c1988bad965d5153e5a0879a66475e5936208c083d340aee7b0a010"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-qnx-configure.log",
+      "size": 797,
+      "sha256": "73ca8cf6e7f5e06144a2f9d9c916da9277cc5142cf33eaea893f2ddc60ad2126"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-lowpage-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-lowpage-test.log",
+      "size": 658,
+      "sha256": "2883d54344ac90fd645e6888964ce836a2e25b351c3d807c90ee83feb1b3fe51"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-qnx-midi-build.log",
+      "size": 15848,
+      "sha256": "c397596cf7be4535a3f65268004bb4b2c731610858aaedd7e28cfe61334843c9"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-qnx-nomidi-build.log",
+      "size": 14395,
+      "sha256": "561559f364e8da74d86b923628a666230744fddac38a36904f1abc1aa326a2ec"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/release-script-m7-check.log",
+      "size": 365,
+      "sha256": "3eebe285c09fa22d7b3c4e0c09f5f51caca9eaa468a5b1515d6d1347e1fe141f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/release-script-m7-tests.log",
+      "size": 621,
+      "sha256": "512be7735a0858effa3e051a9fd0884e997887982bf224db753fbb0fe629050b"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-host-tests.log",
+      "size": 324,
+      "sha256": "e5da2fe51f979d55656da4cff83c7ac8f482e9388702614e9c7229aa5d5e8ce6"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-qnx-build-driver.log",
+      "size": 52,
+      "sha256": "516d3d0fc29ca159e60d65f83fcbb99d7df1492766d0311c11479fb32d083b4f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-qnx-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so",
+      "size": 306765,
+      "sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so",
+      "size": 274637,
+      "sha256": "291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/retroarch/RetroArch",
+      "size": 1847285,
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/java/nano_j2me_libretro.so",
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-ff-supported.log",
+      "size": 12074,
+      "sha256": "b1e9f9c0f15802b0d25bd9414ded38e0a34132c54ee06c190fef45bbb1b6dd4f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-ff-unsupported.log",
+      "size": 12014,
+      "sha256": "6a6fdd76ac9251fd2e13dfc4618709c8673f2bdcb0ec378468b8550b6ef3759a"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-host-build-targets.log",
+      "size": 6732,
+      "sha256": "7ffad8f70ca79b6da5b218d59a8660d53b71460892322f5b921ba49782a51c23"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-host-configure.log",
+      "size": 887,
+      "sha256": "da17371d9a7cc8b2a0339d811dbfba7388b283ed379694f87217ad8c176b780d"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-host-ctest-libretro.log",
+      "size": 768,
+      "sha256": "33ebfa631430a028b6e33d27942a31f24c6d3a626e23ba497cbe3667b5ba4e08"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-host-full-build-attempt-disk-full.log",
+      "size": 16765,
+      "sha256": "857c5d59bce54f4ac116321b8973439d20a83e3610112c85f0f0c8ca820b0881"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-option-docs.log",
+      "size": 62,
+      "sha256": "5b5db97c8116dc80c9419df86acb47d6fb0f7314fe8f1777fd518664249cab67"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-qnx-build.log",
+      "size": 14846,
+      "sha256": "5dee26c5f223ab3fb333e0e5802f5cad3b0341a2a9925bb662997b1940743193"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/java-qnx-configure.log",
+      "size": 772,
+      "sha256": "c253f8d97d19eb66942d1ceae084047ec39438f2c8acd68989e6936e90d74ac7"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/mrp-lowpage-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/mrp-lowpage-test.log",
+      "size": 658,
+      "sha256": "2883d54344ac90fd645e6888964ce836a2e25b351c3d807c90ee83feb1b3fe51"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/mrp-qnx-midi-build.log",
+      "size": 15048,
+      "sha256": "e294dc47cca0b5232f045763595b72c0b0bfc29deaa442bcb1915d84a7bd4160"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/mrp-qnx-nomidi-build.log",
+      "size": 13645,
+      "sha256": "5a13672e6b9e53a13324ba8399e000008df22a018e55aa2cd0d690df99bad9a8"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/release-script-actual-check.log",
+      "size": 365,
+      "sha256": "3eebe285c09fa22d7b3c4e0c09f5f51caca9eaa468a5b1515d6d1347e1fe141f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/release-script-tests.log",
+      "size": 621,
+      "sha256": "512be7735a0858effa3e051a9fd0884e997887982bf224db753fbb0fe629050b"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/retroarch-host-tests.log",
+      "size": 324,
+      "sha256": "e5da2fe51f979d55656da4cff83c7ac8f482e9388702614e9c7229aa5d5e8ce6"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/retroarch-qnx-build-driver.log",
+      "size": 1139,
+      "sha256": "38bdad763ad6b50abc8a97de712ea2f0231aae428e332ca3a819092b115b7736"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/logs/retroarch-qnx-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/mrp/Q10-MIDI-EXIT-TEST-PLAN.md",
+      "size": 4019,
+      "sha256": "5578cdec3652c8c4d2370c0280a6db4e321905d82d77adccb5bd70dfba93c4c5"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/mrp/vmrp_libretro_qnx.so",
+      "size": 306740,
+      "sha256": "7644141e1214e271d06eb6b664fd87040be20b781118e042b7ad248bf5ae68a8"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/mrp/vmrp_libretro_qnx_nomidi.so",
+      "size": 274612,
+      "sha256": "35340f3182f0725b0c1c3f541723253b7388b8ed8b3d6d29098bfe47e5fcbe12"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/patches/java-libretro-environment.patch",
+      "size": 8897,
+      "sha256": "6a40f0bce63a480ceacfc348b4dc59dcabda0a6049e5533fa321d8b1ffbc8a94"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/patches/mrp-qnx-pic.patch",
+      "size": 2817,
+      "sha256": "3d84c074fda0604a386a353d0ae15a670e307fd08c4bcb9800d5b3592cbab133"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/patches/retroarch-qnx-hardening.patch",
+      "size": 15115,
+      "sha256": "9914c5a3ff2aa1cb880c47ddd4c80a763c19fd791079cb4ce1cb88f953b60ca6"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/patches/root-build-retroarch-136.patch",
+      "size": 12761,
+      "sha256": "cb43597885f6d2d992cb25730430ac2baafdd4849304a55c7c973dcdcfe6b644"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/retroarch/RetroArch",
+      "size": 1847219,
+      "sha256": "e51ac8c037bccd44d9ea9cdfce6f3f95bd52a3db2539a8a9a5cd1b4f6fced599"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/retroarch/build-qnx-m6.sh",
+      "size": 2250,
+      "sha256": "cc8021df3a5d46dbc6d0542caa02f1039418d0e9f157ca8cf2f65a2da081d75b"
+    }
+  ],
+  "finalized_artifacts": [
+    {
+      "path": "artifacts/validation/code-fixes/finalized/SHA256SUMS.txt",
+      "size": 2986,
+      "sha256": "ad5745ea7f0988c0902cf26236aa0c270c3d448249d355f20d980c49e49a012d"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md",
+      "size": 4427,
+      "sha256": "ff3ebc1806a85e2c04847e3486fce6757536a7ebd4ef4b406aa027669a8e3665"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/final-candidate-commits.txt",
+      "size": 1811,
+      "sha256": "aab193b8d25f0ee71d2b15ff43e13a53e2fa30b4b07db44a2ba01ba662e6f0c7"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/historical-bars-sha256.txt",
+      "size": 342,
+      "sha256": "668cdd5d3231941a5ecc43b1075bd70c3429c199e0fab390deb147f6e544f489"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/java-m7-qnx-summary.txt",
+      "size": 766,
+      "sha256": "48d0477803c7c0899d1323e6b1e3dd9dbbc2e1223d192891b650d74e68babe1f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/java-m7-summary.txt",
+      "size": 1746,
+      "sha256": "01060fb47d0e1833a601e0a36f5843452b456fdf1fed704ac3395ddd4a7bd601"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/mrp-m7-summary.txt",
+      "size": 1894,
+      "sha256": "8aca7b0f99420edccaf4169536ab63e688602bc4ecd31edad25ee1dadb8a7347"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/protected-integrity-inherited-m5.txt",
+      "size": 965,
+      "sha256": "e091f95fbe34bcfcd1d03e95c0f548639a0eb056cb26738947fdb1a85cc03779"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/checks/retroarch-m7-summary.txt",
+      "size": 2194,
+      "sha256": "7fd42387450f89a08fca91dc02068611e12041b964910e993dee152559a4476d"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so",
+      "size": 2957635,
+      "sha256": "d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-ff-supported.log",
+      "size": 12199,
+      "sha256": "68ce1bc74446c1e57aff0de0901afcb25ef68e4caeb4f0e2173ab9394fd95599"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-ff-unsupported.log",
+      "size": 12139,
+      "sha256": "13fd6717b667c17654041ddf8f3d0d11179a0a890abab8b28a9f6fda102f2293"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-build-all.log",
+      "size": 25248,
+      "sha256": "6df3ef46da7962886ccbb34b8b3ad5abfc4f9e1ce0623a976079c7cc4d35242f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-configure.log",
+      "size": 912,
+      "sha256": "4c2d985a518f4a06e7d903bd5823181915db4cc9386ad879db19b573ae8d6c68"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-ctest-full.log",
+      "size": 35955,
+      "sha256": "c2a30f595a2db395369c2adb10a99e147445a8c42a12461f342ff7b98e7b59ed"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-host-ctest-libretro-subset.log",
+      "size": 818,
+      "sha256": "36cf1762d1c398c7bc0b70666c25ab040ac55f38609062c1c93d50e940f83225"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-option-docs.log",
+      "size": 62,
+      "sha256": "5b5db97c8116dc80c9419df86acb47d6fb0f7314fe8f1777fd518664249cab67"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-qnx-build.log",
+      "size": 14846,
+      "sha256": "3a89c8de0c1988bad965d5153e5a0879a66475e5936208c083d340aee7b0a010"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/java-m7-qnx-configure.log",
+      "size": 797,
+      "sha256": "73ca8cf6e7f5e06144a2f9d9c916da9277cc5142cf33eaea893f2ddc60ad2126"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-lowpage-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-lowpage-test.log",
+      "size": 658,
+      "sha256": "2883d54344ac90fd645e6888964ce836a2e25b351c3d807c90ee83feb1b3fe51"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-qnx-midi-build.log",
+      "size": 15848,
+      "sha256": "c397596cf7be4535a3f65268004bb4b2c731610858aaedd7e28cfe61334843c9"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/mrp-m7-qnx-nomidi-build.log",
+      "size": 14395,
+      "sha256": "561559f364e8da74d86b923628a666230744fddac38a36904f1abc1aa326a2ec"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/release-script-m7-check.log",
+      "size": 365,
+      "sha256": "3eebe285c09fa22d7b3c4e0c09f5f51caca9eaa468a5b1515d6d1347e1fe141f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/release-script-m7-tests.log",
+      "size": 621,
+      "sha256": "512be7735a0858effa3e051a9fd0884e997887982bf224db753fbb0fe629050b"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-host-tests.log",
+      "size": 324,
+      "sha256": "e5da2fe51f979d55656da4cff83c7ac8f482e9388702614e9c7229aa5d5e8ce6"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-qnx-build-driver.log",
+      "size": 52,
+      "sha256": "516d3d0fc29ca159e60d65f83fcbb99d7df1492766d0311c11479fb32d083b4f"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/logs/retroarch-m7-qnx-build.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so",
+      "size": 306765,
+      "sha256": "220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so",
+      "size": 274637,
+      "sha256": "291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e"
+    },
+    {
+      "path": "artifacts/validation/code-fixes/finalized/retroarch/RetroArch",
+      "size": 1847285,
+      "sha256": "22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f"
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/validation/code-fixes/BB10-CODE-FIXES-REPORT.md",
+      "size": 26190,
+      "sha256": "ecdcfbcf82416ff1c6e4f2da081543f963a2e73323bc00711bfb9f651164fb61"
+    },
+    {
+      "path": "docs/validation/CODE-FIX-CANDIDATE-BASELINE.md",
+      "size": 8137,
+      "sha256": "8f1c344dbdbbb04ce950f69eac3d21c74b7471137c347b7c1ebb763ba70ec5a4"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "size": 6818,
+      "sha256": "92aea63b879a0bbce40fccd765ff0ae218089bddc2fe64a9012b5a9518961531"
+    },
+    {
+      "path": "PROJECT-STATE.md",
+      "size": 70513,
+      "sha256": "e40b0608264047d73f30325914a6ea40fda68cf412b983723a6aa9ac487b2a0c"
+    },
+    {
+      "path": "TASK_STATE.md",
+      "size": 21451,
+      "sha256": "f81f871e49b50adb54671bfe79e27523b50168938c2509e6961ba31457dba517"
+    }
+  ],
+  "test_summary": {
+    "m7_finalize_root": "/home/orange/Work/00_Code/01_BB10-m7-finalize/",
+    "retroarch_host_asan_ubsan": "PASS 4/4",
+    "release_script_matrix": "PASS 17/17",
+    "release_script_check": "PASS",
+    "qnx_retroarch_build": "PASS 0 warnings/0 errors; no TEXTREL; ELF32 ARM",
+    "mrp_lowpage_host": "PASS 33/33",
+    "qnx_mrp_midi_build": "PASS 68 warnings/0 errors; text_relocs=0; no DT_TEXTREL; 25 retro_*, 14 mj_*",
+    "qnx_mrp_nomidi_build": "PASS 68 warnings/0 errors; no DT_TEXTREL; 25 retro_*, 0 mj_*",
+    "mrp_backend_ptr_warnings": "0",
+    "java_qnx_libretro_build": "PASS 36 warnings/0 errors; no TEXTREL; 25 retro_*; sha256 d8056bd9...",
+    "java_host_full_build": "PASS 371/371 targets compiled/linked (XFS independent path)",
+    "java_host_full_ctest": "NOT_ALL_PASS: 138 PASS / 31 FAIL / 4 SKIP; failures due missing generated fixtures/environment, unrelated to libretro change",
+    "java_host_ctest_subset": "PASS 5/5 (test_libretro_frontend, test_libretro_bluez, check_libretro_submission_bundle, check_libretro_bundle_clones, check_libretro_option_docs)",
+    "java_host_ff_supported": "PASS calls=77",
+    "java_host_ff_unsupported": "PASS calls=1",
+    "java_option_docs": "PASS 30 options",
+    "q10_device": "NOT_TESTED"
+  },
+  "review": {
+    "retroarch": {
+      "result": "READY_TO_COMMIT",
+      "must_fix": 0,
+      "should_fix": 0,
+      "record": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md"
+    },
+    "mrp": {
+      "result": "NO_MUST_FIX_NO_SHOULD_FIX",
+      "must_fix": 0,
+      "should_fix": 0,
+      "record": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md"
+    },
+    "java": {
+      "result": "NO_MUST_FIX",
+      "must_fix": 0,
+      "should_fix": 1,
+      "should_fix_note": "supported test only asserts fastforward_calls > 0; implementation still polls per frame; recorded only",
+      "record": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md"
+    },
+    "root_script": {
+      "result": "READY_TO_COMMIT",
+      "must_fix": 0,
+      "should_fix": 0,
+      "record": "artifacts/validation/code-fixes/finalized/checks/M7-REVIEWER-RESULTS.md"
+    }
+  },
+  "integrity": {
+    "protected_changed": 0,
+    "historical_bar_release_lfs64_sha256": "fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd",
+    "historical_bar_rc_20261207_sha256": "73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3",
+    "original_java_head": "9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e",
+    "original_mrp_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
+    "original_retroarch_head": "93adc9c27a333cbacbe120d8de4f9c6a2012e164",
+    "device_touched": false,
+    "bar_generated_or_installed": false
+  }
+}

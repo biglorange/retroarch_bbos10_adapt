@@ -1,0 +1,551 @@
+=== 1. qnx_ctx init error path wrong pointer + cleanup ===
+    49	#define WINDOW_BUFFERS 2
+    50	
+    51	screen_context_t screen_ctx;
+    52	screen_window_t screen_win;
+    53	
+    54	typedef struct
+    55	{
+    56	#ifdef HAVE_EGL
+    57	   egl_ctx_data_t egl;
+    58	#endif
+    59	   screen_display_t screen_disp;
+    60	   bool resize;
+    61	} qnx_ctx_data_t;
+    62	
+    63	static void gfx_ctx_qnx_destroy(void *data)
+    64	{
+    65	   qnx_ctx_data_t *qnx = (qnx_ctx_data_t*)data;
+    66	
+    67	#ifdef HAVE_EGL
+    68	   egl_destroy(&qnx->egl);
+    69	#endif
+    70	
+    71	   free(data);
+    72	}
+    73	
+    74	static void *gfx_ctx_qnx_init(void *video_driver)
+    75	{
+    95	      EGL_GREEN_SIZE, 8,
+    96	      EGL_RED_SIZE, 8,
+    97	      EGL_NONE
+    98	   };
+    99	
+   100	   qnx_ctx_data_t *qnx = (qnx_ctx_data_t*)calloc(1, sizeof(*qnx));
+   101	
+   102	   if (!qnx)
+   103	       goto screen_error;
+   104	
+   105	   /* Create a screen context that will be used to
+   106	    * create an EGL surface to receive libscreen events */
+   107	
+   108	   RARCH_LOG("Initializing screen context...\n");
+   109	   if (!screen_ctx)
+   110	   {
+   111	      screen_create_context(&screen_ctx, 0);
+   112	
+   113	      if (screen_request_events(screen_ctx) != BPS_SUCCESS)
+   114	      {
+   115	         RARCH_ERR("screen_request_events failed.\n");
+   116	         goto screen_error;
+   117	      }
+   118	
+   119	      if (navigator_request_events(0) != BPS_SUCCESS)
+   120	      {
+   121	         RARCH_ERR("navigator_request_events failed.\n");
+   122	         goto screen_error;
+   123	      }
+   124	
+   125	      if (navigator_rotation_lock(false) != BPS_SUCCESS)
+   126	      {
+   127	         RARCH_ERR("navigator_location_lock failed.\n");
+   128	         goto screen_error;
+   129	      }
+   130	   }
+   131	
+   132	
+   133	#ifdef HAVE_EGL
+   134	   if (!egl_init_context(&qnx->egl, EGL_DEFAULT_DISPLAY, &major, &minor,
+   135	            &n, attribs))
+   136	   {
+   137	      egl_report_error();
+   138	      goto error;
+   139	   }
+   140	
+   141	   if (!egl_create_context(&qnx->egl, context_attributes))
+   142	   {
+   143	      egl_report_error();
+   144	      goto error;
+   145	   }
+   146	#endif
+   147	
+   148	   if(!screen_win)
+   149	   {
+   150	      if (screen_create_window(&screen_win, screen_ctx))
+   151	      {
+   152	             RARCH_ERR("screen_create_window failed:.\n");
+   153		     goto error;
+   154	      }
+   155	   }
+   255	
+   256	   if (screen_create_window_buffers(screen_win, WINDOW_BUFFERS))
+   257	   {
+   258	      RARCH_ERR("screen_create_window_buffers failed.\n");
+   259	      goto error;
+   260	   }
+   261	
+   262	   if (!egl_create_surface(&qnx->egl, screen_win))
+   263	      goto error;
+   264	
+   265	   return qnx;
+   266	
+   267	error:
+   268	   RARCH_ERR("EGL error: %d.\n", eglGetError());
+   269	   gfx_ctx_qnx_destroy(video_driver);
+   270	screen_error:
+   271	   screen_stop_events(screen_ctx);
+   272	   return NULL;
+   273	}
+=== 1b. gl_init calls ctx->init(gl) and error free ===
+   177	static const gfx_ctx_driver_t *video_context_driver_init(
+   178	      void *data,
+   179	      const gfx_ctx_driver_t *ctx,
+   180	      const char *ident,
+   181	      enum gfx_ctx_api api, unsigned major,
+   182	      unsigned minor, bool hw_render_ctx)
+   183	{
+   184	   settings_t *settings = config_get_ptr();
+   185	
+   186	   if (ctx->bind_api(data, api, major, minor))
+   187	   {
+   188	      void *ctx_data = ctx->init(data);
+   189	
+   190	      if (!ctx_data)
+   191	         return NULL;
+   192	
+   193	      if (ctx->bind_hw_render)
+   194	         ctx->bind_hw_render(ctx_data,
+   195	               settings->video.shared_context && hw_render_ctx);
+   196	
+   197	      video_context_driver_set_data(ctx_data);
+   198	      return ctx;
+   199	   }
+   200	
+  1878	   char *error_string                   = NULL;
+  1879	   settings_t *settings                 = config_get_ptr();
+  1880	   gl_t *gl                             = (gl_t*)calloc(1, sizeof(gl_t));
+  1881	   const gfx_ctx_driver_t *ctx_driver   = gl_get_context(gl);
+  1882	   if (!gl || !ctx_driver)
+  1883	      goto error;
+  1884	
+  1885	   video_context_driver_set((const gfx_ctx_driver_t*)ctx_driver);
+  1886	
+  1887	   gl->video_info        = *video;
+  1888	
+  2130	   context_bind_hw_render(true);
+  2131	   return gl;
+  2132	
+  2133	error:
+  2134	   video_context_driver_destroy();
+  2135	   gl_destroy_resources(gl);
+  2136	   return NULL;
+  2137	}
+  2138	
+=== 2. qnx_input touch release OOB / touch map init ===
+   393	static void qnx_process_touch_event(
+   394	      qnx_input_t *qnx, screen_event_t event, int type)
+   395	{
+   396	   int contact_id, pos[2];
+   397	   unsigned i, j;
+   398	
+   399	   screen_get_event_property_iv(event,
+   400	         SCREEN_PROPERTY_TOUCH_ID, (int*)&contact_id);
+   401	   screen_get_event_property_iv(event,
+   402	         SCREEN_PROPERTY_SOURCE_POSITION, pos);
+   403	
+   404	   switch(type)
+   405	   {
+   406	      case SCREEN_EVENT_MTOUCH_TOUCH:
+   407	         /* Find a free touch struct. */
+   408	         for(i = 0; i < MAX_TOUCH; ++i)
+   409	         {
+   410	            if(qnx->pointer[i].contact_id == -1)
+   411	            {
+   412	               struct video_viewport vp = {0};
+   413	
+   414	               qnx->pointer[i].contact_id = contact_id;
+   415	
+   416	               video_driver_translate_coord_viewport_wrap(
+   417	                     &vp,
+   418	                     pos[0], pos[1],
+   419	                     &qnx->pointer[i].x, &qnx->pointer[i].y,
+   420	                     &qnx->pointer[i].full_x, &qnx->pointer[i].full_y);
+   421	
+   422	               /* Add this pointer to the map to signal it's valid. */
+   423	               qnx->pointer[i].map = qnx->pointer_count;
+   424	               qnx->touch_map[qnx->pointer_count] = i;
+   425	               qnx->pointer_count++;
+   426	               break;
+   427	            }
+   428	         }
+   429	#if 0
+   430	         RARCH_LOG("New Touch: x:%d, y:%d, id:%d\n", pos[0], pos[1], contact_id);
+   431	         RARCH_LOG("Map: %d %d %d %d %d %d\n", qnx->touch_map[0], qnx->touch_map[1],
+   432	               qnx->touch_map[2], qnx->touch_map[3], qnx->touch_map[4],
+   433	               qnx->touch_map[5]);
+   434	#endif
+   435	         break;
+   436	
+   437	      case SCREEN_EVENT_MTOUCH_RELEASE:
+   438	         for(i = 0; i < MAX_TOUCH; ++i)
+   439	         {
+   440	            if(qnx->pointer[i].contact_id == contact_id)
+   441	            {
+   442	               /* Invalidate the finger. */
+   443	               qnx->pointer[i].contact_id = -1;
+   444	
+   445	               /* Remove pointer from map and shift
+   446	                * remaining valid ones to the front. */
+   447	               qnx->touch_map[qnx->pointer[i].map] = -1;
+   448	               for(j = qnx->pointer[i].map; j < qnx->pointer_count; ++j)
+   449	               {
+   450	                  qnx->touch_map[j] = qnx->touch_map[j+1];
+   451	                  qnx->pointer[qnx->touch_map[j+1]].map = j;
+   452	                  qnx->touch_map[j+1] = -1;
+   453	               }
+   454	               qnx->pointer_count--;
+   455	               break;
+   456	            }
+   457	         }
+   458	#if 0
+   661	   input_keymaps_init_keyboard_lut(rarch_key_map_qnx);
+   662	
+   663	   for (i = 0; i < MAX_TOUCH; ++i)
+   664	   {
+   665	      qnx->pointer[i].contact_id = -1;
+   666	      qnx->touch_map[i] = -1;
+   667	   }
+   668	
+=== 3. qnx_input trackpad pointer comparison ===
+   182	static void qnx_process_joystick_event(qnx_input_t *qnx, screen_event_t screen_event, int type)
+   183	{
+   184	    int displacement[2];
+   185	    screen_get_event_property_iv(screen_event, SCREEN_PROPERTY_DISPLACEMENT, displacement);
+   186	
+   187	    if(displacement != 0)
+   188	    {
+   189	        qnx->trackpad_acc[0] += displacement[0];
+   190	        if(abs(qnx->trackpad_acc[0]) > TRACKPAD_THRESHOLD)
+   191	        {
+   192	            if(qnx->trackpad_acc < 0)
+   193	            {
+   194	                input_keyboard_event(true, RETROK_LEFT, 0, 0, RETRO_DEVICE_KEYBOARD);
+   195	                input_keyboard_event(false, RETROK_LEFT, 0, 0, RETRO_DEVICE_KEYBOARD);
+   196	            }
+   197	            else if(qnx->trackpad_acc > 0)
+   198	            {
+   199	                input_keyboard_event(true, RETROK_RIGHT, 0, 0, RETRO_DEVICE_KEYBOARD);
+   200	                input_keyboard_event(false, RETROK_RIGHT, 0, 0, RETRO_DEVICE_KEYBOARD);
+   201	            }
+   202	
+   203	            qnx->trackpad_acc[0] = 0;
+   204	        }
+   205	
+   206	        qnx->trackpad_acc[1] += displacement[1];
+   207	        if(abs(qnx->trackpad_acc[1]) > TRACKPAD_THRESHOLD)
+   208	        {
+   209	            if(qnx->trackpad_acc < 0)
+   210	            {
+   211	                input_keyboard_event(true, RETROK_UP, 0, 0, RETRO_DEVICE_KEYBOARD);
+   212	                input_keyboard_event(false, RETROK_UP, 0, 0, RETRO_DEVICE_KEYBOARD);
+   213	            }
+   214	            else if(qnx->trackpad_acc > 0)
+   215	            {
+   216	                input_keyboard_event(true, RETROK_DOWN, 0, 0, RETRO_DEVICE_KEYBOARD);
+   217	                input_keyboard_event(false, RETROK_DOWN, 0, 0, RETRO_DEVICE_KEYBOARD);
+   218	            }
+   219	
+   220	            qnx->trackpad_acc[1] = 0;
+   221	        }
+   222	    }
+   223	
+   224	    int buttons = 0;
+   225	    screen_get_event_property_iv(screen_event, SCREEN_PROPERTY_BUTTONS, &buttons);
+   226	    input_keyboard_event(buttons != 0, RETROK_RETURN, 0, 0, RETRO_DEVICE_KEYBOARD);
+   227	}
+=== 4. alsa_qsa error sentinel and caller ===
+    48	static void *alsa_qsa_init(const char *device,
+    49	      unsigned rate, unsigned latency, unsigned *new_rate)
+    50	{
+    51	   int err, card, dev, i;
+    52	   snd_pcm_channel_info_t pi;
+    53	   snd_pcm_channel_params_t params = {0};
+    54	   snd_pcm_channel_setup_t setup   = {0};
+    55	   settings_t *settings            = config_get_ptr();
+    56	   alsa_t *alsa                    = (alsa_t*)calloc(1, sizeof(alsa_t));
+    57	   if (!alsa)
+    58	      return NULL;
+    59	
+    60	   (void)device;
+    61	   (void)rate;
+    62	   (void)latency;
+    63	
+    64	   if ((err = snd_pcm_open_preferred(&alsa->pcm, &card, &dev,
+    65	               SND_PCM_OPEN_PLAYBACK)) < 0)
+    66	   {
+    67	      RARCH_ERR("[ALSA QSA]: Audio open error: %s\n",
+    68	            snd_strerror(err));
+    69	      goto error;
+    70	   }
+    71	
+    72	   if((err = snd_pcm_nonblock_mode(alsa->pcm, 1)) < 0)
+    73	   {
+    74	      RARCH_ERR("[ALSA QSA]: Can't set blocking mode: %s\n",
+    75	            snd_strerror(err));
+    76	      goto error;
+    77	   }
+    78	
+    79	   memset(&pi, 0, sizeof(pi));
+    80	   pi.channel = SND_PCM_CHANNEL_PLAYBACK;
+    81	   if ((err = snd_pcm_channel_info(alsa->pcm, &pi)) < 0)
+    82	   {
+    83	      RARCH_ERR("[ALSA QSA]: snd_pcm_channel_info failed: %s\n",
+    84	            snd_strerror(err));
+    85	      goto error;
+    86	   }
+    87	
+    88	   memset(&params, 0, sizeof(params));
+    89	
+    90	   params.channel = SND_PCM_CHANNEL_PLAYBACK;
+    91	   params.mode = SND_PCM_MODE_BLOCK;
+    92	
+    93	   params.format.interleave = 1;
+    94	   params.format.format = SND_PCM_SFMT_S16_LE;
+    95	   params.format.rate = DEFAULT_RATE;
+    96	   params.format.voices = 2;
+    97	
+    98	   params.start_mode = SND_PCM_START_FULL;
+    99	   params.stop_mode = SND_PCM_STOP_STOP;
+   100	
+   101	   params.buf.block.frag_size = pi.max_fragment_size;
+   102	   params.buf.block.frags_min = 2;
+   103	   params.buf.block.frags_max = 8;
+   104	
+   105	   RARCH_LOG("Fragment size: %d\n", params.buf.block.frag_size);
+   106	   RARCH_LOG("Min Fragment size: %d\n", params.buf.block.frags_min);
+   107	   RARCH_LOG("Max Fragment size: %d\n", params.buf.block.frags_max);
+   108	
+   109	   if ((err = snd_pcm_channel_params(alsa->pcm, &params)) < 0)
+   110	   {
+   111	      RARCH_ERR("[ALSA QSA]: Channel Parameter Error: %s\n",
+   112	            snd_strerror(err));
+   113	      goto error;
+   114	   }
+   115	
+   116	   setup.channel = SND_PCM_CHANNEL_PLAYBACK;
+   117	
+   118	   if ((err = snd_pcm_channel_setup(alsa->pcm, &setup)) < 0)
+   119	   {
+   120	      RARCH_ERR("[ALSA QSA]: Channel Parameter Read Back Error: %s\n",
+   121	            snd_strerror(err));
+   122	      goto error;
+   123	   }
+   124	
+   125	   if (settings->audio.block_frames)
+   126	      alsa->buf_size = settings->audio.block_frames * 4;
+   127	   else
+   128	      alsa->buf_size = next_pow2(32 * latency);
+   129	
+   130	   RARCH_LOG("[ALSA QSA]: buffer size: %u bytes\n", alsa->buf_size);
+   131	
+   132	   alsa->buf_count = (latency * 4 * rate + 500) / 1000;
+   133	   alsa->buf_count = (alsa->buf_count + alsa->buf_size / 2) / alsa->buf_size;
+   134	
+   135	   if ((err = snd_pcm_channel_prepare(alsa->pcm,
+   136	               SND_PCM_CHANNEL_PLAYBACK)) < 0)
+   137	   {
+   138	      RARCH_ERR("[ALSA QSA]: Channel Prepare Error: %s\n",
+   139	            snd_strerror(err));
+   140	      goto error;
+   141	   }
+   142	
+   143	   alsa->buffer = (uint8_t**)calloc(sizeof(uint8_t*), alsa->buf_count);
+   144	   if (!alsa->buffer)
+   145	      goto error;
+   146	
+   147	   alsa->buffer_chunk = (uint8_t*)calloc(alsa->buf_count, alsa->buf_size);
+   148	   if (!alsa->buffer_chunk)
+   149	      goto error;
+   150	
+   151	   for (i = 0; i < alsa->buf_count; i++)
+   152	      alsa->buffer[i] = alsa->buffer_chunk + i * alsa->buf_size;
+   153	
+   154	   alsa->has_float = false;
+   155	   alsa->can_pause = true;
+   156	   RARCH_LOG("[ALSA QSA]: Can pause: %s.\n",
+   157	         alsa->can_pause ? "yes" : "no");
+   158	
+   159	   return alsa;
+   160	
+   161	error:
+   162	   return (void*)-1;
+   163	}
+   164	
+   165	static int check_pcm_status(void *data, int channel_type)
+   338	static void alsa_qsa_free(void *data)
+   339	{
+   340	   alsa_t *alsa = (alsa_t*)data;
+   341	
+   342	   if (alsa)
+   343	   {
+   344	      if (alsa->pcm)
+   345	      {
+   346	         snd_pcm_close(alsa->pcm);
+   347	         alsa->pcm = NULL;
+   348	      }
+   349	      free(alsa->buffer);
+   350	      free(alsa->buffer_chunk);
+   351	      free(alsa);
+   352	   }
+   353	}
+   354	
+   373	      audio_driver_context_audio_data = 
+   374	         current_audio->init(*settings->audio.device ?
+   375	               settings->audio.device : NULL,
+   376	               settings->audio.out_rate, settings->audio.latency,
+   377	               &new_rate);
+   378	   }
+   379	
+   380	   if (new_rate != 0)
+   381	      settings->audio.out_rate = new_rate;
+   382	
+   383	   if (!audio_driver_context_audio_data)
+   384	   {
+   385	      RARCH_ERR("Failed to initialize audio driver. Will continue without audio.\n");
+   386	      audio_driver_active = false;
+   387	   }
+   388	
+   389	   audio_driver_use_float = false;
+   390	   if (     audio_driver_active 
+   391	         && current_audio->use_float(audio_driver_context_audio_data))
+   392	      audio_driver_use_float = true;
+   393	
+=== 5. platform_qnx sprintf/system and sizes ===
+    52	static void frontend_qnx_get_environment_settings(int *argc, char *argv[],
+    53	      void *data, void *params_data)
+    54	{
+    55	    char assets_path[PATH_MAX] = {0};
+    56	    char data_path[PATH_MAX] = {0};
+    57	    char user_path[PATH_MAX] = {0};
+    58	    char tmp_path[PATH_MAX] = {0};
+    59	
+    60	    char workdir[PATH_MAX] = {0};
+    61	    getcwd(workdir, sizeof(workdir));
+    62	
+    63	    if(!string_is_empty(workdir))
+    64	    {
+    65	       snprintf(assets_path, sizeof(data_path),
+    66	             "%s/app/native/assets", workdir);
+    67	       snprintf(data_path, sizeof(data_path),
+    68	             "%s/data", workdir);
+    69	       snprintf(user_path, sizeof(user_path),
+    70	             "%s/shared/misc/retroarch", workdir);
+    71	       snprintf(tmp_path, sizeof(user_path),
+    72	             "%s/tmp", workdir);
+    73	    }
+    74	    else
+    75	    {
+    76	       snprintf(assets_path, sizeof(data_path), "app/native/assets");
+    77	       snprintf(data_path, sizeof(data_path), "data");
+    78	       snprintf(user_path, sizeof(user_path), "shared/misc/retroarch");
+    79	       snprintf(tmp_path, sizeof(user_path), "tmp");
+    80	    }
+    81	
+    82	   // app data
+   139	   // bundle copy
+   140	   char data_assets_path[PATH_MAX] = {0};
+   141	   sprintf(data_assets_path, "%s/%s", data_path, "assets");
+   142	   if(!path_file_exists(data_assets_path))
+   143	   {
+   144	       RARCH_LOG( "Copying application assets to data directory...\n" );
+   145	
+   146	       char copy_command[PATH_MAX] = {0};
+   147	       sprintf(copy_command, "cp -r %s/. %s", assets_path, data_path);
+   148	
+   149	       if(system(copy_command) == -1) {
+   150	         RARCH_LOG( "Asset copy failed: Shell could not be run.\n" );
+   151	       } else {
+   152	           RARCH_LOG( "Asset copy successful.\n");
+   153	       }
+   154	   }
+   155	
+=== 6. qnx_input_poll loop / discover ===
+   312	/* Find currently connected gamepads. */
+   313	static void qnx_discover_controllers(qnx_input_t *qnx)
+   314	{
+   315	   /* Get an array of all available devices. */
+   316	   int deviceCount;
+   317	   unsigned i;
+   318	
+   319	   screen_get_context_property_iv(screen_ctx,
+   320	         SCREEN_PROPERTY_DEVICE_COUNT, &deviceCount);
+   321	   screen_device_t* devices_found = (screen_device_t*)
+   322	      calloc(deviceCount, sizeof(screen_device_t));
+   323	   screen_get_context_property_pv(screen_ctx,
+   324	         SCREEN_PROPERTY_DEVICES, (void**)devices_found);
+   325	
+   326	   /* Scan the list for gamepad and joystick devices. */
+   327	   for(i = 0; i < qnx->pads_connected; ++i)
+   328	   {
+   329	      qnx_init_controller(qnx, &qnx->devices[i]);
+   330	   }
+   331	
+   332	   qnx->pads_connected = 0;
+   333	
+   334	   for (i = 0; i < deviceCount; i++)
+   335	   {
+   336	      int type;
+   337	      screen_get_device_property_iv(
+   338	            devices_found[i], SCREEN_PROPERTY_TYPE, &type);
+   339	
+   340	      if (type == SCREEN_EVENT_GAMEPAD  ||
+   341	          type == SCREEN_EVENT_JOYSTICK ||
+   342	          type == SCREEN_EVENT_KEYBOARD)
+   343	      {
+   344	         qnx->devices[qnx->pads_connected].handle = devices_found[i];
+   345	         qnx->devices[qnx->pads_connected].index = qnx->pads_connected;
+   346	         qnx_handle_device(qnx, &qnx->devices[qnx->pads_connected]);
+   347	
+   348	         if (qnx->pads_connected == MAX_PADS)
+   349	            break;
+   350	      }
+   351	   }
+   352	
+   353	   free(devices_found);
+   354	}
+   355	#endif
+   690	static void qnx_input_poll(void *data)
+   691	{
+   692	   qnx_input_t *qnx = (qnx_input_t*)data;
+   693	
+   694	   /* Request and process all available BPS events. */
+   695	   while(true)
+   696	   {
+   697	      bps_event_t *event = NULL;
+   698	      int rc = bps_get_event(&event, 0);
+   699	
+   700	      if(rc == BPS_SUCCESS)
+   701	      {
+   702	         int domain;
+   703	
+   704	         if (!event)
+   705	            break;
+   706	
+   707	         domain = bps_event_get_domain(event);
+   708	         if (domain == navigator_get_domain())
+   709	            qnx_handle_navigator_event(qnx, event);
+   710	         else if (domain == screen_get_domain())
+   711	            qnx_handle_screen_event(qnx, event);
+   712	      }
+   713	   }
+   714	}

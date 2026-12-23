@@ -1,0 +1,16 @@
+# M11 bridge lifecycle fix build summary
+
+MRP fix commit: 72124d92d3be2abb53f1d9ff253959f347c0da34
+MRP fix tree:   2c870dd3146973571e55ec7cf308de42a934abc3
+Parent:         5b0918963a262da80d63433f3cbdbd585e79d5c9
+
+Host regression:
+- Pre-fix: cycle 2 aborted with "bridge_insert() failed 0x280004 exists." (rc=1)
+- Post-fix: 3 cycles PASS (normal + ASan/UBSan)
+  host/bridge-lifecycle-pass.log, host/bridge-lifecycle-asan-ubsan-pass.log
+
+QNX (from committed tree, same BUILD_DIR path as Q10-tested cores):
+- MIDI:   307122 B, sha256 b790764ebb38ac40fe3cf62b949955687dd3c3c49250ba3f39e105118cdea4f5
+- no-MIDI:274994 B, sha256 87f0581e24302553dd608c690813c3faaad18902896e8f322a644b6dfbd34255
+- 68 warnings / 0 errors each; text_relocs=0; no DT_TEXTREL; 25 retro_*; 14/0 mj_*
+- clean rebuild from committed tree at same build path matches Q10-tested hashes byte-for-byte

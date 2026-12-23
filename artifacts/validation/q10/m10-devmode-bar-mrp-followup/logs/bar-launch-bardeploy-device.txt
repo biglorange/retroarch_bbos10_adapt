@@ -1,0 +1,11 @@
+TIME
+Wed Dec 23 10:36:54 HKT 2026
+NAV
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::screenLocked
+[n]windows_size:n:2
+PROCS
+APPDATA

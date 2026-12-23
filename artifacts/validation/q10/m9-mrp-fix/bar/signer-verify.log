@@ -1,0 +1,4 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=/home/orange/Work/00_Code/01_BB10/ra136-adapt/scripts/java8-legacy.security -Djdk.tls.client.protocols=TLSv1 -Dhttps.protocols=TLSv1
+Error: Bar is not RDK signed
+Error: Bar is not AUTHOR signed
+Error: This bar contains unsigned entries which have not been integrity-checked. 

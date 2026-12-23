@@ -1,0 +1,254 @@
+== time ==
+Wed Dec 23 10:38:08 HKT 2026
+== nav state ==
+[n]curr_window::none
+[n]ePage::Icons
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:2
+== procs ==
+223400180   1 p/native/RetroArch  10r REPLY       733212                      
+== appdata ==
+drwxr-x---   6 apps      dev7           4096 Dec 23 10:37 /accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/wifidirect
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/media
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/pim
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/bluetooth
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/mmsynclite
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/sharewith/search
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/.empty
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/4do_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/dosbox_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/fceu_next_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/fceumm_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/gambatte_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/genesis_plus_gx_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/mednafen_ngp_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/mednafen_pce_fast_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/mednafen_vb_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/mednafen_wswan_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/nano_j2me_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/nestopia_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/nxengine_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/pcsx_rearmed_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/prboom_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/snes9x_next_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/tyrquake_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/vba_next_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/vecx_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/cores/vmrp_libretro_qnx.so
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/00_example_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/2048_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/3dengine_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/4do_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/81_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/advanced_tests_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/atari800_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/beetle_psx_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/blastem_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bluemsx_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bnes_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_accuracy_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_balanced_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_cplusplus98_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_mercury_accuracy_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_mercury_balanced_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_mercury_performance_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/bsnes_performance_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/cap32_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/craft_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/cruzes_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/desmume_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/dinothawr_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/dolphin_launcher_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/dolphin_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/dosbox_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/easyrpg_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/emux_chip8_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/emux_gb_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/emux_nes_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/emux_sms_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha2012_cps1_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha2012_cps2_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha2012_cps3_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha2012_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha2012_neogeo_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fbalpha_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fceu_next_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fceumm_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/ffmpeg_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fmsx_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fsuae_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/fuse_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/gambatte_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/genesis_plus_gx_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/glupen64_gles3_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/glupen64_libretro.info
+/accounts/1000/appdata/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/data/info/gme_libretro.info
+== recent slog m9test/retroarch ==
+Dec 23 10:35:59.312             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:03.374                 cpdd.197288183          main_buffer      0  cpdd: Failed to get httpproxylogin attribute
+Dec 23 10:36:04.345             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:09.377             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:14.408             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:19.457             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:24.501             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:29.543             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:33.518               httpds.223068408       SLOGGER_LEGACY*     0  SSL_ERROR OTHER
+Dec 23 10:36:34.229               httpds.223084792       SLOGGER_LEGACY*     0  SSL_ERROR OTHER
+Dec 23 10:36:34.560             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:35.398            geolocation.9003151     location_manager      0  RequestManager::PowerModeChangeEvent() allowed modes - off:0 standby:1 on:1 bsm:0
+Dec 23 10:36:35.409              navigator.8208511              general  18800  received from [223154421] msg:launchApp res: err: id:223154421 dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [navcontrol.cpp:128]
+Dec 23 10:36:35.409              navigator.8208511              general  18800  launchApp: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [navcontrol.cpp:867]
+Dec 23 10:36:35.424                    mis.6824029              default  13102  mis[acdb_command.c:720]: [ACDB Command]->[AcdbCmdGetAudStrmTable]->Failed. DID [0x0000000E] APT [0x00011131].
+Dec 23 10:36:35.436              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type background) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:36:35.436              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:36:35.436              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:36:35.437              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:36:35.481                 keypad.7471213          keypad_info      3  keypad[WARNING]: Failed to register counters, cntrs_err=-6, cntr_gid=-1
+Dec 23 10:36:35.485      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - Message: show Id: perms-2 Peer: @system-control.122913377759287
+    applicationName: RetroArch M9 Test
+Dec 23 10:36:35.495      sys.dialogservice.8364166              default   1234  winId perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 = hash( @system-control.122913377759287.#.perms-2 )
+Dec 23 10:36:35.508              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:108 dat:{"modal":true,"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7","pid":8208511,"priority":false,"query":true} [services_pps:services.cpp:122]
+Dec 23 10:36:35.509              navigator.8208511              general  18800  nid=perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 group=007fa08644533c849e66a690db33823ec0a5ca7c pid=8208511 modal=1 priority=0 [services_create_notification:services.cpp:691]
+dat:json:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7","group":"007fa08644533c849e66a690db33823ec0a5ca7c"}
+  nid: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.512              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:109 dat:{"modal":true,"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7","pid":8208511,"priority":false,"query":false} [services_pps:services.cpp:122]
+dat:json:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7"}
+Dec 23 10:36:35.512              navigator.8208511              general  18800  showing dialog perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 [services_open_notification:services.cpp:1708]~RTT
+id::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+dat:json:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7","group":"007fa08644533c849e66a690db33823ec0a5ca7c","orientation":"portrait","edge":"top_up"}
+  nid: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.514      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesShowNotification Id: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 Peer: @notifications
+  nid: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.516                    mis.6824029              default  13102  mis[acdb_command.c:4741]: [ACDB Command]->[AcdbCmdGetAfeCmnTable]->failed. DID [0x0000000E] DSR [0x0000BB80].
+Dec 23 10:36:35.517   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Creating window ID perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.607                  lcdif.3592240                 INFO      0  @508: EXIT: RIM_MSM_Display_PowerLCD with bPowerEnable=1, retVal=0
+Dec 23 10:36:35.634   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Populated properties for window perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7: 
+Dec 23 10:36:35.634   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 created
+Dec 23 10:36:35.638   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [162] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.638   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [162] contained properties that were not changed - removing
+Dec 23 10:36:35.638   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [163] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.638   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [163] contained properties that were not changed - removing
+Dec 23 10:36:35.645      sys.dialogservice.8364166              default   1234  perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:36:35.645   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [164] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.645   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.645   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7: 
+Dec 23 10:36:35.676   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [165] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.676   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [165] contained properties that were not changed - removing
+Dec 23 10:36:35.676   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.681             pimcore.6152276..0                 info  10900  [ 63872k][          ][32][p10] pim.pim.objects.session  INFO     Granting all permissions, privileged client: has group 200, personal_only: False
+Dec 23 10:36:35.690      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x112e7938
+Dec 23 10:36:35.691   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7: 
+Dec 23 10:36:35.706   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [166] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.706   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [166] contained properties that were not changed - removing
+Dec 23 10:36:35.706   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.708      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111ff120
+Dec 23 10:36:35.709   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7: 
+Dec 23 10:36:35.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [167] for window "perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7" received
+Dec 23 10:36:35.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [167] contained properties that were not changed - removing
+Dec 23 10:36:35.739   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:36:35.739   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7: 
+Dec 23 10:36:35.942      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - response:perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 @notifications error:
+Dec 23 10:36:35.943              navigator.8208511              general  18800  msg: res:servicesShowNotification err: id:perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 dat:null [services_pps:services.cpp:122]
+Dec 23 10:36:35.943              navigator.8208511              general  18800  Notification: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 is now shown inside 007fa08644533c849e66a690db33823ec0a5ca7c [services_show_notification_done:services.cpp:1050]
+Dec 23 10:36:38.658                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:39.581             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:41.641                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:44.603             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:44.643                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:47.660                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:49.643             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:50.645                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:53.626                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:54.660             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:36:56.645                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:59.661                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:36:59.683             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:02.625            geolocation.9003151     location_manager      0  RequestManager::PowerModeChangeEvent() allowed modes - off:0 standby:1 on:0 bsm:0
+Dec 23 10:37:02.629                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:02.710                 keypad.7471213          keypad_info      3  keypad[WARNING]: Failed to register counters, cntrs_err=-6, cntr_gid=-1
+Dec 23 10:37:02.952                  lcdif.3592240                 INFO      0  @508: EXIT: RIM_MSM_Display_PowerLCD with bPowerEnable=0, retVal=0
+Dec 23 10:37:04.712             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:09.744             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:14.762             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:19.785             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:24.818             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:29.652            geolocation.9003151     location_manager      0  RequestManager::PowerModeChangeEvent() allowed modes - off:0 standby:1 on:1 bsm:0
+Dec 23 10:37:29.699                    mis.6824029              default  13102  mis[acdb_command.c:720]: [ACDB Command]->[AcdbCmdGetAudStrmTable]->Failed. DID [0x0000000E] APT [0x00011131].
+Dec 23 10:37:29.752                 keypad.7471213          keypad_info      3  keypad[WARNING]: Failed to register counters, cntrs_err=-6, cntr_gid=-1
+Dec 23 10:37:29.775                    mis.6824029              default  13102  mis[acdb_command.c:4741]: [ACDB Command]->[AcdbCmdGetAfeCmnTable]->failed. DID [0x0000000E] DSR [0x0000BB80].
+Dec 23 10:37:29.835             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:29.899                  lcdif.3592240                 INFO      0  @508: EXIT: RIM_MSM_Display_PowerLCD with bPowerEnable=1, retVal=0
+Dec 23 10:37:29.987             pimcore.6152276..0                 info  10900  [ 63872k][          ][32][p10] pim.pim.objects.session  INFO     Granting all permissions, privileged client: has group 200, personal_only: False
+Dec 23 10:37:30.559              navigator.8208511              general  18800  win:ModalLowDialog(Inactive) request Active/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:37:30.560              navigator.8208511              general  18800  ModalLowDialog Active 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:37:30.613           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:37:30.621           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:37:32.951                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:34.297      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - response:perms-2 @system-control.122913377759287 error:
+Dec 23 10:37:34.298              navigator.8208511              general  18800  msg:servicesRemoveNotification res: err: id:110 dat:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7"} [services_pps:services.cpp:122]
+Dec 23 10:37:34.298              navigator.8208511              general  18800  hiding dialog perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 [services_open_notification:services.cpp:1702]~RTT
+id::perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete
+dat:json:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7"}
+Dec 23 10:37:34.307      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesHideNotification Id: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete Peer: @notifications
+  nid: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:37:34.312              navigator.8208511              general  18800  msg:servicesRemoveNotification res: err: id:111 dat:{"nid":"perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7"} [services_pps:services.cpp:122]
+Dec 23 10:37:34.312              navigator.8208511              general  18800  nid perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 not found [services_remove_notification:services.cpp:1140]
+Dec 23 10:37:34.317      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Response: servicesRemoveNotification Error: nid not found
+Dec 23 10:37:34.523      sys.dialogservice.8364166              default   1234  Sending servicesHideNotification response for perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete
+Dec 23 10:37:34.523      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - response:perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete @notifications error:
+Dec 23 10:37:34.523              navigator.8208511              general  18800  msg: res:servicesHideNotification err: id:perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete dat:null [services_pps:services.cpp:122]
+Dec 23 10:37:34.523              navigator.8208511              general  18800  Notification: perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7-delete is now hidden inside 007fa08644533c849e66a690db33823ec0a5ca7c [services_hide_notification_done:services.cpp:1217]
+Dec 23 10:37:34.523              navigator.8208511              general  18800  win:ModalLowDialog(Active) request Inactive/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:37:34.524              navigator.8208511              general  18800  ModalLowDialog Inactive 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:37:34.544   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Destroying window ID perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7
+Dec 23 10:37:34.551      sys.dialogservice.8364166              default      8  I/Adreno200-EGLSUB (accounts/1000/appdata/sys.dialogservice/app/native/dialogservice)(pid:8364166)(tid:19): <updater_thread_cleanup:3598>: UT exit, freeing state:0x111ff120
+Dec 23 10:37:34.551   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-c9223876f9e9b7f334d53474a0b8feedb2813ac7 destroyed
+Dec 23 10:37:34.562              navigator.8208511              general  18800  enabling dev mode for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2540]
+Dec 23 10:37:34.563              navigator.8208511              general  18800  aps Moving AP com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (id: 223400180 pid: -1) to the foreground partition (was system) [partition.cpp:664]
+Dec 23 10:37:34.564              navigator.8208511              general  18800  app com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 has started with pid: 223400180, dev_mode: yes [core.cpp:2584]
+dname::com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+exit_reason::not_applicable
+Dec 23 10:37:34.695 com.RetroArch.m9test.testDev_Arch_m9teste9b1b405.223400180              default*  8900  BPS initializing
+Dec 23 10:37:34.695 com.RetroArch.m9test.testDev_Arch_m9teste9b1b405.223400180              default   8900  BPS initialized successfully
+Dec 23 10:37:34.863             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:35.918                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:37.095              navigator.8208511              general  18800  found : com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [activate:UIIcon.cpp:284]
+Dec 23 10:37:38.935                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:38.970  devb_sdmmc_rim_msmsdcc.733212       SLOGGER_LEGACY   1800  eMMC: errors 0 slow 0 total 650000, timestamp 59180071
+Dec 23 10:37:39.881             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:41.920                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:42.153  devb_sdmmc_rim_msmsdcc.733212       SLOGGER_LEGACY   1800  eMMC: errors 0 slow 0 total 660000, timestamp 59183254
+Dec 23 10:37:43.557              navigator.8208511              general  18800  found : com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [activate:UIIcon.cpp:284]
+Dec 23 10:37:44.164  devb_sdmmc_rim_msmsdcc.733212       SLOGGER_LEGACY   1800  eMMC: errors 0 slow 0 total 670000, timestamp 59185265
+Dec 23 10:37:44.894             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:44.936                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:47.921                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:47.921               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:37:49.705              navigator.8208511              general  18800  found : com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [activate:UIIcon.cpp:284]
+Dec 23 10:37:49.929             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:50.922                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:50.922               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:37:53.922                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:53.922               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:37:54.941             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:37:56.922                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:56.922               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:37:59.924                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:37:59.924               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:37:59.961             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:38:02.925                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:38:02.926               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:38:04.976             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:38:05.926                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:38:05.926               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)
+Dec 23 10:38:07.197                  bbio.10129607                 buf0    500  Internet Registration failed: Could not resolve: inet.registration.blackberry.com (Domain name not found)
+Dec 23 10:38:08.925                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:38:08.925               dispctrl.3592240                 INFO      0  DSI_Display_ClientRead: rc=0x00000000, sReadPacket.uErrorCode=0x00000000 (msm8960_dsi_read:889)

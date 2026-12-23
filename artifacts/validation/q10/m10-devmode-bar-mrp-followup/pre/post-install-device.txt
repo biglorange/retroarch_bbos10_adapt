@@ -1,0 +1,105 @@
+== post-install device state ==
+Wed Dec 23 10:22:46 HKT 2026
+== m9test dirs ==
+drwxrwxr-x   5 apps      dev7           4096 Dec 23 10:21 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+== installed files ==
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/META-INF/MANIFEST.MF
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/bar-descriptor.xml
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/.empty
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/4do_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/dosbox_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/fceu_next_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/fceumm_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/gambatte_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/genesis_plus_gx_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/mednafen_ngp_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/mednafen_pce_fast_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/mednafen_vb_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/mednafen_wswan_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/nano_j2me_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/nestopia_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/nxengine_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/pcsx_rearmed_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/prboom_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/snes9x_next_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/tyrquake_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/vba_next_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/vecx_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/vmrp_libretro_qnx.so
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/00_example_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/2048_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/3dengine_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/4do_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/81_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/advanced_tests_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/atari800_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/beetle_psx_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/blastem_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bluemsx_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bnes_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_accuracy_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_balanced_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_cplusplus98_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_mercury_accuracy_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_mercury_balanced_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_mercury_performance_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/bsnes_performance_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/cap32_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/craft_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/cruzes_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/desmume_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/dinothawr_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/dolphin_launcher_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/dolphin_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/dosbox_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/easyrpg_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/emux_chip8_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/emux_gb_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/emux_nes_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/emux_sms_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha2012_cps1_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha2012_cps2_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha2012_cps3_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha2012_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha2012_neogeo_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fbalpha_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fceu_next_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fceumm_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/ffmpeg_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fmsx_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fsuae_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/fuse_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/gambatte_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/genesis_plus_gx_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/glupen64_gles3_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/glupen64_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/gme_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/gpsp_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/gw_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/handy_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/hatari_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/imageviewer_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/lutro_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/mame2000_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/mame2003_libretro.info
+/apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/info/mame2003_midway_libretro.info
+== installed ELF hashes/cksum ==
+-rwxrwxr-x   1 apps      dev7        1847285 Dec 23 10:21 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/RetroArch
+1976603840    1847285 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/RetroArch
+-rwxrwxr-x   1 apps      dev7         306731 Dec 23 10:20 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/vmrp_libretro_qnx.so
+ 422971700     306731 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/vmrp_libretro_qnx.so
+-rwxrwxr-x   1 apps      dev7        2957635 Dec 23 10:20 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/nano_j2me_libretro_qnx.so
+1050676609    2957635 /apps/com.RetroArch.m9test.testDev_Arch_m9teste9b1b405/native/assets/cores/nano_j2me_libretro_qnx.so
+== appdata files ==
+== processes ==
+== formal app ==
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== storage ==
+/dev/emmc/user0              13G      5.9G      7.2G      45%  /               
+== screenshot tools ==
+screencapture
+screeninfo
+screencapture
+screeninfo
+snapshot

@@ -1,0 +1,6 @@
+# FreeType/font tooling environment for BB10 (host side only)
+# Python: CPython 3.14.10, x86_64 Linux
+# Native FreeType bundled by Pillow wheel: 2.14.3 (libfreetype .so.6.20.6)
+# Generated from historical working venv ra136-adapt/work/venv/nano-ttf-ft2143
+# (uv-created, no pip/setuptools/wheel installed).
+pillow==13.0.0

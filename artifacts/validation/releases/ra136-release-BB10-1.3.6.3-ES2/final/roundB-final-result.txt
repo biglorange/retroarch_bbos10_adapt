@@ -1,0 +1,28 @@
+P2 Round B - final results
+Date: 2026-12-07
+Device: Q10 / BB10 10.3 / RetroArch 1.3.6.3-ES2
+
+1. Continuous start/exit: PASS
+2. Repeated save overwrite: PASS
+3. Reboot persistence: PASS
+4. Rapid keys / pause-resume: PASS
+5. Log check: PASS
+
+Log check evidence:
+- Last 6000 slog lines: no SIGSEGV, SIGBUS, SIGILL, core dumped,
+  panic, fatal, assert.
+- RetroArch running; only normal EGL surface rebuild messages.
+- No new core dump this round. appdata/logs/RetroArch.core is the old
+  12:38 dump; exclude from release, archive separately if desired.
+- Save files updated this round:
+  start1_game存档一.rms 1406 B, start1_role.rms 82 B,
+  start1_time.rms 56 B, xingchenbian.mrp 392157 B.
+- Save dirs apps:10188 / 2775; files app-writable.
+- content_history.lpl has no probe entries.
+- Active input_probe / rms-diag / vmrp_audio.log absent.
+- Only the deployment backup still contains the old probe per-core cfg;
+  it is historical and must be excluded from the BAR.
+- VMRP cksum 2524938555 / 306639; nano 2370928065 / 2895899.
+
+P2 result: PASS.
+Next: formal BAR packaging, unpack audit, clean install acceptance.

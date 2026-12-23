@@ -1,0 +1,8 @@
+Device: Q10 10.3.3.3216 / 192.168.123.108
+Pre-test backup: host /tmp/bb10-unified-q10/device-pre/backup (RetroArch.orig, cores, info, configs; sha256 recorded)
+Device BAR backup: current RetroArch 1.3.6 BAR already present locally at ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar; device copy matched SHA256 73a063e7...
+Device writes (all under app-private test root unless noted):
+- /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/ (created, populated with candidate bin/cores/info/config/system copies/test content, used for all runs; removed at end)
+- /var/tmp/q10_unified_mrp.png and /var/tmp/q10_unified_mrp_test.png (screen capture attempts; removed at end)
+No writes: /accounts/1000/shared/misc/retroarch config/saves/states/system/content; /apps/.../native; existing data/cores/info; system/bootloader/OS.
+Cleanup: candidate processes stopped, testroot removed, temp screenshots removed; df restored to 5.6G used / 7.5G avail; pre/post manifest APP/CFG/CORES/INFO/SAVES/STATES/SAVEDIRS/CONTENT equal.

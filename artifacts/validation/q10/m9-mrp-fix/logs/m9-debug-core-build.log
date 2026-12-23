@@ -1,0 +1,55 @@
+make: Entering directory '/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes'
+mkdir -p /tmp/opencode/m9-mrp-build-debug/midi/obj
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c network.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/network.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c fileLib.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/fileLib.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c vmrp.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/vmrp.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c utils.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/utils.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c rbtree.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/rbtree.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c bridge.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/bridge.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c memory.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/memory.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c cJSON.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/cJSON.o
+fileLib.c: In function 'my_close':
+utils.c: In function 'dumpMemStr':fileLib.c:46:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+
+utils.c:93:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+network.c: In function 'parseHostPort':
+network.c:69:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+fileLib.c: In function 'my_closedir':
+fileLib.c:183:11: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+network.c: In function 'my_recvfrom':
+network.c:535:50: warning: pointer targets in passing argument 6 of 'recvfrom' differ in signedness [-Wpointer-sign]
+/home/orange/Work/00_Code/01_BB10/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/usr/include/sys/socket.h:600:9: note: expected 'socklen_t * restrict' but argument is of type 'int *'
+bridge.c: In function 'br__mr_c_function_new':
+bridge.c:151:46: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_memcpy':
+bridge.c:193:34: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_memset':
+bridge.c:206:34: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_drawBitmap':
+bridge.c:240:41: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_write':
+bridge.c:276:36: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_log':
+bridge.c:374:31: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c:374:45: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_test':
+bridge.c:420:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_exit':
+bridge.c:431:46: warning: unused parameter 'uc' [-Wunused-parameter]
+bridge.c: In function 'br_mr_playSound':
+bridge.c:718:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'br_mr_stopSound':
+bridge.c:809:40: warning: unused parameter 'o' [-Wunused-parameter]
+bridge.c: In function 'hooks_init':
+bridge.c:1452:23: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+bridge.c: At top level:
+bridge.c:127:12: warning: 'bridge_mem_read' defined but not used [-Wunused-function]
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c guest_memory.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/guest_memory.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c arm_runtime.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/arm_runtime.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c backend_native_arm.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/backend_native_arm.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c compat_qnx.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/compat_qnx.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c frontends/libretro/libretro.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/frontends/libretro/libretro.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c backend_native_arm.S -o /tmp/opencode/m9-mrp-build-debug/midi/obj/backend_native_arm_asm.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -I./header -I./frontends/libretro -DVMRP_ENABLE_MIDI=1 -DVMRP_AUDIO_DEBUG=0 -DVMRP_DIAG=0 -I/home/orange/Work/00_Code/01_BB10/modules/midi-synth/include -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -c /home/orange/Work/00_Code/01_BB10/modules/midi-synth/src/midi_player.c -o /tmp/opencode/m9-mrp-build-debug/midi/obj/midi_player.o
+qcc -Vgcc_ntoarmv7le -D_QNX_SOURCE -O2 -g -Wall -Wextra -std=gnu99 -fPIC -DNETWORK_SUPPORT -DVMRP -DVMRP_LIBRETRO -DVMRP_ENABLE_NATIVE_ARM -DDEBUG -shared -o /tmp/opencode/m9-mrp-build-debug/midi/vmrp_libretro_qnx.so /tmp/opencode/m9-mrp-build-debug/midi/obj/network.o /tmp/opencode/m9-mrp-build-debug/midi/obj/fileLib.o /tmp/opencode/m9-mrp-build-debug/midi/obj/vmrp.o /tmp/opencode/m9-mrp-build-debug/midi/obj/utils.o /tmp/opencode/m9-mrp-build-debug/midi/obj/rbtree.o /tmp/opencode/m9-mrp-build-debug/midi/obj/bridge.o /tmp/opencode/m9-mrp-build-debug/midi/obj/memory.o /tmp/opencode/m9-mrp-build-debug/midi/obj/cJSON.o /tmp/opencode/m9-mrp-build-debug/midi/obj/guest_memory.o /tmp/opencode/m9-mrp-build-debug/midi/obj/arm_runtime.o /tmp/opencode/m9-mrp-build-debug/midi/obj/backend_native_arm.o /tmp/opencode/m9-mrp-build-debug/midi/obj/compat_qnx.o /tmp/opencode/m9-mrp-build-debug/midi/obj/frontends/libretro/libretro.o /tmp/opencode/m9-mrp-build-debug/midi/obj/backend_native_arm_asm.o /tmp/opencode/m9-mrp-build-debug/midi/obj/midi_player.o /tmp/opencode/m9-dump-stub.o -lsocket -lm
+make: Leaving directory '/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes'

@@ -1,0 +1,106 @@
+=== toolchain ===
+QNX_HOST=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86
+QNX_TARGET=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6
+cc: targets available in $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86/etc/qcc:
+	4.6.3,gcc_ntoarmv7le	
+	4.6.3,gcc_ntoarmv7le_cpp-ne	
+	4.6.3,gcc_ntoarmv7le_cpp	
+=== sysroot headers ===
+HEADER OK usr/include/EGL/egl.h
+HEADER OK usr/include/GLES2/gl2.h
+HEADER OK usr/include/GLES3/gl3.h
+HEADER OK usr/include/freetype2/ft2build.h
+HEADER OK usr/include/screen/screen.h
+HEADER OK usr/include/bps/screen.h
+HEADER OK usr/include/bps/navigator.h
+HEADER OK usr/include/bps/event.h
+HEADER OK usr/include/AL/al.h
+HEADER OK usr/include/AL/alc.h
+HEADER OK usr/include/alsa/asoundlib.h
+HEADER OK usr/include/sys/asoundlib.h
+HEADER OK usr/include/png.h
+HEADER OK usr/include/zlib.h
+HEADER OK usr/include/sys/socket.h
+HEADER OK usr/include/pthread.h
+HEADER OK usr/include/packageinfo.h
+=== sysroot libraries ===
+LIB OK libbps.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libbps.so
+LIB OK libpackageinfo.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libpackageinfo.so
+LIB OK libsocket.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libsocket.so
+LIB OK libasound.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libasound.so
+LIB OK libOpenAL.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libOpenAL.so
+LIB OK libpng.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libpng.so
+LIB OK libc.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libc.so
+LIB OK libz.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libz.so
+LIB OK libscreen.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libscreen.so
+LIB OK libEGL.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libEGL.so
+LIB OK libGLESv2.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libGLESv2.so
+LIB OK libfreetype.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libfreetype.so
+LIB OK libm.so $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libm.so
+=== target-override include ===
+drwxr-xr-x 2 orange wheel 72 Oct 31  2014 $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/../target-override/usr/include
+=== binary driver symbols ===
+--- gfx_ctx_qnx ---
+001863cc D gfx_ctx_qnx
+0000b400 t gfx_ctx_qnx_bind_api
+00022798 t gfx_ctx_qnx_bind_hw_render
+000ec7d0 t gfx_ctx_qnx_check_window
+00022748 t gfx_ctx_qnx_destroy
+0000b428 t gfx_ctx_qnx_get_flags
+00031ca0 t gfx_ctx_qnx__get_metrics
+00017ffc t gfx_ctx_qnx_get_proc_address
+00022874 t gfx_ctx_qnx_get_video_size
+0000b410 t gfx_ctx_qnx_has_focus
+0000b420 t gfx_ctx_qnx_has_windowed
+00036acc t gfx_ctx_qnx_init
+0000b3cc t gfx_ctx_qnx_input_driver
+0000b430 t gfx_ctx_qnx_set_flags
+0000b3bc t gfx_ctx_qnx_set_resize
+00035ac0 t gfx_ctx_qnx_set_swap_interval
+0000b3c4 t gfx_ctx_qnx_set_video_mode
+0000b418 t gfx_ctx_qnx_suppress_screensaver
+000227bc t gfx_ctx_qnx_swap_buffers
+000afca8 t gfx_ctx_qnx_update_window_title
+--- qnx_input ---
+00010bd8 t qnx_input_free_input
+0000c4a8 t qnx_input_get_capabilities
+0000c4b4 t qnx_input_get_joypad_driver
+000af698 t qnx_input_init
+0000c4bc t qnx_input_keyboard_mapping_is_blocked
+0000c4c8 t qnx_input_keyboard_mapping_set_block
+0000c4a0 t qnx_input_meta_key_pressed
+001179a4 t qnx_input_poll
+000275e0 t qnx_input_state
+--- qnx_joypad ---
+00188160 D qnx_joypad
+0000c548 t qnx_joypad_axis
+0000c4fc t qnx_joypad_button
+0000c630 t qnx_joypad_destroy
+000af3a0 t qnx_joypad_init
+0000c4d4 t qnx_joypad_name
+0000c61c t qnx_joypad_poll
+0000c620 t qnx_joypad_query_pad
+--- frontend_ctx_qnx ---
+00188cc4 D frontend_ctx_qnx
+--- audio_alsa ---
+001881bc D audio_alsa
+--- audio_openal ---
+00188bdc D audio_openal
+--- video_gl ---
+001881f0 D video_gl
+--- input_qnx ---
+001880b4 D input_qnx
+=== linked NEEDED vs sysroot ===
+NEEDED_OK libbps.so.3 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libbps.so.3
+NEEDED_OK libpackageinfo.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libpackageinfo.so.1
+NEEDED_OK libsocket.so.3 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libsocket.so.3
+NEEDED_OK libasound.so.2 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libasound.so.2
+NEEDED_OK libOpenAL.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libOpenAL.so.1
+NEEDED_OK libpng16.so.0 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libpng16.so.0
+NEEDED_OK libc.so.3 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libc.so.3
+NEEDED_OK libz.so.2 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libz.so.2
+NEEDED_OK libscreen.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libscreen.so.1
+NEEDED_OK libEGL.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libEGL.so.1
+NEEDED_OK libGLESv2.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libGLESv2.so.1
+NEEDED_OK libfreetype.so.1 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/usr/lib/libfreetype.so.1
+NEEDED_OK libm.so.2 -> $PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/lib/libm.so.2

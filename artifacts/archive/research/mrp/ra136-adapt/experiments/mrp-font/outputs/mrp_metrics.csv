@@ -1,0 +1,11 @@
+variant,family,roi,ink_px,core_frac_ink,mid_frac_ink,mean_cover_ink,grad_rms,mid_run_px_mean,mid_run_px_p90,edge_ramp_px_mean,edge_ramp_px_p90,note
+java_ttf_medium_default,"Java TTF auto (8bpp AA, em=12)",med_dark,1992,0.0422,0.8183,0.4671,0.2572,6.439,14.0,8.63,19.0,actual default Q10 path: core 320x320 -> 720x720 2.25x nearest
+java_ttf_medium_default,"Java TTF auto (8bpp AA, em=12)",med_line2,2147,0.0,0.9166,0.4174,0.2209,7.983,20.0,10.06,21.0,same string as MRP fixture line2: 开启音乐?是否
+java_ttf_small_default,"Java TTF auto (8bpp AA, em=10)",small_dark,1530,0.0026,0.8843,0.4218,0.22,6.691,16.0,9.29,19.0,actual default Q10 path
+java_ttf_large_default,"Java TTF auto (8bpp AA, em=16)",large_dark,3224,0.1126,0.7633,0.5094,0.2827,6.084,13.0,8.1,19.0,actual default Q10 path
+java_builtin_aa_medium_ref,Java builtin 2bpp AA,med_dark,2226,0.1447,0.8553,0.5727,0.2715,5.814,13.0,6.48,15.0,"reference only, not default Q10 path"
+java_builtin_1bpp_mono_ref,Java builtin 1bpp mono,med_dark,1509,1.0,0.0,1.0,0.4444,0.0,0.0,1.0,1.0,"reference only: proves 1bpp has core=1, ramp=1 under same 2.25x nearest"
+java_schemeA_proto,Java TTF 2x HD prototype (em=24),med_dark,1528,0.3187,0.5798,0.6211,0.4099,2.105,3.0,3.11,5.0,"host HD prototype, 640x640 -> 720x720 1.125x nearest"
+mrp_gb16_hard,MRP gb16.uc2 16x16 1bpp,med_dark,1927,1.0,0.0,1.0,0.4999,0.0,0.0,1.0,1.0,"controlled MRP fixture, same string/ROI as FontMatrix MEDIUM line1"
+mrp_gb16_hard,MRP gb16.uc2 16x16 1bpp,med_line2,1877,1.0,0.0,1.0,0.5065,0.0,0.0,1.0,1.0,"controlled MRP fixture, same string/ROI as FontMatrix MEDIUM line2"
+mrp_actual_gs2_prompt,MRP gb16.uc2 16x16 1bpp,prompt,2069,1.0,0.0,1.0,0.4827,0.0,0.0,1.0,1.0,real captured game frame 是否开启声音?; white on black

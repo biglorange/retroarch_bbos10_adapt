@@ -1,0 +1,40 @@
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x7f641a77e014
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=416 count=51
+hooks_init: malloc done ptr=0x7f641a77e264
+hooks_init: add_code_hook start 0x280254-0x2803F4
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x562bc7603364
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0x2C0000 len:20
+ok: cycle 1 bridge_init + dispatch + alloc (mr_c_function=0x2804B4)
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+bridge_insert() failed 0x280004 exists.
+pre_rc=1

@@ -1,0 +1,197 @@
+== time state ==
+Wed Dec 23 10:30:29 HKT 2026
+[n]curr_window::com.RetroArch.m9test.testDev_Arch_m9teste9b1b405
+[n]ePage::RunningApps
+[n]fullscreen::0
+[n]idleMode::not idle
+[n]isDeviceLocked::notLocked
+[n]windows_size:n:3
+== procs filter ==
+ 6402135   1 sr/sbin/bslauncher  19r RECEIVE     2                           
+ 6402135   2 sr/sbin/bslauncher  12r CONDVAR     (0xfbbd2a0)                 
+ 8208501   1 base/sbin/launcher  12r RECEIVE     1                           
+ 8208501   2 base/sbin/launcher   1r REPLY       3489838                     
+ 8208501   3 base/sbin/launcher  12r SIGWAITINFO                             
+ 8208511   1 ator/app/navigator  14r CONDVAR     (0x10d62554)                
+ 8208511   2 ator/app/navigator  13r CONDVAR     (0x10d3eda0)                
+ 8208511   3 ator/app/navigator  14r REPLY       3592240                     
+ 8208511   4 ator/app/navigator  13r RECEIVE     2                           
+ 8208511   5 ator/app/navigator  14r RECEIVE     5                           
+ 8208511   6 ator/app/navigator  34r CONDVAR     (0x10ebb994)                
+ 8208511   7 ator/app/navigator  34r CONDVAR     (0x10ee13a4)                
+ 8208511   8 ator/app/navigator  13r CONDVAR     (0x10d3aca8)                
+ 8208511   9 ator/app/navigator  14r CONDVAR     (0x10d67868)                
+ 9314400   1 ces/app/native/adl  13r CONDVAR     (0x10a7d078)                
+ 9314400   2 ces/app/native/adl  13r CONDVAR     (0x11185918)                
+ 9314400   3 ces/app/native/adl  13r CONDVAR     (0x11185990)                
+ 9314400   4 ces/app/native/adl  12r REPLY       3592240                     
+ 9314400   5 ces/app/native/adl  13r REPLY       3489838                     
+ 9314400   6 ces/app/native/adl  19r RECEIVE     1                           
+ 9314400   7 ces/app/native/adl  13r CONDVAR     (0x10ecdc0c)                
+ 9314400   8 ces/app/native/adl  13r RECEIVE     5                           
+ 9314400   9 ces/app/native/adl  13r CONDVAR     (0x10ab0f68)                
+ 9314400  10 ces/app/native/adl  13r CONDVAR     (0x10e137e8)                
+ 9314400  12 ces/app/native/adl  13r SIGWAITINFO                             
+10780883   1 app/native/bbmcore  10r SIGWAITINFO                             
+10780883   2 app/native/bbmcore  10r CONDVAR     (0x1137097c)                
+10780883   3 app/native/bbmcore  10r REPLY       9339026                     
+10780883   4 app/native/bbmcore  10r REPLY       9339026                     
+10780883   5 app/native/bbmcore  10r REPLY       9339026                     
+10780883   6 app/native/bbmcore  10r REPLY       9339026                     
+10780883   7 app/native/bbmcore  10r REPLY       9339026                     
+10780885   1 app/native/bbio-cm  10r SIGWAITINFO                             
+10936537   1 in/webkit-launcher  10r RECEIVE     4                           
+10936537   2 in/webkit-launcher  10r SIGWAITINFO                             
+10936537   3 in/webkit-launcher  10r REPLY       3489838                     
+10936537   4 in/webkit-launcher  10r CONDVAR     (0x780e7cbc)                
+10936537   5 in/webkit-launcher  10r CONDVAR     (0x780e7cbc)                
+12775461   1 app/native/sysmond  10r RECEIVE     2                           
+12779743   1 ve/AppWorldService  10r RECEIVE     2                           
+12779743   2 ve/AppWorldService  10r RECEIVE     8                           
+12779752   1 y6E/app/native/scs  10r CONDVAR     (0x10a62600)                
+12779752   2 y6E/app/native/scs  10r NANOSLEEP                               
+12779752   3 y6E/app/native/scs  10r REPLY       3489838                     
+12779752   4 y6E/app/native/scs  10r REPLY       3489838                     
+12779752   5 y6E/app/native/scs  10r RECEIVE     2                           
+12779752   6 y6E/app/native/scs  10r RECEIVE     5                           
+12779752   7 y6E/app/native/scs  10r SIGWAITINFO                             
+12779752   8 y6E/app/native/scs  10r REPLY       3489838                     
+12779752   9 y6E/app/native/scs  10r REPLY       3489838                     
+12779752  10 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  11 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  12 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  13 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  14 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  15 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  16 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  17 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  18 y6E/app/native/scs  10r RECEIVE     8                           
+12779752  19 y6E/app/native/scs  12r RECEIVE     8                           
+12779752  20 y6E/app/native/scs  10r RECEIVE     12                          
+12779752  21 y6E/app/native/scs  12r RECEIVE     12                          
+12779752  22 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  23 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  24 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  25 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  26 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  27 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  28 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  29 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  30 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  31 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  32 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  33 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  34 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  35 y6E/app/native/scs  15r RECEIVE     12                          
+12779752  36 y6E/app/native/scs  10r RECEIVE     12                          
+13864999   1 em/bin/app_process  10r SIGWAITINFO                             
+13864999   2 em/bin/app_process  10r CONDVAR     (0x106dce04)                
+13864999   3 em/bin/app_process  10r CONDVAR     (0x112ccf3c)                
+13864999   4 em/bin/app_process  10r CONDVAR     (0x1063df2c)                
+13865164   1 ystem/bin/installd  10r REPLY       5292100                     
+14594262   1 em/bin/app_process  10r REPLY       13652193                    
+14594262   2 em/bin/app_process  10r CONDVAR     (0x107ac1a4)                
+14594262   3 em/bin/app_process  10r SIGWAITINFO                             
+14594262   4 em/bin/app_process  10r CONDVAR     (0x784c5980)                
+14594262   5 em/bin/app_process  15r CONDVAR     (0x784ec164)                
+14594262   6 em/bin/app_process  10r CONDVAR     (0x112ef6cc)                
+14594262   7 em/bin/app_process  10r CONDVAR     (0x1063df2c)                
+14594262   8 em/bin/app_process  10r CONDVAR     (0x1063dac4)                
+14594262   9 em/bin/app_process  10r REPLY       13652193                    
+14594262  10 em/bin/app_process  10r REPLY       13652193                    
+14594262  11 em/bin/app_process  10r RECEIVE     2                           
+14594262  12 em/bin/app_process  15r SIGWAITINFO                             
+14594262  13 em/bin/app_process  15r CONDVAR     (0x11346580)                
+14594262  14 em/bin/app_process  15r CONDVAR     (0x11340850)                
+14594262  15 em/bin/app_process  10r RECEIVE     5                           
+14594262  16 em/bin/app_process  12r SIGWAITINFO                             
+14594262  17 em/bin/app_process  10r RECEIVE     8                           
+14594262  18 em/bin/app_process  10r RECEIVE     11                          
+14594262  19 em/bin/app_process  12r RECEIVE     14                          
+14594262  20 em/bin/app_process  12r SIGWAITINFO                             
+14594262  21 em/bin/app_process  14r SIGWAITINFO                             
+14594262  22 em/bin/app_process  10r RECEIVE     17                          
+14594262  23 em/bin/app_process  12r SIGWAITINFO                             
+14594262  24 em/bin/app_process  10r CONDVAR     (0x113baf3c)                
+14594262  25 em/bin/app_process  10r REPLY       720923                      
+14594262  26 em/bin/app_process  10r SIGWAITINFO                             
+14594262  27 em/bin/app_process  10r RECEIVE     23                          
+14594262  28 em/bin/app_process  10r RECEIVE     26                          
+14594262  29 em/bin/app_process  10r RECEIVE     29                          
+14594262  30 em/bin/app_process  10r SIGWAITINFO                             
+14594262  31 em/bin/app_process  10r CONDVAR     (0x11408a78)                
+14594262  32 em/bin/app_process  10r SIGWAITINFO                             
+14594262  33 em/bin/app_process  10r RECEIVE     32                          
+14594262  34 em/bin/app_process  10r SIGWAITINFO                             
+14594262  35 em/bin/app_process  10r RECEIVE     35                          
+14594262  36 em/bin/app_process  10r CONDVAR     (0x1140ac28)                
+14594262  37 em/bin/app_process  15r SIGWAITINFO                             
+14594262  38 em/bin/app_process  15r RECEIVE     38                          
+== slog all 10:25:55-10:26:02 filtered ==
+Dec 23 10:25:55.351                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:25:55.351             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:25:56.605              navigator.8208511              general  18800  received from [219627768] msg:launchApp res: err: id: dat:{"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:128]
+Dec 23 10:25:56.605              navigator.8208511              general  18800  launchApp: {"dname":"com.RetroArch.m9test.testDev_Arch_m9teste9b1b405"} [navcontrol.cpp:867]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  App: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 (launch type foreground) has entry type of Qnx/Elf for NULL entry point [core_is_deprecated_application:core.cpp:5859]
+Dec 23 10:25:56.606              navigator.8208511              general  18800  core_start_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:1154]
+Dec 23 10:25:56.607              navigator.8208511              general  18800  core_run_app: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [core.cpp:2072]
+Dec 23 10:25:56.609              navigator.8208511              general  18800  send msg:start dat:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405,ORIENTATION=0,ROTATION=top_up,WIDTH=720,HEIGHT=720,COVERWIDTH=310,COVERHEIGHT=211,DISPLAY_ID=1,DISPLAY_MODE=HH,DISPLAY_PROXIMITY=LOCAL,WINDOW_TYPE=main,AUTOORIENTS=auto id:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [launcher.cpp:121]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  window(-1):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  apphandler_show_window: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:1604]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  splash thread (splash-9) started for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:130]
+Dec 23 10:25:56.610              navigator.8208511              general  18800  create splash window for com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [splash.cpp:181]
+Dec 23 10:25:56.643              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_show_splash:apphandler.cpp:1873]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  window(2):com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [setCurrWindow:WinManager.cpp:382]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:56.676              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:56.695      sys.dialogservice.8364166              default   1234  pps: /pps/services/dialog/system-control?cred,server - Message: show Id: perms-1 Peer: @system-control.121530398289975
+Dec 23 10:25:56.708      sys.dialogservice.8364166              default   1234  winId perms-8d0bccb67580db6097df145779f33b07a2259407 = hash( @system-control.121530398289975.#.perms-1 )
+Dec 23 10:25:56.723              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:104 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":true} [services_pps:services.cpp:122]
+Dec 23 10:25:56.723              navigator.8208511              general  18800  nid=perms-8d0bccb67580db6097df145779f33b07a2259407 group=007fa08644533c849e66a690db33823ec0a5ca7c pid=8208511 modal=1 priority=0 [services_create_notification:services.cpp:691]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  msg:servicesAddNotification res: err: id:105 dat:{"modal":true,"nid":"perms-8d0bccb67580db6097df145779f33b07a2259407","pid":8208511,"priority":false,"query":false} [services_pps:services.cpp:122]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  showing dialog perms-8d0bccb67580db6097df145779f33b07a2259407 [services_open_notification:services.cpp:1708]~RTT
+Dec 23 10:25:56.728              navigator.8208511              general  18800  win:ModalLowDialog(Inactive) request Active/360 [requestMode:WmWindowManager.cpp:247]
+Dec 23 10:25:56.728              navigator.8208511              general  18800  ModalLowDialog Active 0 [WmUpdateWindowDiffAction.cpp:47]
+Dec 23 10:25:56.730      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - Message: servicesShowNotification Id: perms-8d0bccb67580db6097df145779f33b07a2259407 Peer: @notifications
+Dec 23 10:25:56.730   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::Creating window ID perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::Populated properties for window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.734   sys.dialogservice.8364166..0        csuifw_server  15555  QNXApplicationEngineImpl::window ID perms-8d0bccb67580db6097df145779f33b07a2259407 created
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [156] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [156] contained properties that were not changed - removing
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [157] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.739   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [157] contained properties that were not changed - removing
+Dec 23 10:25:56.742      sys.dialogservice.8364166              default   1234  perms-8d0bccb67580db6097df145779f33b07a2259407 Joining Group 007fa08644533c849e66a690db33823ec0a5ca7c
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [158] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [158] contained properties that were not changed - removing
+Dec 23 10:25:56.760   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.769   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [159] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.774   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [160] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [160] contained properties that were not changed - removing
+Dec 23 10:25:56.799   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.804   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.805           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.808           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  WindowController::sendRequest: New Request [161] for window "perms-8d0bccb67580db6097df145779f33b07a2259407" received
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0         csuifw_error  15555  WindowController::runRequest: Request [161] contained properties that were not changed - removing
+Dec 23 10:25:56.833   sys.dialogservice.8364166..0        csuifw_server  15555  ::perms-8d0bccb67580db6097df145779f33b07a2259407
+Dec 23 10:25:56.834   sys.dialogservice.8364166..0        csuifw_server  15555  ScreenWindow::transforming window perms-8d0bccb67580db6097df145779f33b07a2259407: 
+Dec 23 10:25:56.841           sys.keyboard.8376461                 slow      7  setHintsAllowed: allowed 1, global 0
+Dec 23 10:25:57.026              navigator.8208511              general  18800  com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler_open_app_window:apphandler.cpp:726]~RTT
+Dec 23 10:25:57.026              navigator.8208511              general  18800  screen_reset_corporate_group_idle failed - missing rundata or window [screen.cpp:4842]
+Dec 23 10:25:57.058      sys.dialogservice.8364166              default   1234  pps: /pps/system/navigator/notifications - response:perms-8d0bccb67580db6097df145779f33b07a2259407 @notifications error:
+Dec 23 10:25:57.058              navigator.8208511              general  18800  msg: res:servicesShowNotification err: id:perms-8d0bccb67580db6097df145779f33b07a2259407 dat:null [services_pps:services.cpp:122]
+Dec 23 10:25:57.058              navigator.8208511              general  18800  Notification: perms-8d0bccb67580db6097df145779f33b07a2259407 is now shown inside 007fa08644533c849e66a690db33823ec0a5ca7c [services_show_notification_done:services.cpp:1050]
+Dec 23 10:25:57.221              navigator.8208511              general  18800  apphandler_open_done: com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 [apphandler.cpp:885]
+Dec 23 10:25:57.223              navigator.8208511              general  18800  activating:com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 - a:false, p:0 [appcontrol.cpp:2495]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  unable to send windowState message from com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: not connected [appcontrol_send:appcontrol.cpp:2231]
+Dec 23 10:25:57.286              navigator.8208511              general  18800  *** com.RetroArch.m9test.testDev_Arch_m9teste9b1b405: Error - application com.RetroArch.m9test.testDev_Arch_m9teste9b1b405 is not ready when Nav needs to send a message [helpers.cpp:309]
+Dec 23 10:25:57.607                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:26:00.371                qct_rrm.7966851              default      0                   IsQcciSuccess:  QMI FAILURE 13
+Dec 23 10:26:00.371             qct_rrm.7966851..0            radioctrl   1082      radioctrl_getNCellInfoQCCI: [WARNING] QMI msg error or network failure
+Dec 23 10:26:00.603                display.3592240                   HI  10256  [7][DSI_Display_ClientRead:1047]uRetPacketByte=1, uTotalPacketByteCount=4, uErrorCode=0x0, puReadPacket[0]=0x00
+Dec 23 10:26:01.916                 cpdd.197288183          main_buffer      0  cpdd: Failed to get httpproxylogin attribute

@@ -1,0 +1,95 @@
+== before ==
+Wed Dec 23 10:44:52 HKT 2026
+== lifecycle log ==
+LIFECYCLE_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/cores/vmrp_libretro_qnx.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m10-followup-20261223-1031/content/Mrp/wavtest_love.mrp cycles=2 active_backend_initial=0
+VMRP: MIDI synth enabled
+
+CYCLE 1 INIT active_backend=0
+VMRP: loaded ä8{Øxt4{
+
+CYCLE 1 LOADED active_backend=109d9a28
+CYCLE 1 RUN frames=120 video_frames=120 audio_frames=88200 active_backend=109d9a28
+CYCLE 1 UNLOAD active_backend=0
+CYCLE 1 DEINIT active_backend_cleared=1
+VMRP: MIDI synth enabled
+
+CYCLE 2 INIT active_backend=0
+== stdout ==
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=208 count=51
+hooks_init: malloc done ptr=280254
+hooks_init: add_code_hook start 0x280254-0x280324
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+bridge_ext_init: runCode done
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+VMRP: calling start_dsm
+VMRP: start_dsm returned 0x0
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+native low guest mmap (set vm.mmap_min_addr=0): Invalid argument
+initVmrp: guest_memory_init done main=80000
+initVmrp: arm_runtime_create done
+initVmrp: initMemoryManager start
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=280004
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+-----> mr_extHelper:0xA4178 len:20
+-----> r9:0x280400
+ARM runtime initialized at PC=0x90DC8
+my_initNetwork(0xa656c, 'cmwap')
+my_initNetworkAsync(): 0
+bridge_dsm_mr_start_dsm('wavtest_love.mrp','start.mr','NULL'): 0x0
+CPU backend: native
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+bridge_insert() failed 0x280004 exists.
+M9_RC=1
+== after ==
+Wed Dec 23 10:44:58 HKT 2026
+total 23
+drwxrwsrwx   2 apps      10192          4096 Dec 23 10:44 .
+drwxrwsrwx  11 apps      10192          4096 Dec 23 10:31 ..
+-rw-r--r--   1 101921000 10192           646 Dec 23 10:44 multicycle.log
+-rw-r--r--   1 root      10192          2281 Dec 23 10:44 multicycle.stdout

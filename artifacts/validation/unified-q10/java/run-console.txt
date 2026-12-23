@@ -1,0 +1,353 @@
+LAUNCHED=71196923
+=== PID ===
+71196923   1 1222/bin/RetroArch  10r REPLY                                   
+71196923   2 1222/bin/RetroArch  10r CONDVAR     (0x1171ff80)                
+71196923   3 1222/bin/RetroArch  10r MUTEX       (0x784f5d50) 71196923-01 #1 
+71196923   4 1222/bin/RetroArch  10r REPLY       3592240                     
+71196923   5 1222/bin/RetroArch  19r REPLY       3592240                     
+71196923   6 1222/bin/RetroArch  10r REPLY       3489838                     
+71196923   7 1222/bin/RetroArch  10r REPLY       7454828                     
+71196923   8 1222/bin/RetroArch  10r RECEIVE     7                           
+PID=71196923
+   pgrp name  utime  stime
+71180531 accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/bin/RetroArch   8.539  0.535
+as_stats.map_size=0x805b (128.355MB)
+as_stats.map_phys=0x12c2 (18.757MB)
+as_stats.map_shared=0x12cb (18.792MB)
+as_stats.map_private=0x6d90 (109.562MB)
+as_stats.flt_exec=631
+0x10de8000,0x00185000,0x00000022,0x00000005,0x0000000f,0x00002800,0x0000000000063572,0x0000000000000000,0x00000000,0x00000000,0x00000004,0x00000002,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/bin/RetroArch
+0x10f6d000,0x00004000,0x00000032,0x00000003,0x0000000f,0x00002800,0x0000000000063572,0x0000000000185000,0x00004000,0x00000000,0x00000004,0x00000002,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/bin/RetroArch
+0x281fb000,0x00009000,0x00000001,0x00000003,0x0000000f,0x00000001,0x000000004da33bb8,0x0000000000000000,0x00000000,0x00001000,0x00000003,0x00000001,/dev/shmem/slogger2/RetroArch.71196923
+0x29266000,0x00752000,0x00000002,0x00000001,0x0000000f,0x00002800,0x00000000000626a9,0x0000000000000000,0x00000000,0x00001000,0x00000003,0x00000001,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/assets/fonts/MHeiM.ttf
+0x2a5e4000,0x00752000,0x00000002,0x00000001,0x0000000f,0x00002800,0x00000000000626ac,0x0000000000000000,0x00000000,0x00001000,0x00000005,0x00000003,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/assets/glui/font.ttf
+0x2ad71000,0x00752000,0x00000002,0x00000001,0x0000000f,0x00002800,0x00000000000626ac,0x0000000000000000,0x00000000,0x00001000,0x00000005,0x00000003,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/assets/glui/font.ttf
+0x2bbcd000,0x00752000,0x00000002,0x00000001,0x0000000f,0x00002800,0x00000000000626ac,0x0000000000000000,0x00000000,0x00001000,0x00000005,0x00000003,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/assets/glui/font.ttf
+0x7825c000,0x0027e000,0x00000072,0x00000005,0x0000000f,0x00002800,0x0000000000063573,0x0000000000000000,0x00000000,0x00000000,0x00000004,0x00000002,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so
+0x784f4000,0x00001000,0x00000072,0x00000003,0x0000000f,0x00002800,0x0000000000063573,0x0000000000298000,0x00001000,0x00000000,0x00000004,0x00000002,/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so
+=== LOG HEAD ===
+RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/Xcb_49tj.srm".
+RetroArch [INFO] :: === Build =======================================
+Capabilities: NEON 
+Built: Dec 22 2026
+RetroArch [INFO] :: Version: 1.4.0
+RetroArch [INFO] :: =================================================
+RetroArch [INFO] :: Config: loading config from: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/shared/misc/retroarch/retroarch.cfg.
+RetroArch [INFO] :: Incompatible shader for backend gl, clearing...
+RetroArch [INFO] :: Resetting undo buffers.
+RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so"
+RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/nano_j2me.cfg.
+RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/Xcb_49tj.cfg.
+RetroArch [INFO] :: Shaders: preset directory: data/shaders_glsl/presets
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/Xcb_49tj.cgp.
+RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/Xcb_49tj.glslp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.cgp.
+RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.glslp.
+RetroArch [INFO] :: Environ SET_SUPPORT_NO_GAME: no.
+RetroArch [INFO] :: Environ PERFORMANCE_LEVEL: 2.
+RetroArch [INFO] :: Environ SET_INPUT_DESCRIPTORS:
+RetroArch [INFO] :: 	RetroPad, User 1, Button "B (bottom)" => "Button B (Soft Right)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "Y (left)" => "Button Y (Clear)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "Select" => "Button Select"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "Start" => "Button Start"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "D-Pad Up" => "D-Pad Up"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "D-Pad Down" => "D-Pad Down"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "D-Pad Left" => "D-Pad Left"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "D-Pad Right" => "D-Pad Right"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "A (right)" => "Button A (Fire)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "X (up)" => "Button X (Soft Left)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "L" => "Button L (Game A)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "R" => "Button R (Game B)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "L2" => "Button L2 (Key 1)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "R2" => "Button R2 (Key 3)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "L3" => "Button L3 (Skill 7)"
+RetroArch [INFO] :: 	RetroPad, User 1, Button "R3" => "Button R3 (Skill 9)"
+RetroArch [INFO] :: Environ SET_KEYBOARD_CALLBACK.
+RetroArch [INFO] :: Environ UNSUPPORTED (#65587).
+RetroArch [INFO] :: Environ GET_RUMBLE_INTERFACE.
+RetroArch [INFO] :: Environ UNSUPPORTED (#52).
+RetroArch [INFO] :: Environ SET_VARIABLES.
+RetroArch [INFO] :: Remaps: remap directory: /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps
+RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/Xcb_49tj.rmp.
+RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/nano_j2me.rmp.
+RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/saves/Xcb_49tj.srm".
+RetroArch [INFO] :: Redirecting savestate to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/states/Xcb_49tj.state".
+RetroArch [INFO] :: Environ GET_LOG_INTERFACE.
+RetroArch [INFO] :: Content loading skipped. Implementation will load it on its own.
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_device:
+RetroArch [INFO] :: 	generic
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rotation:
+RetroArch [INFO] :: 	0
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_screen:
+RetroArch [INFO] :: 	240x320
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_locale:
+RetroArch [INFO] :: 	auto
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_heap:
+RetroArch [INFO] :: 	auto
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_font:
+RetroArch [INFO] :: 	auto
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_letterbox:
+RetroArch [INFO] :: 	enabled
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sound:
+RetroArch [INFO] :: 	enabled
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_pointer:
+RetroArch [INFO] :: 	enabled
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sleep:
+RetroArch [INFO] :: 	realtime
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fastload:
+RetroArch [INFO] :: 	always
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_a:
+RetroArch [INFO] :: 	5
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_b:
+RetroArch [INFO] :: 	SOFT_RIGHT
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_x:
+RetroArch [INFO] :: 	SOFT_LEFT
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_y:
+RetroArch [INFO] :: 	STAR
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l:
+RetroArch [INFO] :: 	9
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r:
+RetroArch [INFO] :: 	3
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_select:
+RetroArch [INFO] :: 	0
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_start:
+RetroArch [INFO] :: 	5
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l3:
+RetroArch [INFO] :: 	0
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r3:
+RetroArch [INFO] :: 	POUND
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l2:
+RetroArch [INFO] :: 	1
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r2:
+RetroArch [INFO] :: 	7
+RetroArch [INFO] :: Environ SET_PIXEL_FORMAT: RGB565.
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rumble:
+RetroArch [INFO] :: 	auto
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_deterministic:
+RetroArch [INFO] :: 	disabled
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fps:
+RetroArch [INFO] :: 	60
+RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sensors:
+RetroArch [INFO] :: 	disabled
+RetroArch [INFO] :: Environ SYSTEM_DIRECTORY: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/system".
+RetroArch [INFO] :: Environ SET_MEMORY_MAPS.
+RetroArch [INFO] ::    ndx flags  ptr          offset   start    select   disconn  len      addrspace
+RetroArch [INFO] ::    001 M1A1bc 11cb3030 00000000 00000000 00000000 00000000 02000000 
+RetroArch [INFO] :: CHEEVOS system RAM: 11cb3030 33554432
+RetroArch [INFO] :: CHEEVOS save RAM:   0 0
+RetroArch [INFO] :: CHEEVOS video RAM:  0 0
+RetroArch [INFO] :: CHEEVOS RTC:        0 0
+RetroArch [INFO] :: Skipping SRAM load..
+RetroArch [INFO] :: libretro API版本: 1
+RetroArch [INFO] :: Compiled against API: 1
+RetroArch [INFO] :: Set audio input rate to: 44085.30 Hz.
+RetroArch [INFO] :: Video @ 1920x1920
+RetroArch [INFO] :: Initializing screen context...
+RetroArch [INFO] :: [EGL]: EGL version: 1.4
+RetroArch [INFO] :: [EGL]: Current context: 11226328.
+RetroArch [INFO] :: Found GL context: qnx
+=== LOG KEY ===
+1:RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/Xcb_49tj.srm".
+5:RetroArch [INFO] :: Version: 1.4.0
+10:RetroArch [INFO] :: Loading dynamic libretro core from: "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/cores/nano_j2me_libretro_qnx.so"
+11:RetroArch [INFO] :: [overrides] no core-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/nano_j2me.cfg.
+12:RetroArch [INFO] :: [overrides] no game-specific overrides found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/nano_j2me/Xcb_49tj.cfg.
+14:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/Xcb_49tj.cgp.
+15:RetroArch [INFO] :: Shaders: no game-specific preset found at data/shaders_glsl/presets/nano_j2me/Xcb_49tj.glslp.
+16:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.cgp.
+17:RetroArch [INFO] :: Shaders: no core-specific preset found at data/shaders_glsl/presets/nano_j2me/nano_j2me.glslp.
+43:RetroArch [INFO] :: Remaps: no game-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/Xcb_49tj.rmp.
+44:RetroArch [INFO] :: Remaps: no core-specific remap found at /accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/shared/misc/retroarch/remaps/nano_j2me/nano_j2me.rmp.
+45:RetroArch [INFO] :: Redirecting save file to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/saves/Xcb_49tj.srm".
+46:RetroArch [INFO] :: Redirecting savestate to "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/states/Xcb_49tj.state".
+49:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_device:
+51:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rotation:
+53:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_screen:
+55:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_locale:
+57:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_heap:
+59:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_font:
+61:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_letterbox:
+63:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sound:
+65:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_pointer:
+67:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sleep:
+69:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fastload:
+71:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_a:
+73:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_b:
+75:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_x:
+77:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_y:
+79:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l:
+81:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r:
+83:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_select:
+85:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_start:
+87:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l3:
+89:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r3:
+91:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_l2:
+93:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_btn_r2:
+96:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_rumble:
+98:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_deterministic:
+100:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_fps:
+102:RetroArch [INFO] :: Environ GET_VARIABLE nano_j2me_sensors:
+109:RetroArch [INFO] :: CHEEVOS save RAM:   0 0
+112:RetroArch [INFO] :: Skipping SRAM load..
+115:RetroArch [INFO] :: Set audio input rate to: 44085.30 Hz.
+116:RetroArch [INFO] :: Video @ 1920x1920
+118:RetroArch [INFO] :: [EGL]: EGL version: 1.4
+119:RetroArch [INFO] :: [EGL]: Current context: 11226328.
+122:RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+124:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+125:RetroArch [INFO] :: GL: Using resolution 720x720
+201:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+207:RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+211:RetroArch [INFO] :: Set audio input rate to: 44085.30 Hz.
+212:RetroArch [INFO] :: Video @ 1920x1920
+214:RetroArch [INFO] :: [EGL]: EGL version: 1.4
+215:RetroArch [INFO] :: [EGL]: Current context: 13db57a8.
+218:RetroArch [INFO] :: [EGL]: eglSwapInterval(1)
+220:RetroArch [INFO] :: [GL]: Version: OpenGL ES 2.0 2644020.
+221:RetroArch [INFO] :: GL: Using resolution 720x720
+297:RetroArch [INFO] :: [OpenAL]: Using 11 buffers of 1024 bytes.
+=== LOG TAIL ===
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+RetroArch [INFO] :: Environ UNSUPPORTED (#65585).
+=== SAVE FILES ===
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/saves/nano_j2me/xcb_49tj/start1_seting.rms
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/Xcb_49tj.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/bench.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/loop_midi.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/mididemo_ms4.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/two_player_closed.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Java/en/two_player_open.jar
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/gxcb_n.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/xingchenbian.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/wavtest_love.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/wavtest_mahjong.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/wavtest_mixed1.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/wavtest_mixed2.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/中文测试.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/cfunction.ext
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/system/gb12.uc2
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/system/gb16.uc2
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/plugins/flaengine.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/plugins/netpay.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/plugins/ose/brwcore.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/gxcb_n.mrp
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/mythroad/gxcb/mgb2312.dzkout
+/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/bb10-unified-q10-20261222/content/Mrp/vmrp/gxcb_n.mrp
+=== STILL ALIVE ===
+71196923   1 1222/bin/RetroArch  10r CONDVAR     (0x117830f8)                
+71196923   2 1222/bin/RetroArch  10r CONDVAR     (0x1171ff80)                
+71196923   3 1222/bin/RetroArch  10r RUNNING                                 
+71196923   4 1222/bin/RetroArch  10r REPLY       3592240                     
+71196923   5 1222/bin/RetroArch  19r REPLY       3592240                     
+71196923   6 1222/bin/RetroArch  10r REPLY       3489838                     
+71196923   7 1222/bin/RetroArch  10r REPLY       7454828                     
+71196923   8 1222/bin/RetroArch  10r RECEIVE     7                           

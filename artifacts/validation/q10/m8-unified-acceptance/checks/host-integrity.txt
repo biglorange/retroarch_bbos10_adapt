@@ -1,0 +1,52 @@
+== M8 host integrity checks (final evidence/content check before root commit) ==
+host_time=2026-12-23T02:26:49+08:00
+root_branch=master
+root_head=aaf813d2862308810b5f496101ed2519b5abd8f8
+root_tree=ecf2e87af39ef36951a7d69a1d052617c1846d71
+root_staged=0
+root_unstaged=65
+root_untracked=1155
+root_index_sha=abf8330adaa95bb5ab21fd53261909b8813db30c273acac2687bee754a5d73bb
+root_config_sha=bf9c616bcad7e1764e88192d70958f0dd465d5bf286a3ee6f47cfbd5013b9dfe
+
+== tracked files modified by M8 documentation update ==
+PROJECT-STATE.md
+TASK_STATE.md
+docs/INDEX.md
+docs/validation/CODE-FIX-CANDIDATE-BASELINE.md
+
+== project worktrees (clean; M7 commits unchanged) ==
+/home/orange/Work/00_Code/01_BB10-worktrees/retroarch-fixes branch=fix/bb10-retroarch-qnx-hardening head=244c8a9ced5f22af911df64dbeb5809280172e4a tree=66e02ff2051337892780928b37f97e50666afdaf dirty=0
+/home/orange/Work/00_Code/01_BB10-worktrees/mrp-fixes branch=fix/bb10-mrp-qnx-pic head=f9a96f1e8e7bfa2b7696d61e9687e519defd7924 tree=a7623baf1b18eced04cca84a48a4aeaac30bb6ee dirty=0
+/home/orange/Work/00_Code/01_BB10-worktrees/java-fixes branch=fix/bb10-java-libretro-environment head=308dc496ddfda5f1d2504b807ab922289d5aa47a tree=8a17ee8dde6b7b72a2ad597102bfb7840d969fc9 dirty=0
+
+== finalized candidate artifacts (matches pre-test snapshot) ==
+22526f3e148f6678c1ff8be0bcfe34011f19772791ea7881df35d353b44b703f  artifacts/validation/code-fixes/finalized/retroarch/RetroArch size=1847285
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so size=306765
+291162978116fd7e7e2347f9134bbac49667734286104935dc88404310f51e3e  artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx_nomidi.so size=274637
+d8056bd96303ba73f1cf8eeed61b743f1e463909bead3276dc6b6c448973c4fa  artifacts/validation/code-fixes/finalized/java/nano_j2me_libretro.so size=2957635
+
+== finalized SHA256SUMS verify ==
+./logs/retroarch-m7-qnx-build-driver.log: OK
+./logs/retroarch-m7-qnx-build.log: OK
+./mrp/vmrp_libretro_qnx.so: OK
+./mrp/vmrp_libretro_qnx_nomidi.so: OK
+./retroarch/RetroArch: OK
+
+== historical BARs ==
+fd222763a8948579f7cbcf71f27987d00331fb4dc85df0b651fcd4df9c9440dd  ra136-adapt/work/build/release-lfs64/RetroArch-1_3_6_3-ES2-LFS64-ra136-20261216.bar
+73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3  ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+
+== protected paths newer-file scan since M8 start (excluding .opencode and nonexistent evidence/) ==
+bb10-mrp newermt_count=0
+bb10-nanocoat newermt_count=0
+q10-root newermt_count=0
+Games/Java newermt_count=0
+.upstream-git newermt_count=0
+ra136-adapt/docs/research/java-font-display/stage-d newermt_count=0
+/home/orange/.local/share/opencode/worktree/86795f/jit-armv7 newermt_count=0
+root_evidence_dir_exists=no
+
+== untracked/ignored evidence membership ==
+See checks/host-untracked-diff.txt; all visible new untracked entries are under artifacts/validation/q10/m8-unified-acceptance/ (outside=0); .log evidence files are ignored by root .gitignore and listed there for explicit git add -f.
+SHA256SUMS.txt is a standard archive checksum file (self-excluded) generated after this snapshot.

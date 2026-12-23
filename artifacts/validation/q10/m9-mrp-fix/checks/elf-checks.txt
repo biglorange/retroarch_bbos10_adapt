@@ -1,0 +1,182 @@
+=== midi /tmp/opencode/m9-mrp-build/midi/vmrp_libretro_qnx.so ===
+-rwxr-xr-x 1 orange wheel 306731 Dec 23 08:35 /tmp/opencode/m9-mrp-build/midi/vmrp_libretro_qnx.so
+d2f97b76dfeb9579dfff5af9f2e888b07c4c5b99c19c2125b77f8bf788b61987  /tmp/opencode/m9-mrp-build/midi/vmrp_libretro_qnx.so
+/tmp/opencode/m9-mrp-build/midi/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=0ad7863c9c1eab311d2a6bffdea9b7fb, with debug_info, not stripped
+-- ELF header --
+  Class:                             ELF32
+  Version:                           1 (current)
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Flags:                             0x5000202, has entry point, Version5 EABI, soft-float ABI
+-- NEEDED --
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+-- TEXTREL flag / sections --
+text_reloc_sections=0
+text_relocs=0
+-- active_backend relocations --
+00013394  00017215 R_ARM_GLOB_DAT         0004b470   active_backend
+00014688  00017202 R_ARM_ABS32            0004b470   active_backend
+-- symbols --
+retro_exports=25
+mj_exports=14
+0000e6d0 T mj_active
+0000df64 T mj_create
+0000e018 T mj_destroy
+0000df40 T mj_error
+0000e758 T mj_get_info
+0000e030 T mj_load
+0000e6b0 T mj_playing
+0000e788 T mj_render
+0000e6a0 T mj_resume
+0000e70c T mj_score_ms
+0000e6fc T mj_score_samples
+0000e620 T mj_start
+0000e640 T mj_stop
+0000e684 T mj_unload
+0000cd74 T retro_api_version
+0000d3d0 T retro_cheat_reset
+0000d3d4 T retro_cheat_set
+0000dc3c T retro_deinit
+0000dc74 T retro_get_memory_data
+0000dc78 T retro_get_memory_size
+0000dc70 T retro_get_region
+0000ce10 T retro_get_system_av_info
+0000cddc T retro_get_system_info
+0000cd78 T retro_init
+0000d3d8 T retro_load_game
+0000dbd8 T retro_load_game_special
+0000ce54 T retro_reset
+0000ce58 T retro_run
+0000d3c8 T retro_serialize
+0000d3c4 T retro_serialize_size
+0000cd40 T retro_set_audio_sample
+0000cd44 T retro_set_audio_sample_batch
+0000ce50 T retro_set_controller_port_device
+0000cce8 T retro_set_environment
+0000cd54 T retro_set_input_poll
+0000cd64 T retro_set_input_state
+0000cd30 T retro_set_video_refresh
+0000dbdc T retro_unload_game
+0000d3cc T retro_unserialize
+-- vmrp_native_arm_call disassembly --
+0000dc80 <vmrp_native_arm_call>:
+    dc80:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    dc84:	e580d044 	str	sp, [r0, #68]	; 0x44
+    dc88:	e5801048 	str	r1, [r0, #72]	; 0x48
+    dc8c:	e590d034 	ldr	sp, [r0, #52]	; 0x34
+    dc90:	e28fe018 	add	lr, pc, #24
+    dc94:	e5902040 	ldr	r2, [r0, #64]	; 0x40
+    dc98:	e128f002 	msr	CPSR_f, r2
+    dc9c:	e24dd004 	sub	sp, sp, #4
+    dca0:	e5902048 	ldr	r2, [r0, #72]	; 0x48
+    dca4:	e58d2000 	str	r2, [sp]
+    dca8:	e8901fff 	ldm	r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    dcac:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    dcb0:	e59fe020 	ldr	lr, [pc, #32]	; dcd8 <vmrp_native_arm_call+0x58>
+    dcb4:	e08fe00e 	add	lr, pc, lr
+    dcb8:	e59ee000 	ldr	lr, [lr]
+    dcbc:	e59ee000 	ldr	lr, [lr]
+    dcc0:	e88e1fff 	stm	lr, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    dcc4:	e10f0000 	mrs	r0, CPSR
+    dcc8:	e58e0040 	str	r0, [lr, #64]	; 0x40
+    dccc:	e58ed034 	str	sp, [lr, #52]	; 0x34
+    dcd0:	e59ed044 	ldr	sp, [lr, #68]	; 0x44
+    dcd4:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    dcd8:	000069cc 	.word	0x000069cc
+    dcdc:	00000000 	.word	0x00000000
+
+0000dce0 <update_channel_pan>:
+    dce0:	b538      	push	{r3, r4, r5, lr}
+    dce2:	ed9f 7b21 	vldr	d7, [pc, #132]	; dd68 <update_channel_pan+0x88>
+-- .data slot relocation target --
+00013394  00017215 R_ARM_GLOB_DAT         0004b470   active_backend
+00014688  00017202 R_ARM_ABS32            0004b470   active_backend
+
+=== nomidi /tmp/opencode/m9-mrp-build/nomidi/vmrp_libretro_qnx.so ===
+-rwxr-xr-x 1 orange wheel 274603 Dec 23 08:35 /tmp/opencode/m9-mrp-build/nomidi/vmrp_libretro_qnx.so
+53f72c76a931635637408922f9d3fcd19d4be10c5cf7488a00dd298482e4d555  /tmp/opencode/m9-mrp-build/nomidi/vmrp_libretro_qnx.so
+/tmp/opencode/m9-mrp-build/nomidi/vmrp_libretro_qnx.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[md5/uuid]=a63d6e75a6965211f3645c7a2cb41ea4, with debug_info, not stripped
+-- ELF header --
+  Class:                             ELF32
+  Version:                           1 (current)
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           ARM
+  Version:                           0x1
+  Flags:                             0x5000202, has entry point, Version5 EABI, soft-float ABI
+-- NEEDED --
+ 0x00000001 (NEEDED)                     Shared library: [libsocket.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.3]
+-- TEXTREL flag / sections --
+text_reloc_sections=0
+text_relocs=0
+-- active_backend relocations --
+00010348  00010115 R_ARM_GLOB_DAT         00047898   active_backend
+0001163c  00010102 R_ARM_ABS32            00047898   active_backend
+-- symbols --
+retro_exports=25
+mj_exports=0
+0000c578 T retro_api_version
+0000cb10 T retro_cheat_reset
+0000cb14 T retro_cheat_set
+0000d36c T retro_deinit
+0000d38c T retro_get_memory_data
+0000d390 T retro_get_memory_size
+0000d388 T retro_get_region
+0000c608 T retro_get_system_av_info
+0000c5d4 T retro_get_system_info
+0000c57c T retro_init
+0000cb18 T retro_load_game
+0000d31c T retro_load_game_special
+0000c64c T retro_reset
+0000c650 T retro_run
+0000cb08 T retro_serialize
+0000cb04 T retro_serialize_size
+0000c544 T retro_set_audio_sample
+0000c548 T retro_set_audio_sample_batch
+0000c648 T retro_set_controller_port_device
+0000c4ec T retro_set_environment
+0000c558 T retro_set_input_poll
+0000c568 T retro_set_input_state
+0000c534 T retro_set_video_refresh
+0000d320 T retro_unload_game
+0000cb0c T retro_unserialize
+-- vmrp_native_arm_call disassembly --
+0000d398 <vmrp_native_arm_call>:
+    d398:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    d39c:	e580d044 	str	sp, [r0, #68]	; 0x44
+    d3a0:	e5801048 	str	r1, [r0, #72]	; 0x48
+    d3a4:	e590d034 	ldr	sp, [r0, #52]	; 0x34
+    d3a8:	e28fe018 	add	lr, pc, #24
+    d3ac:	e5902040 	ldr	r2, [r0, #64]	; 0x40
+    d3b0:	e128f002 	msr	CPSR_f, r2
+    d3b4:	e24dd004 	sub	sp, sp, #4
+    d3b8:	e5902048 	ldr	r2, [r0, #72]	; 0x48
+    d3bc:	e58d2000 	str	r2, [sp]
+    d3c0:	e8901fff 	ldm	r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    d3c4:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    d3c8:	e59fe020 	ldr	lr, [pc, #32]	; d3f0 <vmrp_native_arm_call+0x58>
+    d3cc:	e08fe00e 	add	lr, pc, lr
+    d3d0:	e59ee000 	ldr	lr, [lr]
+    d3d4:	e59ee000 	ldr	lr, [lr]
+    d3d8:	e88e1fff 	stm	lr, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    d3dc:	e10f0000 	mrs	r0, CPSR
+    d3e0:	e58e0040 	str	r0, [lr, #64]	; 0x40
+    d3e4:	e58ed034 	str	sp, [lr, #52]	; 0x34
+    d3e8:	e59ed044 	ldr	sp, [lr, #68]	; 0x44
+    d3ec:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    d3f0:	00004268 	.word	0x00004268
+
+0000d3f4 <__aeabi_uldivmod>:
+    d3f4:	e3530000 	cmp	r3, #0
+    d3f8:	03520000 	cmpeq	r2, #0
+    d3fc:	1a000004 	bne	d414 <__aeabi_uldivmod+0x20>
+-- .data slot relocation target --
+00010348  00010115 R_ARM_GLOB_DAT         00047898   active_backend
+0001163c  00010102 R_ARM_ABS32            00047898   active_backend
+

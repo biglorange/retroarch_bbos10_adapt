@@ -1,0 +1,14 @@
+FRONTEND_START core=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/cores/m11_midi.so content=/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m11-bridge-repro-20261223-1138/content/Mrp/gxcb_n.mrp frames=120 ff_supported=1 state_test=0
+VMRP: MIDI synth enabled
+
+INIT api=1 name=VMRP version=1.0 av=320x320 fps=60.00 rate=44100.00
+VMRP: game exit requested
+
+VMRP: loaded [8œØTxT3œ
+
+LOADED
+VIDEO_FIRST frame=1 width=320 height=320 pitch=640
+VMRP: game ended; frontend shutdown suppressed
+
+RUN_END frames=120 ff_calls=0 frame_hash=15016676677191369603 audio_nonzero=0 audio_frames=88200 video_frames=120 video_first=320x320 pitch=640 input_hits=0
+FRONTEND_DONE

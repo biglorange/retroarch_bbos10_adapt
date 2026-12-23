@@ -1,0 +1,40 @@
+P2 Round 2 - Java RMS save/load
+Date: 2026-12-07
+Game: Java 星辰变 (Xcb_49tj.jar)
+
+Root cause:
+- saves/nano_j2me and saves/nano_j2me/xcb_49tj were owned by
+  devuser:1000_shared with mode 2755.
+- The app process could overwrite the existing 0666 start1_seting.rms
+  (settings) but could not create new files (game progress stores).
+- The game's save UI always shows "保存成功" after calling its save
+  function, even when the RMS write throws.
+
+Diagnostic evidence:
+- RMS diagnostic core logged Chinese store names correctly, e.g.
+  start1_game存档一 with UTF-8 hex
+  7374617274315f67616d65e5ad98e6a1a3e4b880.
+- After fixing directory ownership/permissions, open/save/load succeeded.
+
+Fix:
+- Save directories: apps:10188, mode 2775 (SetGID); files 0664.
+- deploy-136.sh fixes only the save directories, not user save files.
+- Original save directory backed up under
+  saves/.ra136-saves-backup-20261207-1645.
+- Diagnostic core/logs removed; release nano redeployed:
+  cksum 2370928065, size 2895899.
+
+Created files:
+- start1_game存档一.rms (1406 B)
+- start1_role.rms (82 B)
+- start1_time.rms (56 B)
+
+Verification:
+- Save -> exit game -> restart -> load: success, progress restored.
+- After redeploying the release nano core (cksum 2370928065), the same
+  existing save was loaded successfully and progress was intact.
+
+Remaining, separate issue:
+- System.currentTimeMillis() returns uptime-like values (RMS trailers show
+  2358..27643 instead of Unix epoch). Does not block save/load; track
+  separately.

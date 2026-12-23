@@ -1,0 +1,64 @@
+core API version: 1
+core: VMRP 1.0, extensions: mrp, need_fullpath: 0
+av: 240x320 fps 60.000 audio 44100.0 Hz
+VMRP: retro_load_game enter
+VMRP: about to startVmrp(gs2.mrp)
+VMRP: startVmrp enter
+initVmrp: guest_memory_init start
+initVmrp: guest_memory_init done main=0x7f5bf0cd5010
+initVmrp: arm_runtime_create done
+CPU backend: unicorn
+initVmrp: initMemoryManager start
+initMemoryManager: baseAddress:0x280000 len: 0x600000
+initVmrp: initMemoryManager done
+initVmrp: bridge_init start
+bridge_init: enter
+bridge_init: spinlock ok
+bridge_init: mr_table hooks_init start len=584
+hooks_init: malloc start size=584 count=146
+hooks_init: malloc done ptr=0x7f5bf0ed5014
+hooks_init: add_code_hook start 0x280004-0x28024C
+hooks_init: item 0/146
+hooks_init: item 16/146
+hooks_init: item 32/146
+hooks_init: item 48/146
+hooks_init: item 64/146
+hooks_init: item 80/146
+hooks_init: item 96/146
+hooks_init: item 112/146
+hooks_init: item 128/146
+hooks_init: item 144/146
+bridge_init: mr_table hooks_init done
+bridge_init: dsm hooks_init start
+hooks_init: malloc start size=416 count=51
+hooks_init: malloc done ptr=0x7f5bf0ed5264
+hooks_init: add_code_hook start 0x280254-0x2803F4
+hooks_init: item 0/51
+hooks_init: item 16/51
+hooks_init: item 32/51
+hooks_init: item 48/51
+bridge_init: dsm hooks_init done
+bridge_init: done
+initVmrp: bridge_init done err=0
+VMRP: initVmrp ok
+VMRP: loadCode ok
+bridge_ext_init: runCode start
+-----> mr_extHelper:0xA4178 len:20
+bridge_ext_init: runCode done
+-----> r9:0x2804D0
+VMRP: bridge_ext_init ok
+VMRP: bridge_dsm_init ok
+ARM runtime initialized at PC=0x80000
+VMRP: calling start_dsm
+VMRP: start_dsm returned 0x0
+bridge_dsm_mr_start_dsm('gs2.mrp','start.mr','NULL'): 0x0
+VMRP: loaded 
+av after load: 240x320 fps 60.000
+[harness] frame 0 hash -> 37dfb25a63112383
+[harness] frame 4 hash -> 6706e5d6ad5cd9ac
+[harness] frame 154 hash -> e4c1ed4c7196aa07
+my_initNetwork(0x0xa656c, 'cmwap')
+my_initNetworkAsync(): 0
+[harness] frame 301 hash -> 5de37de876ed1700
+[harness] frame 306 hash -> 92f67ac23681bd73
+frames=360 audio_frames=264600 peak=0 hash_changes=5 hash=92f67ac23681bd73

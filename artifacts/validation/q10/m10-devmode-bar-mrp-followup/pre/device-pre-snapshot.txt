@@ -1,0 +1,96 @@
+== M10 pre device snapshot ==
+== IDENT ==
+BLACKBERRY-3959
+QNX BLACKBERRY-3959 8.0.0 2018/02/21-10:54:19EST MSM8960_V3.2.1.1_F_R084_Rev:12 armle
+10.3.3.3216
+Wed Dec 23 10:11:54 HKT 2026
+== STORAGE ==
+/dev/emmc/user0              13G      5.8G      7.3G      45%  /               
+== PROCS ==
+ 9584813   1 /bin/TunnelManager  10r RECEIVE     2                           
+ 9584813   2 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+ 9584813   3 /bin/TunnelManager  12r SIGWAITINFO                             
+ 9584813   4 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+ 9584813   5 /bin/TunnelManager  10r CONDVAR     (0x78504e18)                
+13865164   1 ystem/bin/installd  10r REPLY       5292100                     
+14102761   1 usr/sbin/sshd       10r SIGWAITINFO                             
+87298284   1 ve/BBTunnelService  10r RECEIVE     2                           
+87298284   2 ve/BBTunnelService  10r RECEIVE     8                           
+87298284   3 ve/BBTunnelService  10r RECEIVE     14                          
+87298284   4 ve/BBTunnelService  10r SIGWAITINFO                             
+88432734   1 eld-boot/bbtunneld  10r SIGWAITINFO                             
+214638835   1 usr/sbin/sshd       10r SIGWAITINFO                             
+== INSTALLED_APP ==
+-r-xr-xr-x   1 apps      10192       1841654 Dec 10 02:16 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+3321294276    1841654 /apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/native/RetroArch
+== BARS_SHARED ==
+-rw-r--r--   1 root      1000_shared  83994399 Dec 07 23:22 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+3095863513   83994399 /accounts/1000/shared/downloads/RetroArch-1_3_6_3-ES2-ra136-20261207.bar
+== M9TEST_EXISTENCE ==
+m9test_app=ABSENT
+m9test_appdata=ABSENT
+== APPDATA_LIST ==
+com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas
+com.carnage3d.testDev_m_carnage3ddfd048c9
+com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA
+com.example.Term49.gYABgFEqMSpja5S6kL.DWpWmq50
+com.localsend.bb10.testDev_alsend_bb10552e6e07
+com.sshstart.testDev_om_sshstart56041d27
+com.tbbx.barinstaller.pps.testDev_staller_pps9b7dea97
+doctorrokter.BBTunnel.testRel_er_BBTunnelaf47bdc4
+io.github.term50.testRel_thub_term50b96c21aa
+sys.airservices
+sys.airtunes.gYABgCWWhIycHhiFjXeIyW1Qvpo
+sys.android.gYABgKAOw1czN6neiAT72SGO.ns
+sys.appworld.gYABgNSvaLtte_snIx7wjRsOcyM
+sys.authentication.clixel_plugin.gYABgPseFxZYsfbk3Q9flowuEaw
+sys.bb_screen_reader.gYABgLsW4Tb4iTK1U5uI9RWsB08
+sys.bbm.gYABgLOJBR2Vz7FzS.kdgJchuag
+sys.browser.gYABgJYFHAzbeFMPCCpYWBtHAm0
+sys.camera.gYABgAvGHb4h9H5WeWdjQhXgeRM
+sys.cfs.webdav.todtm.gYABgGnToZvN4bqMB3xslfel.KU
+sys.dialogservice
+sys.dxtg.launcher.gYABgHFqGG632tetjwVL_egrHHc
+sys.filepicker.gYABgBUOB4WQ4V0f7gH0kMCrcVA
+sys.firstlaunch.gYABgE1L_lY.sjW85E1SCBQsrco
+sys.fuse.gYABgOQWagv3fU6DN3PbYTsScIM
+sys.keyboard
+sys.mediaplayer.gYABgHtLSIC4bjdb005eaW5ixzU
+sys.mmagic.gYABgGN_jnGTnVoC_K.mfaBq87g
+sys.navigator
+sys.notification_card.gYABgLyFNMkTny6ihJLjaG02jUU
+sys.paymentsystem.gYABgPLIJa_bijh7gGqV5LuyCK4
+sys.perimeterbrowser.gYABgMgpl40MVrFkZvPEXRuQTGE
+sys.phone.gYABgB3m3BHdGLR4aicCyzCVsYQ
+sys.picturesviewer.gYABgFKlvDBH.tdV7sGqIDZHnNY
+sys.pim.messages.gYABgJ8jn83Ok_NEWYplPYozt5w
+sys.pim.remember.gYABgF9PcqaN7GRKPlDPuqOyda0
+sys.search.gYABgPp5WMkB_07CE6wzbflslRQ
+sys.settings.accounts.gYABgHbEA2qH14krRgyqVK9NBds
+sys.settings.gYABgFXZghhSmuJ6oBTACT1DwpQ
+sys.smartcard.gYABgNk7IIG4IwwaZJBWMOiRy6E
+sys.smartcardnfcdriver.gYABgPWjBQaaSZLk8.i5t_P04AI
+sys.smarttriggers.gYABgGf.nHzTs5OnSghZBhyvA7M
+sys.sysmon.gYABgB0kStA2fqDfeIFBK.Bhe34
+sys.zbbiocm.gYABgDZcy0Sq5cvKqkoZgR3qJps
+== PPS_SERVICES_FILTER ==
+authentication
+bbauth
+certmgr
+certmgr_server
+device-publisher
+deviceLocale
+deviceproperties
+devmon
+javadevicemigration
+settings
+== PPS_DEVICEPROPERTIES_FILES ==
+/pps/services/deviceproperties
+== PPS_DEVICEPROPERTIES_SCAN ==
+== PPS_SETTINGS_FILES ==
+control
+keypress_shortcuts
+status
+== PPS_SETTINGS_SCAN ==
+== PPS_SECURITY_FILES ==
+== PPS_SECURITY_SCAN ==

@@ -1,0 +1,37 @@
+{
+  "schema": "bb10-m10-test-matrix-v1",
+  "date": "2026-12-23",
+  "statuses": {
+    "developer_mode": "CONFIRMED_ENABLED",
+    "test_bar_install": "TEST_BAR_INSTALL_PASS",
+    "test_bar_launch": "PASS",
+    "test_bar_uninstall": "PASS",
+    "mrp_multicycle": "FAIL",
+    "mrp_multicycle_classification": "KNOWN_FAILURE",
+    "br_mr_exit_direct": "PASS",
+    "midi_audible": "NOT_TESTED",
+    "user_data_integrity": "USER_DATA_PRESERVED",
+    "m9_candidate_integrity": "PASS_UNCHANGED",
+    "formal_bar": "NOT_RELEASED",
+    "reviewer": "PASS_WITH_NOTES"
+  },
+  "rows": [
+    {"id": "M10-DM-01", "scope": "Developer Mode read-only confirmation", "status": "CONFIRMED_ENABLED", "evidence": ["pre/deploy-diag.log", "logs/bar-install-attempt.log"]},
+    {"id": "M10-BASE-01", "scope": "Fixed baseline/candidate integrity", "status": "PASS", "evidence": ["checks/candidate-integrity.txt", "checks/host-integrity.txt", "pre/pre-install-verification.txt"]},
+    {"id": "M10-BAR-01", "scope": "Test BAR controlled install", "status": "TEST_BAR_INSTALL_PASS", "evidence": ["logs/bar-install-attempt.log", "pre/post-install-device.txt"]},
+    {"id": "M10-BAR-02", "scope": "Installed test payload verification", "status": "PASS", "evidence": ["pre/post-install-device.txt", "logs/manifest-compare.txt"]},
+    {"id": "M10-BAR-03", "scope": "Test BAR launch/run (manual after first-run permission)", "status": "PASS", "evidence": ["logs/bar-launch-after-manual.txt", "logs/bar-running-check.txt", "logs/bar-app-first-run.log", "logs/bar-app-last-run.log"]},
+    {"id": "M10-BAR-04", "scope": "Test BAR normal exit/relaunch/exit", "status": "PASS", "evidence": ["logs/bar-after-two-exits.txt", "logs/bar-running-check.txt"]},
+    {"id": "M10-BAR-05", "scope": "Test BAR uninstall", "status": "PASS", "evidence": ["logs/bar-uninstall.log", "logs/bar-uninstall-post-device.txt"]},
+    {"id": "M10-BAR-06", "scope": "Credential/.deployData integrity", "status": "PASS", "evidence": ["logs/bar-install-attempt.log", "logs/bar-uninstall.log", "checks/host-integrity.txt"]},
+    {"id": "M10-MRP-01", "scope": "M10 isolated testroot/candidate hash", "status": "PASS", "evidence": ["logs/mrp-setup.txt"]},
+    {"id": "M10-MRP-02", "scope": "Q10 same-process MRP multicycle", "status": "FAIL_KNOWN_FAILURE", "evidence": ["logs/mrp-multicycle.log", "logs/mrp-multicycle.stdout", "logs/mrp-multicycle-device-output.txt"]},
+    {"id": "M10-MRP-03", "scope": "br_mr_exit fixture/safe entry", "status": "PASS", "evidence": ["fixtures/m10_mr_exit_probe_cfunction.ext", "tools/build_mr_exit_probe.py", "checks/mr-exit-probe-disasm.txt", "checks/mr-exit-probe.txt"]},
+    {"id": "M10-MRP-04", "scope": "br_mr_exit direct dynamic (debug core)", "status": "PASS", "evidence": ["logs/mr-exit-probe.stdout", "logs/mr-exit-probe.log", "checks/mr-exit-probe.txt"]},
+    {"id": "M10-MRP-05", "scope": "br_mr_exit direct dynamic (M9 MIDI candidate)", "status": "PASS", "evidence": ["logs/mr-exit-prod.log", "logs/mr-exit-prod.stdout", "checks/mr-exit-probe.txt"]},
+    {"id": "M10-MIDI-01", "scope": "MIDI audible output", "status": "NOT_TESTED", "evidence": ["M10-REPORT.md"]},
+    {"id": "M10-INT-01", "scope": "Device cleanup/user data integrity", "status": "USER_DATA_PRESERVED", "evidence": ["post/cleanup.txt", "post/post-manifest.txt", "post/m9post-vs-m10post-diff.txt", "post/checksum-diff-vs-m9post.txt", "checks/manifest-verification.txt"]},
+    {"id": "M10-INT-02", "scope": "Host baseline/protected paths integrity", "status": "PASS", "evidence": ["checks/host-integrity.txt", "checks/candidate-integrity.txt", "checks/m9-sha256-verify.txt", "checks/m8-sha256-verify.txt"]},
+    {"id": "M10-REVIEW-01", "scope": "Independent Reviewer final review", "status": "PASS_WITH_NOTES", "evidence": ["M10-REVIEWER-RESULT.md"]}
+  ]
+}

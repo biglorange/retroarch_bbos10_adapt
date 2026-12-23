@@ -1,0 +1,215 @@
+== candidate MRP core ==
+220a0749f2e1e6be9aa4663615dfdb9c01f1ac4d9ea7f5a2900fa38fc3fb9c58  /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+-rwxr-xr-x 1 orange wheel 306765 Dec 23 01:02 /home/orange/Work/00_Code/01_BB10/artifacts/validation/code-fixes/finalized/mrp/vmrp_libretro_qnx.so
+
+== dynamic crash evidence (independent frontends) ==
+-- custom libretro probe (Q10, app UID, isolated testroot) --
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-gxcb-probe.stdout:38:VMRP: loadCode ok
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-gxcb-probe.stdout:39:bridge_ext_init: runCode start
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-gxcb-probe.stdout:41:Process 115884276 (m8_libretro_probe) terminated SIGSEGV code=1 fltno=11 ip=7847dcd0(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so@vmrp_native_arm_call+0x50) mapaddr=0000dcd0. ref=00000000
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-nomidi.stdout:38:VMRP: loadCode ok
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-nomidi.stdout:39:bridge_ext_init: runCode start
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-nomidi.stdout:41:Process 116461812 (m8_libretro_probe) terminated SIGSEGV code=1 fltno=11 ip=782573e8(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx_nomidi.so@vmrp_native_arm_call+0x50) mapaddr=0000d3e8. ref=00000000
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-wavtest.stdout:38:VMRP: loadCode ok
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-wavtest.stdout:39:bridge_ext_init: runCode start
+/home/orange/Work/00_Code/01_BB10/artifacts/validation/q10/m8-unified-acceptance/mrp/logs/mrp-wavtest.stdout:41:Process 116560116 (m8_libretro_probe) terminated SIGSEGV code=1 fltno=11 ip=78019cd0(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so@vmrp_native_arm_call+0x50) mapaddr=0000dcd0. ref=00000000
+-- candidate RetroArch 1.3.6 frontend (Q10) --
+RA_PID=116134132
+ALIVE_AFTER_8s=NO
+RA_RC=139
+65:VMRP: loadCode ok
+66:bridge_ext_init: runCode start
+68:Process 116134132 (RetroArch) terminated SIGSEGV code=1 fltno=11 ip=28c58cd0(/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/m8-q10-acceptance-20261223-012739/cores/vmrp_libretro_qnx.so@vmrp_native_arm_call+0x50) mapaddr=0000dcd0. ref=00000000
+
+== commit diff backend_native_arm.S ==
+commit f9a96f1e8e7bfa2b7696d61e9687e519defd7924
+Author: biglorange <orange804072060@gmail.com>
+Date:   Wed Dec 23 01:03:00 2026 +0800
+
+    fix(qnx): remove ARM text relocations and correct register types
+
+diff --git a/backend_native_arm.S b/backend_native_arm.S
+index 49831aa..7643e18 100644
+--- a/backend_native_arm.S
++++ b/backend_native_arm.S
+@@ -8,7 +8,7 @@ vmrp_native_arm_call:
+     str     sp, [r0, #68]
+     str     r1, [r0, #72]
+     ldr     sp, [r0, #52]
+-    ldr     lr, =1f
++    adr     lr, 1f
+     ldr     r2, [r0, #64]
+     msr     cpsr_f, r2
+     sub     sp, sp, #4
+@@ -17,7 +17,9 @@ vmrp_native_arm_call:
+     ldmia   r0, {r0-r12}
+     pop     {pc}
+ 1:
+-    ldr     lr, =active_backend
++    ldr     lr, 2f
++3:
++    add     lr, pc, lr
+     ldr     lr, [lr]
+     stmia   lr, {r0-r12}
+     mrs     r0, cpsr
+@@ -25,4 +27,12 @@ vmrp_native_arm_call:
+     str     sp, [lr, #52]
+     ldr     sp, [lr, #68]
+     pop     {r4-r11, pc}
++    .align 2
++2:
++    .word .Lactive_backend_slot - (3b + 8)
+     .size vmrp_native_arm_call, .-vmrp_native_arm_call
++
++    .data
++    .align 2
++.Lactive_backend_slot:
++    .word active_backend
+
+== candidate disassembly vmrp_native_arm_call ==
+0000dc80 <vmrp_native_arm_call>:
+    dc80:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    dc84:	e580d044 	str	sp, [r0, #68]	; 0x44
+    dc88:	e5801048 	str	r1, [r0, #72]	; 0x48
+    dc8c:	e590d034 	ldr	sp, [r0, #52]	; 0x34
+    dc90:	e28fe018 	add	lr, pc, #24
+    dc94:	e5902040 	ldr	r2, [r0, #64]	; 0x40
+    dc98:	e128f002 	msr	CPSR_f, r2
+    dc9c:	e24dd004 	sub	sp, sp, #4
+    dca0:	e5902048 	ldr	r2, [r0, #72]	; 0x48
+    dca4:	e58d2000 	str	r2, [sp]
+    dca8:	e8901fff 	ldm	r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    dcac:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    dcb0:	e59fe01c 	ldr	lr, [pc, #28]	; dcd4 <vmrp_native_arm_call+0x54>
+    dcb4:	e08fe00e 	add	lr, pc, lr
+    dcb8:	e59ee000 	ldr	lr, [lr]
+    dcbc:	e88e1fff 	stm	lr, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    dcc0:	e10f0000 	mrs	r0, CPSR
+    dcc4:	e58e0040 	str	r0, [lr, #64]	; 0x40
+    dcc8:	e58ed034 	str	sp, [lr, #52]	; 0x34
+    dccc:	e59ed044 	ldr	sp, [lr, #68]	; 0x44
+    dcd0:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    dcd4:	000069cc 	.word	0x000069cc
+
+0000dcd8 <update_channel_pan>:
+    dcd8:	b538      	push	{r3, r4, r5, lr}
+    dcda:	ed9f 7b21 	vldr	d7, [pc, #132]	; dd60 <update_channel_pan+0x88>
+    dcde:	460d      	mov	r5, r1
+    dce0:	ed2d 8b04 	vpush	{d8-d9}
+
+== relocation for .Lactive_backend_slot (0x14688) ==
+00013394  00017215 R_ARM_GLOB_DAT         0004b470   active_backend
+00014688  00017202 R_ARM_ABS32            0004b470   active_backend
+
+== data word at 0x14688 before relocation ==
+0x14688 00000000 raw 0x0
+
+== source active_backend declaration / usage ==
+typedef struct NativeContext {
+    uint32_t regs[16];
+    uint32_t cpsr;
+    uint32_t host_sp;
+    uint32_t start;
+} NativeContext;
+
+typedef struct NativeBackend {
+    NativeContext context;
+    NativeHook *hooks;
+    sigjmp_buf escape;
+    ArmRuntime *runtime;
+    volatile sig_atomic_t running;
+    ArmRunResult result;
+    struct sigaction old_ill, old_segv, old_bus;
+    uint32_t *stub_area;
+    size_t stub_count;
+    size_t stub_capacity;
+} NativeBackend;
+
+NativeBackend *active_backend;
+extern void vmrp_native_arm_call(NativeContext *context, uint32_t start);
+
+    h->next = b->hooks; b->hooks = h; return true;
+}
+static const ArmRuntimeOps ops = {Destroy, RegRead, RegWrite, MemRead, MemWrite, Run, AddHook};
+
+ArmRuntime *arm_runtime_create_native(GuestMemory *memory) {
+    NativeBackend *b = calloc(1, sizeof(*b)); if (!b) return NULL;
+    ArmRuntime *r = arm_runtime_alloc(&ops, ARM_BACKEND_NATIVE, memory, b); if (!r) { free(b); return NULL; }
+    b->runtime = r; b->context.cpsr = 0x400001D3; active_backend = b;
+    b->stub_capacity = 4096;
+    b->stub_area = mmap(NULL, b->stub_capacity * sizeof(uint32_t),
+                        PROT_READ | PROT_WRITE | PROT_EXEC,
+                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (b->stub_area == MAP_FAILED) {
+        b->stub_area = NULL;
+        arm_runtime_destroy(r);
+
+== parent source backend_native_arm.S (before M7) ==
+    .syntax unified
+    .text
+    .align 2
+    .global vmrp_native_arm_call
+    .type vmrp_native_arm_call, %function
+vmrp_native_arm_call:
+    push    {r4-r11, lr}
+    str     sp, [r0, #68]
+    str     r1, [r0, #72]
+    ldr     sp, [r0, #52]
+    ldr     lr, =1f
+    ldr     r2, [r0, #64]
+    msr     cpsr_f, r2
+    sub     sp, sp, #4
+    ldr     r2, [r0, #72]
+    str     r2, [sp]
+    ldmia   r0, {r0-r12}
+    pop     {pc}
+1:
+    ldr     lr, =active_backend
+    ldr     lr, [lr]
+    stmia   lr, {r0-r12}
+    mrs     r0, cpsr
+    str     r0, [lr, #64]
+    str     sp, [lr, #52]
+    ldr     sp, [lr, #68]
+    pop     {r4-r11, pc}
+    .size vmrp_native_arm_call, .-vmrp_native_arm_call
+
+== reviewer caveat ==
+Direct evidence: M7 diff, candidate disassembly (dcb0-dcd4), R_ARM_ABS32 relocation at 0x14688,
+and crash at vmrp_native_arm_call+0x50 (ip=dcd0, ref=0) in all tested Q10 runs and two frontends.
+The exact fault-time register/stack state was not captured; the "sp restored to 0 from wrong lr
+base" step is an inference consistent with the observed instruction and ref=0, not a register dump.
+
+== no-MIDI candidate disassembly vmrp_native_arm_call ==
+0000d398 <vmrp_native_arm_call>:
+    d398:	e92d4ff0 	push	{r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    d39c:	e580d044 	str	sp, [r0, #68]	; 0x44
+    d3a0:	e5801048 	str	r1, [r0, #72]	; 0x48
+    d3a4:	e590d034 	ldr	sp, [r0, #52]	; 0x34
+    d3a8:	e28fe018 	add	lr, pc, #24
+    d3ac:	e5902040 	ldr	r2, [r0, #64]	; 0x40
+    d3b0:	e128f002 	msr	CPSR_f, r2
+    d3b4:	e24dd004 	sub	sp, sp, #4
+    d3b8:	e5902048 	ldr	r2, [r0, #72]	; 0x48
+    d3bc:	e58d2000 	str	r2, [sp]
+    d3c0:	e8901fff 	ldm	r0, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    d3c4:	e49df004 	pop	{pc}		; (ldr pc, [sp], #4)
+    d3c8:	e59fe01c 	ldr	lr, [pc, #28]	; d3ec <vmrp_native_arm_call+0x54>
+    d3cc:	e08fe00e 	add	lr, pc, lr
+    d3d0:	e59ee000 	ldr	lr, [lr]
+    d3d4:	e88e1fff 	stm	lr, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip}
+    d3d8:	e10f0000 	mrs	r0, CPSR
+    d3dc:	e58e0040 	str	r0, [lr, #64]	; 0x40
+    d3e0:	e58ed034 	str	sp, [lr, #52]	; 0x34
+    d3e4:	e59ed044 	ldr	sp, [lr, #68]	; 0x44
+    d3e8:	e8bd8ff0 	pop	{r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    d3ec:	00004268 	.word	0x00004268
+
+0000d3f0 <__aeabi_uldivmod>:
+
+== no-MIDI relocation for active_backend slot ==
+00011630  00000902 R_ARM_ABS32            00000000   realloc
+00010348  00010115 R_ARM_GLOB_DAT         00047898   active_backend
+0001163c  00010102 R_ARM_ABS32            00047898   active_backend
+00011628  00001802 R_ARM_ABS32            00000000   malloc
+0001162c  00005502 R_ARM_ABS32            00000000   free

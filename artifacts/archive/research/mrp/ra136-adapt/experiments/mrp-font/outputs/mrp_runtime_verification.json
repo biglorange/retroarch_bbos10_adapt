@@ -1,0 +1,64 @@
+{
+  "asm_mrp_lines": [
+    {
+      "text": "hello LittleEndian!",
+      "x": 0,
+      "y": 0,
+      "glyph_bits": 2432,
+      "mismatched_bits": 0,
+      "exact": true
+    },
+    {
+      "text": "65539 * 65539 = 65542",
+      "x": 0,
+      "y": 22,
+      "glyph_bits": 2688,
+      "mismatched_bits": 0,
+      "exact": true
+    },
+    {
+      "text": "hello cLittleEndian!",
+      "x": 0,
+      "y": 100,
+      "glyph_bits": 2560,
+      "mismatched_bits": 0,
+      "exact": true
+    },
+    {
+      "text": "code=5001, p0=2808188, p1=0",
+      "x": 0,
+      "y": 50,
+      "glyph_bits": 3456,
+      "mismatched_bits": 0,
+      "exact": true
+    }
+  ],
+  "asm_unique_colors": 3,
+  "gs2_prompt_lines": [
+    {
+      "text": "是否开启声音?",
+      "x": 68,
+      "y": 152,
+      "glyph_bits": 1664,
+      "mismatched_bits": 0,
+      "exact": true
+    },
+    {
+      "text": "开启",
+      "x": 5,
+      "y": 299,
+      "glyph_bits": 512,
+      "mismatched_bits": 0,
+      "exact": true
+    },
+    {
+      "text": "关闭",
+      "x": 203,
+      "y": 299,
+      "glyph_bits": 512,
+      "mismatched_bits": 0,
+      "exact": true
+    }
+  ],
+  "gs2_prompt_unique_colors": 2
+}
