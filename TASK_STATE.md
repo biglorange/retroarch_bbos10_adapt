@@ -5,7 +5,7 @@
 > - Java：`bb10-clean` merge `bb10-adapt` → `a4c70694883f3c2a1343e546a5d881aef7db4b1b`，已推送 `origin/bb10-clean`，M11 `308dc496…` 已包含。
 > - MRP：`bb10-clean` merge `bb10-adapt` → `e8109a090f4b4df14d54ba6118f21da3e7b65593`，追加 D1 差异级提交 `303aa7d38170fc92745acee6869ea612d060f372`（仅恢复 `BB10-ADAPTATION.md`，4 个 D1 代码文件已等价包含），已推送 `origin/bb10-clean`；旧 `bb10` 历史未进入；D1 分支本地保留。
 > - **最终收尾**：Java/MRP 的 GitHub default branch 保持 `main`（本次明确不切换）；旧 `origin/bb10` 已在备份核验后删除（Java `354476e…`、MRP `fd7d794…`），`origin/main` 未变，`upstream` 未动，本地 `bb10` 分支保留。
-> - NanoCoat：新增顶层 `README.md`/`LICENSE`/`NOTICE`，本地 `main` = `faa404f`（含 `UPSTREAM.md`、`4e4e716`），origin 已配置为 `https://github.com/biglorange/nanocoat-bb10.git`；首次 `git push -u origin main` 返回 HTTP 403 Permission denied，远端仍为空，发布阻塞；上游为 SquirrelJME GitHub 镜像 `nanocoat/` 子目录参考移植，非 fork，revision `unknown / not established`。
+> - NanoCoat：新增顶层 `README.md`/`LICENSE`/`NOTICE`，本地 `main` = `faa404f4b0fbd78cccdd746319a58cc7a938d48c`（含 `UPSTREAM.md`、`4e4e716`），已由用户手动成功推送到 `https://github.com/biglorange/nanocoat-bb10`；本地 `origin` 实际为 `git@github.com:biglorange/nanocoat-bb10.git`，`origin/main` 与本地 HEAD 完全一致，远端发布已验证，工作区 clean；上游为 SquirrelJME GitHub 镜像 `nanocoat/` 子目录参考移植，非 fork，revision `unknown / not established`。
 
 
 > **2026-12-23 最终整理结果**：根仓库整理完成，最终状态
@@ -13,7 +13,7 @@
 > 独立项目：`projects/retroarch`（`bb10-adapt`，保留 M11 `244c8a9c…`）、
 > `projects/java`（`bb10-adapt`，保留 M11 `308dc496…`）、
 > `projects/mrp`（`bb10-adapt`，保留 M11 `72124d92…`；D1 分支 `bb10-d1-midi-decoupling`；
-> 原 `bb10` `fd7d7949…` 保留）、`projects/nanocoat`（独立 Git，`main`，`REMOTE_PENDING`）。
+> 原 `bb10` `fd7d7949…` 保留）、`projects/nanocoat`（独立 Git，`main`，已发布并验证）。
 > 本地 BAR/输出在 `out/`（不入 Git）；M11 正式 BAR 仍为 84,046,266 B /
 > SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`。
 > 工具链清单 `tools/build/env/`、一键构建 `./build.sh`、文档见 `docs/INDEX.md`；

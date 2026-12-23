@@ -32,7 +32,7 @@
 Boundary rules:
 - Root repo does not track any path under `projects/*`, does not track gitlinks and has no `.gitmodules`.
 - Root repo tracks only project registry files (`projects/README.md`, `projects/repositories.json`).
-- Root `main` is the orphan initial import (no parent) plus documentation commits; Java/MRP `bb10-clean` are the published primary development branches (GitHub default remains `main`; old `origin/bb10` branches deleted); NanoCoat local `main` has `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE` and configured origin, but first push is blocked by HTTP 403 permission denied.
+- Root `main` is the orphan initial import (no parent) plus documentation commits; Java/MRP `bb10-clean` are the published primary development branches (GitHub default remains `main`; old `origin/bb10` branches deleted); NanoCoat `main` is published and verified at `https://github.com/biglorange/nanocoat-bb10` (local `origin` SSH) with `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE`.
 
 Old directories `bb10-mrp/`, `bb10-nanocoat/`, `SquirrelJME/` and unprotected `ra136-adapt/` content were migrated; remaining original working copies are archived locally under `out/archive/legacy/` (and in the external backup). Only protected `ra136-adapt/` subtrees remain in place untouched and ignored.
 - `modules/midi-synth/` is shared source tracked by the root repo; its build outputs are ignored.

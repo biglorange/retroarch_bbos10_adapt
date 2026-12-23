@@ -8,8 +8,8 @@
     "remote_configured": true,
     "status": "PUBLISHED_MAIN",
     "observed_branch": "main",
-    "observed_head": "f7c9eb4105d925a5781d80f445342f957da97040",
-    "note": "observed_head is the orphan initial import commit; later documentation commits advance main.",
+    "observed_head": "be9b2a7c56569047b3ab18a12ccc20e591f2ff4b",
+    "note": "observed_head is the audit snapshot before this registry/documentation commit; later documentation commits advance main.",
     "remote_url": "https://github.com/biglorange/retroarch_bbos10_adapt.git",
     "default_branch": "main",
     "history_initialized": "2026-12-23 orphan initial commit; old history preserved only in ignored local backup bundle/local master ref",
@@ -104,20 +104,19 @@
       "path": "projects/nanocoat",
       "independent_git": true,
       "remote_configured": true,
-      "remote_url": "https://github.com/biglorange/nanocoat-bb10.git",
+      "remote_url": "git@github.com:biglorange/nanocoat-bb10.git",
       "observed_branch": "main",
       "observed_head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
-      "status": "ORIGIN_CONFIGURED_PUSH_BLOCKED_403",
-      "notes": "Real project name is NanoCoat (SquirrelJME NanoCoat BB10 port). No independent bb10-nanocat directory existed.",
+      "status": "PUBLISHED_MAIN",
+      "notes": "Published and verified: local main == origin/main; top-level README/LICENSE/NOTICE added; upstream provenance in UPSTREAM.md.",
       "upstream_project": "SquirrelJME",
       "upstream_mirror": "https://github.com/SquirrelJME/SquirrelJME",
       "upstream_source_directory": "nanocoat/",
       "upstream_revision": "unknown / not established",
-      "relationship": "reference port / platform adaptation, not a GitHub fork",
+      "relationship": "BB10 reference port / platform adaptation; not a GitHub fork",
       "upstream_doc": "projects/nanocoat/UPSTREAM.md",
-      "pushed": false,
-      "remote_main_oid": null,
-      "publish_status": "BLOCKED: first push returned HTTP 403 Permission denied to biglorange/nanocoat-bb10; remote remains empty",
+      "pushed": true,
+      "remote_main_oid": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
       "top_level_docs": [
         "README.md",
         "UPSTREAM.md",
@@ -126,8 +125,20 @@
         "license.mkd",
         "docs/NOTICE.txt"
       ],
-      "push_attempted": true,
-      "push_error": "HTTP 403 permission denied (credential lacks write permission to target repository)"
+      "remote_repository": "https://github.com/biglorange/nanocoat-bb10",
+      "remotes": {
+        "origin": "git@github.com:biglorange/nanocoat-bb10.git"
+      },
+      "branch": "main",
+      "development_branch": "main",
+      "head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
+      "remote_head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
+      "remote_status": "PUBLISHED",
+      "push_verified": true,
+      "worktree_clean": true,
+      "remote_http_url_mismatch_note": "Local origin is SSH git@github.com:biglorange/nanocoat-bb10.git (same GitHub repository as https://github.com/biglorange/nanocoat-bb10); remote URL was not modified by this task.",
+      "upstream_repository": "https://github.com/SquirrelJME/SquirrelJME",
+      "upstream_source_path": "nanocoat/"
     }
   ]
 }
