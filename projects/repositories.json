@@ -8,8 +8,8 @@
     "remote_configured": true,
     "status": "PUBLISHED_MAIN",
     "observed_branch": "main",
-    "observed_head": "be9b2a7c56569047b3ab18a12ccc20e591f2ff4b",
-    "note": "observed_head is the audit snapshot before this registry/documentation commit; later documentation commits advance main.",
+    "observed_head": "3209a88f6f07bfb0572abe822b0cd85f37179341",
+    "note": "observed_head is the audit snapshot before this registry/documentation commit (2026-12-23 build-system finalization); later commits advance main.",
     "remote_url": "https://github.com/biglorange/retroarch_bbos10_adapt.git",
     "default_branch": "main",
     "history_initialized": "2026-12-23 orphan initial commit; old history preserved only in ignored local backup bundle/local master ref",
@@ -25,13 +25,20 @@
         "origin": "https://github.com/biglorange/RetroArchBBOS10.git"
       },
       "observed_branch": "bb10-adapt",
-      "observed_head": "f64c2feb9",
+      "observed_head": "a8b8453106559e2cb7d2a90ec064ac44daf5254c",
       "verified_branch": "fix/bb10-retroarch-qnx-hardening",
       "verified_head": "244c8a9ced5f22af911df64dbeb5809280172e4a",
-      "status": "M11_VERIFIED_BASELINE_PRESERVED",
-      "pushed": false,
+      "status": "BUILD_GATES_REMOVED_PUSHED; M11_VERIFIED_BASELINE_PRESERVED",
+      "pushed": true,
       "default_branch": null,
-      "notes": "Independent repository untouched by this branch-publication task; existing origin remote unchanged."
+      "notes": "bb10-adapt build script now builds the current checkout without fixed commit/ancestor/diff-whitelist/dirty gates; release-lfs64 retained; branch pushed to origin.",
+      "primary_branch": "bb10-adapt",
+      "remote_branch": "bb10-adapt",
+      "remote_branch_oid": "a8b8453106559e2cb7d2a90ec064ac44daf5254c",
+      "pushed_branch": "bb10-adapt",
+      "worktree_clean": true,
+      "build_script_commit": "a8b8453106559e2cb7d2a90ec064ac44daf5254c",
+      "build_script_status": "COMMITTED_PUSHED"
     },
     {
       "name": "java",
@@ -43,10 +50,10 @@
         "upstream": "https://github.com/lucinhu/nano_j2me.git"
       },
       "observed_branch": "bb10-clean",
-      "observed_head": "a4c70694883f3c2a1343e546a5d881aef7db4b1b",
+      "observed_head": "2f79cf3f75c70908856b3962d2b4b541fc50c589",
       "verified_branch": "fix/bb10-java-libretro-environment",
       "verified_head": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
-      "status": "MERGED_PUSHED_BB10_CLEAN; ORIGIN_BB10_DELETED",
+      "status": "BUILD_GATES_REMOVED_PUSHED; MERGED_PUSHED_BB10_CLEAN; ORIGIN_BB10_DELETED",
       "primary_branch": "bb10-clean",
       "remote_default_branch": "main",
       "intended_default_branch": "bb10-clean",
@@ -60,7 +67,12 @@
         "oid": "354476e13875f42e61653a34dd2be374fb2529de",
         "deleted": true,
         "deleted_at": "2026-12-23"
-      }
+      },
+      "remote_branch": "bb10-clean",
+      "remote_branch_oid": "2f79cf3f75c70908856b3962d2b4b541fc50c589",
+      "worktree_clean": true,
+      "build_script_commit": "2f79cf3f75c70908856b3962d2b4b541fc50c589",
+      "build_script_status": "COMMITTED_PUSHED"
     },
     {
       "name": "mrp",
@@ -72,12 +84,12 @@
         "upstream": "https://github.com/aweigit/vmrp-handheld.git"
       },
       "observed_branch": "bb10-clean",
-      "observed_head": "303aa7d38170fc92745acee6869ea612d060f372",
+      "observed_head": "9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664",
       "verified_branch": "fix/bb10-mrp-qnx-pic",
       "verified_head": "72124d92d3be2abb53f1d9ff253959f347c0da34",
       "d1_branch": "bb10-d1-midi-decoupling",
       "d1_head": "5805881",
-      "status": "MERGED_PUSHED_BB10_CLEAN; D1_EFFECTIVE_CHANGES_INCLUDED; ORIGIN_BB10_DELETED",
+      "status": "BUILD_GATES_REMOVED_PUSHED; MERGED_PUSHED_BB10_CLEAN; D1_EFFECTIVE_CHANGES_INCLUDED; ORIGIN_BB10_DELETED",
       "d1_commit": "580588121b3d3624a1b0d8d2c8c4e9b37a56c18d",
       "bb10_baseline_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
       "primary_branch": "bb10-clean",
@@ -97,7 +109,12 @@
         "oid": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
         "deleted": true,
         "deleted_at": "2026-12-23"
-      }
+      },
+      "remote_branch": "bb10-clean",
+      "remote_branch_oid": "9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664",
+      "worktree_clean": true,
+      "build_script_commit": "9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664",
+      "build_script_status": "COMMITTED_PUSHED"
     },
     {
       "name": "nanocoat",
@@ -106,9 +123,9 @@
       "remote_configured": true,
       "remote_url": "git@github.com:biglorange/nanocoat-bb10.git",
       "observed_branch": "main",
-      "observed_head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
-      "status": "PUBLISHED_MAIN",
-      "notes": "Published and verified: local main == origin/main; top-level README/LICENSE/NOTICE added; upstream provenance in UPSTREAM.md.",
+      "observed_head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
+      "status": "PUBLISHED_SYNCED",
+      "notes": "Published and verified: local main == origin/main; standalone Nanocoat build path and legacy repack helper path fixed and pushed; upstream provenance in UPSTREAM.md.",
       "upstream_project": "SquirrelJME",
       "upstream_mirror": "https://github.com/SquirrelJME/SquirrelJME",
       "upstream_source_directory": "nanocoat/",
@@ -116,7 +133,7 @@
       "relationship": "BB10 reference port / platform adaptation; not a GitHub fork",
       "upstream_doc": "projects/nanocoat/UPSTREAM.md",
       "pushed": true,
-      "remote_main_oid": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
+      "remote_main_oid": "cb8f55be75396915e6fe0ef7b685901efba074f9",
       "top_level_docs": [
         "README.md",
         "UPSTREAM.md",
@@ -131,14 +148,18 @@
       },
       "branch": "main",
       "development_branch": "main",
-      "head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
-      "remote_head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
+      "head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
+      "remote_head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
       "remote_status": "PUBLISHED",
       "push_verified": true,
       "worktree_clean": true,
       "remote_http_url_mismatch_note": "Local origin is SSH git@github.com:biglorange/nanocoat-bb10.git (same GitHub repository as https://github.com/biglorange/nanocoat-bb10); remote URL was not modified by this task.",
       "upstream_repository": "https://github.com/SquirrelJME/SquirrelJME",
-      "upstream_source_path": "nanocoat/"
+      "upstream_source_path": "nanocoat/",
+      "remote_branch": "main",
+      "remote_branch_oid": "cb8f55be75396915e6fe0ef7b685901efba074f9",
+      "build_script_commit": "cb8f55be75396915e6fe0ef7b685901efba074f9",
+      "build_script_status": "COMMITTED_PUSHED"
     }
   ]
 }

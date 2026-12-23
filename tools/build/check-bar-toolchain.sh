@@ -21,10 +21,5 @@ if [ -f "$PROJECT_ROOT/out/releases/stock/RetroArch-1_3_6_3-ES2.bar" ]; then
 else
     echo "FAIL stock-base-bar: missing out/releases/stock/RetroArch-1_3_6_3-ES2.bar (required to package BAR)"; fail=1
 fi
-M11="$PROJECT_ROOT/out/releases/m11-20261223/RetroArch.bar"
-if [ -f "$M11" ]; then
-    h=$(sha256sum "$M11" | cut -d' ' -f1)
-    if [ "$h" = "9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf" ]; then echo "PASS m11-formal-bar-sha256: $h"; else echo "WARN m11-formal-bar-sha256: $h"; fi
-fi
 echo "PASS bar-packaging-python: $(python3 --version 2>&1) tools/build/repack-bar-136.py, repack-bar-frontend.py, repack_bar.py"
 exit $fail

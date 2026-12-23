@@ -6,42 +6,48 @@ export PROJECT_ROOT
 fail=0
 section() { printf '\n== %s ==\n' "$1"; }
 
-section "independent project repositories"
-python3 - "$PROJECT_ROOT/projects/repositories.json" <<'PY' || fail=1
+section "independent project repositories (informational; dirty/no-git does not gate)"
+python3 - "$PROJECT_ROOT/projects/repositories.json" "$PROJECT_ROOT" <<'PY' || fail=1
 import json, subprocess, sys, os
-root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath('tools/build/check-env.sh')))) if False else os.getcwd()
-data=json.load(open(sys.argv[1]))
-ok=True
+data=json.load(open(sys.argv[1])); root=sys.argv[2]
 for item in [data['root']]+data['projects']:
     p=item['path']; full=os.path.join(root,p)
     if not os.path.isdir(os.path.join(full,'.git')):
-        print(f"FAIL project-git: {item['name']} missing .git at {p}"); ok=False; continue
-    branch=subprocess.check_output(['git','-C',full,'rev-parse','--abbrev-ref','HEAD'],text=True).strip()
-    head=subprocess.check_output(['git','-C',full,'rev-parse','HEAD'],text=True).strip()
-    st=subprocess.run(['git','-C',full,'status','--porcelain'],capture_output=True,text=True).stdout.strip()
-    dirty='dirty' if st else 'clean'
-    remote='configured' if item.get('remote_configured') else 'REMOTE_PENDING'
-    print(f"PASS project-git: {item['name']} branch={branch} head={head[:12]} status={dirty} remote={remote}")
-    if dirty=='dirty': ok=False
-sys.exit(0 if ok else 1)
+        print(f"INFO project-git: {item['name']} no .git at {p} (allowed; build continues)")
+        continue
+    try:
+        branch=subprocess.check_output(['git','-C',full,'rev-parse','--abbrev-ref','HEAD'],text=True).strip()
+        head=subprocess.check_output(['git','-C',full,'rev-parse','HEAD'],text=True).strip()
+        st=subprocess.run(['git','-C',full,'status','--porcelain'],capture_output=True,text=True).stdout.strip()
+        tags=subprocess.run(['git','-C',full,'tag','--points-at','HEAD'],capture_output=True,text=True).stdout.strip().replace('\n',',')
+        dirty='dirty' if st else 'clean'
+        remote='configured' if item.get('remote_configured') else 'REMOTE_PENDING'
+        print(f"INFO project-git: {item['name']} branch={branch} head={head[:12]} tags={tags or '-'} status={dirty} remote={remote}")
+    except Exception as exc:
+        print(f"INFO project-git: {item['name']} git-state unavailable ({type(exc).__name__})")
+print("PASS project-git-check: informational only; dirty state and missing Git metadata are allowed")
 PY
-# root must not track project sources or gitlinks
-if git -C "$PROJECT_ROOT" ls-files projects | grep -vE '^projects/(README\.md|repositories\.json)$' >/dev/null; then
-    echo "FAIL root-index: root tracks independent project files"; fail=1
+# root must not track project sources or gitlinks (skip cleanly when git is unavailable)
+if command -v git >/dev/null 2>&1; then
+    if git -C "$PROJECT_ROOT" ls-files projects | grep -vE '^projects/(README\.md|repositories\.json)$' >/dev/null; then
+        echo "FAIL root-index: root tracks independent project files"; fail=1
+    else
+        echo "PASS root-index: projects/ only registers README.md and repositories.json"
+    fi
+    if git -C "$PROJECT_ROOT" ls-files -s | awk '$1=="160000"{print}' | grep -q .; then
+        echo "FAIL root-index: unexpected gitlink entries"; fail=1
+    else
+        echo "PASS root-index: no gitlink entries"
+    fi
 else
-    echo "PASS root-index: projects/ only registers README.md and repositories.json"
-fi
-if git -C "$PROJECT_ROOT" ls-files -s | awk '$1=="160000"{print}' | grep -q .; then
-    echo "FAIL root-index: unexpected gitlink entries"; fail=1
-else
-    echo "PASS root-index: no gitlink entries"
+    echo "INFO root-index: git unavailable; skipping git index checks (allowed)"
 fi
 
 section "host build tools"
-for t in python3 git make cmake ninja patch sha256sum tar zstd sed awk; do
+for t in python3 make cmake ninja patch sha256sum tar zstd sed awk; do
     if command -v "$t" >/dev/null 2>&1; then echo "PASS host-tool: $t"; else echo "FAIL host-tool: missing $t"; fail=1; fi
 done
-echo "INFO host-versions: make $(make --version 2>/dev/null | head -1); cmake $(cmake --version 2>/dev/null | head -1); ninja $(ninja --version 2>/dev/null); gcc $(gcc --version 2>/dev/null | head -1); git $(git --version 2>/dev/null)"
+echo "INFO host-versions: make $(make --version 2>/dev/null | head -1); cmake $(cmake --version 2>/dev/null | head -1); ninja $(ninja --version 2>/dev/null); gcc $(gcc --version 2>/dev/null | head -1); git $(git --version 2>/dev/null || echo unavailable)"
 if command -v ctest >/dev/null 2>&1; then echo "PASS host-validation: ctest $(ctest --version 2>/dev/null | head -1)"; else echo "INFO host-validation: ctest absent"; fi
 if command -v gcc >/dev/null 2>&1 && echo 'int main(void){return 0;}' | gcc -x c -fsanitize=address,undefined -o "$PROJECT_ROOT/out/tmp/check-asan-$$" - 2>/dev/null; then
     echo "PASS host-validation: gcc ASan/UBSan available (host tests only)"; rm -f "$PROJECT_ROOT/out/tmp/check-asan-$$"

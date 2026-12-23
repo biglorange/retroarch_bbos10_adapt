@@ -1,38 +1,112 @@
 # Build and validation
 
-## One-command build
+## One-command build / test / release
 
 ```sh
-./build.sh check     # tools/build/check-env.sh
-./build.sh setup     # tools/build/setup-env.sh
-./build.sh build     # tools/build/build-all.sh
-./build.sh all       # setup + build
-# or: make check-env / make setup / make build / make all
+./build.sh check                 # toolchain/dependency checks (informational Git state; no commit/clean gate)
+./build.sh setup                 # verify/create locked FreeType venv and Java/QNX profiles
+./build.sh build                 # build CURRENT checkouts + BAR into out/
+./build.sh test                  # fast basic artifact/BAR/host tests for the latest build
+./build.sh all                   # setup + build (normal, not a tag release)
+./build.sh release               # tag at current root HEAD required; dirty allowed and marked -dirty
+./build.sh release --tag v1.3.6.4
+# or: make check-env / setup / build / test / all / release [RELEASE_ARGS="--tag v1.3.6.4"]
 ```
 
 Single implementation: `build.sh` dispatches to `tools/build/*.sh`; the Makefile only calls `build.sh`.
 
+### Source/version policy (tag identity, no fixed-commit gate)
+
+- All builds use the **current actual source checkout**; HEAD commit, branch ancestry,
+  historical M11 commits, source diff whitelists and dirty working trees are never build
+  or release gates. Git metadata is recorded only for version identification and audit.
+- `tools/build/source-state.py` produces one unified state record per repository:
+  `branch`, `head`, `tags_at_head`, `dirty`, `tracked_modified`, `staged_changes`,
+  `untracked_files`, counts/path summaries, `tree_hash`, `tracked_diff_digest`,
+  `untracked_digest`, `source_fingerprint` (audit only), and `version`.
+- Composite version = root repository tag/base + aggregate dirty suffix:
+  `build_dirty = root_dirty OR any(participating_project_dirty)`. The default build
+  participates in the root + `retroarch`, `java`, `mrp`, `nanocoat`; NanoCoat is optional and
+  can be excluded via `BB10_PARTICIPATING_PROJECTS=retroarch,java,mrp` (or source-state
+  `--participating`). The same list drives both aggregate dirty calculation and the actual
+  build steps: an excluded project is not built, its output is omitted from manifest/artifacts,
+  and its dirty state does not change the composite version. `retroarch`, `java` and `mrp`
+  are required for BAR packaging and cannot be excluded. Root and subprojects each keep their
+  own `version` in the manifest/build-info; subproject tags are never required or synchronized.
+- Version rules:
+  - tag at HEAD + aggregate clean: `v1.3.6.4` (actual tag name, lightweight or annotated)
+  - tag at HEAD + aggregate dirty: `v1.3.6.4-dirty` (one suffix; release allowed;
+    dirty is explicit and never blocks)
+  - no tag, Git available: `dev-g<7-char-short-hash>` / `...-dirty`
+  - Git unavailable / not a Git repository: `dev-unknown`; ordinary build continues
+  - one tag at HEAD: used automatically; multiple tags at HEAD: `release` **requires**
+    explicit `--tag <tag>` (never guesses); ordinary `build/test/all` never resolves ambiguity
+    by string sorting — it uses `dev-g<7-char-hash>` (with `-dirty` if needed), records all
+    `tags_at_head` in manifest/state and keeps `selected_tag`/`root_tag` null; `--tag` must
+    exist and point to current HEAD
+  - `release` without a valid HEAD tag stops with a clear message; tags are never
+    auto-created/moved/deleted/fetched/pushed
+- BAR numeric version:
+  - release tag must be four-component numeric `vX.Y.Z.W`: `X`, `Y`, `Z` each `0..999`
+    and `W` (buildId) `0..65535`, canonical decimal without leading zeros (e.g. `01` is
+    rejected). Mapping: `Package-Version` / `Application-Version` = `X.Y.Z.W`, and
+    `bar-descriptor.xml` `<versionNumber>X.Y.Z</versionNumber>` / `<buildId>W</buildId>`.
+    Dirty does not alter numeric fields; `-dirty` appears only in filename/manifest/build-info.
+    `Package-Id` (`com.RetroArch` / app package id) is unchanged.
+  - dev builds (no tag or multiple ambiguous HEAD tags) keep stable base `1.3.6.3`; the Git
+    hash is never put into numeric BAR fields.
+  - non-numeric, missing-`v`-prefix (e.g. `1.3.6.4`), truncated, out-of-range or
+    leading-zero tag formats stop `release` with an explicit unsupported-version error;
+    ordinary build continues with base `1.3.6.3` and a warning.
+  - `validate-bar.py` requires `native/bar-descriptor.xml` and verifies manifest
+    `Package-Version`/`Application-Version` and descriptor `versionNumber`/`buildId` all match
+    the expected numeric version exactly.
+- Manifest `out/manifests/build-<timestamp>.json` + `build-latest.json` (schema 2) records
+  top-level aggregate `version`/`dirty`/`bar_application_version`, `aggregate_source_state`
+  (`dirty_by_repository`, `participating_projects`, aggregate fingerprint), root's own
+  `root.version`, all four project states with individual versions, toolchain/build
+  configuration, per-artifact path/size/SHA256/composite version/tests result/profile/source
+  metadata. Per-artifact `*.build-info.json` files use the composite version and include the
+  aggregate source state.
+- BAR internal `Application-Development-Mode: false`; version/dirty identity is carried in
+  the artifact filename, BAR numeric fields, per-artifact build-info and manifest.
+- Dirty/tracked/untracked fingerprints are audit data only, not a reproducibility guarantee
+  and never a gate.
+
 ## Build order (production)
 
-1. Verify independent project Git repos and root index boundary (`check-env.sh`).
-2. Verify host build tools, QNX/BBNDK/QCC, FreeType Python venv, Java JDK profile, BAR tools, deploy tools, native deps.
-3. Build RetroArch from `projects/retroarch` (`bb10-adapt`, production tree verified equivalent to M11 commit `244c8a9c…` except `bb10-adapt/`):
+1. `check-env.sh`: verify host tools, QNX/BBNDK/QCC, FreeType venv, Java profile, BAR tools,
+   deploy tools, native deps; print project Git state informationally (dirty/missing GB is allowed).
+2. Build RetroArch from current `projects/retroarch`:
    `projects/retroarch/bb10-adapt/scripts/build-retroarch-136.sh release-lfs64` → `out/cores/RetroArch`.
-4. Build MRP native ARM core MIDI (`VMRP_ENABLE_MIDI=1`) and no-MIDI (`VMRP_ENABLE_MIDI=0`) from `projects/mrp` (`bb10-adapt`, production verified M11 `72124d92…`):
-   `projects/mrp/tools/build_qnx.sh` → `out/cores/vmrp_libretro_qnx.so`, `out/cores/vmrp_libretro_qnx-nomidi.so`.
-5. Build Java ME core from `projects/java` (`bb10-adapt`, production verified M11 `308dc496…`):
+3. Build MRP native ARM core MIDI (`VMRP_ENABLE_MIDI=1`) and no-MIDI (`VMRP_ENABLE_MIDI=0`)
+   from current `projects/mrp`: `projects/mrp/tools/build_qnx.sh` →
+   `out/cores/vmrp_libretro_qnx.so`, `out/cores/vmrp_libretro_qnx-nomidi.so`.
+4. Build Java ME core from current `projects/java`:
    `projects/java/bb10-adapt/scripts/build-nano-136.sh` → `out/cores/nano_j2me_libretro_qnx.so`.
-6. Package BAR using stock base `out/releases/stock/RetroArch-1_3_6_3-ES2.bar`, `tools/build/repack-bar-frontend.py` and `tools/build/repack-bar-136.py` with `config/info`, `artifacts/cores/*.info` and `artifacts/baselines/baseline-20261207/MHeiM.ttf`:
-   output `out/releases/build-<timestamp>/RetroArch-BB10-1.3.6.3-ES2-BUILD-<timestamp>.bar`.
-7. Validate BAR metadata/payload hashes and run `blackberry-barchecker`; write `out/manifests/build-<timestamp>.json` and `out/manifests/build-latest.json`.
+5. Build NanoCoat core from current `projects/nanocoat`: `projects/nanocoat/scripts/build-core.sh` →
+   `out/cores/squirreljme_libretro_qnx.so`.
+6. Package BAR using stock base `out/releases/stock/RetroArch-1_3_6_3-ES2.bar`,
+   `tools/build/repack-bar-frontend.py`, `tools/build/repack-bar-136.py`, `config/info`,
+   `artifacts/cores/*.info`, `artifacts/baselines/baseline-20261207/MHeiM.ttf`;
+   repack tools receive `--application-version <numeric BAR version>`; output filename
+   `out/releases/build-<timestamp>/RetroArch-BB10-<bar-version>-ES2-<aggregate-version>-<timestamp>.bar`.
+7. Validate BAR metadata/payloads (`tools/build/validate-bar.py`) and run `blackberry-barchecker`.
+8. In `release` mode only (after build/BAR validation), run `tools/build/run-basic-tests.sh` and
+   record `tests_result=PASS`; write manifest. Normal `build` records `tests_result=NOT_RUN`
+   (run `./build.sh test` separately). Basic tests cover ELF32/ARM/ABI, required libs,
+   libretro exports, BAR metadata/payload/barchecker, and the fast MRP host bridge lifecycle test;
+   they do not run Q10 or the M8–M11 suite.
 
-No device/Q10 operation occurs. No build output or BAR is committed to git.
+No device/Q10 operation occurs. No build output or BAR is committed to git. Historical M11/phase
+validation assets remain in `artifacts/` and are not deleted or used as build gates.
 
 ## Project build details
 
-- **RetroArch**: QCC 4.6.3 `-Vgcc_ntoarmv7le`, single TU `griffin/griffin.c` + 3 NEON asm objects, PIE, flags from historical M11 build script; `-D_FILE_OFFSET_BITS=64`. Patch `0001-P03…` is already committed in the source baseline.
-- **MRP / VMRP**: `Makefile.qnx.native`, `CC=qcc`, `VMRP_ENABLE_MIDI=1/0`, `MIDI_DIR=$PROJECT_ROOT/modules/midi-synth`, no TEXTREL; final M11 payload hash recorded in `artifacts/manifests/cores.json`.
-- **Java / nano_j2me**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `NJ_LIBRETRO_LETTERBOX=enabled`, Release, libretro only.
+- **RetroArch**: QCC 4.6.3 `-Vgcc_ntoarmv7le`, single TU `griffin/griffin.c` + 3 NEON asm objects, PIE, `-D_FILE_OFFSET_BITS=64`; builds current `projects/retroarch` tree and records Git state only in BUILD-INFO.
+- **MRP / VMRP**: `Makefile.qnx.native`, `CC=qcc`, `VMRP_ENABLE_MIDI=1/0`, `MIDI_DIR=$PROJECT_ROOT/modules/midi-synth`, no TEXTREL; builds current tree without M11/D1 history gates.
+- **Java / nano_j2me**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `NJ_LIBRETRO_LETTERBOX=enabled`, Release, libretro only; builds current tree without VERIFIED_COMMIT/clean gate.
+- **NanoCoat**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `squirreljme_libretro` target; builds current source tree; upstream revision remains `unknown / not established`.
 
 ### Java compilation compatibility target (evidence-based)
 
@@ -55,7 +129,7 @@ compilation is limited to host test fixtures/JARs and compile-only MIDP stub gen
 No source or build script was changed for this compatibility target. `-source 8 -target 8`
 is explicitly not equivalent to `--release 8`; legacy scripts that use it are documented
 as not API-locked to Java 8.
-- **BAR**: unsigned release-mode (`Application-Development-Mode: false`), package `com.RetroArch`, version `1.3.6.3`.
+- **BAR**: unsigned release-mode (`Application-Development-Mode: false`), package `com.RetroArch`; numeric version from release tag `vX.Y.Z.W` (dev base `1.3.6.3`), descriptor updated in lockstep, Package-Id unchanged.
 
 ## Validation entry points
 
@@ -63,7 +137,7 @@ as not API-locked to Java 8.
 - Host regressions (not re-run in consolidation):
   - MRP: `projects/mrp/tests/run_bridge_lifecycle_test.sh`, lowpage test, MIDI module `make -C modules/midi-synth test` / `san`.
   - Java: Host CMake/CTest with `.venv/freetype/bin/python`; fixtures use locked JDK 17.
-- BAR check: `blackberry-barchecker <bar>` plus manifest/payload verification in `build-all.sh`.
+- BAR check: `blackberry-barchecker <bar>` plus `tools/build/validate-bar.py` metadata/payload verification in `build-all.sh` and `run-basic-tests.sh`.
 - Deploy tools selfcheck: `sh tools/deploy/selfcheck.sh` (offline; no device).
 - Historical validation evidence: `artifacts/validation/q10/{m8-unified-acceptance,m9-mrp-fix,m10-devmode-bar-mrp-followup,m11-bridge-lifecycle}/`, `artifacts/validation/{java,mrp,retroarch,unified-q10,code-fixes}/`.
 

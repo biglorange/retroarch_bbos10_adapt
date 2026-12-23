@@ -54,6 +54,8 @@ def main():
     ap.add_argument("--output", required=True, help="output .bar")
     ap.add_argument("--keep-sig", action="store_true",
                     help="do not strip signature files (only for re-signing)")
+    ap.add_argument("--application-version", default=None,
+                    help="numeric BAR Application-Version (X.Y.Z.W)")
     args = ap.parse_args()
 
     repack = load_repack()
@@ -83,7 +85,7 @@ def main():
                 if os.path.exists(p):
                     os.remove(p)
 
-        repack.rebuild_manifest(tmp)
+        repack.rebuild_manifest(tmp, application_version=args.application_version)
         force_release_mode(tmp)
         # rebuild_manifest already ran once; the mode edit only touches a
         # header line, so the asset digests stay valid.
