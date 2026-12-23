@@ -14,8 +14,9 @@ All versions below were captured from the historical successful M11 build record
 | QNX sysroot deps | FreeType 2.5.3, zlib 1.2.8, libpng 1.6.2; EGL/GLESv2/OpenAL/asound/bps/packageinfo/screen/socket/m/c | BBNDK target sysroot (never host libs) |
 | Python (font/FreeType) | CPython 3.14.10 x86_64 Linux, isolated venv `.venv/freetype` | `tools/build/setup-freetype-env.sh` / `check-freetype-env.sh`; explicit `.venv/freetype/bin/python` |
 | Pillow / FreeType wheels | Pillow 13.0.0; bundled FreeType 2.14.3 (`pillow.libs/libfreetype-*.so.6.20.6`) | `tools/build/env/requirements-freetype.lock` via `uv 0.14.0` |
-| Java host JDK | Arch Linux OpenJDK 17.0.21.1+2 (x86_64), `JAVA_HOME=/usr/lib/jvm/java-17-openjdk` | `tools/build/env/java.sh`; host fixtures `javac 17.0.21.1` |
-| Java legacy deploy JRE | Arch Linux OpenJDK 8 `1.8.0_514-b01` | only `tools/deploy/install-bar-136.sh` (optional, TLSv1 legacy); not used by build |
+| Java host JDK / compiler | Arch Linux OpenJDK 17.0.21.1+2 (x86_64), `JAVA_HOME=/usr/lib/jvm/java-17-openjdk`, `javac 17.0.21.1` | `tools/build/env/java.sh`; primary fixture profile `javac --release 8` -> class major 52, Java SE 8 API + MIDP/CLDC stubs; legacy `-source 8 -target 8` scripts -> major 52, not API-locked; `midp_stubs.py` compile-only stubs -> major 61 (host default), never packaged |
+| Java product runtime | nano_j2me is C99 with embedded VM and requires no host JDK; API target CLDC 1.0/1.1 + MIDP 2.0 (+ optional JSRs). Product packaging JDK is the host JDK 17 for BBNDK Jar tools. | `projects/java/CMakeLists.txt`, `src/core/nj_class.c`, `tools/midp_stubs.py` |
+| Java legacy deploy JRE | Arch Linux OpenJDK 8 `1.8.0_514-b01` | only `tools/deploy/install-bar-136.sh` (optional, TLSv1 legacy); not a compiler or packaging JDK |
 | Gradle (optional) | 7.6.6 (`toolchain/gradle/gradle-7.6.6`) | retained upstream tooling; not invoked by current CMake builds |
 | VBAR packaging | BBNDK `blackberry-nativepackager`, `blackberry-barchecker`, `blackberry-deploy` (BarChecker.jar dated 2014-08-08) + `tools/build/repack-bar-136.py`, `repack-bar-frontend.py` | `tools/build/check-bar-toolchain.sh`; run with `JAVA_HOME` 17 |
 | Deploy transport | PuTTY `plink`/`pscp` 0.85-1; deploy scripts in `tools/deploy/` | `tools/build/check-deploy-tools.sh` (no Q10 operation) |

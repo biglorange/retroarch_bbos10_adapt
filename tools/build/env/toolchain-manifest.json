@@ -236,12 +236,12 @@
       "version": "17.0.21.1+2",
       "version_policy": "LOCKED",
       "architecture": "x86_64 Linux",
-      "purpose": "Host javac for fixtures and Java-based BBNDK packaging tools",
+      "purpose": "Host javac for Java fixture/JAR generation and Java-based BBNDK packaging tools; not a Java SE product runtime",
       "consumers": [
         "java fixtures",
         "bar packaging"
       ],
-      "invocation": "$JAVA_HOME/bin/java, javac",
+      "invocation": "$JAVA_HOME/bin/java; $JAVA_HOME/bin/javac --release 8 for primary fixtures (some legacy diagnostic scripts use -source 8 -target 8)",
       "required": true,
       "build_profile": "production-host",
       "installation_source": "Host package /usr/lib/jvm/java-17-openjdk",
@@ -254,7 +254,7 @@
         "artifacts/validation/q10/m11-bridge-lifecycle/bar/barchecker.log"
       ],
       "status": "LOCKED",
-      "notes": ""
+      "notes": "Java compatibility target is separate from the nano_j2me C99 runtime: primary fixtures --release 8 -> major 52, API restricted to Java 8 + MIDP/CLDC stubs; midp_stubs.py compile-only stubs use host default -> major 61; legacy -source/-target 8 scripts are major 52 but not Java 8 API-locked. See tools/build/env/java-toolchain.json and docs/BUILD-AND-VALIDATION.md."
     },
     {
       "tool_name": "java8-legacy-runtime",
@@ -263,7 +263,7 @@
       "version": "1.8.0_514-b01",
       "version_policy": "LOCKED",
       "architecture": "x86_64 Linux",
-      "purpose": "Legacy TLSv1 BarDeploy sideload helper only",
+      "purpose": "Legacy TLSv1 BarDeploy sideload helper only (tools/deploy/install-bar-136.sh); not a compiler or packaging JDK",
       "consumers": [
         "tools/deploy/install-bar-136.sh"
       ],

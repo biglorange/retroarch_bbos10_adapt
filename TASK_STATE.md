@@ -1,5 +1,13 @@
 # BB10 / RetroArch 当前工程状态
 
+> **2026-12-23 分支整理与远端发布结果**：
+> - 根仓库：orphan `main` init `191faa6dd9a31ca3606c87516903d74029d2ff58`（tree 与旧 `ab30d86` 一致、无 parent），已推送 `origin` target root repo，默认分支 `main`。
+> - Java：`bb10-clean` merge `bb10-adapt` → `a4c70694883f3c2a1343e546a5d881aef7db4b1b`，已推送 `origin/bb10-clean`，M11 `308dc496…` 已包含。
+> - MRP：`bb10-clean` merge `bb10-adapt` → `e8109a090f4b4df14d54ba6118f21da3e7b65593`，已推送 `origin/bb10-clean`，M11 `72124d92…` 与 D1 代码修改已包含；D1 分支本地保留（父提交为旧 bb10，未合并旧历史）。
+> - Java/MRP GitHub default branch 仍为 `main`（API 403），故 `origin/bb10` 未删除；`upstream` 未动。
+> - NanoCoat：`UPSTREAM.md` 已添加并本地提交 `4e4e716`，未推送、无 remote；上游为 SquirrelJME GitHub 镜像 `nanocoat/` 子目录参考移植，非 fork，revision `unknown / not established`。
+
+
 > **2026-12-23 最终整理结果**：根仓库整理完成，最终状态
 > `ROOT-REPOSITORY-CONSOLIDATED / INDEPENDENT-PROJECTS / TOOLCHAINS-LOCKED / ONE-COMMAND-BUILD / RECOVERABLE`。
 > 独立项目：`projects/retroarch`（`bb10-adapt`，保留 M11 `244c8a9c…`）、

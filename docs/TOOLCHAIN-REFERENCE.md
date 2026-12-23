@@ -16,7 +16,7 @@ Human-readable view generated from `tools/build/env/toolchain-manifest.json`. Do
 | pillow | python-package | 13.0.0 | LOCKED | production-host | yes | Font/PNG test fixture generation and validation; `.venv/freetype/bin/python -c 'import PIL'` |
 | pillow-freetype | native-library | 2.14.3 (libfreetype .so.6.20.6) | LOCKED | production-host | yes | FreeType used by Pillow for TTF tests; `.venv/freetype/lib/python3.14/site-packages/pillow.libs/libfreetype-57f805ba.so.6.20.6` |
 | uv | host-tool | 0.14.0 | HOST_PROVIDED | production-host | no | Create/install the pinned FreeType venv; `uv venv / uv pip install` |
-| java-jdk-17 | java | 17.0.21.1+2 | LOCKED | production-host | yes | Host javac for fixtures and Java-based BBNDK packaging tools; `$JAVA_HOME/bin/java, javac` |
+| java-jdk-17 | java | 17.0.21.1+2 | LOCKED | production-host | yes | Host javac for fixture/JAR generation and Java-based BBNDK packaging tools; `$JAVA_HOME/bin/java; $JAVA_HOME/bin/javac --release 8 for primary fixtures (some legacy diagnostic scripts use -source 8 -target 8)` |
 | java8-legacy-runtime | java | 1.8.0_514-b01 | HOST_PROVIDED | deploy-legacy | no | Legacy TLSv1 BarDeploy sideload helper only; `/usr/lib/jvm/java-8-openjdk/jre/bin/java` |
 | gradle | java-build-tool | 7.6.6 | OPTIONAL | optional | no | Upstream SquirrelJME tooling retained; `toolchain/gradle/gradle-7.6.6/bin/gradle` |
 | blackberry-nativepackager | bar-tool | BBNDK 10.3.1 BarPackager.jar (2014) | LOCKED | optional-package | no | Native BAR packaging host tool; `blackberry-nativepackager (uses JAVA_HOME java)` |
@@ -40,6 +40,16 @@ Human-readable view generated from `tools/build/env/toolchain-manifest.json`. Do
 | host-binutils | host-build | 2.47 | HOST_PROVIDED | host-validation | no | Host ar/ranlib/strip/objcopy; `ar/ranlib/strip/objcopy` |
 | putty-plink-pscp | deploy-tool | 0.85-1 | HOST_PROVIDED | deploy | no | Q10 SSH/SCP transport for deploy scripts (not executed); `plink/pscp -batch -hostkey ...` |
 | docker-gcc9 | abandoned-toolchain | n/a | **ABANDONED_UNAVAILABLE** | abandoned | false | Historical record only; disabled; no check/setup/recovery script; never retry. |
+
+## Java compilation compatibility target
+
+`projects/java` is a C99 runtime/libretro core (no Gradle/Maven/Ant build). Host Java 17.0.21.1+2 compiles fixture/test Java sources:
+
+- Primary fixture profile: `javac --release 8` → source 8, target 8, release 8, class major 52, Java SE 8 API restricted + MIDP/CLDC stubs; API target CLDC 1.0/1.1 + MIDP 2.0 (+ optional JSRs).
+- Legacy diagnostic scripts with `javac -source 8 -target 8` → source/target 8, class major 52, **no** release/API lock (resolves host JDK 17 java.* APIs).
+- `tools/midp_stubs.py` (compile-only stubs): `javac -proc:none -nowarn -d classes` with no `--release` → host default source/target 17, class major 61; never packaged/shipped.
+- Product runtime: nano_j2me embedded C99 VM needs no host JDK; its loader does not validate class major (skips minor+major bytes). Packaging JDK: OpenJDK 17 host `java` for BBNDK Jar tools. Deploy/SafeDeploy JDK: OpenJDK 8 `1.8.0_514-b01` only for legacy `install-bar-136.sh` TLSv1 BarDeploy.
+- Exact historical compiler of pre-existing fixture JARs: unknown/not recorded; existing fixture class majors are 52 (malformed fixture intentionally 45). Evidence: `tools/build/env/java-toolchain.json`, `docs/BUILD-AND-VALIDATION.md`.
 
 ## Production / optional / abandoned / host split
 

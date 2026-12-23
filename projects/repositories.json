@@ -5,11 +5,15 @@
     "name": "bb10-project-root",
     "path": ".",
     "independent_git": true,
-    "remote_configured": false,
-    "status": "REMOTE_PENDING",
-    "observed_branch": "master",
-    "observed_head": "402b681",
-    "note": "observed_head is audit-only; root registry commit follows this observation."
+    "remote_configured": true,
+    "status": "PUBLISHED_MAIN",
+    "observed_branch": "main",
+    "observed_head": "191faa6dd9a31ca3606c87516903d74029d2ff58",
+    "note": "observed_head is the orphan initial import commit; later documentation commits advance main.",
+    "remote_url": "https://github.com/biglorange/retroarch_bbos10_adapt.git",
+    "default_branch": "main",
+    "history_initialized": "2026-12-23 orphan initial commit; old history preserved only in ignored local backup bundle/local master ref",
+    "pushed": true
   },
   "projects": [
     {
@@ -24,7 +28,10 @@
       "observed_head": "f64c2feb9",
       "verified_branch": "fix/bb10-retroarch-qnx-hardening",
       "verified_head": "244c8a9ced5f22af911df64dbeb5809280172e4a",
-      "status": "M11_VERIFIED_BASELINE_PRESERVED"
+      "status": "M11_VERIFIED_BASELINE_PRESERVED",
+      "pushed": false,
+      "default_branch": null,
+      "notes": "Independent repository untouched by this branch-publication task; existing origin remote unchanged."
     },
     {
       "name": "java",
@@ -35,11 +42,20 @@
         "origin": "https://github.com/biglorange/nano-j2me-bb10.git",
         "upstream": "https://github.com/lucinhu/nano_j2me.git"
       },
-      "observed_branch": "bb10-adapt",
-      "observed_head": "6283d07a",
+      "observed_branch": "bb10-clean",
+      "observed_head": "a4c70694883f3c2a1343e546a5d881aef7db4b1b",
       "verified_branch": "fix/bb10-java-libretro-environment",
       "verified_head": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
-      "status": "M11_VERIFIED_BASELINE_PRESERVED"
+      "status": "MERGED_PUSHED_BB10_CLEAN",
+      "primary_branch": "bb10-clean",
+      "remote_default_branch": "main",
+      "intended_default_branch": "bb10-clean",
+      "default_branch_switch": "BLOCKED_403_PERSONAL_ACCESS_TOKEN",
+      "pushed": true,
+      "pushed_branch": "bb10-clean",
+      "origin_bb10_deleted": false,
+      "origin_bb10_deletion_status": "BLOCKED: GitHub default branch still main (API 403); origin/bb10 retained at 354476e13875f42e61653a34dd2be374fb2529de",
+      "upstream_untouched": true
     },
     {
       "name": "mrp",
@@ -50,15 +66,27 @@
         "origin": "https://github.com/biglorange/vmrp-bb10.git",
         "upstream": "https://github.com/aweigit/vmrp-handheld.git"
       },
-      "observed_branch": "bb10-adapt",
-      "observed_head": "1317241",
+      "observed_branch": "bb10-clean",
+      "observed_head": "e8109a090f4b4df14d54ba6118f21da3e7b65593",
       "verified_branch": "fix/bb10-mrp-qnx-pic",
       "verified_head": "72124d92d3be2abb53f1d9ff253959f347c0da34",
       "d1_branch": "bb10-d1-midi-decoupling",
       "d1_head": "5805881",
-      "status": "M11_VERIFIED_BASELINE_PRESERVED",
+      "status": "MERGED_PUSHED_BB10_CLEAN",
       "d1_commit": "580588121b3d3624a1b0d8d2c8c4e9b37a56c18d",
-      "bb10_baseline_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4"
+      "bb10_baseline_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
+      "primary_branch": "bb10-clean",
+      "m11_included": true,
+      "d1_included": true,
+      "d1_integration": "Code changes already present identically in bb10-clean via 25dd576 (and preserved in merge); D1 branch not merged because its parent is old bb10 fd7d794 and would import discarded history. Branch retained locally.",
+      "remote_default_branch": "main",
+      "intended_default_branch": "bb10-clean",
+      "default_branch_switch": "BLOCKED_403_PERSONAL_ACCESS_TOKEN",
+      "pushed": true,
+      "pushed_branch": "bb10-clean",
+      "origin_bb10_deleted": false,
+      "origin_bb10_deletion_status": "BLOCKED: GitHub default branch still main (API 403); origin/bb10 retained at fd7d7949999ef942efcd668c05797536e1a4b8e4",
+      "upstream_untouched": true
     },
     {
       "name": "nanocoat",
@@ -67,9 +95,16 @@
       "remote_configured": false,
       "remote_url": null,
       "observed_branch": "main",
-      "observed_head": "7b2aaa7",
+      "observed_head": "4e4e7162d06c8f787726ac3a400a39257b855392",
       "status": "REMOTE_PENDING",
-      "notes": "Real project name is NanoCoat (SquirrelJME NanoCoat BB10 port). No independent bb10-nanocat directory existed."
+      "notes": "Real project name is NanoCoat (SquirrelJME NanoCoat BB10 port). No independent bb10-nanocat directory existed.",
+      "upstream_project": "SquirrelJME",
+      "upstream_mirror": "https://github.com/SquirrelJME/SquirrelJME",
+      "upstream_source_directory": "nanocoat/",
+      "upstream_revision": "unknown / not established",
+      "relationship": "reference port / platform adaptation, not a GitHub fork",
+      "upstream_doc": "projects/nanocoat/UPSTREAM.md",
+      "pushed": false
     }
   ]
 }

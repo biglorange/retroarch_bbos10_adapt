@@ -1,5 +1,15 @@
 # PROJECT-STATE — BB10 RetroArch 1.3.6.3-ES2（PROJECT-CLOSED / MAINTENANCE-ONLY）
 
+> **2026-12-23 分支整理与远端发布（branch-publication）**：
+> - 根仓库历史已以 orphan `main` 初始化提交 `191faa6dd9a31ca3606c87516903d74029d2ff58`（tree 与旧 `ab30d86` 完全一致，无 parent）并推送至 `https://github.com/biglorange/retroarch_bbos10_adapt.git`；默认分支 `main`。旧历史仅保留在本地忽略备份 bundle 与本地 `master` ref。
+> - Java `projects/java` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `308dc496…`）得到 `a4c70694883f3c2a1343e546a5d881aef7db4b1b` 并推送 `origin/bb10-clean`。
+> - MRP `projects/mrp` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `72124d92…` 与 D1 等效代码）得到 `e8109a090f4b4df14d54ba6118f21da3e7b65593` 并推送 `origin/bb10-clean`；D1 分支因父提交含旧 `bb10` `fd7d794`，其 4 个代码文件修改已与 `25dd576` 逐字节相同，未合并旧历史，分支本地保留。
+> - Java/MRP 的 GitHub 默认分支切换被 GitHub API 403（token 缺少仓库管理权限） 阻断（当前仍 `main`），因此按条件**未删除** `origin/bb10`；`upstream` 未被推送或修改。
+> - NanoCoat `projects/nanocoat` 补充 `UPSTREAM.md`（SquirrelJME `nanocoat/` 参考移植，非 GitHub fork，上游 revision 未确定），本地提交 `4e4e716`，未推送、无 remote。
+> - Java 编译兼容目标证据见 `tools/build/env/java-toolchain.json`、`docs/BUILD-AND-VALIDATION.md`、`docs/TOOLCHAIN-REFERENCE.md`：fixture 主 profile `--release 8` → major 52；legacy `-source 8 -target 8` 无 API 锁定；`midp_stubs.py` 编译期 stubs 默认 major 61；product runtime 为 C99 嵌入式 VM；packaging JDK 17 / legacy deploy JDK 8 明确区分。
+> - 本次未操作 Q10、未重跑 M8–M11、未触碰保护路径；根仓库当前 `main` 上随后可能追加文档/注册表提交。
+
+
 > **2026-12-23 根仓库最终整理（consolidation）**：状态
 > `ROOT-REPOSITORY-CONSOLIDATED / INDEPENDENT-PROJECTS / TOOLCHAINS-LOCKED / ONE-COMMAND-BUILD / RECOVERABLE`。
 > 根管理仓库仅负责文档、注册表、共享 `modules/midi-synth`、公共构建/部署/恢复工具与验证资产；

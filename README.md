@@ -10,6 +10,13 @@ Root management repository for the BB10 / Q10 port project. Future GitHub URL:
 - Release mode: unsigned release-mode sideload validated on Q10. Official BlackBerry signing is permanently unavailable (`OFFICIAL_SIGNING_UNAVAILABLE_PERMANENTLY`); not a project blocker.
 - M11 verified sources: RetroArch `244c8a9ced5f22af911df64dbeb5809280172e4a`; Java `308dc496ddfda5f1d2504b807ab922289d5aa47a`; MRP `72124d92d3be2abb53f1d9ff253959f347c0da34`.
 
+## Repository publication state (2026-12-23)
+
+- Root repository history was re-initialized with an orphan `main` initial commit (`191faa6`, tree equal to previous `ab30d86` tree) and pushed to `https://github.com/biglorange/retroarch_bbos10_adapt.git`; default branch is `main`.
+- Java and MRP independent repositories use `bb10-clean` as their primary development branch (real merge of `bb10-adapt`, preserving M11 and D1 code) and were pushed to their maintainer `origin` repositories. Their GitHub default branch remains `main` because the available token could not change repository settings (API 403); old `origin/bb10` branches were therefore retained, and `upstream` was untouched.
+- NanoCoat remains local-only (`REMOTE_PENDING`) with upstream provenance in `projects/nanocoat/UPSTREAM.md` (SquirrelJME `nanocoat/` reference adaptation, not a GitHub fork; revision not established).
+- Backups and old history bundles are kept only in ignored local storage, never committed or pushed.
+
 ## Repository architecture
 
 - This root repository owns project documentation, project registry (`projects/repositories.json`), shared `modules/midi-synth`, `tools/`, `docs/`, `config/`, `artifacts/` (long-term validation evidence/cores) and build orchestration.
@@ -43,7 +50,7 @@ Locked toolchains:
 - Final closeout report: [`docs/PROJECT-CLOSEOUT.md`](docs/PROJECT-CLOSEOUT.md); authoritative state: [`PROJECT-STATE.md`](PROJECT-STATE.md); handoff: [`TASK_STATE.md`](TASK_STATE.md)
 - Validation evidence: `artifacts/validation/` (M8–M11); validated cores: `artifacts/cores/`.
 - Recovery script: `tools/recovery/clone-projects.sh` (never guesses missing remote URLs; marks them `REMOTE_PENDING`).
-- No remote is configured for this root repository yet; no push was performed. Independent projects with configured remotes remain independent and each pushes separately in the future.
+- Root `origin` points to the target root repository and `main` was pushed. Independent projects with configured remotes remain independent; Java/MRP `bb10-clean` were pushed, RetroArch/NanoCoat were not pushed by this task. Remote default branches for Java/MRP still require a manual GitHub settings change (or a token with administration permission).
 
 ## Historical notes
 
