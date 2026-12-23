@@ -1,5 +1,15 @@
 # BB10 / RetroArch 当前工程状态
 
+> **2026-12-23 最终维护收尾（当前状态摘要；权威入口 `PROJECT-STATE.md` 顶部摘要与第 27 节）**
+>
+> - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**；M12 已完成；M11 最终基线 **`FROZEN / COMPLETED`**；不创建 M13，当前无自动执行中的开发任务。
+> - 五仓库最终发布状态已整理并本地只读核对（未 fetch；`REMOTE_SERVER_NOT_RECHECKED`）：根 `main` `4dc11d7c…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`、NanoCoat `main` `cb8f55be…`，工作区均 clean；Java/MRP GitHub default branch 仍为 `main`；RetroArch 本地无 `origin/bb10-adapt` 追踪 ref；push 均为既有成功报告，服务器实时状态未重查。旧发布基线 `191faa6…`/`a4c7069…`/`303aa7d…`/`faa404f…` 均保留在当前历史中。
+> - 灾备：HDD 主备份（31,455 项 SHA256 PASS）、HDD Worktree 补充备份（11,825 项 PASS；原始 `jit-armv7` 40 状态条目；`experimental-branch-export/` 已核对）及 NFS 远端副本（主 31,455 + 补充 11,825 + 实验导出 7 均 PASS）已完成；五仓库恢复演练与 JIT 原始 Worktree/实验分支恢复演练 PASS；`REMOTE_HOST_VERIFIED_MEDIA_UNKNOWN`，地理隔离与底层物理介质 `NOT_VERIFIED`。
+> - JIT 实验分支：`projects/java` 本地 `experiment/20261223/jit-armv7` @ `686bcaa9…`，基于当前 `bb10-clean` HEAD `2f79cf3f…`（5 个线性提交，默认关闭，无构建产物误提交）；**`ARCHIVED / EXPERIMENTAL / DEFAULT-OFF / NOT-FOR-RELEASE`**，QNX/Q10 原生执行 `NOT_TESTED`，历史性能比解释器慢 16–21%；不合并、不推送、不删除、不进入正式 BAR。
+> - 本轮维护文档更新已完成（`PROJECT-STATE.md`、`TASK_STATE.md`、`docs/INDEX.md`、`docs/PROJECT-CLOSEOUT.md` 维护后记及最终收尾报告），尚未 commit/push；独立只读 Reviewer 审查结果见 `docs/archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`。未操作 Q10、未构建/发布 BAR、未修改备份或五仓库源码/分支。
+>
+> **历史说明**：以下 2026-12-23 分支整理/阶段摘要及第 1–10 节为历史时间点记录；旧分支、旧 HEAD、旧待办/未测项不代表当前状态，最新状态以 `PROJECT-STATE.md` 顶部摘要和第 27 节为准。
+
 > **2026-12-23 分支整理与远端发布结果**：
 > - 根仓库：orphan `main` init `191faa6dd9a31ca3606c87516903d74029d2ff58`（tree 与旧 `ab30d86` 一致、无 parent），已推送 `origin` target root repo，默认分支 `main`。
 > - Java：`bb10-clean` merge `bb10-adapt` → `a4c70694883f3c2a1343e546a5d881aef7db4b1b`，已推送 `origin/bb10-clean`，M11 `308dc496…` 已包含。
@@ -64,9 +74,9 @@
 > **下一步顺序**：M11 已冻结并完成本地提交；当前版本进入冻结状态，不自行启动 M12 或其他新任务；历史 BAR/证据保持原样，不 push。
 
 > 用途：阶段交接。每次阶段结束更新；新会话先读本文件，不要重新探索已完成阶段。
-> 最后更新：2026-12-23（M12 PROJECT-CLOSED / MAINTENANCE-ONLY；M11 FROZEN / COMPLETED；M10/M9/M8/M7 记录保留）
+> 最后更新：2026-12-23（最终维护收尾完成；PROJECT-CLOSED / MAINTENANCE-ONLY；M11 FROZEN / COMPLETED；M12 及 M10/M9/M8/M7 记录保留；文档改动未 commit/push）
 
-## 1. 当前目标（2026-12-22 审计同步）
+## 1. 历史目标快照（2026-12-22 审计同步；最新状态见顶部摘要）
 
 - 项目状态：**PAUSED — RC BASELINE FROZEN**；发布沿用 2026-12-07 RC 制品，未获授权不重建/不升级基线。
 - 当前权威状态、全任务总览和未完成事项以 `PROJECT-STATE.md` 为准。
@@ -149,7 +159,7 @@
 - `bb10-mrp/tools/build_cycle.sh` / `selfcheck.sh`
 - `ra136-adapt/scripts/deploy-136.sh`
 
-## 7. 下一步（2026-12-22 审计）
+## 7. 历史下一步记录（2026-12-22 审计；当前无强制开发任务，见顶部摘要）
 
 - 当前项目 PAUSED；无已授权的当前开发/构建/发布任务。
 - 当前未完成/延期事项以 `PROJECT-STATE.md` 第 14 节为准（C2/原生 1× 研究未授权、音频观察、O2/O5、nano 0.6.1 同步版 Q10 未测、VMRP 311,359 B 实验产物与 306,639 B 历史生产核心已确认 `DIFFERENT SOURCE`（311,359 B 来自另一源码树，不是当前正式源码 `fd7d794` 的构建结果；正式源码退出回调修复已核验；历史精确构建命令和完整源码快照仍 `UNKNOWN`）、整理遗留等）。

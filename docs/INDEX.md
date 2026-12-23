@@ -7,7 +7,8 @@ Authoritative future GitHub URL: `https://github.com/biglorange/retroarch_bbos10
 - [`../README.md`](../README.md) — root overview, architecture, one-command build, local BAR policy.
 - [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — authoritative project state and historical records (`PROJECT-CLOSED / MAINTENANCE-ONLY`, M11 frozen).
 - [`../TASK_STATE.md`](../TASK_STATE.md) — session handoff and consolidation summary.
-- [`PROJECT-CLOSEOUT.md`](PROJECT-CLOSEOUT.md) — M12 closeout report (M11 final baseline, formal BAR, Q10 results, official signing unavailable).
+- [`PROJECT-CLOSEOUT.md`](PROJECT-CLOSEOUT.md) — M12 closeout report (M11 final baseline, formal BAR, Q10 results, official signing unavailable; historical record with maintenance postscript).
+- [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — final maintenance closeout report: five-repository publication baseline, JIT experiment audit, disaster-recovery entry points, change/safety audit.
 - [`PROJECT-STRUCTURE.md`](PROJECT-STRUCTURE.md) — root/independent project repository layout and boundaries.
 - [`BUILD-AND-VALIDATION.md`](BUILD-AND-VALIDATION.md) — one-command build, order, BAR packaging, validation entry points.
 - [`BUILD-ENVIRONMENT.md`](BUILD-ENVIRONMENT.md) — locked toolchains, environment variables, setup/check.
@@ -15,6 +16,13 @@ Authoritative future GitHub URL: `https://github.com/biglorange/retroarch_bbos10
 - [`REPOSITORY-MANAGEMENT.md`](REPOSITORY-MANAGEMENT.md) — root vs independent repos, branches, remotes, backups.
 - [`RECOVERY.md`](RECOVERY.md) — executable recovery procedure and missing-remote handling.
 - [`BB10-DEVELOPMENT-WORKFLOW.md`](BB10-DEVELOPMENT-WORKFLOW.md) — historical workflow reference (paths may reflect pre-consolidation layout).
+
+## External backup and experiment entry points (outside Git; not tracked files)
+
+- HDD primary backup README: [`/home/orange/old_hdd/BB10-DR-BACKUP-20261223-200951-archlinux-146231ac/README.md`](/home/orange/old_hdd/BB10-DR-BACKUP-20261223-200951-archlinux-146231ac/README.md) — verified main backup report/manifest/restore drill entry.
+- HDD Worktree supplement README: [`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/README.md`](/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/README.md) — raw six-worktree supplement; experiment export is at `experimental-branch-export/` under this directory.
+- NFS remote copy README: [`/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-DR-REMOTE-20261223-205420-archlinux-d5d3fb3e/README.md`](/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-DR-REMOTE-20261223-205420-archlinux-d5d3fb3e/README.md) — remote host verified, media/geographic independence not verified.
+- JIT experiment branch export README (actual existing file): [`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md`](/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md) — `ARCHIVED / EXPERIMENTAL / DEFAULT-OFF`; branch `experiment/20261223/jit-armv7` @ `686bcaa9…`; restore guide at supplement `recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md`. The in-repo source is the local branch in `projects/java` (not checked out by default).
 
 ## Architecture and technical references
 

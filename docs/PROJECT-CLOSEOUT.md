@@ -115,3 +115,7 @@ Payload 对应源码/提交：
 5. 官方签名永久不可用，不要重新调查签名服务或修改证书/密钥；如需分发，继续使用已验证的 unsigned release-mode sideload 流程。
 6. 不重新执行历史验证，不扩大 `wavtest_mahjong`、`>2GiB`、MIDI 可听输出等已定稿事项，除非用户明确重新授权。
 7. Git 操作遵守既有授权边界：不得 push/fetch/merge/rebase/cherry-pick/tag，除非用户明确授权。
+
+## 维护后记（2026-12-23 最终维护收尾）
+
+本节不改变 M12 当时结项事实与历史验收结论。第 2、10 节记录的是 M12 结项时的历史分支/路径快照（RetroArch `bb10-lfs64`、Java/MRP `bb10`、feature worktrees 等）；最终五仓库发布与构建系统收尾后的当前基线、备份、JIT 实验归档与维护策略，以 [`../PROJECT-STATE.md`](../PROJECT-STATE.md) 顶部摘要及第 27 节为准（根 `main` `4dc11d7…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`、NanoCoat `main` `cb8f55be…`）。历史记录中的 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar` 与 `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar` 路径在当前工作区为 `PATH_NOT_FOUND`（consolidation 后产物位于 `out/releases/m11-20261223/`）；当前本地正式 BAR 位于 `out/releases/m11-20261223/RetroArch.bar`（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`，与 HDD/NFS 备份副本一致）。
