@@ -13,8 +13,8 @@ Root management repository for the BB10 / Q10 port project. Future GitHub URL:
 ## Repository publication state (2026-12-23)
 
 - Root repository history was re-initialized with an orphan `main` initial commit (`191faa6`, tree equal to previous `ab30d86` tree) and pushed to `https://github.com/biglorange/retroarch_bbos10_adapt.git`; default branch is `main`.
-- Java and MRP independent repositories use `bb10-clean` as their primary development branch (real merge of `bb10-adapt`, preserving M11 and D1 code) and were pushed to their maintainer `origin` repositories. Their GitHub default branch remains `main` because the available token could not change repository settings (API 403); old `origin/bb10` branches were therefore retained, and `upstream` was untouched.
-- NanoCoat remains local-only (`REMOTE_PENDING`) with upstream provenance in `projects/nanocoat/UPSTREAM.md` (SquirrelJME `nanocoat/` reference adaptation, not a GitHub fork; revision not established).
+- Java and MRP independent repositories use `bb10-clean` as their primary development branch and were pushed to their maintainer `origin` repositories. GitHub default branch remains `main`; their old `origin/bb10` branches were deleted after local backup/ref verification, and `upstream` was untouched. MRP `bb10-clean` includes the M11 fix and D1 effective changes (`303aa7d`).
+- NanoCoat has local `main` (`faa404f`) with top-level `README.md`, `UPSTREAM.md`, `LICENSE`, `NOTICE` and origin `https://github.com/biglorange/nanocoat-bb10.git`; upstream provenance is SquirrelJME `nanocoat/` reference adaptation (not a GitHub fork; revision not established). The first push is **blocked by HTTP 403 permission denied**, so the target remote remains empty.
 - Backups and old history bundles are kept only in ignored local storage, never committed or pushed.
 
 ## Repository architecture
@@ -50,7 +50,7 @@ Locked toolchains:
 - Final closeout report: [`docs/PROJECT-CLOSEOUT.md`](docs/PROJECT-CLOSEOUT.md); authoritative state: [`PROJECT-STATE.md`](PROJECT-STATE.md); handoff: [`TASK_STATE.md`](TASK_STATE.md)
 - Validation evidence: `artifacts/validation/` (M8–M11); validated cores: `artifacts/cores/`.
 - Recovery script: `tools/recovery/clone-projects.sh` (never guesses missing remote URLs; marks them `REMOTE_PENDING`).
-- Root `origin` points to the target root repository and `main` was pushed. Independent projects with configured remotes remain independent; Java/MRP `bb10-clean` were pushed, RetroArch/NanoCoat were not pushed by this task. Remote default branches for Java/MRP still require a manual GitHub settings change (or a token with administration permission).
+- Root `origin` points to the target root repository and `main` was pushed. Java/MRP `bb10-clean` were pushed and their old `origin/bb10` branches deleted; RetroArch was not pushed by this task. NanoCoat first push remains blocked by 403 permission denied and requires credential/repository access fix.
 
 ## Historical notes
 

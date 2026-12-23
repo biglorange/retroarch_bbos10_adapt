@@ -8,7 +8,7 @@
     "remote_configured": true,
     "status": "PUBLISHED_MAIN",
     "observed_branch": "main",
-    "observed_head": "191faa6dd9a31ca3606c87516903d74029d2ff58",
+    "observed_head": "f7c9eb4105d925a5781d80f445342f957da97040",
     "note": "observed_head is the orphan initial import commit; later documentation commits advance main.",
     "remote_url": "https://github.com/biglorange/retroarch_bbos10_adapt.git",
     "default_branch": "main",
@@ -46,16 +46,21 @@
       "observed_head": "a4c70694883f3c2a1343e546a5d881aef7db4b1b",
       "verified_branch": "fix/bb10-java-libretro-environment",
       "verified_head": "308dc496ddfda5f1d2504b807ab922289d5aa47a",
-      "status": "MERGED_PUSHED_BB10_CLEAN",
+      "status": "MERGED_PUSHED_BB10_CLEAN; ORIGIN_BB10_DELETED",
       "primary_branch": "bb10-clean",
       "remote_default_branch": "main",
       "intended_default_branch": "bb10-clean",
-      "default_branch_switch": "BLOCKED_403_PERSONAL_ACCESS_TOKEN",
+      "default_branch_switch": "NOT_REQUIRED_THIS_TASK; remains main",
       "pushed": true,
       "pushed_branch": "bb10-clean",
-      "origin_bb10_deleted": false,
-      "origin_bb10_deletion_status": "BLOCKED: GitHub default branch still main (API 403); origin/bb10 retained at 354476e13875f42e61653a34dd2be374fb2529de",
-      "upstream_untouched": true
+      "origin_bb10_deleted": true,
+      "origin_bb10_deletion_status": "DELETED (pre-checked OID backed up in local bundle/ref; origin/main unchanged; upstream untouched)",
+      "upstream_untouched": true,
+      "origin_bb10": {
+        "oid": "354476e13875f42e61653a34dd2be374fb2529de",
+        "deleted": true,
+        "deleted_at": "2026-12-23"
+      }
     },
     {
       "name": "mrp",
@@ -67,36 +72,42 @@
         "upstream": "https://github.com/aweigit/vmrp-handheld.git"
       },
       "observed_branch": "bb10-clean",
-      "observed_head": "e8109a090f4b4df14d54ba6118f21da3e7b65593",
+      "observed_head": "303aa7d38170fc92745acee6869ea612d060f372",
       "verified_branch": "fix/bb10-mrp-qnx-pic",
       "verified_head": "72124d92d3be2abb53f1d9ff253959f347c0da34",
       "d1_branch": "bb10-d1-midi-decoupling",
       "d1_head": "5805881",
-      "status": "MERGED_PUSHED_BB10_CLEAN",
+      "status": "MERGED_PUSHED_BB10_CLEAN; D1_EFFECTIVE_CHANGES_INCLUDED; ORIGIN_BB10_DELETED",
       "d1_commit": "580588121b3d3624a1b0d8d2c8c4e9b37a56c18d",
       "bb10_baseline_head": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
       "primary_branch": "bb10-clean",
       "m11_included": true,
       "d1_included": true,
-      "d1_integration": "Code changes already present identically in bb10-clean via 25dd576 (and preserved in merge); D1 branch not merged because its parent is old bb10 fd7d794 and would import discarded history. Branch retained locally.",
+      "d1_integration": "Verified D1 5805881 first parent = old bb10 fd7d794. Four code files (Makefile.libretro, Makefile.qnx, Makefile.qnx.native, frontends/libretro/libretro.c) already identical in bb10-clean via 25dd576; missing BB10-ADAPTATION.md restored in commit 303aa7d38170fc92745acee6869ea612d060f372 (parent e8109a09). D1 branch was not merged; old bb10 history not imported; D1 branch retained locally.",
       "remote_default_branch": "main",
       "intended_default_branch": "bb10-clean",
-      "default_branch_switch": "BLOCKED_403_PERSONAL_ACCESS_TOKEN",
+      "default_branch_switch": "NOT_REQUIRED_THIS_TASK; remains main",
       "pushed": true,
       "pushed_branch": "bb10-clean",
-      "origin_bb10_deleted": false,
-      "origin_bb10_deletion_status": "BLOCKED: GitHub default branch still main (API 403); origin/bb10 retained at fd7d7949999ef942efcd668c05797536e1a4b8e4",
-      "upstream_untouched": true
+      "origin_bb10_deleted": true,
+      "origin_bb10_deletion_status": "DELETED (pre-checked OID backed up in local bundle/ref; origin/main unchanged; upstream untouched)",
+      "upstream_untouched": true,
+      "d1_integrated_commit": "303aa7d38170fc92745acee6869ea612d060f372",
+      "origin_bb10": {
+        "oid": "fd7d7949999ef942efcd668c05797536e1a4b8e4",
+        "deleted": true,
+        "deleted_at": "2026-12-23"
+      }
     },
     {
       "name": "nanocoat",
       "path": "projects/nanocoat",
       "independent_git": true,
-      "remote_configured": false,
-      "remote_url": null,
+      "remote_configured": true,
+      "remote_url": "https://github.com/biglorange/nanocoat-bb10.git",
       "observed_branch": "main",
-      "observed_head": "4e4e7162d06c8f787726ac3a400a39257b855392",
-      "status": "REMOTE_PENDING",
+      "observed_head": "faa404f4b0fbd78cccdd746319a58cc7a938d48c",
+      "status": "ORIGIN_CONFIGURED_PUSH_BLOCKED_403",
       "notes": "Real project name is NanoCoat (SquirrelJME NanoCoat BB10 port). No independent bb10-nanocat directory existed.",
       "upstream_project": "SquirrelJME",
       "upstream_mirror": "https://github.com/SquirrelJME/SquirrelJME",
@@ -104,7 +115,19 @@
       "upstream_revision": "unknown / not established",
       "relationship": "reference port / platform adaptation, not a GitHub fork",
       "upstream_doc": "projects/nanocoat/UPSTREAM.md",
-      "pushed": false
+      "pushed": false,
+      "remote_main_oid": null,
+      "publish_status": "BLOCKED: first push returned HTTP 403 Permission denied to biglorange/nanocoat-bb10; remote remains empty",
+      "top_level_docs": [
+        "README.md",
+        "UPSTREAM.md",
+        "LICENSE",
+        "NOTICE",
+        "license.mkd",
+        "docs/NOTICE.txt"
+      ],
+      "push_attempted": true,
+      "push_error": "HTTP 403 permission denied (credential lacks write permission to target repository)"
     }
   ]
 }

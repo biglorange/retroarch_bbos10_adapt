@@ -4,8 +4,8 @@
 > - 根仓库历史已以 orphan `main` 初始化提交 `191faa6dd9a31ca3606c87516903d74029d2ff58`（tree 与旧 `ab30d86` 完全一致，无 parent）并推送至 `https://github.com/biglorange/retroarch_bbos10_adapt.git`；默认分支 `main`。旧历史仅保留在本地忽略备份 bundle 与本地 `master` ref。
 > - Java `projects/java` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `308dc496…`）得到 `a4c70694883f3c2a1343e546a5d881aef7db4b1b` 并推送 `origin/bb10-clean`。
 > - MRP `projects/mrp` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `72124d92…` 与 D1 等效代码）得到 `e8109a090f4b4df14d54ba6118f21da3e7b65593` 并推送 `origin/bb10-clean`；D1 分支因父提交含旧 `bb10` `fd7d794`，其 4 个代码文件修改已与 `25dd576` 逐字节相同，未合并旧历史，分支本地保留。
-> - Java/MRP 的 GitHub 默认分支切换被 GitHub API 403（token 缺少仓库管理权限） 阻断（当前仍 `main`），因此按条件**未删除** `origin/bb10`；`upstream` 未被推送或修改。
-> - NanoCoat `projects/nanocoat` 补充 `UPSTREAM.md`（SquirrelJME `nanocoat/` 参考移植，非 GitHub fork，上游 revision 未确定），本地提交 `4e4e716`，未推送、无 remote。
+> - **最终收尾（2026-12-23）**：MRP 在 `bb10-clean` 上追加差异级提交 `303aa7d38170fc92745acee6869ea612d060f372`（parent `e8109a0…`），仅恢复 D1 更新后的 `BB10-ADAPTATION.md`（其余 4 个 D1 代码文件已等价包含）；旧 `bb10` 历史未进入。Java/MRP 的 GitHub default branch 仍为 `main`（任务不要求切换），已按要求删除远端 `origin/bb10`（删除前 OID 已由本地 bundle/backup refs 保护）；`upstream` 未动；本地 `bb10` 与 MRP D1 分支保留。
+> - NanoCoat `projects/nanocoat` 新增顶层 `README.md`/`LICENSE`/`NOTICE` 并提交 `faa404f`；`UPSTREAM.md` 记录 SquirrelJME `nanocoat/` 参考移植（非 GitHub fork，revision 未确定）。已配置 `origin=https://github.com/biglorange/nanocoat-bb10.git`，但首次推送返回 HTTP 403 Permission denied，远端仍为空，**发布阻塞**；未推送、未修改 upstream。
 > - Java 编译兼容目标证据见 `tools/build/env/java-toolchain.json`、`docs/BUILD-AND-VALIDATION.md`、`docs/TOOLCHAIN-REFERENCE.md`：fixture 主 profile `--release 8` → major 52；legacy `-source 8 -target 8` 无 API 锁定；`midp_stubs.py` 编译期 stubs 默认 major 61；product runtime 为 C99 嵌入式 VM；packaging JDK 17 / legacy deploy JDK 8 明确区分。
 > - 本次未操作 Q10、未重跑 M8–M11、未触碰保护路径；根仓库当前 `main` 上随后可能追加文档/注册表提交。
 

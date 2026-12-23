@@ -10,7 +10,7 @@
 │   ├── retroarch/            independent Git (BB10 RetroArch source + bb10-adapt)
 │   ├── java/                 independent Git (nano_j2me source + bb10-adapt)
 │   ├── mrp/                  independent Git (VMRP source + bb10-adapt/tools/docs)
-│   └── nanocoat/             independent Git (SquirrelJME NanoCoat BB10 port)
+│   └── nanocoat/             independent Git (SquirrelJME NanoCoat BB10 reference adaptation; README/UPSTREAM/LICENSE/NOTICE)
 ├── modules/midi-synth/       shared MIDI module (no separate .git)
 ├── tools/
 │   ├── build/                build orchestration, env manifests/checks, BAR repack
@@ -32,7 +32,7 @@
 Boundary rules:
 - Root repo does not track any path under `projects/*`, does not track gitlinks and has no `.gitmodules`.
 - Root repo tracks only project registry files (`projects/README.md`, `projects/repositories.json`).
-- Root `main` is the original orphan initial import (no parent); Java/MRP `bb10-clean` are the published primary development branches (remote default-branch switch pending due API permission); NanoCoat local `main` has `UPSTREAM.md` and no remote.
+- Root `main` is the orphan initial import (no parent) plus documentation commits; Java/MRP `bb10-clean` are the published primary development branches (GitHub default remains `main`; old `origin/bb10` branches deleted); NanoCoat local `main` has `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE` and configured origin, but first push is blocked by HTTP 403 permission denied.
 
 Old directories `bb10-mrp/`, `bb10-nanocoat/`, `SquirrelJME/` and unprotected `ra136-adapt/` content were migrated; remaining original working copies are archived locally under `out/archive/legacy/` (and in the external backup). Only protected `ra136-adapt/` subtrees remain in place untouched and ignored.
 - `modules/midi-synth/` is shared source tracked by the root repo; its build outputs are ignored.
