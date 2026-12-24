@@ -68,7 +68,7 @@
 - **系统授权**：更新 RetroArch 后首次启动可能出现系统授权请求；在任务明确授权下 Agent 最多执行一次计划内启动。出现授权请求立即停止自动操作，告知用户手工确认 `Allow`；不得自动点击/模拟/绕过，不得因进程未出现无限重复启动；必须等待用户确认 `Allow` 后才能继续，等待期间仅可只读检查日志/进程，不得继续启动或执行后续设备操作。
 - **截图授权**：Q10 截图触发系统授权，每次截图都需用户单独手工确认 `Allow`，一次授权只对应那一次截图；不得自动点击、批量请求、在未获当前授权前请求下一张、或循环/绕过。优先用 SSH、日志和文件检查完成验证；截图不是必需步骤。
 - **人机交接**：需要人类完成的 Q10 操作时，必须暂停在明确交接点，说明：具体动作、为什么需要用户执行、完成后如何告知 Agent。等待授权不是设备失败，不得用重复启动/截图/模拟输入绕过。
-- **工具真实能力**：`q10ctl` 仅支持 `status`、`capture`、`collect-logs` 三个只读命令，不支持 launch、输入注入、权限处理或可靠截图；`capture` 截图 blocked/exit 3 是预期结果，不得循环重试。`q10ctl` 当前硬编码旧 1.0.2 包 ID/旧 core 期望，不得据其 mismatch 去“修复设备”，当前状态用 `deploy-136.sh --check` 等只读方式核对。
+- **工具真实能力**：`q10ctl` 仅支持 `status`、`capture`、`collect-logs` 三个只读命令，不支持 launch、输入注入、权限处理或可靠截图；`capture` 截图 blocked/exit 3 是预期结果，不得循环重试。当前默认 profile 为 `retroarch-1.3.6.3`，core 期望由本地 `artifacts/cores/vmrp_libretro_qnx.so` 动态计算（缺失时 `unverified`），日志从 `<appdata>/logs` 只读发现；不得据单次 `status` 去“修复设备”或循环启动，当前状态用 `deploy-136.sh --check` 等只读方式核对。
 - **写操作授权**：`deploy-136.sh --check` 默认只读；`--apply`、`--restore`、`install-bar-136.sh`、`migrate-content-136.sh --apply`、任何设备写入/安装均须显式用户授权；不使用 `Q10_SKIP_RUNNING_CHECK=1` 绕过保护。
 - **密码/密钥**：设备密码由用户按需提供，仅用于当前授权命令；不写入仓库/临时文件/日志/Git，不主动在命令行明文回显；注意 `install-bar-136.sh` 的 legacy BarDeploy 存在 JVM argv 传参已知限制（见 Q10 规范第 2 节）；不关闭 host key 校验。
 

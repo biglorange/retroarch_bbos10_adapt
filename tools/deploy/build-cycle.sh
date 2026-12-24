@@ -4,17 +4,17 @@
 # Default is build + read-only check; it never writes to the device.
 #
 # Usage:
-#   tools/build_cycle.sh build          # build VMRP + nano_j2me (default both)
-#   tools/build_cycle.sh check          # read-only deploy-136.sh --check
-#   tools/build_cycle.sh logs           # collect device log + print errors
-#   tools/build_cycle.sh all            # build + check (+ logs with WITH_DEVICE=1)
-#   APPLY=1 tools/build_cycle.sh deploy # explicit device write
+#   tools/deploy/build-cycle.sh build          # build VMRP + nano_j2me (default both)
+#   tools/deploy/build-cycle.sh check          # read-only deploy-136.sh --check
+#   tools/deploy/build-cycle.sh logs           # collect device log + print errors
+#   tools/deploy/build-cycle.sh all            # build + check (+ logs with WITH_DEVICE=1)
+#   APPLY=1 tools/deploy/build-cycle.sh deploy # explicit device write
 #
 # Environment:
 #   CORE=vmrp|nano|both        default both
 #   JOBS=<n>                   default nproc
 #   LOG_DIR=<dir>              default $LOG_ROOT/cycle-<timestamp>
-#   LOG_ROOT=<dir>             default bb10-mrp/test-runs
+#   LOG_ROOT=<dir>             default out/logs/test-runs
 #   KEEP_RUNS=<n>              cycle runs kept under LOG_ROOT, default 8
 #   MAX_AGE_DAYS=<n>           older cycle runs pruned, default 30
 #   MAX_LOG_BYTES=<n>          per-file cap, default 33554432 (32 MiB)
@@ -36,6 +36,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 BB10_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)
 TOOLS_DIR="$BB10_DIR/tools/build"
 DEPLOY_DIR="$BB10_DIR/tools/deploy"
+Q10CTL="$DEPLOY_DIR/q10ctl"
 LOG_ROOT=${LOG_ROOT:-$BB10_DIR/out/logs/test-runs}
 LOG_DIR=${LOG_DIR:-$LOG_ROOT/cycle-$(date +%Y%m%d-%H%M%S)-$$}
 KEEP_RUNS=${KEEP_RUNS:-8}
@@ -175,15 +176,108 @@ apply_deploy() {
     run_logged deploy-apply "$DEPLOY_DIR/deploy-136.sh" --apply
 }
 
+select_cycle_run() {
+    # Validate the JSON response and its run archive against this cycle label.
+    _json=$1
+    _label=$2
+    _runs_root=${3:-$BB10_DIR/out/logs/test-runs}
+    python3 - "$_json" "$_label" "$_runs_root" <<'PY'
+import json
+import os
+import sys
+
+json_path, expected_label, runs_root = sys.argv[1:4]
+try:
+    with open(json_path, "r", encoding="utf-8") as fh:
+        doc = json.load(fh)
+except Exception as exc:
+    sys.stderr.write("cannot read q10ctl JSON result: %s\n" % exc)
+    raise SystemExit(1)
+if not isinstance(doc, dict):
+    sys.stderr.write("q10ctl result is not an object\n")
+    raise SystemExit(1)
+if doc.get("ok") is not True or doc.get("kind") != "collect-logs":
+    sys.stderr.write("q10ctl collect-logs failed or wrong kind\n")
+    raise SystemExit(1)
+if doc.get("label") != expected_label:
+    sys.stderr.write("q10ctl result label mismatch\n")
+    raise SystemExit(1)
+run_id = doc.get("run_id")
+run_dir = doc.get("run_dir")
+if not isinstance(run_id, str) or not run_id or not isinstance(run_dir, str) or not run_dir:
+    sys.stderr.write("q10ctl result missing run_id/run_dir\n")
+    raise SystemExit(1)
+root_real = os.path.realpath(runs_root)
+if os.path.islink(run_dir):
+    sys.stderr.write("q10ctl run_dir must not be a symlink\n")
+    raise SystemExit(1)
+run_real = os.path.realpath(run_dir)
+if os.path.dirname(run_real) != root_real or os.path.basename(run_real) != run_id:
+    sys.stderr.write("q10ctl run_dir is not bound to the expected test-runs root\n")
+    raise SystemExit(1)
+if not os.path.isdir(run_real):
+    sys.stderr.write("q10ctl run directory is missing\n")
+    raise SystemExit(1)
+meta_path = os.path.join(run_real, "meta.json")
+try:
+    with open(meta_path, "r", encoding="utf-8") as fh:
+        meta = json.load(fh)
+except Exception as exc:
+    sys.stderr.write("cannot read q10ctl meta.json: %s\n" % exc)
+    raise SystemExit(1)
+if not isinstance(meta, dict):
+    sys.stderr.write("q10ctl meta.json is not an object\n")
+    raise SystemExit(1)
+if meta.get("run_id") != run_id or meta.get("label") != expected_label or meta.get("kind") != "collect-logs":
+    sys.stderr.write("q10ctl meta.json does not match this cycle run\n")
+    raise SystemExit(1)
+if not isinstance(meta.get("tool"), dict) or meta["tool"].get("name") != "q10ctl":
+    sys.stderr.write("q10ctl meta.json tool identity mismatch\n")
+    raise SystemExit(1)
+if not isinstance(meta.get("status"), dict) or meta["status"].get("ok") is not True:
+    sys.stderr.write("q10ctl meta.json status is missing or not ok\n")
+    raise SystemExit(1)
+if not isinstance(meta.get("run_dir"), str) or os.path.realpath(meta["run_dir"]) != run_real:
+    sys.stderr.write("q10ctl meta.json run_dir mismatch\n")
+    raise SystemExit(1)
+if not os.path.isfile(os.path.join(run_real, "logs", "log")):
+    sys.stderr.write("q10ctl run has no archived logs/log\n")
+    raise SystemExit(1)
+print(run_real)
+PY
+}
+
 collect_logs() {
     [ "${WITH_DEVICE:-0}" = "1" ] || return 0
-    [ -x "$TOOLS_DIR/q10ctl" ] || die "missing $TOOLS_DIR/q10ctl"
-    label="cycle-$(date +%H%M%S)"
-    run_logged q10ctl-logs "$TOOLS_DIR/q10ctl" collect-logs --label "$label"
-    latest=$(ls -1dt "$BB10_DIR"/out/logs/test-runs/*/ 2>/dev/null | head -n 1 || true)
-    [ -n "$latest" ] || return 0
-    log="$latest/logs/log"
-    [ -f "$log" ] || return 0
+    [ -x "$Q10CTL" ] || die "missing $Q10CTL"
+    label="cycle-$(date +%Y%m%d-%H%M%S)-$$"
+    json_out="$LOG_DIR/q10ctl-logs.json"
+    log_out="$LOG_DIR/q10ctl-logs.log"
+    select_err="$LOG_DIR/q10ctl-logs.select.err"
+    say "==> q10ctl-logs (log: $log_out)"
+    if ! "$Q10CTL" collect-logs --label "$label" --json >"$json_out" 2>"$log_out"; then
+        cap_log "$log_out"
+        say "    FAILED; errors:" >&2
+        _hits=$(grep -nE 'error|fatal|FAILED|failed|unreachable|No such file' "$log_out" | head -n 40 || true)
+        if [ -n "$_hits" ]; then
+            printf '%s\n' "$_hits" >&2
+        else
+            head -n 10 "$log_out" >&2 || true
+        fi
+        say "    --- tail ---" >&2
+        tail -n "$TAIL_LINES" "$log_out" >&2 || true
+        return 1
+    fi
+    cap_log "$log_out"
+    if ! run_dir=$(select_cycle_run "$json_out" "$label" 2>"$select_err"); then
+        cat "$select_err" >>"$log_out" 2>/dev/null || true
+        say "    FAILED; run association validation failed:" >&2
+        head -n 10 "$select_err" >&2 || true
+        return 1
+    fi
+    say "    ok ($run_dir)"
+    log="$run_dir/logs/log"
+    [ -f "$log" ] || die "archived device log missing: $log"
     say "==> device log errors ($log)"
     _hits=$(grep -nE 'error|fatal|SIGSEGV|SIGBUS|undefined|failed' "$log" | tail -n 40 || true)
     if [ -n "$_hits" ]; then

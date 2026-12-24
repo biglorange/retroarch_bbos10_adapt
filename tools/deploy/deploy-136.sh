@@ -30,7 +30,7 @@
 #   Q10_APP_DATA (defaults to the 1.3.6 app data dir)
 #   Q10_CONFIG_DIR (defaults to shared/misc/retroarch)
 #   Q10_SYSTEM_DIR (defaults to shared/misc/retroarch/system)
-#   Q10_UID, Q10_GID (defaults 89:10188, matching the installed app)
+#   Q10_UID, Q10_GID (optional; when unset, detected from the installed app's native directory owner)
 #   Q10_SKIP_RUNNING_CHECK=1 (testing only; skips the pidin guard)
 #   Q10_VERBOSE=1 (check: also print the full device dump to stdout)
 #   Q10_LOG=<path> (append the full check dump to this file)

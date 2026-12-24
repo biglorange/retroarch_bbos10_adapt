@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""q10ctl - Phase 1 read-only capture controller for the BlackBerry Q10 / MRP rig.
+"""q10ctl - Phase 1 read-only capture controller for the BlackBerry Q10 / RetroArch rig.
 
 Commands (Phase 1 only):
     q10ctl status --json
     q10ctl capture --label <label> [--no-screenshot] [--json]
     q10ctl collect-logs [--label <label>] [--json]
 
+Current default profile targets the installed RetroArch 1.3.6.3 BB10 app
+(com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas).  A historical 1.0.2 profile is
+kept as a clearly named non-default reference dict only.
+
 Safety boundaries enforced by this tool:
   * SSH uses plink/pscp with -batch and a pinned host key. Host key checking is
     never disabled and unknown keys are never auto-accepted.
-  * Only read operations run on the device. The only device write is the
-    temporary capture directory /tmp/q10_capture (created if missing).
+  * Only read operations run on the device. There are no device writes or
+    temporary device directories.
   * The original logs, core, config, appdata and game files are never moved,
     modified or deleted.
   * No input injection, no launch, no kill/reboot, no core dump collection.
   * Screenshots are only taken when a tool with a confirmed safe, file-writing
     interface exists. As of Phase 1 no such tool is confirmed, so capture
-    records the blocker instead of guessing arguments (see README.md).
+    records the blocker instead of guessing arguments (see README-q10ctl.md).
 
 Exit codes:
     0  success
@@ -29,6 +33,7 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
 import re
 import secrets
 import subprocess
@@ -36,7 +41,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.0"
+TOOL_VERSION = "1.1"
 SCHEMA = "q10ctl/phase1/1"
 
 # ---------------------------------------------------------------------------
@@ -47,22 +52,46 @@ HOSTKEY = "SHA256:OiFtjdurVikFuGGihdplNqdJhjxvKFQSNNigSVB0szU"
 ADDRESSES = ["192.168.123.108", "169.254.0.1", "100.74.248.99"]
 SSH_USER = "root"
 
-APP_ID = "com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA"
-APP_DIR = "/apps/" + APP_ID
-DATA_DIR = "/accounts/1000/appdata/" + APP_ID
-CORE_PATH = APP_DIR + "/native/lib/vmrp_libretro_qnx.so"
-CONFIG_PATH = DATA_DIR + "/data/retroarch.cfg"
-LOG_PATH = DATA_DIR + "/logs/log"
-DEVICE_TMP = "/tmp/q10_capture"
-
-EXPECTED_CORE_CKSUM = 2536367622
-EXPECTED_CORE_SIZE = 300204
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 MRP_DIR = SCRIPT_DIR.parent
 BB10_DIR = MRP_DIR.parent
 DEFAULT_KEY = BB10_DIR / "q10-root" / "keys" / "id_rsa.ppk"
 TEST_RUNS_DIR = BB10_DIR / "out" / "logs" / "test-runs"
+
+CURRENT_PROFILE = {
+    "name": "retroarch-1.3.6.3",
+    "package_name": "com.RetroArch",
+    "package_id": "gYABgCVlRf6IPt9rEjoC-3ISxas",
+    "app_id": "com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas",
+    "version": "1.3.6.3",
+    "app_dir": "/apps/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas",
+    "data_dir": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data",
+    "core_path": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/data/cores/vmrp_libretro_qnx.so",
+    "config_path": "/accounts/1000/shared/misc/retroarch/retroarch.cfg",
+    "log_dir": "/accounts/1000/appdata/com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas/logs",
+    "expected_core_local": "artifacts/cores/vmrp_libretro_qnx.so",
+    "expected_core_cksum": None,
+    "expected_core_size": None,
+}
+
+# Historical reference only: never used by the default command path.
+LEGACY_1_0_2_PROFILE = {
+    "name": "legacy-1.0.2",
+    "package_name": "com.emulator.RetroArch",
+    "package_id": "gYABgGbiAsHyL2aFoZigjT1w8pA",
+    "app_id": "com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA",
+    "version": "1.0.2",
+    "app_dir": "/apps/com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA",
+    "data_dir": "/accounts/1000/appdata/com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA",
+    "core_path": "/apps/com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA/native/lib/vmrp_libretro_qnx.so",
+    "config_path": "/accounts/1000/appdata/com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA/data/retroarch.cfg",
+    "log_dir": "/accounts/1000/appdata/com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA/logs",
+    "expected_core_local": None,
+    "expected_core_cksum": 2536367622,
+    "expected_core_size": 300204,
+}
+
+PROFILE = CURRENT_PROFILE
 
 PLINK = os.environ.get("PLINK", "plink")
 PSCP = os.environ.get("PSCP", "pscp")
@@ -70,7 +99,22 @@ PSCP = os.environ.get("PSCP", "pscp")
 # Cap for a collected device log.  The 1.3.6 rig produced an 11 MB
 # RetroArch log in one session, so 10 MB is too tight; keep head + tail and
 # record the original size instead of silently storing a huge file.
-MAX_LOG_BYTES = int(os.environ.get("Q10_MAX_LOG_BYTES", "33554432"))
+# Only PLINK, PSCP and Q10_MAX_LOG_BYTES may be overridden by environment.
+def _parse_max_log_bytes(raw):
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        raise ValueError("Q10_MAX_LOG_BYTES must be a non-negative integer")
+    if value < 0:
+        raise ValueError("Q10_MAX_LOG_BYTES must be a non-negative integer")
+    return value
+
+
+try:
+    MAX_LOG_BYTES = _parse_max_log_bytes(os.environ.get("Q10_MAX_LOG_BYTES", "33554432"))
+except ValueError as _exc:
+    print("q10ctl: error: %s" % _exc, file=sys.stderr)
+    raise SystemExit(2)
 
 # Screenshot tool findings from Phase 1 inspection (see README.md). No entry is
 # "safe" yet, therefore capture never runs a screenshot command.
@@ -106,11 +150,9 @@ MENU_KEYS = [
 # Remote probe: read-only, POSIX sh, no writes. Sent over stdin as `sh -s`.
 PROBE_SCRIPT = r'''
 PATH=/usr/bin:/bin:/usr/sbin:/sbin
-APP="@@APP@@"
-DATA="@@DATA@@"
-CORE="$APP/native/lib/vmrp_libretro_qnx.so"
-CFG="$DATA/data/retroarch.cfg"
-LOG="$DATA/logs/log"
+CORE="@@CORE@@"
+CFG="@@CFG@@"
+LOGDIR="@@LOGDIR@@"
 echo "Q10CTL_BEGIN"
 echo "HOSTNAME=$(uname -n)"
 if [ -f "$CORE" ]; then
@@ -133,11 +175,14 @@ if [ -f "$CFG" ]; then
 else
     echo "CFG_EXISTS=0"
 fi
-if [ -f "$LOG" ]; then
-    echo "LOG_EXISTS=1"
-    cksum "$LOG" | awk '{print "LOG_CKSUM="$1" "$2}'
+if [ -d "$LOGDIR" ]; then
+    echo "LOG_DIR_EXISTS=1"
+    for _f in "$LOGDIR/log" "$LOGDIR"/retroarch-*.log; do
+        [ -f "$_f" ] || continue
+        echo "LOG_ENTRY=$_f|$(cksum "$_f" | awk '{print $1" "$2}')"
+    done
 else
-    echo "LOG_EXISTS=0"
+    echo "LOG_DIR_EXISTS=0"
 fi
 pidin ar 2>/dev/null | awk '$2 ~ /RetroArch/ {print "RA_PROC="$1" "$2}'
 echo "Q10CTL_END"
@@ -152,6 +197,81 @@ TRANSPORT_TIMEOUT = 25
 # ---------------------------------------------------------------------------
 def utc_now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _cksum_table():
+    table = []
+    for i in range(256):
+        crc = i << 24
+        for _ in range(8):
+            if crc & 0x80000000:
+                crc = ((crc << 1) ^ 0x04C11DB7) & 0xFFFFFFFF
+            else:
+                crc = (crc << 1) & 0xFFFFFFFF
+        table.append(crc)
+    return tuple(table)
+
+
+_CKSUM_TABLE = _cksum_table()
+
+
+def posix_cksum(data):
+    """Return the POSIX `cksum` value for bytes (pure Python, no external tool)."""
+    crc = 0
+    table = _CKSUM_TABLE
+    for byte in data:
+        crc = (table[((crc >> 24) ^ byte) & 0xFF] ^ ((crc << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
+    length = len(data)
+    while length:
+        crc = (table[((crc >> 24) ^ (length & 0xFF)) & 0xFF] ^ ((crc << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
+        length >>= 8
+    return (~crc) & 0xFFFFFFFF
+
+
+def expected_core_identity(profile=None):
+    """Return (cksum, size, source) for the profile's expected local core artifact."""
+    profile = profile or PROFILE
+    rel = profile.get("expected_core_local")
+    if rel:
+        path = Path(rel)
+        if not path.is_absolute():
+            path = BB10_DIR / path
+        try:
+            if not path.is_file():
+                return None, None, None
+            data = path.read_bytes()
+        except OSError:
+            return None, None, None
+        return posix_cksum(data), len(data), str(path)
+    expected_cksum = profile.get("expected_core_cksum")
+    expected_size = profile.get("expected_core_size")
+    if isinstance(expected_cksum, int) and isinstance(expected_size, int):
+        return expected_cksum, expected_size, "profile"
+    return None, None, None
+
+
+def profile_identity(profile=None):
+    profile = profile or PROFILE
+    return {
+        "name": profile["name"],
+        "package_name": profile["package_name"],
+        "package_id": profile["package_id"],
+        "app_id": profile["app_id"],
+        "version": profile["version"],
+    }
+
+
+def _probe_script(profile):
+    for key in ("core_path", "config_path", "log_dir"):
+        value = profile[key]
+        if not isinstance(value, str) or not value or "'" in value or "\n" in value:
+            raise ValueError("invalid profile path for %s" % key)
+    return (
+        PROBE_SCRIPT
+        .replace("@@CORE@@", profile["core_path"])
+        .replace("@@CFG@@", profile["config_path"])
+        .replace("@@LOGDIR@@", profile["log_dir"])
+    )
 
 
 def die(msg, code=1):
@@ -248,6 +368,7 @@ def parse_probe(stdout):
     fields = {}
     cfg_keys = []
     procs = []
+    log_entries = []
     inside = False
     for line in stdout.replace("\r", "").splitlines():
         line = line.strip()
@@ -266,9 +387,58 @@ def parse_probe(stdout):
             parts = value.split(None, 1)
             if len(parts) == 2:
                 procs.append({"pid": int(parts[0]), "name": parts[1]})
+        elif key == "LOG_ENTRY":
+            path, sep, nums = value.partition("|")
+            parts = nums.split()
+            if sep and path and len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+                log_entries.append({
+                    "path": path,
+                    "cksum": int(parts[0]),
+                    "size": int(parts[1]),
+                    "name": os.path.basename(path),
+                })
         else:
             fields[key] = value
-    return fields, cfg_keys, procs
+    return fields, cfg_keys, procs, log_entries
+
+
+LOG_NAME_RE = re.compile(r"^retroarch-(\d{8}-\d{6})-(\d+)(?:-(\d+))?\.log$")
+
+
+def _log_entry_allowed(entry, log_dir):
+    name = entry.get("name")
+    path = entry.get("path")
+    if not isinstance(name, str) or not isinstance(path, str):
+        return False
+    if not name or "/" in name or "\\" in name or any(ord(c) < 32 for c in name):
+        return False
+    if posixpath.dirname(path) != log_dir or posixpath.join(log_dir, name) != path:
+        return False
+    return name == "log" or LOG_NAME_RE.fullmatch(name) is not None
+
+
+def select_log_entry(log_entries, log_dir=None):
+    """Choose the newest current-format log in profile log_dir, else legacy log.
+
+    Current RetroArch file logging creates retroarch-YYYYMMDD-HHMMSS-PID.log
+    (with optional numeric collision suffix).  The historical fixed name is
+    accepted only as an explicit fallback when no timestamped log exists.
+    Paths outside the profile log directory are ignored.  No file is written.
+    """
+    if log_dir is None:
+        log_dir = PROFILE["log_dir"]
+    valid = [e for e in log_entries if _log_entry_allowed(e, log_dir)]
+    timestamped = []
+    for entry in valid:
+        m = LOG_NAME_RE.fullmatch(entry["name"])
+        if m:
+            timestamped.append(((m.group(1), int(m.group(2)), int(m.group(3) or 0)), entry))
+    if timestamped:
+        return sorted(timestamped, key=lambda item: (item[0], item[1]["name"]))[-1][1]
+    fixed = [e for e in valid if e["name"] == "log"]
+    if fixed:
+        return fixed[0]
+    return None
 
 
 def summarise_menu_keys(cfg_lines):
@@ -291,42 +461,46 @@ def summarise_menu_keys(cfg_lines):
     return summary
 
 
-def build_status(conn):
+def build_status(conn, profile=None):
     """Collect read-only device state over one SSH call."""
-    script = (
-        PROBE_SCRIPT.replace("@@APP@@", APP_DIR)
-        .replace("@@DATA@@", DATA_DIR)
-    )
+    profile = profile or PROFILE
+    script = _probe_script(profile)
     rc, out, err = run_plink(conn["host"], "sh -s", stdin_data=script, timeout=30)
     if "Q10CTL_BEGIN" not in out or "Q10CTL_END" not in out:
         return {
             "ok": False,
+            "profile": profile_identity(profile),
             "error": "probe failed (exit %s): %s" % (rc, (err or out).strip()[:400]),
             "generated_utc": utc_now(),
         }
 
-    fields, cfg_lines, procs = parse_probe(out)
+    fields, cfg_lines, procs, log_entries = parse_probe(out)
+    expected_cksum, expected_size, expected_source = expected_core_identity(profile)
 
     # --- core ---
     core = {
-        "path": CORE_PATH,
+        "path": profile["core_path"],
         "exists": fields.get("CORE_EXISTS") == "1",
-        "expected_cksum": EXPECTED_CORE_CKSUM,
-        "expected_size": EXPECTED_CORE_SIZE,
+        "expected_cksum": expected_cksum,
+        "expected_size": expected_size,
+        "expected_source": expected_source,
     }
     if "CORE_CKSUM" in fields:
         parts = fields["CORE_CKSUM"].split()
         if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
             core["cksum"] = int(parts[0])
             core["size"] = int(parts[1])
-    core["match"] = (
-        core.get("cksum") == EXPECTED_CORE_CKSUM
-        and core.get("size") == EXPECTED_CORE_SIZE
-    )
+    if expected_cksum is None or expected_size is None:
+        core["match"] = None
+    else:
+        core["match"] = (
+            core.get("cksum") == expected_cksum
+            and core.get("size") == expected_size
+        )
 
     # --- config ---
     config = {
-        "path": CONFIG_PATH,
+        "path": profile["config_path"],
         "exists": fields.get("CFG_EXISTS") == "1",
         "digest_algo": "cksum",
         "digest": None,
@@ -342,18 +516,17 @@ def build_status(conn):
     if config["sha256"]:
         config["digest_algo"] = "sha256"
 
-    # --- logs ---
+    # --- logs: read-only discovery in the current profile's log directory ---
+    selected_log = select_log_entry(log_entries, profile["log_dir"])
     logs = {
-        "path": LOG_PATH,
-        "exists": fields.get("LOG_EXISTS") == "1",
-        "cksum": None,
-        "size": None,
+        "dir": profile["log_dir"],
+        "dir_exists": fields.get("LOG_DIR_EXISTS") == "1",
+        "path": selected_log["path"] if selected_log else None,
+        "exists": selected_log is not None,
+        "candidate_count": len(log_entries),
+        "cksum": selected_log["cksum"] if selected_log else None,
+        "size": selected_log["size"] if selected_log else None,
     }
-    if "LOG_CKSUM" in fields:
-        parts = fields["LOG_CKSUM"].split()
-        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
-            logs["cksum"] = int(parts[0])
-            logs["size"] = int(parts[1])
 
     # --- RetroArch process ---
     retroarch = {
@@ -363,16 +536,26 @@ def build_status(conn):
         "processes": procs,
     }
 
+    if core["match"] is True:
+        core_state = "ok"
+    elif core["match"] is None:
+        core_state = "unverified"
+    elif core["exists"]:
+        core_state = "mismatch"
+    else:
+        core_state = "missing"
     checks = {
         "ssh": "ok",
-        "core": "ok" if core["match"] else ("missing" if not core["exists"] else "mismatch"),
+        "core": core_state,
         "config": "ok" if config["exists"] else "missing",
+        "logs": "ok" if logs["exists"] else "missing",
         "retroarch": "running" if retroarch["running"] else "not_running",
         "screenshot": "blocked",
     }
 
     return {
         "ok": True,
+        "profile": profile_identity(profile),
         "generated_utc": utc_now(),
         "device": {"hostname": fields.get("HOSTNAME", conn.get("hostname") or "")},
         "core": core,
@@ -390,6 +573,7 @@ def full_status():
         return {
             "ok": False,
             "phase": 1,
+            "profile": profile_identity(),
             "generated_utc": utc_now(),
             "connection": conn,
             "device": {},
@@ -402,6 +586,7 @@ def full_status():
                 "ssh": "fail",
                 "core": "unknown",
                 "config": "unknown",
+                "logs": "unknown",
                 "retroarch": "unknown",
                 "screenshot": "blocked",
             },
@@ -497,8 +682,25 @@ def trim_log(path, limit):
     return size
 
 
-def pull_log(host, run_dir):
-    """Copy logs/log to the run dir. Source is only read, never moved."""
+def pull_log(host, run_dir, profile=None, remote_path=None):
+    """Copy a device log to the run dir. Source is only read, never written."""
+    profile = profile or PROFILE
+    if not remote_path:
+        return {
+            "ok": False,
+            "error": "no readable device log found in %s" % profile["log_dir"],
+            "local_path": "logs/log",
+        }
+    remote_entry = {
+        "path": remote_path,
+        "name": posixpath.basename(remote_path),
+    }
+    if not _log_entry_allowed(remote_entry, profile["log_dir"]):
+        return {
+            "ok": False,
+            "error": "device log path outside profile log directory: %s" % remote_path,
+            "local_path": "logs/log",
+        }
     logs_dir = run_dir / "logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
     dest = logs_dir / "log"
@@ -507,7 +709,7 @@ def pull_log(host, run_dir):
         PSCP, "-batch",
         "-hostkey", HOSTKEY,
         "-i", key,
-        "%s@%s:%s" % (SSH_USER, host, LOG_PATH),
+        "%s@%s:%s" % (SSH_USER, host, remote_path),
         str(dest),
     ]
     try:
@@ -530,7 +732,7 @@ def pull_log(host, run_dir):
         trimmed = True
     return {
         "ok": True,
-        "remote_path": LOG_PATH,
+        "remote_path": remote_path,
         "local_path": "logs/log",
         "sha256": sha256_file(dest),
         "bytes": dest.stat().st_size,
@@ -566,6 +768,10 @@ def print_human(result):
 def print_status_human(result):
     conn = result.get("connection") or {}
     c = result.get("checks") or {}
+    prof = result.get("profile") or {}
+    if prof:
+        print("profile:    %s app_id=%s version=%s" % (
+            prof.get("name"), prof.get("app_id"), prof.get("version")))
     print("ssh:        %s (%s)" % (c.get("ssh"), conn.get("host")))
     core = result.get("core") or {}
     if core:
@@ -581,6 +787,10 @@ def print_status_human(result):
         print("menu keys:  menu_toggle=%r btn=%r axis=%r menu_driver=%r" % (
             mk.get("input_menu_toggle"), mk.get("input_menu_toggle_btn"),
             mk.get("input_menu_toggle_axis"), mk.get("menu_driver")))
+    logs = result.get("logs") or {}
+    if logs:
+        print("logs:       %s path=%s size=%s" % (
+            c.get("logs"), logs.get("path"), logs.get("size")))
     ra = result.get("retroarch") or {}
     print("retroarch:  %s pid=%s name=%s" % (
         c.get("retroarch"), ra.get("pid"), ra.get("name")))
@@ -633,12 +843,14 @@ def _archive(args, kind, take_screenshot):
             file=sys.stderr,
         )
 
-    logs = pull_log(conn["host"], run_dir)
+    remote_log = (status.get("logs") or {}).get("path")
+    logs = pull_log(conn["host"], run_dir, remote_path=remote_log)
     logs["status"] = "ok" if logs.get("ok") else "failed"
 
     meta = {
         "schema": SCHEMA,
         "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+        "profile": profile_identity(),
         "run_id": run_id,
         "label": label,
         "kind": kind,
@@ -697,7 +909,7 @@ def main(argv=None):
     p_capture.add_argument("--json", action="store_true", help="emit JSON")
     p_capture.set_defaults(func=cmd_capture)
 
-    p_logs = sub.add_parser("collect-logs", help="archive logs/log into a new run")
+    p_logs = sub.add_parser("collect-logs", help="archive the current device log into a new run")
     p_logs.add_argument("--label", default=None, help="run label")
     p_logs.add_argument("--json", action="store_true", help="emit JSON")
     p_logs.set_defaults(func=cmd_collect_logs)

@@ -108,20 +108,22 @@ Q10 截图会触发系统授权弹窗。
 
 | 工具/命令 | 能力与边界 | 授权要求 |
 |---|---|---|
-| `tools/deploy/q10ctl status [--json]` | 只读探测：hostname、core cksum/size、config 摘要、log cksum/size、RetroArch 进程 | 只读限制范围；仍须当前任务明确授权 |
-| `tools/deploy/q10ctl capture --label <label> [--no-screenshot]` | 只读设备 + 写本地 run 归档（logs/meta/SHA256SUMS）；默认截图只记录 `blocked`/exit 3；**不执行截图命令** | 只读设备；仍须当前任务明确授权；不得循环重试 |
-| `tools/deploy/q10ctl collect-logs [--label <label>]` | 只读拉取 `logs/log` 到本地 run 目录，exit 0 | 只读设备；仍须当前任务明确授权 |
-| `tools/deploy/deploy-136.sh --check` | 只读检查（固定摘要输出；`--apply` 前检查 RetroArch 是否运行） | 只读限制范围；仍须当前任务明确授权，不构成常设放行 |
+| `tools/deploy/q10ctl status [--json]` | 只读探测当前 1.3.6.3 profile：hostname、core cksum/size（期望值由本地 artifact 动态计算，缺失时 `unverified`）、config 摘要、日志目录只读发现（优先最新 `retroarch-*.log`，否则 legacy `log` fallback）、RetroArch 进程 | 只读限制范围；仍须当前任务明确授权 |
+| `tools/deploy/q10ctl capture --label <label> [--no-screenshot]` | 只读设备 + 写本地 run 归档（logs/meta/SHA256SUMS）；默认截图只记录 `blocked`/exit 3；**不执行截图命令、无设备临时目录写入** | 只读设备；仍须当前任务明确授权；不得循环重试 |
+| `tools/deploy/q10ctl collect-logs [--label <label>]` | 只读发现并拉取当前 profile 日志到本地 run 目录；无可用日志时 fail closed，exit 非 0 | 只读设备；仍须当前任务明确授权 |
+| `tools/deploy/deploy-136.sh --check` | 只读检查（固定摘要输出；`--apply` 前检查 RetroArch 是否运行；UID/GID 未设置时从已安装 app 的 native 目录属主探测） | 只读限制范围；仍须当前任务明确授权，不构成常设放行 |
 | `tools/deploy/deploy-136.sh --apply` | 写设备：备份、合并配置、部署 cores/info/runtime/font、改属主权限 | **需显式用户授权** |
 | `tools/deploy/deploy-136.sh --restore <backup-dir>` | 写设备：恢复备份 | **需显式用户授权** |
-| `tools/deploy/install-bar-136.sh [device-ip] [bar-file]` | 主机侧 BarDeploy 安装 BAR；需要用户提供 `Q10_PASSWORD`（Java 8 + 旧 TLSv1）；**脚本默认 BAR 仍是旧 `out/releases/rc-20261207/` RC BAR，不是 M11 正式 BAR** | **需显式用户授权**；必须显式传入目标 BAR 路径，禁止无参使用；不自动启动应用；注意第 2 节密码/JVM argv 已知限制 |
+| `tools/deploy/install-bar-136.sh <device-ip> <bar-file>` | 主机侧 BarDeploy 安装 BAR；需要用户提供 `Q10_PASSWORD`（Java 8 + 旧 TLSv1）；**两个参数均为必填，无默认 BAR，不回退旧 RC BAR**；先校验 BAR `META-INF/MANIFEST.MF` 的 Package-Name/Package-Id/Package-Version/Application-Version（当前要求 `com.RetroArch` / `gYABgCVlRf6IPt9rEjoC-3ISxas` / `1.3.6.3`），校验失败不调用 BarDeploy | **需显式用户授权**；必须显式传入目标 BAR 路径，禁止无参/少参使用；不自动启动应用；注意第 2 节密码/JVM argv 已知限制 |
 | `tools/deploy/migrate-content-136.sh --check` / `--apply` | `--check` 只读；`--apply` 写设备：复制 SD 内容到内部存储并改权限；地址需 `Q10_HOST` | 只读检查/写入均须当前任务明确授权；`--apply` **需显式用户授权** |
-| `tools/deploy/build-cycle.sh <build\|check\|logs\|all\|deploy>` | 无默认子命令（无参数退出用法）；`build` 构建、`check` 调 `--check`、`logs` 只读拉日志、`all` 构建+检查（`WITH_DEVICE=1` 才拉日志）、`deploy` 仅在 `APPLY=1` 时执行 `--apply` | 当前任务明确授权后使用；`deploy`/`APPLY=1` **需显式用户授权**；不用于绕过默认只读；脚本内 `WITH_DEVICE=1` 的 q10ctl 路径仍需核对，不得通过修改脚本绕过授权；脚本缺陷需另行授权修复 |
+| `tools/deploy/build-cycle.sh <build\|check\|logs\|all\|deploy>` | 无默认子命令（无参数退出用法）；`build` 构建、`check` 调 `--check`、`logs` 只读拉日志、`all` 构建+检查（`WITH_DEVICE=1` 才拉日志）、`deploy` 仅在 `APPLY=1` 时执行 `--apply`；`WITH_DEVICE=1` 使用 `tools/deploy/q10ctl`，按本次 cycle label 校验返回的 JSON 与 `meta.json`/run 根，不使用全局 latest 目录 | 当前任务明确授权后使用；`deploy`/`APPLY=1` **需显式用户授权**；不用于绕过默认只读 |
 
 ### 已知工具限制（必须知道）
 
 - `q10ctl` 只实现 Phase 1 三个命令，**不支持** launch、kill/reboot、输入注入、GUI 自动化、权限处理、可靠截图、core dump 收集；也**不读取 `content_history.lpl`**，不能宣称它能获取最近游戏列表。
-- `q10ctl` 当前仍硬编码旧 1.0.2 完整应用 ID `com.emulator.RetroArch.gYABgGbiAsHyL2aFoZigjT1w8pA`、旧 core/config 路径与旧期望 cksum `2536367622/300204`，不覆盖当前正式包 `com.RetroArch`（Package-Id `gYABgCVlRf6IPt9rEjoC-3ISxas`，完整应用 ID `com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）。因此其 `status` 的 core/config missing/mismatch **可能因旧常量误报**；RetroArch 进程检测基于 `pidin ar` 进程名匹配，不依赖旧包 ID。无论结果如何，都不得仅凭单次 `status` 去“修复设备”、重装或循环启动；当前状态以 `deploy-136.sh --check` 与直接只读 SSH 检查为准。不得通过修改 `q10ctl` 脚本硬编码常量来绕过本边界；如确需修复脚本，须另行明确授权并验证。
+- `q10ctl` 当前默认 profile 为 `retroarch-1.3.6.3`（Package-Name `com.RetroArch`，Package-Id `gYABgCVlRf6IPt9rEjoC-3ISxas`，完整应用 ID `com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`，version `1.3.6.3`）；旧 1.0.2 身份/路径/校验值仅保留为明确命名的非默认 legacy reference，不能作为当前默认或被环境变量选择。当前 core 期望值在本地 `artifacts/cores/vmrp_libretro_qnx.so` 可读时动态计算（当前 `2095846700 / 307122`），本地 artifact 缺失时报告 `unverified`，不得据此去“修复设备”、重装或循环启动；当前状态以 `deploy-136.sh --check` 与直接只读 SSH 检查为准。
+- 当前日志路径不能假定固定 `logs/log`：`<appdata>/logs` 中优先选择最新 `retroarch-YYYYMMDD-HHMMSS-PID.log`，只在没有时间戳日志时回退历史固定名 `log`；无候选则 logs missing/collect fails closed。当前 1.3.6.3 profile 的设备端日志文件名/存在性在本次离线维护中**未进行真机验证（NOT TESTED）**。
+- 外部覆盖仅支持 `PLINK`、`PSCP`、`Q10_MAX_LOG_BYTES`；SSH 用户 `root`、密钥路径、pinned host key、固定地址顺序、profile 身份/路径不可由环境变量覆盖。
 - `deploy-136.sh` 的 `Q10_SKIP_RUNNING_CHECK=1` 仅用于脚本测试，**不得**用来绕过“RetroArch 正在运行”保护。
 - `q10ctl capture` 的截图 `blocked`/exit 3 是 Phase 1 已知结果，不是失败重试信号。
 

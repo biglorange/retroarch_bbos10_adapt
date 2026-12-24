@@ -7,7 +7,7 @@
 - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**。
 - 最终验证基线：**M11 `FROZEN / COMPLETED`**；M12 最终归档与结项已完成。
 - 当前没有自动执行中的开发任务，不创建 M13；仅在用户明确授权的新维护任务中继续。
-- 下一维护任务（**`PLANNED / NOT STARTED`**，需独立授权，非自动待办）：**Q10CTL 运行参数、版本识别与过时硬编码清理**。当前不修改 `q10ctl`、不连接 Q10；范围与验收目标见 [`docs/archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](docs/archive/management/DEVELOPMENT-GOVERNANCE-20261224.md)。
+- 最近维护任务（**`COMPLETED`**，2026-12-24 本地维护；Q10 真机 **`NOT TESTED`**）：**Q10CTL 运行参数、版本识别与过时硬编码清理**。报告与证据见 [`docs/archive/management/Q10CTL-MAINTENANCE-20261224.md`](docs/archive/management/Q10CTL-MAINTENANCE-20261224.md)。
 - 历史状态与阶段记录：[`docs/archive/management/PROJECT-STATE-HISTORY-20261224.md`](docs/archive/management/PROJECT-STATE-HISTORY-20261224.md)。
 - 文档导航：[`docs/INDEX.md`](docs/INDEX.md)。
 
@@ -29,6 +29,7 @@
 
 - **LFS64 与 QNX 前端生命周期**：`LFS64_STATUS=COMPLETE` / `LFS64_DEFAULT=ON` / `LFS64_PLATFORM=BB10_QNX`；`QNX_FRONTEND_LIFECYCLE_STATUS=FIXED`；Host/ASan/UBSan/QNX build gates PASS；Q10 最小人工验证 PASS（Java `植物大战僵尸_240x320_中文版`、MRP `神兽传说1-前篇`）；`SIGABRT_STATUS=NOT_REPRODUCED_AFTER_LIFECYCLE_FIX`（不宣称所有分配器路径已证明安全）。报告：[`docs/archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](docs/archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md)。
 - **统一日志链路**：RetroArch 新增 `log_to_file`（默认 `false`）/`log_dir`（BB10 QNX 默认 `<appdata>/logs`）与每次运行独立日志文件；Java/MRP Core 接入 `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`。Host 回归与 QNX 构建 PASS；仅本地提交/合并，未 push、未制作 BAR、未操作 Q10。报告：[`docs/archive/management/UNIFIED-LOGGING-20261224.md`](docs/archive/management/UNIFIED-LOGGING-20261224.md)。
+- **Q10CTL 维护（2026-12-24）**：默认 profile 更新为 `retroarch-1.3.6.3`（完整应用 ID `com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`），旧 1.0.2 仅非默认 legacy reference；core 期望由本地 `artifacts/cores/vmrp_libretro_qnx.so` 动态计算，日志只读发现 `<appdata>/logs`（优先最新 `retroarch-*.log`，legacy `log` fallback）；`DEVICE_TMP` 删除；`install-bar-136.sh` 显式 BAR + manifest 校验 fail closed；`build-cycle.sh` 使用 `tools/deploy/q10ctl` 并绑定本次 run；`deploy-136.sh` UID/GID 注释校正；离线测试 PASS，Q10 真机 `NOT TESTED`。报告：[`docs/archive/management/Q10CTL-MAINTENANCE-20261224.md`](docs/archive/management/Q10CTL-MAINTENANCE-20261224.md)。
 - `Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。
 
 ## 4. 正式发布基线（M11，唯一正式 BAR）
