@@ -208,6 +208,19 @@ if command -v cc >/dev/null 2>&1; then
 else
     info "host-mrp-bridge-lifecycle: cc unavailable, skipped"
 fi
+if command -v cc >/dev/null 2>&1; then
+    if env -u LD_LIBRARY_PATH -u QNX_HOST -u QNX_TARGET \
+        PATH="/usr/local/bin:/usr/bin:/bin" TMPDIR="$WORK/tmp" \
+        sh "$PROJECT_ROOT/projects/mrp/tests/run_libretro_log_test.sh" "$WORK/mrp-log" \
+        > "$WORK/mrp-log.log" 2>&1 &&
+       grep -q 'MRP_LIBRETRO_LOG_RUNNER_PASS' "$WORK/mrp-log.log"; then
+        pass "host-mrp-libretro-log: PASS"
+    else
+        fail "host-mrp-libretro-log: FAIL"; tail -20 "$WORK/mrp-log.log" >&2 || true
+    fi
+else
+    info "host-mrp-libretro-log: cc unavailable, skipped"
+fi
 info "host-java: full CTest suite not run (not part of fast basic tests)"
 info "host-nanocoat: no fast host smoke selected (not part of fast basic tests)"
 
