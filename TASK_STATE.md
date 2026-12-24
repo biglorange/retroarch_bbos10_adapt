@@ -1,5 +1,14 @@
 # BB10 / RetroArch 当前工程状态
 
+> **2026-12-24 维护更新：LFS64 默认启用 + QNX 前端生命周期修复与 Q10 验证通过**
+>
+> - `LFS64_STATUS=COMPLETE` / `LFS64_DEFAULT=ON` / `LFS64_PLATFORM=BB10_QNX` / `LFS64_HOST_TEST=PASS` / `LFS64_QNX_BUILD=PASS`；`Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。
+> - `QNX_FRONTEND_LIFECYCLE_STATUS=FIXED`；Host/ASan/UBSan/QNX build PASS；`QNX_LIFECYCLE_BUILD_GATE=ENABLED`；Q10 最小人工验证 PASS：Java《植物大战僵尸_240x320_中文版》正常进入且 RetroArch 保持/关闭后可操作，MRP《神兽传说1-前篇》正常进入并可运行且 RetroArch 保持运行（MRP 加载主观较慢约 30s+ 记录为后续观察）；正常退出无新 Navigator 中途退出、无新 crash notification、无新 SIGABRT core。
+> - RetroArch `bb10-adapt` 合并提交 `fe9e763e2c9a442e3352ed8d513ee9503e450e1d`（已推送）；根仓库 `main` 构建系统提交 `9e11af8c731a7f039808d3cd52153b4d62dfed52`；文档状态提交见最终报告。
+> - SIGABRT 状态：`NOT_REPRODUCED_AFTER_LIFECYCLE_FIX`（保留旧 core 残留 `f98888…`，无本轮新 core）；未宣称所有分配器路径已绝对证明。
+> - Q10 run `q10-20261224-1130` 证据：`tests/game-compatibility/reports/runs/q10-20261224-1130/`；测试 BAR：`/tmp/opencode/bb10-qnx-lifecycle-q10-20261224/...`（84,046,614 B / `3c936160…`）；详细报告 `docs/archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`。
+> - 后续正式开发基线：`projects/retroarch` `bb10-adapt` @ `fe9e763e2…`（M11 + LFS64 默认 + QNX lifecycle 修复）；不再以历史 `bb10-lfs64` 作为基线；项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13。
+
 > **2026-12-23 最终维护收尾（当前状态摘要；权威入口 `PROJECT-STATE.md` 顶部摘要与第 27 节）**
 >
 > - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**；M12 已完成；M11 最终基线 **`FROZEN / COMPLETED`**；不创建 M13，当前无自动执行中的开发任务。

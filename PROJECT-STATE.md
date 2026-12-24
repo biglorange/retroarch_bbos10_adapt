@@ -1,5 +1,32 @@
 # PROJECT-STATE — BB10 RetroArch 1.3.6.3-ES2（PROJECT-CLOSED / MAINTENANCE-ONLY）
 
+> **2026-12-24 维护更新：LFS64 默认启用 + QNX 前端生命周期修复已完成并合入主线**
+>
+> ```text
+> LFS64_STATUS=COMPLETE
+> LFS64_DEFAULT=ON
+> LFS64_PLATFORM=BB10_QNX
+> LFS64_HOST_TEST=PASS
+> LFS64_QNX_BUILD=PASS
+> Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED
+>
+> QNX_FRONTEND_LIFECYCLE_STATUS=FIXED
+> QNX_LIFECYCLE_HOST_TEST=PASS
+> QNX_LIFECYCLE_ASAN=PASS
+> QNX_LIFECYCLE_UBSAN=PASS
+> QNX_LIFECYCLE_BUILD_GATE=ENABLED
+> QNX_LIFECYCLE_QNX_BUILD=PASS
+> QNX_LIFECYCLE_Q10_MANUAL_TEST=PASS
+> SIGABRT_STATUS=NOT_REPRODUCED_AFTER_LIFECYCLE_FIX
+> ```
+>
+> - RetroArch 正式 `bb10-adapt` 已合并并推送：`fe9e763e2c9a442e3352ed8d513ee9503e450e1d`（含 M11 `244c8a9ce`、LFS64 默认开启、QNX Screen/Navigator/EGL 生命周期修复和 fail-closed host 回归门禁）；feature 提交 `e36730620` / `7d50b0f6c` / `b8036f152`。
+> - 根仓库 `main` 构建系统修复提交：`9e11af8c731a7f039808d3cd52153b4d62dfed52`（本页随后的文档状态更新提交为同一维护更新）；根 `build.sh check/build/release/test` 已接入 LFS64 默认矩阵、显式 source selection、QNX lifecycle ASan/UBSan 门禁。
+> - Q10 最小人工验证 PASS（run `q10-20261224-1130`）：Java `植物大战僵尸_240x320_中文版` 正常画面、RetroArch 保持运行且关闭后可继续操作；MRP `神兽传说1-前篇` 正常进入并可运行（主观加载约 30s+ 较慢，记录为后续观察，不阻断生命周期验收）、RetroArch 保持运行；用户正常退出时无新 crash notification、无新 core、无新 SIGABRT；原有旧 core 仅保持为上一轮 `f98888…` 同 hash 残留。
+> - 用户数据保持：pre/post 原有 223 个保存/状态文件 0 删除 0 修改；新增 109 个由实际游戏产生的保存文件；`retroarch.cfg` 不变；`content_history.lpl` 按游戏选择更新。
+> - 详细报告：[`docs/archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](docs/archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md)。后续正式开发基线为 `projects/retroarch` `bb10-adapt` @ `fe9e763e2…`；历史 `bb10-lfs64` 仅保留为历史分支，不作为开发基线。
+> - 项目状态保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13；Q10 >2GiB ROM 测试为 `LEGACY_DEFERRED_NOT_REQUIRED`。
+
 > **2026-12-23 最终维护收尾（当前权威摘要 — 最新状态以本摘要及第 27 节为准）**
 >
 > ```text

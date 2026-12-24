@@ -119,3 +119,13 @@ Payload 对应源码/提交：
 ## 维护后记（2026-12-23 最终维护收尾）
 
 本节不改变 M12 当时结项事实与历史验收结论。第 2、10 节记录的是 M12 结项时的历史分支/路径快照（RetroArch `bb10-lfs64`、Java/MRP `bb10`、feature worktrees 等）；最终五仓库发布与构建系统收尾后的当前基线、备份、JIT 实验归档与维护策略，以 [`../PROJECT-STATE.md`](../PROJECT-STATE.md) 顶部摘要及第 27 节为准（根 `main` `4dc11d7…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`、NanoCoat `main` `cb8f55be…`）。历史记录中的 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar` 与 `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar` 路径在当前工作区为 `PATH_NOT_FOUND`（consolidation 后产物位于 `out/releases/m11-20261223/`）；当前本地正式 BAR 位于 `out/releases/m11-20261223/RetroArch.bar`（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`，与 HDD/NFS 备份副本一致）。
+
+
+## 维护后记（2026-12-24）
+
+本次为 M12 结项后的正式维护更新，不改变 M12 历史事实，不创建 M13，项目状态保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`。
+
+- **LFS64**：`LFS64_STATUS=COMPLETE / DEFAULT=ON / PLATFORM=BB10_QNX`；Release/Debug/Test 由共享 build-config 默认开启；`release-lfs64` 为兼容别名；诊断 `off32/--no-lfs64` 不能进入正常构建/BAR；`Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。
+- **QNX frontend lifecycle**：修复 driver reinit 销毁应用 Screen 窗口触发 Navigator `msg:exit` 的退出问题；Screen window/context/events 跨 driver reinit 保留，最终 `frontend_qnx_shutdown()` 释放一次；Host/QNX build/ASan/UBSan gates PASS；Q10 Java `植物大战僵尸_240x320_中文版` 与 MRP `神兽传说1-前篇` 最小人工验证 PASS，无中途 window close/msg:exit，无新 crash notification，无新 SIGABRT core（旧 core 残留 `f98888…` 未变，标记 `NOT_REPRODUCED_AFTER_LIFECYCLE_FIX`）。
+- **正式主线**：RetroArch `bb10-adapt` 合并并推送 `fe9e763e2c9a442e3352ed8d513ee9503e450e1d`；根仓库 `main` 构建系统提交 `9e11af8c731a7f039808d3cd52153b4d62dfed52`（文档状态提交见最终报告）；保留 M11 `244c8a9ce` 历史，后续开发基线为 `bb10-adapt` @ `fe9e763e2…`，不合并历史 `bb10-lfs64`。
+- **Q10 证据**：`/home/orange/Work/00_Code/01_BB10-worktrees/java-game-compatibility/tests/game-compatibility/reports/runs/q10-20261224-1130/`；测试 BAR `/tmp/opencode/bb10-qnx-lifecycle-q10-20261224/`（84,046,614 B / SHA256 `3c936160908a079ea3a94a47bf64c566d65e81e9414623774da8c5f2d97e1da9`）；详细报告 [`archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md)。

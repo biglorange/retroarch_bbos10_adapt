@@ -9,6 +9,7 @@ Authoritative future GitHub URL: `https://github.com/biglorange/retroarch_bbos10
 - [`../TASK_STATE.md`](../TASK_STATE.md) — session handoff and consolidation summary.
 - [`PROJECT-CLOSEOUT.md`](PROJECT-CLOSEOUT.md) — M12 closeout report (M11 final baseline, formal BAR, Q10 results, official signing unavailable; historical record with maintenance postscript).
 - [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — final maintenance closeout report: five-repository publication baseline, JIT experiment audit, disaster-recovery entry points, change/safety audit.
+- [`archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md) — 2026-12-24 maintenance update: BB10/QNX LFS64 default-on, QNX frontend lifecycle fix and regression gates, Q10 minimal manual validation, mainline integration hashes.
 - [`PROJECT-STRUCTURE.md`](PROJECT-STRUCTURE.md) — root/independent project repository layout and boundaries.
 - [`BUILD-AND-VALIDATION.md`](BUILD-AND-VALIDATION.md) — one-command build, order, BAR packaging, validation entry points.
 - [`BUILD-ENVIRONMENT.md`](BUILD-ENVIRONMENT.md) — locked toolchains, environment variables, setup/check.
