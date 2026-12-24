@@ -1,5 +1,13 @@
 # BB10 / RetroArch 当前工程状态
 
+> **2026-12-24 维护更新：统一日志系统完成并本地合入主线**
+>
+> - RetroArch 新增 `log_to_file`（默认 false）/`log_dir`（BB10 默认 `<appdata>/logs`）、每次运行唯一缓冲文件名、WARN/ERROR/退出 flush、失败安全回退，保留 `HAVE_FILE_LOGGER --log-file`；Java/MRP 接入 `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`，统一 `[nano_j2me]`/`[VMRP]` 前缀与四等级，清理旧回调并补全生命周期/失败/节流日志。
+> - Host 回归：RetroArch ASan/UBSan `run_host_regressions.sh` PASS（logging 42/42 + QNX 43/43 + config 14/14）；Java `test_libretro_log` 15/15 PASS（普通+ASan，`test_libretro_frontend` 全 PASS，全量 CTest 仅 `test_ttf` 已知环境限制与 `test_m3g_parallel` `/tmp` 配额限制）；MRP bridge/log 测试 PASS（普通+ASan）。
+> - QNX 构建：RetroArch release、Java libretro、MRP MIDI/no-MIDI 均 PASS（独立输出在 `out/tmp/logging-build/`，未覆盖正式 BAR/cores）。
+> - 独立 Reviewer 首轮无 MUST_FIX，3 项 SHOULD_FIX 已修复并复核无 MUST_FIX/SHOULD_FIX。仅本地提交并合并到各仓库主开发分支，未 push、未操作 Q10/BAR。项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13。
+> - 详细报告：[`docs/archive/management/UNIFIED-LOGGING-20261224.md`](docs/archive/management/UNIFIED-LOGGING-20261224.md)。
+
 > **2026-12-24 维护更新：LFS64 默认启用 + QNX 前端生命周期修复与 Q10 验证通过**
 >
 > - `LFS64_STATUS=COMPLETE` / `LFS64_DEFAULT=ON` / `LFS64_PLATFORM=BB10_QNX` / `LFS64_HOST_TEST=PASS` / `LFS64_QNX_BUILD=PASS`；`Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。

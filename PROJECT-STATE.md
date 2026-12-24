@@ -1,5 +1,12 @@
 # PROJECT-STATE — BB10 RetroArch 1.3.6.3-ES2（PROJECT-CLOSED / MAINTENANCE-ONLY）
 
+> **2026-12-24 维护更新：统一日志链路完成（本地提交/合并，未 push/未上真机）**
+>
+> - RetroArch 新增 `log_to_file`（默认 false）/`log_dir`（BB10 QNX 默认 `<appdata>/logs`，启动时捕获 cwd 不随 Core `chdir` 漂移）、每次运行唯一 `retroarch-YYYYMMDD-HHMMSS-PID.log`（POSIX `O_EXCL` 原子创建，不覆盖历史记录）、16 KiB 缓冲写入（WARN/ERROR/正常退出 flush）、目录/权限/打开失败安全回退 stderr；保留原 `HAVE_FILE_LOGGER --log-file` 路径。
+> - Java/MRP Core 接入 `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`：统一 `[nano_j2me]`/`[VMRP]` 前缀、四等级映射、无接口/空回调安全回退、生命周期与加载/失败日志、旧回调清理、MRP 重复音频警告限频（MRP 回调访问加互斥锁）。保留既有 `br_exit`/`mr_exit` 修复。
+> - 验证：RetroArch host ASan/UBSan（日志 42/43 + 配置 14/14）PASS；Java `test_libretro_log` 15/15 PASS（普通+ASan）、`test_libretro_frontend` 全 PASS；MRP bridge/log PASS（普通+ASan）；RetroArch/Java/MRP QNX 构建均 PASS。全量 Java CTest 仅 `test_ttf` 既有系统 FreeType 环境限制与 `test_m3g_parallel` `/tmp` 配额限制未通过（非本次改动归因）。
+> - 独立 Reviewer 无剩余 MUST_FIX/SHOULD_FIX；仅本地提交并合并到 `bb10-adapt` / `bb10-clean` / 根 `main`，未 push、未创建 BAR、未操作 Q10。项目状态保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13。报告：[`docs/archive/management/UNIFIED-LOGGING-20261224.md`](docs/archive/management/UNIFIED-LOGGING-20261224.md)。
+
 > **2026-12-24 维护更新：LFS64 默认启用 + QNX 前端生命周期修复已完成并合入主线**
 >
 > ```text
