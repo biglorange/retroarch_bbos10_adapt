@@ -1,6 +1,6 @@
 # RetroArch 1.3.6 + 当前 VMRP / nano_j2me 核心适配
 
-> **当前状态（2026-12-22 审计）**：本文件是 2026-12-06/08 适配阶段的技术记录；权威状态以根目录 `PROJECT-STATE.md` 为准。当前 RC BAR `73a063e7…` 已冻结；`cores/` 为 VMRP 306,639 B / cksum `2524938555`、nano_j2me 2,895,899 B / cksum `2370928065`；LFS64 已集成当前正式源码基线；D4 已关闭；QNX/qcc 为唯一主工具链；Clang 19 + LLD 19 仅备用；Docker GCC9 已放弃。下文“需要上机验证的点”“当前状态”保留为历史记录。
+> **历史技术参考（2026-12-24 文档治理）**：本文件是 2026-12-06/08 适配阶段的历史技术记录，**不代表当前项目状态或当前操作规范**。当前状态唯一以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准；构建/验证见 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)；Q10 真机操作见 [`../operations/Q10-DEVICE-OPERATIONS.md`](../operations/Q10-DEVICE-OPERATIONS.md)。下文中的“当前状态”“需要上机验证的点”、旧包/旧 cores 数值与旧目录路径均为当时历史记录（文中早期描述的 `bb10-mrp/`、`bb10-nanocoat/` 已迁移，不是当前路径）。
 
 本目录是独立适配目录。**不修改** `bb10-mrp/`、`bb10-nanocoat/` 等原有代码目录。
 
@@ -56,7 +56,7 @@ ra136-adapt/
 | info | `vmrp_libretro.info` | `nano_j2me_libretro.info` |
 | core options | 无 | v2；1.3.6 不支持 v2 时源码会回退到 legacy `SET_VARIABLES` |
 
-> **VMRP 源码身份补充（2026-12-22 核验）**：上表中的 `bb10-mrp/vmrp-miyooflip` 是历史/另一受保护源码副本；311,359 B 实验产物来自该副本的 `-O2` 构建，不是当前正式源码仓库的构建结果。当前正式源码仓库为 `projects/mrp`（`bb10` / `fd7d7949999ef942efcd668c05797536e1a4b8e4`，D1 路径解耦修改未提交），含 `br_exit`/`mr_exit` 退出回调修复；306,639 B 历史生产核心（`93f7635a…` / cksum `2524938555`）含退出修复并有生产记录支持，二者分类 `DIFFERENT SOURCE`。不要误把两个目录视为同一当前源码树。
+> **VMRP 源码身份补充（2026-12-22 核验）**：上表中的 `bb10-mrp/vmrp-miyooflip` 是历史/另一受保护源码副本；311,359 B 实验产物来自该副本的 `-O2` 构建，不是当前正式源码仓库的构建结果。截至 2026-12-22 的正式源码仓库为 `projects/mrp`（当时基线 `bb10` / `fd7d7949999ef942efcd668c05797536e1a4b8e4`，D1 路径解耦修改当时未提交），含 `br_exit`/`mr_exit` 退出回调修复；306,639 B 历史生产核心（`93f7635a…` / cksum `2524938555`）含退出修复并有生产记录支持，二者分类 `DIFFERENT SOURCE`。不要误把两个目录视为同一当前源码树；当前维护基线见根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md)。
 
 1.3.6 前端二进制包含：
 

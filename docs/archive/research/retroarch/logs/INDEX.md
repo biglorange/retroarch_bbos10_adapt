@@ -155,14 +155,13 @@ Path: `P2-20261210/`
   facts, competing hypotheses (frontend scaling, core scaling, font rendering,
   DPI artifact) and the screenshot-comparison plan. No device writes.
 
-- `../../../../../RELEASE-NOTES-1.3.6.3-ES2.md` — user-facing release notes for the RC
+- `../../../releases/RELEASE-NOTES-1.3.6.3-ES2.md` — user-facing release notes for the RC (historical archive)
   package: verified features, known limitations (FAT32 deep listing mechanism,
   one content-specific MRP exit, two Java observations), data locations,
   rollback and explicit non-inclusions.
 
-- `../../../../../PROJECT-STATE.md` — 项目暂停点唯一权威入口：RC 基线、参考构建、
-  LFS64 结论、三份归档、维护修正、未决问题、恢复步骤。
-
-- `../../../../../TASK_STATE.md` — current phase state (repo root).
+- `../../../../../PROJECT-STATE.md` — 当前项目权威状态入口（根目录）。
+- `../../../management/PROJECT-STATE-HISTORY-20261224.md` — 项目状态历史完整归档（含 2026-12-24 前的暂停点、RC 基线、参考构建、LFS64 结论、三份归档、维护修正、未决问题与恢复步骤）。
+- `../../../management/TASK_STATE-HISTORY-20261224.md` — 历史阶段交接记录归档（根目录已不再保留 TASK_STATE.md）。
 - `../../../../../ra136-adapt/KNOWN-ISSUES.md` — open issues and non-blocking observations.
 - `../ra136-adapt-docs/PHASE2-PLAN.md` — phase 2 verification plan.

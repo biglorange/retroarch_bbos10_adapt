@@ -16,17 +16,21 @@ submodule/gitlink commit pinning is used.
 
 ## Verified baselines and branches
 
+> 2026-12-24 维护后本地核对快照；权威当前状态见根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md)，未重新 fetch，远端服务器实时状态未复查。
+
 | Project | Preserved branches / commits | Current checked-out maintenance branch |
 |---|---|---|
-| RetroArch | `bb10-lfs64` @ `93adc9c27a333cbacbe120d8de4f9c6a2012e164`; `fix/bb10-retroarch-qnx-hardening` @ `244c8a9ced5f22af911df64dbeb5809280172e4a` (M11 verified) | `bb10-adapt` (adds only `bb10-adapt/` scripts/patches/tests on top of M11 commit); not pushed by branch-publication task |
-| Java | `bb10` @ `9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e` (local retained); `fix/bb10-java-libretro-environment` @ `308dc496ddfda5f1d2504b807ab922289d5aa47a` (M11 verified); `bb10-adapt` @ `6283d07ad3d771e9bc54b7449a3436a331baa8cc` | **`bb10-clean`** @ `a4c70694883f3c2a1343e546a5d881aef7db4b1b` (merge of `bb10-adapt`; pushed to `origin`); GitHub default `main`; old `origin/bb10` deleted (local `bb10` retained) |
-| MRP | `bb10` @ `fd7d7949999ef942efcd668c05797536e1a4b8e4` (original baseline; local retained); `fix/bb10-mrp-qnx-pic` @ `72124d92d3be2abb53f1d9ff253959f347c0da34` (M11 verified); `bb10-d1-midi-decoupling` @ `580588121b3d3624a1b0d8d2c8c4e9b37a56c18d` (D1 branch retained locally) | **`bb10-clean`** @ `303aa7d38170fc92745acee6869ea612d060f372` (merge `e8109a0` + D1 effective changes; pushed to `origin`); GitHub default `main`; old `origin/bb10` deleted (local `bb10` retained) |
-| NanoCoat | `main` @ `faa404f4b0fbd78cccdd746319a58cc7a938d48c` (snapshot + `UPSTREAM.md` + top-level `README.md`/`LICENSE`/`NOTICE`) | `main`; published to `https://github.com/biglorange/nanocoat-bb10` (local `origin` = `git@github.com:biglorange/nanocoat-bb10.git`), local HEAD == `origin/main`, verified clean |
+| RetroArch | `bb10-lfs64` @ `93adc9c27a333cbacbe120d8de4f9c6a2012e164`; `fix/bb10-retroarch-qnx-hardening` @ `244c8a9ced5f22af911df64dbeb5809280172e4a` (M11 verified) | **`bb10-adapt`** @ `2f00ac3f3ee89b09f2e6ee9b1fb46da9a7295a28`（含 LFS64 默认开启、QNX 生命周期修复及统一日志本地合并；统一日志合并未 push；此前已报告推送基线 `fe9e763e2…`） |
+| Java | `bb10` @ `9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e` (local retained); `fix/bb10-java-libretro-environment` @ `308dc496ddfda5f1d2504b807ab922289d5aa47a` (M11 verified); `bb10-adapt` @ `6283d07ad3d771e9bc54b7449a3436a331baa8cc` | **`bb10-clean`** @ `1a2837c54e87ca4cf028502f5f8719b2b3f158ca`（含统一日志本地合并；相对 `origin/bb10-clean` ahead 2，未 push；此前已报告推送基线 `2f79cf3f…`）；GitHub 默认 `main`；旧 `origin/bb10` 已删除（本地 `bb10` 保留） |
+| MRP | `bb10` @ `fd7d7949999ef942efcd668c05797536e1a4b8e4` (original baseline; local retained); `fix/bb10-mrp-qnx-pic` @ `72124d92d3be2abb53f1d9ff253959f347c0da34` (M11 verified); `bb10-d1-midi-decoupling` @ `580588121b3d3624a1b0d8d2c8c4e9b37a56c18d` (D1 branch retained locally) | **`bb10-clean`** @ `a931c91e1f5c5ff4cf06deb377195cca32d8f63a`（含统一日志本地合并；相对 `origin/bb10-clean` ahead 2，未 push；此前已报告推送基线 `9b8c2b7a…`）；GitHub 默认 `main`；旧 `origin/bb10` 已删除（本地 `bb10` 保留） |
+| NanoCoat | `main` @ `faa404f4b0fbd78cccdd746319a58cc7a938d48c` (historical published snapshot; retained in history) | **`main`** @ `cb8f55be75396915e6fe0ef7b685901efba074f9`；已发布并验证于 `https://github.com/biglorange/nanocoat-bb10`（本地 `origin` = `git@github.com:biglorange/nanocoat-bb10.git`），本地 HEAD == `origin/main`，工作区 clean |
 
-The M11 verified feature branches are never overwritten, merged, rebased or
-rewritten. Production build scripts verify that the checked-out `bb10-adapt`
-production files match the verified M11 commit (only adaptation/tools/docs
-paths may differ).
+The M11 verified feature branches are preserved and never overwritten, merged,
+rebased or rewritten. Builds always use the current checkout; fixed
+commit/ancestor/diff-whitelist/dirty gates were removed (see
+[`BUILD-AND-VALIDATION.md`](BUILD-AND-VALIDATION.md)), so current HEADs may
+advance through authorized maintenance while the M11 release baseline remains
+unchanged.
 
 ## Independent remotes and future pushes
 
@@ -42,7 +46,7 @@ paths may differ).
   switched). Their old `origin/bb10` branches were deleted after verifying the
   target OIDs were protected in local Git bundles/backup refs; `upstream` was
   not pushed or modified; local `bb10` branches remain for recovery.
-- NanoCoat `main` (`faa404f4b0fbd78cccdd746319a58cc7a938d48c`) is published and
+- NanoCoat `main` (`cb8f55be75396915e6fe0ef7b685901efba074f9`) is published and
   verified against `origin/main` at `https://github.com/biglorange/nanocoat-bb10`
   (local `origin` uses SSH `git@github.com:biglorange/nanocoat-bb10.git`).
   Top-level `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE` are present. Upstream
@@ -72,11 +76,9 @@ paths may differ).
 
 ## Backups and history recovery
 
-- External backup (NFS `$NFS_BACKUP_SOURCE`, exact path in external backup
-  report only) contains full tar+zstd of root `.git`, root files, all
-  independent `.git` directories and working trees, MRP D1 changes, build
-  scripts and venv/toolchain configuration. Backup SHA256:
-  `f1023f1114f3996911ffde528a796852e6742737ff36ce8d64774983f886f237`.
-- Git bundles were not added to root; full Git repositories are preserved in
-  the external backup and in local `projects/*/.git`. Recovery steps are in
-  `docs/RECOVERY.md`.
+- 2026-12-23 最终灾备状态（HDD 主备份、HDD Worktree 补充备份、NFS 远端副本）及 2026-12-24 延续记录见
+  [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md)
+  与 [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md)（历史记录）。
+- 早期外部备份摘要 SHA256：`f1023f1114f3996911ffde528a796852e6742737ff36ce8d64774983f886f237`（历史记录；完整备份入口见 `docs/INDEX.md`）。
+- Git bundles 未加入根仓库；完整 Git 仓库保留在外部备份和本地 `projects/*/.git`。恢复步骤见
+  [`RECOVERY.md`](RECOVERY.md)。

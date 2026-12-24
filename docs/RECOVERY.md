@@ -20,21 +20,24 @@ sh tools/recovery/clone-projects.sh
 ```
 
 - Existing valid repositories are never overwritten.
-- Projects with configured remotes are cloned if missing.
-- Projects without a real remote (currently `nanocoat`, and the root itself)
-  report `REMOTE_PENDING`; clone them manually from their future real remote
-  or restore from the external backup. URLs are never guessed.
+- Projects with configured remotes are cloned if missing. Current registry
+  records configured remotes for the root and all four projects (RetroArch,
+  Java, MRP, NanoCoat); see `projects/repositories.json`.
+- Projects without a real remote report `REMOTE_PENDING`; clone them manually
+  from their real remote or restore from the external backup. URLs are never
+  guessed.
 - Do not require a specific subproject commit; `observed_head` in
-  `projects/repositories.json` is audit-only.
+  `projects/repositories.json` is audit-only (later maintenance commits advance
+  branches).
 
 ## 3. Verify project Git history
 
 For each `projects/<name>`: check `.git`, `git branch -a`, `git log`, remotes.
-Required preserved baselines:
-- RetroArch `fix/bb10-retroarch-qnx-hardening` → `244c8a9ced5f22af911df64dbeb5809280172e4a` (and `bb10-lfs64` → `93adc9c27…`).
-- Java `fix/bb10-java-libretro-environment` → `308dc496ddfda5f1d2504b807ab922289d5aa47a` (and `bb10` → `9925f37d…`).
-- MRP `fix/bb10-mrp-qnx-pic` → `72124d92d3be2abb53f1d9ff253959f347c0da34`; `bb10` → `fd7d7949…`; D1 branch `bb10-d1-midi-decoupling` (commit on top of `bb10`).
-- NanoCoat `main` initial standalone commit (no remote yet).
+Required preserved historical baselines (M11 verified / preserved branches):
+- RetroArch `fix/bb10-retroarch-qnx-hardening` → `244c8a9ced5f22af911df64dbeb5809280172e4a` (and `bb10-lfs64` → `93adc9c27…`); current maintenance branch `bb10-adapt` advances through authorized maintenance (see root `PROJECT-STATE.md`).
+- Java `fix/bb10-java-libretro-environment` → `308dc496ddfda5f1d2504b807ab922289d5aa47a` (and `bb10` → `9925f37d…`); current maintenance branch `bb10-clean`.
+- MRP `fix/bb10-mrp-qnx-pic` → `72124d92d3be2abb53f1d9ff253959f347c0da34`; `bb10` → `fd7d7949…`; D1 branch `bb10-d1-midi-decoupling` (commit on top of `bb10`); current maintenance branch `bb10-clean`.
+- NanoCoat `main` current published baseline `cb8f55be75396915e6fe0ef7b685901efba074f9` (remote `origin` `https://github.com/biglorange/nanocoat-bb10`, local SSH `git@github.com:biglorange/nanocoat-bb10.git`); historical first standalone publish `faa404f4…` retained in history.
 
 ## 4. Restore local toolchains and runtime assets
 

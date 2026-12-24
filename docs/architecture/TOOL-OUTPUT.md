@@ -34,7 +34,7 @@ semantics and exit codes are unchanged.
 
 ## build_cycle.sh
 
-- `LOG_DIR` defaults to `bb10-mrp/test-runs/cycle-<ts>-<pid>` and is
+- `LOG_DIR` defaults to `out/logs/test-runs/cycle-<ts>-<pid>` (current consolidated layout; historical docs used `bb10-mrp/test-runs`) and is
   git-ignored; `KEEP_RUNS=8`, `MAX_AGE_DAYS=30`.
 - `MAX_LOG_BYTES` defaults to 32 MiB (raised from the earlier 10 MiB proposal
   after a real 11 MB device log). **It is a trigger threshold, not a hard
@@ -64,12 +64,12 @@ semantics and exit codes are unchanged.
   steps, no rewriting of build script output: the risk/benefit does not
   justify it at this project size.
 - No `flock` in `prune_runs`: concurrent `build_cycle.sh` runs could still
-  prune each other. Recorded as a known limitation in `tools/selfcheck.sh`
+  prune each other. Recorded as a known limitation in `tools/deploy/selfcheck.sh`
   rather than fixed speculatively.
 
 ## Self-check
 
-`bb10-mrp/tools/selfcheck.sh` runs offline (no device, no network, no
+`tools/deploy/selfcheck.sh` runs offline (no device, no network, no
 `--apply`) against the real functions of these scripts, which expose
 themselves through `BB10_SOURCE_ONLY=1` instead of having their logic copied
 into the test:

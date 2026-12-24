@@ -1,6 +1,6 @@
 # BAR 打包与真机部署（RetroArch 1.3.6.3-ES2 / BB10）
 
-> **当前状态（2026-12-22 审计）**：权威状态见根目录 `PROJECT-STATE.md`（`PAUSED — RC BASELINE FROZEN`）。RC BAR `73a063e7…` 已冻结；任何重新打包、提升 cores、更新发行目录、安装或设备写入均需单独授权。LFS64 已集成当前 RetroArch 正式源码/生产基线（用户确认通过），历史 RC BAR 仍不包含 LFS64。本文件为打包/部署技术参考，部分早期描述已由现存脚本与 `docs/BB10-DEVELOPMENT-WORKFLOW.md` 更新（例如 `repack-bar-136.py` 实际强制 `Application-Development-Mode: false` 并处理额外 info/字体）。
+> **历史技术参考（2026-12-24 文档治理）**：本文件为打包/部署历史技术参考，**不代表当前状态或当前操作规范**。当前状态唯一以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准（`PROJECT-CLOSED / MAINTENANCE-ONLY`，M11 为最终正式 BAR）；任何重新打包、提升 cores、更新发行目录、安装或设备写入均需单独授权。当前构建/验证流程见 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)；Q10 真机操作边界见 [`../operations/Q10-DEVICE-OPERATIONS.md`](../operations/Q10-DEVICE-OPERATIONS.md)。文中旧 RC BAR、旧 `ra136-adapt/scripts/` 等路径与 `PAUSED` 状态均为历史记录。
 
 日期：2026-12-06
 适用核心：`vmrp_libretro_qnx.so`、`nano_j2me_libretro_qnx.so`
@@ -54,7 +54,7 @@ cd /path/to/ra136-adapt
     /path/to/RetroArch-1_3_6_3-ES2-mrp-j2me.bar
 ```
 
-脚本行为（早期描述；现存脚本实际行为以 `docs/BB10-DEVELOPMENT-WORKFLOW.md` 与脚本为准）：
+脚本行为（早期描述；现存脚本实际行为以 `tools/build/`、`tools/deploy/` 脚本与 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md) 为准；历史工作流见 [`../archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](../archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md)）：
 
 - 只替换/新增上述 4 个文件（现存脚本还处理额外 info 与字体，见 workflow）；
 - 删除 `META-INF/AUTHOR.EC`、`AUTHOR.SF`、`RDK.EC`、`RDK.SF`；

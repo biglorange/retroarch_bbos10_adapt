@@ -1,3 +1,9 @@
+# 历史归档：BB10 开发工作流（consolidation 前参考）
+
+> **历史归档说明（2026-12-24 文档治理）**：本文件由原 `docs/BB10-DEVELOPMENT-WORKFLOW.md`（blob `d60622077022017331da5f6e1e4122e0777fbc43`）迁移并重命名，完整保留原文。文件记录 consolidation 之前的开发流程、旧路径（如 `ra136-adapt/scripts/`、`bb10-mrp/`、`bb10-nanocoat/`）与旧项目状态（如 `PAUSED`），**仅作历史参考，不是当前操作规范或当前状态依据**。当前状态见根 [`PROJECT-STATE.md`](../../../PROJECT-STATE.md)，文档索引见 [`docs/INDEX.md`](../../../docs/INDEX.md)，构建/验证见 [`docs/BUILD-AND-VALIDATION.md`](../../../docs/BUILD-AND-VALIDATION.md)，Q10 真机操作边界见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../../docs/operations/Q10-DEVICE-OPERATIONS.md)。
+
+---
+
 # BB10 开发、构建、验证与发行工作流
 
 > 文档建立日期：2026-12-22

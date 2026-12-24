@@ -1,4 +1,6 @@
-# BB10 项目最终结项报告（M12）
+# BB10 项目最终结项报告（M12，历史）
+
+> **历史报告说明（2026-12-24 文档治理）**：本文件是 2026-12-23 M12 最终结项的历史快照，不是当前状态或当前操作指引。当前状态、当前维护基线、正式 BAR 身份与授权边界唯一以根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md) 为准；2026-12-24 维护事实见 `archive/management/` 对应报告。文中第 2/10/11 节的旧分支、旧路径与旧操作说明仅作历史记录。
 
 日期：2026-12-23（HKT）
 项目最终状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**
@@ -97,14 +99,14 @@ Payload 对应源码/提交：
 | BlackBerry 官方签名 | **`UNAVAILABLE_PERMANENTLY`** | 官方签名服务已关闭；不再作为待办或发布阻断项 |
 | unsigned release-mode sideload | **`VALIDATED`** | 当前最终可用发布方式，已完成 Q10 安装/启动/退出/多周期/用户数据验证 |
 
-其他历史遗留事项按既有 `PROJECT-STATE.md` 第 7、14.2 节、`ra136-adapt/KNOWN-ISSUES.md` 与 M8–M10 报告保留原分类（如 KI-JAVA-001/002 `OBSERVED/OPEN` 已归档、O2 `DEFERRED`、O5 历史保留、Java B 慢动作 `NOT VERIFIED`、VMRP 历史语义待确认、nano 0.6.1 同步版 Q10 未测等），本轮不重新进行技术调查，也不将其扩大为 M11 阻断项。
+其他历史遗留事项按既有状态归档（原 `PROJECT-STATE.md` 第 7、14.2 节见 [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md)）、`ra136-adapt/KNOWN-ISSUES.md` 与 M8–M10 报告保留原分类（如 KI-JAVA-001/002 `OBSERVED/OPEN` 已归档、O2 `DEFERRED`、O5 历史保留、Java B 慢动作 `NOT VERIFIED`、VMRP 历史语义待确认、nano 0.6.1 同步版 Q10 未测等），本轮不重新进行技术调查，也不将其扩大为 M11 阻断项。
 
 ## 10. 如何找到源码、产物与历史证据
 
 - 源码：`projects/retroarch`（`bb10-lfs64`）、`projects/java`（`bb10`）、`projects/mrp`（`bb10`）；已验证 feature worktrees 位于 `$WORKTREES_ROOT/{retroarch-fixes,java-fixes,mrp-fixes}`。
 - 产物：正式 BAR 与 `SHA256SUMS` 位于 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/`；分发副本及 `SHA256SUMS-20261223.txt` 位于 `ra136-adapt/dist/`；当前核心位于 `ra136-adapt/cores/`；历史 RC/LFS64 BAR 保留在 `ra136-adapt/dist/`、`ra136-adapt/release/` 和 `ra136-adapt/work/build/release-lfs64/`。
 - 历史证据：`artifacts/validation/q10/m8-unified-acceptance/`、`m9-mrp-fix/`、`m10-devmode-bar-mrp-followup/`、`m11-bridge-lifecycle/`；各目录 `SHA256SUMS.txt` 可校验完整性。
-- 状态文档：`PROJECT-STATE.md`（权威状态）、`TASK_STATE.md`（阶段摘要）、`docs/INDEX.md`（统一入口）、本报告。
+- 状态文档（当前）：根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md)（权威当前状态）、[`INDEX.md`](INDEX.md)（统一入口）；历史记录：[`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md)、[`archive/management/TASK_STATE-HISTORY-20261224.md`](archive/management/TASK_STATE-HISTORY-20261224.md) 与本 M12 报告。
 
 ## 11. 后续维护最小操作指引
 
@@ -118,7 +120,7 @@ Payload 对应源码/提交：
 
 ## 维护后记（2026-12-23 最终维护收尾）
 
-本节不改变 M12 当时结项事实与历史验收结论。第 2、10 节记录的是 M12 结项时的历史分支/路径快照（RetroArch `bb10-lfs64`、Java/MRP `bb10`、feature worktrees 等）；最终五仓库发布与构建系统收尾后的当前基线、备份、JIT 实验归档与维护策略，以 [`../PROJECT-STATE.md`](../PROJECT-STATE.md) 顶部摘要及第 27 节为准（根 `main` `4dc11d7…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`、NanoCoat `main` `cb8f55be…`）。历史记录中的 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar` 与 `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar` 路径在当前工作区为 `PATH_NOT_FOUND`（consolidation 后产物位于 `out/releases/m11-20261223/`）；当前本地正式 BAR 位于 `out/releases/m11-20261223/RetroArch.bar`（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`，与 HDD/NFS 备份副本一致）。
+本节不改变 M12 当时结项事实与历史验收结论。第 2、10 节记录的是 M12 结项时的历史分支/路径快照（RetroArch `bb10-lfs64`、Java/MRP `bb10`、feature worktrees 等）；最终五仓库发布、灾备、JIT 实验归档与维护策略的历史记录见 [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md)（原第 27 节）与 [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md)；当前维护基线与 2026-12-24 维护事实以根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md) 为准。历史记录中的 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar` 与 `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar` 路径在当前工作区为 `PATH_NOT_FOUND`（consolidation 后产物位于 `out/releases/m11-20261223/`）；当前本地正式 BAR 位于 `out/releases/m11-20261223/RetroArch.bar`（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`，与 HDD/NFS 备份副本一致）。
 
 
 ## 维护后记（2026-12-24）

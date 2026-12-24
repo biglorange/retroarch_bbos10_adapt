@@ -2,9 +2,13 @@
 
 ```
 01_BB10/
-├── README.md, AGENTS.md, PROJECT-STATE.md, TASK_STATE.md
+├── README.md, AGENTS.md, PROJECT-STATE.md   # 根目录仅保留这 3 个 Markdown 入口
 ├── build.sh, Makefile, .gitignore, .gitattributes
-├── docs/                     unified documentation + validation + research archive
+├── docs/                     unified documentation + operations + validation + research archive
+│   ├── INDEX.md              文档总索引
+│   ├── operations/           Q10-DEVICE-OPERATIONS.md, AGENT-POLICY.md
+│   ├── architecture/, validation/
+│   └── archive/              management/ (含 PROJECT-STATE/TASK_STATE 历史、维护报告), releases/, agents/, adaptation/, research/
 ├── projects/
 │   ├── README.md, repositories.json
 │   ├── retroarch/            independent Git (BB10 RetroArch source + bb10-adapt)
@@ -14,7 +18,7 @@
 ├── modules/midi-synth/       shared MIDI module (no separate .git)
 ├── tools/
 │   ├── build/                build orchestration, env manifests/checks, BAR repack
-│   ├── deploy/               deploy-136.sh, q10ctl, selfcheck, legacy BAR install helper
+│   ├── deploy/               deploy-136.sh, q10ctl, README-q10ctl.md, selfcheck, legacy BAR install helper
 │   └── recovery/             clone-projects.sh
 ├── config/                   RetroArch cfg, per-core cfg, extra info, core info
 ├── artifacts/

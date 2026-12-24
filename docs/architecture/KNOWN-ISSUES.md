@@ -1,6 +1,6 @@
 # 已知问题与限制（1.3.6.3-ES2 / Q10）
 
-> **2026-12-22 审计状态说明**：当前权威状态以根目录 `PROJECT-STATE.md` 为准（`PAUSED — RC BASELINE FROZEN`，RC BAR `73a063e7…` 冻结）。本文件记录历史问题与限制；第 1 节“已修复/设备验证通过”指 2026-12-09 的历史实验前端记录，当前冻结 RC BAR 仍为 2026-12-07 制品；LFS64 已集成当前 RetroArch 正式源码/生产基线并由用户确认通过（历史实验记录见 `PROJECT-STATE.md` 第 4 节），不再作为待恢复/待验证事项。第 13 节“冻结已解除”为 2026-12-08 历史记录，现状态已由 `PROJECT-STATE.md` 更新为暂停冻结。
+> **历史技术参考（2026-12-24 文档治理）**：本文件记录历史问题与限制，**不代表当前项目状态或待办清单**。当前状态唯一以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准（`PROJECT-CLOSED / MAINTENANCE-ONLY`，M11 为最终验证基线；不创建 M13，不重开历史调查）。文中提到的 `PAUSED / RC BASELINE FROZEN`、2026-12-07 RC BAR 及旧节号/旧路径均为当时历史快照；LFS64 已集成并默认开启（历史实验记录见归档的 `PROJECT-STATE-HISTORY-20261224.md` 第 4 节），遗留事项分类以根 `PROJECT-STATE.md` 为准。
 
 更新：2026-12-08（历史记录；新增 `KI-JAVA-002` 音频观察）
 
@@ -54,7 +54,7 @@
 - **未解决/未验证（2026-12-09 历史记录）**：设备上真实 FAT32 SD 浏览、驱动无回归；
   发布用的源码缺 BB10 navigator 侧键事件（`libbps` 的
   `navigator_event_get_syskey_key`）的**调用点**，公开仓库没有，上设备前需确认
-  或补回。该阶段记录为“服务端 PASS / 设备待验证”；后续 2026-12-09 第三版前端设备验证 PASS 记录保留于上文，当前冻结 RC BAR 仍不包含 LFS64（详见 `PROJECT-STATE.md`）。
+  或补回。该阶段记录为“服务端 PASS / 设备待验证”；后续 2026-12-09 第三版前端设备验证 PASS 记录保留于上文，2026-12-07 冻结 RC BAR 不包含 LFS64（当前状态与 LFS64 默认开启见根 `PROJECT-STATE.md`）。
 - 任务提示词见 `docs/archive/NEXT-TASK-READDIR64.md`。
 
 ## 2. 结束游戏后 RA 闪退并自动打开语音助手（已修复并真机验证）
@@ -248,7 +248,7 @@
 ## 13. 历史发布状态（2026-12-08 记录；当前状态见 PROJECT-STATE.md）
 
 - P2：PASS
-- Release Candidate：ACCEPTED（当时记录“冻结已解除”，仅指当轮发布冻结；当前项目状态为 `PAUSED — RC BASELINE FROZEN`，见根 `PROJECT-STATE.md`；发布沿用现有 RC 制品，本轮不重建 BAR）
+- Release Candidate：ACCEPTED（当时记录“冻结已解除”，仅指当轮发布冻结；2026-12-08 当时状态为 `PAUSED — RC BASELINE FROZEN`；当前状态见根 `PROJECT-STATE.md`，本轮不重建 BAR）
 - 最终 BAR：`dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar`
   SHA256 `73a063e79286b79d2c7b430ec2b296126a328afb5a377124a06098221f3730c3`
 - 部署脚本：`scripts/deploy-136.sh`

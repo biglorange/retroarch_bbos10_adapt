@@ -1,5 +1,10 @@
 # RetroArch 1.3.6.3-ES2 for BlackBerry 10 / Q10 — Release Notes
 
+> **历史归档说明（2026-12-24 文档治理）**：本文件由原根目录 `RELEASE-NOTES-1.3.6.3-ES2.md`（blob `09c0b277f6b4b2d4d1a80e922fab22385958d365`）迁移，保留 2026-12-07/10 冻结 RC 制品的用户版发布说明原文。它不是当前 M11 正式 BAR 的发布说明；当前状态与正式 BAR 信息见根 [`PROJECT-STATE.md`](../../../PROJECT-STATE.md)。原文中的 `PROJECT-STATE.md` 等路径指迁移前的根文档历史记录。
+
+---
+
+
 > 注（2026-12-22 审计）：本文件是 2026-12-10 冻结 RC 制品的用户版发布说明，RC BAR 身份与“本次发布不包含 LFS64”的范围保持不变。当前 RetroArch 正式源码/生产基线已集成 LFS64 并由用户确认通过（见根 `PROJECT-STATE.md` 1.1 与第 4 节）；不得据此声称本历史 RC BAR 自动包含 LFS64。
 
 适用：本仓库当前的 RC 制品 `RetroArch-1_3_6_3-ES2-ra136-20261207.bar`

@@ -1,10 +1,10 @@
 # 源码清单与修改边界
 
-> **历史快照说明（2026-12-22 审计）**：本文件记录 2026-12-06/07 的源码清单与旧产物大小（如 VMRP 300,204 B、nano 2,895,867 B），仅作来源与边界参考。当前正式源码仓库、分支/HEAD、当前 cores 身份与完整工作流以根目录 `PROJECT-STATE.md` 与 `docs/BB10-DEVELOPMENT-WORKFLOW.md` 为准。
+> **历史快照说明（2026-12-24 文档治理）**：本文件记录 2026-12-06/07 的源码清单与旧产物大小（如 VMRP 300,204 B、nano 2,895,867 B），仅作来源与边界参考，**不代表当前状态**。当前正式源码仓库、分支/HEAD、当前 cores 身份与维护状态以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准；构建/验证见 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)；历史工作流见 [`../archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](../archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md)。
 
 ## 1. VMRP / MRP
 
-> **当前 VMRP 源码身份区分（2026-12-22 核验）**：下表与下方说明为 2026-12-06/07 历史快照；其中 `bb10-mrp/vmrp-miyooflip/` 是历史/另一受保护源码副本，311,359 B 实验产物来自该副本的 `-O2` 构建，不是当前正式源码仓库的构建结果。当前正式源码仓库为 `projects/mrp/`（`bb10` / `fd7d7949999ef942efcd668c05797536e1a4b8e4`，D1 路径解耦修改未提交），含 `br_exit`/`mr_exit` 退出回调修复；306,639 B 历史生产核心（`93f7635a…` / cksum `2524938555`）含退出修复并有生产记录支持，二者分类 `DIFFERENT SOURCE`。
+> **VMRP 源码身份区分（2026-12-22 核验，历史快照）**：下表与下方说明为 2026-12-06/07 历史快照；其中 `bb10-mrp/vmrp-miyooflip/` 是历史/另一受保护源码副本，311,359 B 实验产物来自该副本的 `-O2` 构建，不是正式源码仓库的构建结果。截至 2026-12-22 的正式源码仓库为 `projects/mrp/`（当时基线 `bb10` / `fd7d7949999ef942efcd668c05797536e1a4b8e4`，D1 路径解耦修改当时未提交），含 `br_exit`/`mr_exit` 退出回调修复；306,639 B 历史生产核心（`93f7635a…` / cksum `2524938555`）含退出修复并有生产记录支持，二者分类 `DIFFERENT SOURCE`。当前维护基线见根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md)。
 
 | 项目 | 路径/值 |
 |---|---|
@@ -20,7 +20,7 @@
 
 说明：
 
-- 历史快照（2026-12-06/07）：`bb10-mrp/vmrp-miyooflip` 是当时实际构建源；`bb10-mrp/vmrp` 是参考实现。当前正式源码仓库为 `projects/mrp`（见上方说明）。
+- 历史快照（2026-12-06/07）：`bb10-mrp/vmrp-miyooflip` 是当时实际构建源；`bb10-mrp/vmrp` 是参考实现。正式源码仓库为 `projects/mrp`，当前维护基线见根 `PROJECT-STATE.md`（见上方说明）。
 - 当前工作树里有未提交修改（包括 `libretro.c`、native ARM 后端等），**不要动原目录**。
 - 如果 1.3.6 需要适配，复制 `vmrp-miyooflip` 到 `ra136-adapt/work/src/vmrp-miyooflip/` 再改。
 - 当前二进制没有 Unicorn 依赖；native 后端只依赖 libc/libm/libsocket。

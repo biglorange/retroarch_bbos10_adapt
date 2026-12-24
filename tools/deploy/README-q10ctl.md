@@ -1,5 +1,7 @@
 # q10ctl — Phase 1 capture controller (Q10 / MRP)
 
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。本工具只读、不支持 launch/输入注入/可靠截图；`capture` 的截图 `blocked`/exit 3 是预期结果，不得循环重试。当前 `q10ctl` 仍硬编码旧 1.0.2 包 ID/旧 core 期望，`status` 的 mismatch 可能是误报，不得据此“修复设备”。
+
 Read-only test-rig controller for the BlackBerry Q10 RetroArch + MRP setup.
 Phase 1 implements only three host commands:
 
@@ -11,6 +13,8 @@ q10ctl collect-logs [--label <label>] [--json]
 
 Everything else (core dumps, bundles, input injection, game launch, GUI
 automation, audio judgement, libscreen capture) is deliberately absent.
+It also does not read `content_history.lpl` and cannot retrieve the recent
+games list. No input/launch/permission automation exists in this tool.
 
 ## Requirements
 
@@ -32,23 +36,26 @@ touched.
 ## Usage
 
 ```sh
-cd bb10-mrp
+cd /path/to/01_BB10   # repository root
 
-# 1A: device/runtime state as JSON
-./tools/q10ctl status --json
+# 1A: device/runtime state as JSON (only under explicit task authorization)
+./tools/deploy/q10ctl status --json
 
 # 1E: archive the current log into a fresh run directory
-./tools/q10ctl collect-logs --label 1e-after-1a
+./tools/deploy/q10ctl collect-logs --label 1e-after-1a
 
-# 1B/1C/1D: archive a labelled moment. Capture attempts a screenshot first;
-# because no safe screenshot tool exists in Phase 1 it records the blocker
-# and exits 3, but still archives meta.json, logs/log and SHA256SUMS.
-./tools/q10ctl capture --label 1b-qml-main
-./tools/q10ctl capture --label 1c-tab-switched
-./tools/q10ctl capture --label 1d-game-running
+# 1B/1C/1D: archive a labelled moment. Screenshot is blocked in Phase 1:
+# no safe screenshot tool exists, so capture records the blocker and exits 3,
+# while still archiving meta.json, logs/log and SHA256SUMS.
+# Do not loop or batch retry capture waiting for a screenshot.
+# The three commands below are independent manual-moment examples, not a
+# script to run in sequence/batch.
+./tools/deploy/q10ctl capture --label 1b-qml-main
+./tools/deploy/q10ctl capture --label 1c-tab-switched
+./tools/deploy/q10ctl capture --label 1d-game-running
 
 # Logs-only snapshot with exit 0 (no screenshot attempt)
-./tools/q10ctl capture --label manual-check --no-screenshot
+./tools/deploy/q10ctl capture --label manual-check --no-screenshot
 ```
 
 `status` is human-readable without `--json`. `capture` and `collect-logs`
@@ -75,7 +82,7 @@ Each run gets a unique `run_id` (`<UTC timestamp>-<label>-<random>`); existing
 runs are never reused or overwritten.
 
 ```
-bb10-mrp/test-runs/<run_id>/
+out/logs/test-runs/<run_id>/
   meta.json       # run id, label, connection, full status, log/screenshot info
   logs/log        # copy of the device log, original untouched
   SHA256SUMS      # host-computed hashes of every other file
