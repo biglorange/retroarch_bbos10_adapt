@@ -10,6 +10,11 @@
 4. **涉及 Q10 真机的任何任务**，执行前必须额外阅读：
    - [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)（强制）
    - [`tools/deploy/README-q10ctl.md`](tools/deploy/README-q10ctl.md)（q10ctl 能力与限制）
+5. **在 `projects/*` 独立子仓库工作时**，还要阅读该子仓库的 `AGENTS.md`、专属技术规则与状态。
+
+本 `AGENTS.md` 与 [`docs/operations/AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md) 是 BB10 跨仓库治理规则的**唯一维护来源**；所有主 Agent、子 Agent、独立会话和子仓库任务均适用。子仓库只保留薄规则入口与自身技术规则，不复制整份根规范。
+
+规则优先级：**系统安全要求、用户当前任务明确授权范围及任何 AI/clean-room/许可/安全禁止性约束 > BB10 根统一治理与安全硬规则 > 子仓库专属技术规则与状态 > Agent 通用工作习惯**。子仓库可以更严格，但不能取消根安全约束；**任何子仓库的 AI/clean-room/许可/安全禁止性约束不可由根规则放宽或绕过**（例如 `projects/nanocoat` 含上游 `.noai`，Agent 不得在其中自行新增/修改文件或工作，除非用户明确处理该政策）。
 
 历史文档（`docs/archive/**`、`docs/PROJECT-CLOSEOUT.md`、`docs/validation/**`）只作证据/参考，不代表当前状态或当前操作规范。
 
@@ -43,6 +48,8 @@
 - **单一权威状态**：当前状态只维护在根 [`PROJECT-STATE.md`](PROJECT-STATE.md)；README/AGENTS/INDEX/历史报告只链接或摘要，不重复维护会变化的状态。
 - 根目录只保留 `README.md`、`AGENTS.md`、`PROJECT-STATE.md` 三个 Markdown 入口；不新增临时任务文件或第二份状态/任务文件，临时交接记录放仓库外 `/tmp/opencode`。
 - 历史报告与交接记录归档在 `docs/archive/`，保持正文与日期，不改写历史结论；新维护报告放入 `docs/archive/management/` 并在 [`docs/INDEX.md`](docs/INDEX.md) 登记。
+- 已完成任务的后续缺陷建立新的关联维护任务，不改写原任务完成结论与历史证据；状态/基线变化时才更新 `PROJECT-STATE.md`。
+- 不为同步普通文档提交而批量更新活跃文档中的 HEAD/hash；活跃文档不重复维护当前版本，历史证据保留精确 hash。
 - 新增/移动/重命名文档时同步更新索引、相关链接与路径脚本依赖。
 
 ## 5. Git 与操作授权
@@ -67,7 +74,17 @@
 
 完整命令分类、工具矩阵、授权边界与交接模板见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
 
-## 7. 上下文与成本
+## 7. 任务生命周期、版本引用与运行时配置（摘要）
+
+详细强制规则见 [`docs/operations/AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md) §9–§11：
+
+- **任务生命周期**：启动前确认授权范围、仓库/分支/HEAD/工作区、冻结基线与保护路径；按任务规模决定计划/报告/交接，简单任务不造冗余状态文件。关闭前检查 diff、验证状态（`PASS/FAIL/NOT TESTED/NOT VERIFIED`）、证据、文档/索引/状态更新，并按授权本地提交。
+- **MAINTENANCE-ONLY 边界**：用户明确授权的单项维护可执行，不等于项目重新开放；不自动创建 M13，不自动改动正式基线/发布；恢复持续开发须用户明确决定。
+- **版本引用**：历史证据/发布身份/恢复锚点/发布锁定保留精确 hash；README、AGENTS、通用规范和活跃技术文档不写死开发 HEAD；`PROJECT-STATE.md` 只保留必要正式/维护基线并注明核验日期，不是实时 Git 接口；任务执行时读取真实 Git 状态，不凭历史 hash 推断当前版本。
+- **运行时配置**：稳定常量可硬编码；环境参数优先配置化/动态识别且单一来源；安全约束不得通过参数绕过；安全敏感身份无法验证时 fail closed；凭据不入 Git/日志/报告；不通过重试掩盖配置错误。本轮规则不立即重构既有脚本或 `q10ctl`。
+- **文档更新职责**：按影响更新对应文档（完整职责表见 §9.5）；`PROJECT-STATE.md` 仍是唯一权威当前状态，不恢复根目录 `TASK_STATE.md`。
+
+## 8. 上下文与成本
 
 - 只读与任务相关的文件；大文件用 `rg -n`/`sed -n` 定位；不重复读取未变化文件。
 - 命令输出超过 80 行先过滤；构建/测试日志写 `/tmp`，只返回错误摘要与末尾片段。

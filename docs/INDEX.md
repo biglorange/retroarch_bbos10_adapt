@@ -9,7 +9,7 @@
 - [`../README.md`](../README.md) — 项目介绍、组件、快速开始与导航。
 - [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
 - [`../AGENTS.md`](../AGENTS.md) — Agent 必读入口与操作规则摘要。
-- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（模型/成本、证据式调试、验证、报告、授权）。
+- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（任务生命周期、文档治理、版本引用、运行时参数、模型/成本、证据式调试、验证、报告、授权）。
 - [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作规范（涉及 Q10 前强制阅读）**：人机边界、禁止自动打开游戏、系统/截图授权、人工交接、工具真实能力。
 - [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` CLI 说明与限制（只读三命令；无 launch/输入/可靠截图）。
 
@@ -30,6 +30,7 @@
 - [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — 2026-12-23 最终维护收尾报告：五仓库发布基线、JIT 实验审计、灾备入口、变更/安全审计。
 - [`archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md) — 2026-12-24 维护：LFS64 默认开启、QNX 前端生命周期修复与回归门禁、Q10 最小人工验证。
 - [`archive/management/UNIFIED-LOGGING-20261224.md`](archive/management/UNIFIED-LOGGING-20261224.md) — 2026-12-24 维护补丁：RetroArch 文件日志 + Java/MRP `GET_LOG_INTERFACE` 统一日志、Host/QNX 验证与本地提交。
+- [`archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](archive/management/DEVELOPMENT-GOVERNANCE-20261224.md) — 2026-12-24 跨仓库治理规范：任务生命周期、文档治理、版本引用/参数配置规则、子仓库规则继承、q10ctl 只读盘点与下一项任务计划。
 - [`archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md) — consolidation 前开发工作流历史参考（旧路径/旧状态，不作当前规范）。
 - [`archive/management/MIGRATION_HANDOFF.md`](archive/management/MIGRATION_HANDOFF.md) — 2026-12-06 迁移阶段交接历史记录。
 - [`archive/management/COST-PLAN-20261208.md`](archive/management/COST-PLAN-20261208.md)、[`archive/management/LOCAL-ENVIRONMENT-CHANGES.md`](archive/management/LOCAL-ENVIRONMENT-CHANGES.md) — 历史成本计划与本机环境变更记录。
@@ -83,7 +84,7 @@
 - HDD primary backup README: [`/home/orange/old_hdd/BB10-DR-BACKUP-20261223-200951-archlinux-146231ac/README.md`](/home/orange/old_hdd/BB10-DR-BACKUP-20261223-200951-archlinux-146231ac/README.md) — verified main backup report/manifest/restore drill entry.
 - HDD Worktree supplement README: [`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/README.md`](/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/README.md) — raw six-worktree supplement; experiment export at `experimental-branch-export/`.
 - NFS remote copy README: [`/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-DR-REMOTE-20261223-205420-archlinux-d5d3fb3e/README.md`](/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-DR-REMOTE-20261223-205420-archlinux-d5d3fb3e/README.md) — remote host verified; media/geographic independence not verified.
-- JIT experiment branch export README: [`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md`](/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md) — `ARCHIVED / EXPERIMENTAL / DEFAULT-OFF`; branch `experiment/20261223/jit-armv7` @ `686bcaa9…`; restore guide at supplement `recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md`. In-repo source is local branch in `projects/java` (not checked out by default).
+- JIT experiment branch export README: [`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md`](/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/README.md) — `ARCHIVED / EXPERIMENTAL / DEFAULT-OFF`; branch `experiment/20261223/jit-armv7` (exact commit in external backup README/manifest); restore guide at supplement `recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md`. In-repo source is local branch in `projects/java` (not checked out by default).
 
 ## Protected / local only (not committed)
 

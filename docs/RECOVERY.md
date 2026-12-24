@@ -33,11 +33,13 @@ sh tools/recovery/clone-projects.sh
 ## 3. Verify project Git history
 
 For each `projects/<name>`: check `.git`, `git branch -a`, `git log`, remotes.
-Required preserved historical baselines (M11 verified / preserved branches):
-- RetroArch `fix/bb10-retroarch-qnx-hardening` → `244c8a9ced5f22af911df64dbeb5809280172e4a` (and `bb10-lfs64` → `93adc9c27…`); current maintenance branch `bb10-adapt` advances through authorized maintenance (see root `PROJECT-STATE.md`).
-- Java `fix/bb10-java-libretro-environment` → `308dc496ddfda5f1d2504b807ab922289d5aa47a` (and `bb10` → `9925f37d…`); current maintenance branch `bb10-clean`.
-- MRP `fix/bb10-mrp-qnx-pic` → `72124d92d3be2abb53f1d9ff253959f347c0da34`; `bb10` → `fd7d7949…`; D1 branch `bb10-d1-midi-decoupling` (commit on top of `bb10`); current maintenance branch `bb10-clean`.
-- NanoCoat `main` current published baseline `cb8f55be75396915e6fe0ef7b685901efba074f9` (remote `origin` `https://github.com/biglorange/nanocoat-bb10`, local SSH `git@github.com:biglorange/nanocoat-bb10.git`); historical first standalone publish `faa404f4…` retained in history.
+Preserved historical recovery anchors (M11 verified / preserved branches; these
+are rollback/recovery identities, **not** current development HEADs or build
+gates — check actual branch tips with `git` and root `PROJECT-STATE.md`):
+- RetroArch `fix/bb10-retroarch-qnx-hardening` → `244c8a9ced5f22af911df64dbeb5809280172e4a` (and `bb10-lfs64` → `93adc9c27a333cbacbe120d8de4f9c6a2012e164`); current maintenance branch `bb10-adapt` advances through authorized maintenance.
+- Java `fix/bb10-java-libretro-environment` → `308dc496ddfda5f1d2504b807ab922289d5aa47a` (and `bb10` → `9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e`); current maintenance branch `bb10-clean`.
+- MRP `fix/bb10-mrp-qnx-pic` → `72124d92d3be2abb53f1d9ff253959f347c0da34`; `bb10` → `fd7d7949999ef942efcd668c05797536e1a4b8e4`; D1 branch `bb10-d1-midi-decoupling` (preserved on top of original `bb10`); current maintenance branch `bb10-clean`.
+- NanoCoat `main` remote `origin` `https://github.com/biglorange/nanocoat-bb10` (local SSH `git@github.com:biglorange/nanocoat-bb10.git`); historical first standalone publish snapshot `faa404f4b0fbd78cccdd746319a58cc7a938d48c` retained in history. Current maintenance branch/status is authoritative in root `PROJECT-STATE.md`; external backup recovery entry points are in `docs/INDEX.md` and the archived maintenance reports.
 
 ## 4. Restore local toolchains and runtime assets
 
@@ -110,9 +112,10 @@ SHA256 above. Built BAR metadata/payload hash validation runs in
 ## 10. Recover MRP D1 changes and historical source
 
 - D1 (5 files: `Makefile.libretro`, `Makefile.qnx`, `Makefile.qnx.native`,
-  `frontends/libretro/libretro.c`, `BB10-ADAPTATION.md`) is committed on
-  `projects/mrp` branch `bb10-d1-midi-decoupling` (based on original `bb10`
-  `fd7d7949…`). Inspect: `git -C projects/mrp show bb10-d1-midi-decoupling`.
+  `frontends/libretro/libretro.c`, `BB10-ADAPTATION.md`) is preserved on
+  `projects/mrp` branch `bb10-d1-midi-decoupling` (based on original `bb10`;
+  see above historical recovery anchor). Inspect:
+  `git -C projects/mrp show bb10-d1-midi-decoupling`.
 - If an archive of earlier MRP D1 working state is needed, it is in the
   external backup and `out/archive/legacy/bb10-mrp/`.
 - Historical upstream Git histories originally in `.upstream-git/` are

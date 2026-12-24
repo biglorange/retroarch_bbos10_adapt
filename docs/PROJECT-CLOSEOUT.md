@@ -28,6 +28,8 @@ MRP 修复链（`fix/bb10-mrp-qnx-pic`）：`f9a96f1e…`（M7）→ `3bbc842…
 
 将来维护 MRP 时，应以已验证的 `72124d92d3be2abb53f1d9ff253959f347c0da34`（及完整 feature 分支）为基线，经明确授权后再决定如何集成到维护分支；不得将 `projects/mrp` 当前 `bb10` HEAD 误称为已包含 M11 修复。
 
+> **2026-12-24 编者注（仅标注历史定位，不改写 M12 结论）**：以上“将来维护”及本节其他旧分支/旧路径是 M12 当时的快照；当前维护基线、当前分支与操作规范以根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md)、[`../AGENTS.md`](../AGENTS.md) 与 [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) 为准。
+
 ## 3. MRP 生命周期修复
 
 - **根因**：`freeVmrp()` 销毁 ArmRuntime 和 guest arena 后，`bridge.c` 静态状态未复位；同一进程第二轮 `bridge_init()->hooks_init()` 在相同 guest 地址 `0x280004` 重复插入 `bridgeHashTable`，触发 `bridge_insert() failed 0x280004 exists.`；旧 `mr_c_function_P` 等指针也可能指向已销毁 arena。
@@ -109,6 +111,8 @@ Payload 对应源码/提交：
 - 状态文档（当前）：根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md)（权威当前状态）、[`INDEX.md`](INDEX.md)（统一入口）；历史记录：[`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md)、[`archive/management/TASK_STATE-HISTORY-20261224.md`](archive/management/TASK_STATE-HISTORY-20261224.md) 与本 M12 报告。
 
 ## 11. 后续维护最小操作指引
+
+> **2026-12-24 编者注**：以下为 2026-12-23 当时的历史维护建议，仅保留供追溯；其中旧分支/旧路径/旧授权描述不再作为当前操作依据。当前维护、任务生命周期与授权规则以根 [`../PROJECT-STATE.md`](../PROJECT-STATE.md)、[`../AGENTS.md`](../AGENTS.md)、[`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) 与 [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) 为准。
 
 1. 仅在有明确用户授权的新维护任务中操作；默认保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不自动启动新阶段。
 2. 以 M11 冻结基线为当前最终验证基线；不要修改或覆盖历史 BAR、备份、证据和受保护路径。

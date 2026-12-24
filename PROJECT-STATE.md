@@ -7,20 +7,23 @@
 - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**。
 - 最终验证基线：**M11 `FROZEN / COMPLETED`**；M12 最终归档与结项已完成。
 - 当前没有自动执行中的开发任务，不创建 M13；仅在用户明确授权的新维护任务中继续。
+- 下一维护任务（**`PLANNED / NOT STARTED`**，需独立授权，非自动待办）：**Q10CTL 运行参数、版本识别与过时硬编码清理**。当前不修改 `q10ctl`、不连接 Q10；范围与验收目标见 [`docs/archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](docs/archive/management/DEVELOPMENT-GOVERNANCE-20261224.md)。
 - 历史状态与阶段记录：[`docs/archive/management/PROJECT-STATE-HISTORY-20261224.md`](docs/archive/management/PROJECT-STATE-HISTORY-20261224.md)。
 - 文档导航：[`docs/INDEX.md`](docs/INDEX.md)。
 
-## 2. 当前维护源码基线（2026-12-24 本地核对）
+## 2. 当前维护源码基线（分支级状态）
 
-| 项目 | 当前维护分支 / 本地 HEAD | 状态 |
+> 最近本机工作区核验日期：2026-12-24（未自动 fetch 远端）。本表只记录维护分支与状态，不追踪普通文档/治理提交后的实时 Git HEAD；精确验证/维护提交与产物身份见对应历史维护报告和验证证据。任务执行时必须实际读取 `git -C projects/<name>` 状态，不以本表代替。
+
+| 项目 | 当前维护分支 | 状态 |
 |---|---|---|
-| RetroArch | `projects/retroarch` `bb10-adapt` @ `2f00ac3f3ee89b09f2e6ee9b1fb46da9a7295a28` | 含 M11 + LFS64 默认开启 + QNX 生命周期修复 + 统一日志合并；统一日志合并为本地提交，未 push（此前已报告推送基线 `fe9e763e2…`） |
-| Java / nano_j2me | `projects/java` `bb10-clean` @ `1a2837c54e87ca4cf028502f5f8719b2b3f158ca` | 含统一日志合并；本地 `origin/bb10-clean` ahead 2，未 push；GitHub 默认分支仍为 `main` |
-| MRP / VMRP | `projects/mrp` `bb10-clean` @ `a931c91e1f5c5ff4cf06deb377195cca32d8f63a` | 含统一日志合并；本地 `origin/bb10-clean` ahead 2，未 push；GitHub 默认分支仍为 `main` |
-| NanoCoat | `projects/nanocoat` `main` @ `cb8f55be75396915e6fe0ef7b685901efba074f9` | 本地 `main` 与 `origin/main` 一致 |
+| RetroArch | `projects/retroarch` `bb10-adapt` | 含 M11 + LFS64 默认开启 + QNX 生命周期修复 + 统一日志合并；统一日志合并为本地未 push 提交，后续文档/规则提交可继续推进分支 |
+| Java / nano_j2me | `projects/java` `bb10-clean` | 含统一日志合并；本地领先 `origin/bb10-clean`，未 push；GitHub 默认分支仍为 `main` |
+| MRP / VMRP | `projects/mrp` `bb10-clean` | 含统一日志合并；本地领先 `origin/bb10-clean`，未 push；GitHub 默认分支仍为 `main` |
+| NanoCoat | `projects/nanocoat` `main` | 本地与 `origin/main` 同步；保留上游 `.noai` clean-room 限制（见 `AGENTS.md`） |
 
 - 各子项目为独立 Git 仓库；根仓库不跟踪 `projects/*` 源码、不使用 submodule/gitlink、不固定子项目 commit。
-- 历史 M11 验证提交：RetroArch `244c8a9ced5f22af911df64dbeb5809280172e4a`；Java `308dc496ddfda5f1d2504b807ab922289d5aa47a`；MRP `72124d92d3be2abb53f1d9ff253959f347c0da34`。
+- M11 最终验证身份、正式 BAR payload 来源与历史保留分支见 [`docs/PROJECT-CLOSEOUT.md`](docs/PROJECT-CLOSEOUT.md)、[`docs/archive/management/PROJECT-STATE-HISTORY-20261224.md`](docs/archive/management/PROJECT-STATE-HISTORY-20261224.md) 与 `docs/validation/` 历史证据。
 - 历史遗留分支、JIT 实验分支和旧验证 feature 分支按既有归档保留，不得据此重新启动开发。
 
 ## 3. 2026-12-24 维护事实
@@ -58,7 +61,8 @@
 - **Q10 真机操作必须遵守 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)**：默认只读；禁止自动打开游戏、自动处理系统授权或截图授权、无限重试 RetroArch 启动；每次设备读写/安装/启动仍需当前任务显式授权。
 - `deploy-136.sh --check` 为默认只读；`--apply`/`--restore`、BAR 安装、`migrate-content-136.sh --apply` 及任何设备写入须显式用户授权。
 - Git `commit`/`push`/`fetch`/`merge`/`rebase`/`tag` 等均须当前任务明确授权；未经授权不得 push、强推、改远端或创建 Tag。
-- 保护路径（不修改、不迁移）：`q10-root/`、`Games/`、`.upstream-git/`、`.opencode/`、受保护 `ra136-adapt` 子树及独立 `projects/*` 源码仓库。
+- 保护路径（不修改、不迁移）：`q10-root/`、`Games/`、`.upstream-git/`、`.opencode/`、受保护 `ra136-adapt` 子树。
+- 独立 `projects/*` 源码：根文档/构建任务不得代改；仅在当前任务明确授权且遵守该子仓库规则（含 `.noai` 等禁止性约束）时，由该子仓库端到端修改与提交。
 
 ## 7. 历史、结项与证据入口
 
