@@ -55,6 +55,13 @@ else
     echo "INFO host-validation: ASan/UBSan probe unavailable"
 fi
 
+section "BB10/QNX LFS64 defaults and QNX lifecycle host gates (mandatory)"
+if sh "$HERE/run-host-gates.sh"; then
+    echo "PASS host-gates: LFS64 defaults + source selection + QNX lifecycle/ASan/UBSan"
+else
+    echo "FAIL host-gates: mandatory host regression/default gate failed"; fail=1
+fi
+
 section "FreeType Python venv"
 sh "$HERE/check-freetype-env.sh" || fail=1
 

@@ -5,7 +5,7 @@ set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_ROOT=$(CDPATH= cd -- "$HERE/../.." && pwd)
 export PROJECT_ROOT
-OUT="$PROJECT_ROOT/out"
+OUT="${BB10_TEST_OUTPUT_DIR:-$PROJECT_ROOT/out}"
 . "$HERE/env/qnx.sh"
 TS=$(date +%Y%m%d-%H%M%S)-$$
 WORK="$OUT/tmp/basic-tests-$TS"
@@ -17,6 +17,20 @@ FAIL=0
 pass() { PASS=$((PASS + 1)); printf 'PASS %s\n' "$*"; }
 fail() { FAIL=$((FAIL + 1)); printf 'FAIL %s\n' "$*" >&2; }
 info() { printf 'INFO %s\n' "$*"; }
+
+# Mandatory host gates.  Never trust an external environment marker to skip
+# them: standalone ./build.sh test must also enforce the same fail-closed gate
+# (the short host suite is intentionally re-run in build-all --release after
+# check-env, which takes only seconds and guarantees no bypass).
+if env -u LD_LIBRARY_PATH -u QNX_HOST -u QNX_TARGET -u QNX_SDP_ROOT \
+    PATH="/usr/local/bin:/usr/bin:/bin" \
+    BB10_RETROARCH_SOURCE="${BB10_TEST_RETROARCH_SOURCE:-${BB10_RETROARCH_SOURCE:-$PROJECT_ROOT/projects/retroarch}}" \
+    sh "$HERE/run-host-gates.sh"; then
+    pass "host-gates: LFS64 defaults + source selection + QNX lifecycle PASS"
+else
+    fail "host-gates: mandatory host regression/default gate FAIL"
+fi
+
 PARTICIPATING="${BB10_TEST_PARTICIPATING:-${BB10_PARTICIPATING_PROJECTS:-}}"
 project_participating() {
     case ",$PARTICIPATING," in
@@ -81,8 +95,15 @@ check_needed retroarch "$OUT/cores/RetroArch" \
 
 BAR="${BB10_TEST_BAR:-}"
 EXPECTED_BAR_VERSION="${BB10_TEST_BAR_VERSION:-}"
+MANIFEST_LFS64_ENABLED=""
+MANIFEST_LFS64_GATE=""
 if [ -n "$BAR" ]; then
     pass "bar: using current build BAR ($BAR)"
+    if [ "${BB10_TEST_LFS64_ENABLED:-}" = "1" ]; then
+        pass "bar-lfs64: provided BAR build is release-eligible LFS64"
+    else
+        fail "bar-lfs64: provided BAR requires BB10_TEST_LFS64_ENABLED=1 (or omit BB10_TEST_BAR to validate manifest)"
+    fi
 else
     MANIFEST="$OUT/manifests/build-latest.json"
     if [ ! -f "$MANIFEST" ]; then
@@ -95,11 +116,20 @@ d=json.load(open(sys.argv[1]))
 p=d.get('outputs',{}).get('bar',{}).get('path')
 v=d.get('bar_application_version') or d.get('outputs',{}).get('bar',{}).get('bar_application_version') or ''
 parts=d.get('aggregate_source_state',{}).get('participating_projects') or []
+enabled=d.get('build_configuration',{}).get('lfs64_enabled')
+gate=d.get('validation',{}).get('lfs64_release_gate')
 if p: print('BAR=' + shlex.quote(os.path.join(sys.argv[2], p)))
 if v: print('EXPECTED_BAR_VERSION=' + shlex.quote(str(v)))
 if parts: print('PARTICIPATING=' + shlex.quote(','.join(parts)))
+if enabled is not None: print('MANIFEST_LFS64_ENABLED=' + ('1' if enabled else '0'))
+if gate is not None: print('MANIFEST_LFS64_GATE=' + shlex.quote(str(gate)))
 PY
 )"
+        if [ "$MANIFEST_LFS64_ENABLED" = "1" ] && [ "$MANIFEST_LFS64_GATE" = "PASS" ]; then
+            pass "manifest-lfs64: default ON and release gate PASS"
+        else
+            fail "manifest-lfs64: manifest is not an eligible LFS64 release build"
+        fi
     fi
 fi
 if [ -z "$PARTICIPATING" ]; then

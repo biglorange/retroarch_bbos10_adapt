@@ -152,6 +152,7 @@ def repo_state(repo, name, rel_path):
     state = {
         "repository": name,
         "path": rel_path,
+        "source_path": os.path.abspath(repo),
         "git_available": git_available,
         "is_git_repo": is_repo,
         "branch": "unknown",
@@ -254,13 +255,34 @@ def parse_participating(value):
     return names
 
 
-def aggregate_state(repo, release=False, tag_override=None, participating=None):
+def parse_source_paths(items):
+    result = {}
+    for item in items or []:
+        if "=" not in item:
+            raise ValueError("--source expects NAME=DIR: %s" % item)
+        name, path = item.split("=", 1)
+        if name not in PROJECT_PATHS:
+            raise ValueError("unknown project in --source: %s" % name)
+        if not path:
+            raise ValueError("empty source path for --source %s" % name)
+        result[name] = os.path.abspath(os.path.expanduser(path))
+    return result
+
+
+def aggregate_state(repo, release=False, tag_override=None, participating=None,
+                    source_paths=None):
     repo = os.path.abspath(repo)
     participating_names = parse_participating(participating)
+    source_paths = source_paths or {}
     root_state = repo_state(repo, "root", ".")
     project_states = {}
     for name, rel in DEFAULT_PROJECTS:
-        st = repo_state(os.path.join(repo, rel), name, rel)
+        default_path = os.path.join(repo, rel)
+        actual_path = source_paths.get(name, default_path)
+        st = repo_state(actual_path, name, rel)
+        st["source_path_override"] = (
+            os.path.realpath(actual_path) != os.path.realpath(default_path)
+        )
         st["participating"] = name in participating_names
         project_states[name] = st
 
@@ -414,6 +436,8 @@ def main(argv=None):
     p_ver.add_argument("--tag", default=None)
     p_ver.add_argument("--participating", default=None,
                        help="comma-separated participating project names (default all four)")
+    p_ver.add_argument("--source", action="append", default=[],
+                       metavar="NAME=DIR", help="override project source path (audit/version)")
 
     p_bar = sub.add_parser("bar-version", help="print BAR numeric Application-Version")
     p_bar.add_argument("--repo", required=True)
@@ -421,6 +445,8 @@ def main(argv=None):
     p_bar.add_argument("--tag", default=None)
     p_bar.add_argument("--participating", default=None)
     p_bar.add_argument("--base-version", default=DEFAULT_BASE_BAR_VERSION)
+    p_bar.add_argument("--source", action="append", default=[],
+                       metavar="NAME=DIR", help="override project source path (audit/version)")
 
     p_state = sub.add_parser("state", help="print full aggregate state as JSON")
     p_state.add_argument("--repo", required=True)
@@ -428,6 +454,8 @@ def main(argv=None):
     p_state.add_argument("--tag", default=None)
     p_state.add_argument("--participating", default=None)
     p_state.add_argument("--base-version", default=DEFAULT_BASE_BAR_VERSION)
+    p_state.add_argument("--source", action="append", default=[],
+                         metavar="NAME=DIR", help="override project source path (audit/version)")
     p_state.add_argument("--pretty", action="store_true")
 
     p_part = sub.add_parser("normalize-participating",
@@ -452,9 +480,10 @@ def main(argv=None):
         return 0
 
     try:
+        source_paths = parse_source_paths(getattr(args, "source", []))
         version, root_state, selected, aggregate, projects = aggregate_state(
             args.repo, release=args.release, tag_override=args.tag,
-            participating=args.participating,
+            participating=args.participating, source_paths=source_paths,
         )
         if args.cmd == "version":
             sys.stdout.write(version + "\n")

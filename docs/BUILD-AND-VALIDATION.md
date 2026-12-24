@@ -3,9 +3,9 @@
 ## One-command build / test / release
 
 ```sh
-./build.sh check                 # toolchain/dependency checks (informational Git state; no commit/clean gate)
+./build.sh check                 # toolchain/dependency checks + mandatory LFS64/QNX host gates
 ./build.sh setup                 # verify/create locked FreeType venv and Java/QNX profiles
-./build.sh build                 # build CURRENT checkouts + BAR into out/
+./build.sh build                 # build CURRENT checkouts + BAR into out/ (RetroArch default: release + LFS64 ON)
 ./build.sh test                  # fast basic artifact/BAR/host tests for the latest build
 ./build.sh all                   # setup + build (normal, not a tag release)
 ./build.sh release               # tag at current root HEAD required; dirty allowed and marked -dirty
@@ -14,6 +14,44 @@
 ```
 
 Single implementation: `build.sh` dispatches to `tools/build/*.sh`; the Makefile only calls `build.sh`.
+
+Mandatory host gates (LFS64 default matrix + explicit source selection + QNX
+frontend lifecycle ASan/UBSan regressions) run from `check-env.sh` before every
+normal build/release, and from `run-basic-tests.sh` when invoked standalone as
+`./build.sh test`.  `BB10_TEST_OUTPUT_DIR` may point `run-basic-tests.sh` at an
+isolated custom build output directory; default remains `out/`.
+
+### BB10/QNX LFS64 default and QNX lifecycle policy (2026-12-24)
+
+- **LFS64 is ON by default for all BB10/QNX build types (Release, Debug, Test)**
+  via the shared resolver `tools/build/build-config.py`.  Non-BB10 platforms are
+  not overridden.
+- The canonical RetroArch production variant is `release` (no explicit variant
+  argument is also `release`); `release-lfs64` is a compatibility alias with
+  identical flags (`-D_FILE_OFFSET_BITS=64`) and output behavior.  `off64` is a
+  legacy LFS64-on alias.  `off32` / `--no-lfs64` is diagnostic-only
+  (`lfs64_enabled=false`, `diagnostic_no_lfs64=true`, `release_eligible=false`)
+  and is rejected by normal build/BAR and release manifest gates.
+- The QNX build script compiles an `off_t`/`__OFF_BITS__` ABI probe for every
+  LFS64 build; `BUILD-INFO.txt` records `lfs64_default`, `lfs64_enabled`,
+  `lfs64_config`, `lfs64_abi_check`, `release_eligible` and `extra_cflags`.
+  The root manifest records `build_configuration.lfs64_enabled`,
+  `lfs64_config`, `diagnostic_no_lfs64`, `release_eligible` and
+  `validation.lfs64_release_gate`.
+- **QNX frontend lifecycle**: Screen window/context and Screen/Navigator event
+  registrations are application-level and persist across driver
+  reinitialization (content load, Java `SET_SYSTEM_AV_INFO`, repeated loads).
+  Driver destroy/reinit only releases/recreates EGL state.  Final
+  `frontend_qnx_shutdown()` releases Screen resources once after video driver
+  teardown, before `bps_shutdown()`; initialization failures clean only
+  resources created by that call.  `tests/qnx/run_host_regressions.sh` exercises
+  real `qnx_ctx.c`/`qnx_input.c`/`platform_qnx.c` production code with QNX test
+  doubles under ASan/UBSan.
+- **Status**: `LFS64_STATUS=COMPLETE`, `LFS64_DEFAULT=ON`,
+  `LFS64_PLATFORM=BB10_QNX`, `Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`
+  (no need to seek or test >2 GiB ROMs); existing LFS64 test evidence remains
+  valid.  QNX lifecycle host/QNX/device status is tracked in `PROJECT-STATE.md`
+  and the maintenance report.
 
 ### Source/version policy (tag identity, no fixed-commit gate)
 
@@ -76,9 +114,12 @@ Single implementation: `build.sh` dispatches to `tools/build/*.sh`; the Makefile
 ## Build order (production)
 
 1. `check-env.sh`: verify host tools, QNX/BBNDK/QCC, FreeType venv, Java profile, BAR tools,
-   deploy tools, native deps; print project Git state informationally (dirty/missing GB is allowed).
-2. Build RetroArch from current `projects/retroarch`:
-   `projects/retroarch/bb10-adapt/scripts/build-retroarch-136.sh release-lfs64` → `out/cores/RetroArch`.
+   deploy tools, native deps; run mandatory host gates (`tools/build/run-host-gates.sh`:
+   LFS64 default/source-selection tests + QNX lifecycle/ASan/UBSan regressions); print project
+   Git state informationally (dirty/missing GB is allowed).
+2. Build RetroArch from current `projects/retroarch` with canonical
+   `release` (LFS64 default ON):
+   `projects/retroarch/bb10-adapt/scripts/build-retroarch-136.sh release` → `out/cores/RetroArch`.
 3. Build MRP native ARM core MIDI (`VMRP_ENABLE_MIDI=1`) and no-MIDI (`VMRP_ENABLE_MIDI=0`)
    from current `projects/mrp`: `projects/mrp/tools/build_qnx.sh` →
    `out/cores/vmrp_libretro_qnx.so`, `out/cores/vmrp_libretro_qnx-nomidi.so`.
@@ -95,15 +136,17 @@ Single implementation: `build.sh` dispatches to `tools/build/*.sh`; the Makefile
 8. In `release` mode only (after build/BAR validation), run `tools/build/run-basic-tests.sh` and
    record `tests_result=PASS`; write manifest. Normal `build` records `tests_result=NOT_RUN`
    (run `./build.sh test` separately). Basic tests cover ELF32/ARM/ABI, required libs,
-   libretro exports, BAR metadata/payload/barchecker, and the fast MRP host bridge lifecycle test;
-   they do not run Q10 or the M8–M11 suite.
+   libretro exports, BAR metadata/payload/barchecker, manifest LFS64 gate, and the fast MRP
+   host bridge lifecycle test; they do not run Q10 or the M8–M11 suite. Host gates are
+   re-run inside `run-basic-tests.sh` (no environment marker may skip them); release mode
+   therefore executes the short host gate suite again after packaging to remain fail-closed.
 
 No device/Q10 operation occurs. No build output or BAR is committed to git. Historical M11/phase
 validation assets remain in `artifacts/` and are not deleted or used as build gates.
 
 ## Project build details
 
-- **RetroArch**: QCC 4.6.3 `-Vgcc_ntoarmv7le`, single TU `griffin/griffin.c` + 3 NEON asm objects, PIE, `-D_FILE_OFFSET_BITS=64`; builds current `projects/retroarch` tree and records Git state only in BUILD-INFO.
+- **RetroArch**: QCC 4.6.3 `-Vgcc_ntoarmv7le`, single TU `griffin/griffin.c` + 3 NEON asm objects, PIE; canonical `release` has LFS64 (`-D_FILE_OFFSET_BITS=64`) ON by default with compile-time `off_t`/`__OFF_BITS__` ABI check; `release-lfs64` is a compatibility alias; `off32`/`--no-lfs64` is diagnostic-only and rejected by normal build/BAR gates; builds current `projects/retroarch` tree and records Git state only in BUILD-INFO.
 - **MRP / VMRP**: `Makefile.qnx.native`, `CC=qcc`, `VMRP_ENABLE_MIDI=1/0`, `MIDI_DIR=$PROJECT_ROOT/modules/midi-synth`, no TEXTREL; builds current tree without M11/D1 history gates.
 - **Java / nano_j2me**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `NJ_LIBRETRO_LETTERBOX=enabled`, Release, libretro only; builds current tree without VERIFIED_COMMIT/clean gate.
 - **NanoCoat**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `squirreljme_libretro` target; builds current source tree; upstream revision remains `unknown / not established`.
