@@ -31,12 +31,12 @@ RELEASE: NOT AUTHORIZED
 
 ## 2. 工具链与环境
 
-- 工具链环境脚本：`$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh`
-  - SHA256：`0a9e04a2866f67682ad3750331dd0a302019ba4df4abc9c83a92761bdbc8c76e`
-  - `QNX_HOST=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86`
-  - `QNX_TARGET=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6`
-- CMake toolchain 文件：`$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-qnx.cmake`
-  - SHA256：`00dd12ced77fa86e78ffb76b00de4610e5d5d762b98741c09c845e43a988bab3`
+- 工具链环境脚本：`$PROJECT_ROOT/tools/build/env/qnx.sh`
+  - SHA256：`7459c89194ad48b0f3e4c0cce9aa98bacbcdf0379f7c7b5abcbcd710197614f5`
+  - `QNX_HOST=$PROJECT_ROOT/toolchain/bbndk/host_10_3_1_12/linux/x86`
+  - `QNX_TARGET=$PROJECT_ROOT/toolchain/bbndk/target_10_3_1_995/qnx6`
+- CMake toolchain 文件：`$PROJECT_ROOT/tools/build/env/bb10-qnx.cmake`
+  - SHA256：`476c2ba6153758ff8bd2c1ccac60144532644a78a8adf3f6633a86b0bd487563`
 - 编译器：BBNDK `qcc`，target `4.6.3,gcc_ntoarmv7le`；底层 GCC `arm-unknown-nto-qnx8.0.0eabi/4.6.3/cc1`
   - 编译目标参数：`-march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=softfp -mthumb`，little-endian，`-fPIE`（QNX 默认）
 - CMake：`3.31.6`；Ninja：`1.13.2`
@@ -46,9 +46,9 @@ RELEASE: NOT AUTHORIZED
 ### 2.1 实际配置与构建命令
 
 ```sh
-. $PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh
+. $PROJECT_ROOT/tools/build/env/qnx.sh
 cmake -S /tmp/opencode/a1-validation/a1/src -B /tmp/opencode/a1-validation/a1/build-qnx -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-qnx.cmake \
+  -DCMAKE_TOOLCHAIN_FILE=$PROJECT_ROOT/tools/build/env/bb10-qnx.cmake \
   -DCMAKE_BUILD_TYPE=Release -DNJ_BUILD_TESTS=OFF -DNJ_BUILD_SDL2=OFF \
   -DNJ_BUILD_CLI=OFF -DNJ_BUILD_LIBRETRO=ON -DNJ_LIBRETRO_LETTERBOX=enabled \
   -DNJ_BUILD_POSIX_NETWORK=OFF -DNJ_BUILD_WEB=OFF -DNJ_BUILD_EMBEDDED_PORTS=OFF

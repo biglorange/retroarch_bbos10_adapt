@@ -21,7 +21,6 @@ DEFAULT_PROJECTS = (
     ("retroarch", "projects/retroarch"),
     ("java", "projects/java"),
     ("mrp", "projects/mrp"),
-    ("nanocoat", "projects/nanocoat"),
 )
 PROJECT_PATHS = {name: rel for name, rel in DEFAULT_PROJECTS}
 PROJECT_NAMES_BY_PATH = {rel: name for name, rel in DEFAULT_PROJECTS}

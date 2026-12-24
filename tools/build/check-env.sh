@@ -97,7 +97,6 @@ PY
 else
     echo "FAIL toolchain-manifest: missing tools/build/env/toolchain-manifest.json"; fail=1
 fi
-if [ -d "$PROJECT_ROOT/projects/nanocoat" ] && [ -d "$PROJECT_ROOT/projects/nanocoat/.git" ]; then echo "PASS nanocoat-project: independent Git repository present"; else echo "FAIL nanocoat-project: missing projects/nanocoat"; fail=1; fi
 
 section "summary"
 if [ "$fail" -eq 0 ]; then echo "ENV_CHECK=PASS"; else echo "ENV_CHECK=FAIL"; fi

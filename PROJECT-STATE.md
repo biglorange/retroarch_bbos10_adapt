@@ -20,7 +20,6 @@
 | RetroArch | `projects/retroarch` `bb10-adapt` | 含 M11 + LFS64 默认开启 + QNX 生命周期修复 + 统一日志合并；统一日志合并为本地未 push 提交，后续文档/规则提交可继续推进分支 |
 | Java / nano_j2me | `projects/java` `bb10-clean` | 含统一日志合并；本地领先 `origin/bb10-clean`，未 push；GitHub 默认分支仍为 `main` |
 | MRP / VMRP | `projects/mrp` `bb10-clean` | 含统一日志合并；本地领先 `origin/bb10-clean`，未 push；GitHub 默认分支仍为 `main` |
-| NanoCoat | `projects/nanocoat` `main` | 本地与 `origin/main` 同步；保留上游 `.noai` clean-room 限制（见 `AGENTS.md`） |
 
 - 各子项目为独立 Git 仓库；根仓库不跟踪 `projects/*` 源码、不使用 submodule/gitlink、不固定子项目 commit。
 - M11 最终验证身份、正式 BAR payload 来源与历史保留分支见 [`docs/PROJECT-CLOSEOUT.md`](docs/PROJECT-CLOSEOUT.md)、[`docs/archive/management/PROJECT-STATE-HISTORY-20261224.md`](docs/archive/management/PROJECT-STATE-HISTORY-20261224.md) 与 `docs/validation/` 历史证据。

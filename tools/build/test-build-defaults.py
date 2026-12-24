@@ -94,7 +94,6 @@ def prepare_manifest_out(out):
                 "cores/vmrp_libretro_qnx.so",
                 "cores/vmrp_libretro_qnx-nomidi.so",
                 "cores/nano_j2me_libretro_qnx.so",
-                "cores/squirreljme_libretro_qnx.so",
                 "test.bar"):
         path = os.path.join(out, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)

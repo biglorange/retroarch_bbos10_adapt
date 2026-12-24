@@ -78,14 +78,13 @@
 >   NO M13
 > ```
 >
-> 五仓库当前本地只读核验（未 fetch；`REMOTE_SERVER_NOT_RECHECKED`）：
+> 四仓库当前本地只读核验（未 fetch；`REMOTE_SERVER_NOT_RECHECKED`）：
 > - 根管理仓库：`main` / `4dc11d7c124066f33ad32edae45dfada86b7c3cb`，工作区 clean；`origin/main` 本地追踪 ref 一致；push 已有报告。
 > - RetroArch：`bb10-adapt` / `a8b8453106559e2cb7d2a90ec064ac44daf5254c`，工作区 clean；push 已有报告；本地不存在 `origin/bb10-adapt` 追踪 ref（仅 `origin/master`、`origin/bb10-lfs64`）。
 > - Java：`bb10-clean` / `2f79cf3f75c70908856b3962d2b4b541fc50c589`，工作区 clean；`origin/bb10-clean` 一致；push 已有报告；GitHub default branch 仍为 `main`。
 > - MRP：`bb10-clean` / `9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664`，工作区 clean；`origin/bb10-clean` 一致；push 已有报告；GitHub default branch 仍为 `main`。
-> - NanoCoat：`main` / `cb8f55be75396915e6fe0ef7b685901efba074f9`，工作区 clean；`origin/main` 一致；push 已有报告；GitHub default branch 为 `main`。
 >
-> 已报告发布基线 `191faa6…`（根 orphan 初始提交）、Java `a4c7069…`（merge）、MRP `303aa7d…`（D1 差异级提交）、NanoCoat `faa404f…`（README/LICENSE/NOTICE）均保留在当前本地历史中；当前 HEAD 由后续 build-system finalization 提交推进（根 `4dc11d7`、Java `2f79cf3`、MRP `9b8c2b7`、NanoCoat `cb8f55b`），详见第 27 节。第 1–26 节及下方旧摘要为历史时间点快照（如旧 `bb10`/`bb10-lfs64` 分支记录），不代表当前最终基线。
+> 已报告发布基线 `191faa6…`（根 orphan 初始提交）、Java `a4c7069…`（merge）、MRP `303aa7d…`（D1 差异级提交）均保留在当前本地历史中；当前 HEAD 由后续 build-system finalization 提交推进（根 `4dc11d7`、Java `2f79cf3`、MRP `9b8c2b7`），详见第 27 节。第 1–26 节及下方旧摘要为历史时间点快照（如旧 `bb10`/`bb10-lfs64` 分支记录），不代表当前最终基线。
 > 本轮仅更新状态文档与文档索引，尚未 commit/push；未操作 Q10、未构建/发布 BAR、未修改备份。
 
 > **历史快照说明**：以下 2026-12-23 分支整理/consolidation 条目记录当时状态，其中旧 HEAD 已由后续 build-system finalization 提交推进；最新权威状态见本页顶部摘要和第 27 节。
@@ -95,7 +94,6 @@
 > - Java `projects/java` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `308dc496…`）得到 `a4c70694883f3c2a1343e546a5d881aef7db4b1b` 并推送 `origin/bb10-clean`。
 > - MRP `projects/mrp` 以 `bb10-clean` 为主分支，真实 merge `bb10-adapt`（含 M11 `72124d92…` 与 D1 等效代码）得到 `e8109a090f4b4df14d54ba6118f21da3e7b65593` 并推送 `origin/bb10-clean`；D1 分支因父提交含旧 `bb10` `fd7d794`，其 4 个代码文件修改已与 `25dd576` 逐字节相同，未合并旧历史，分支本地保留。
 > - **最终收尾（2026-12-23）**：MRP 在 `bb10-clean` 上追加差异级提交 `303aa7d38170fc92745acee6869ea612d060f372`（parent `e8109a0…`），仅恢复 D1 更新后的 `BB10-ADAPTATION.md`（其余 4 个 D1 代码文件已等价包含）；旧 `bb10` 历史未进入。Java/MRP 的 GitHub default branch 仍为 `main`（任务不要求切换），已按要求删除远端 `origin/bb10`（删除前 OID 已由本地 bundle/backup refs 保护）；`upstream` 未动；本地 `bb10` 与 MRP D1 分支保留。
-> - NanoCoat `projects/nanocoat` 新增顶层 `README.md`/`LICENSE`/`NOTICE` 并提交 `faa404f4b0fbd78cccdd746319a58cc7a938d48c`；`UPSTREAM.md` 记录 SquirrelJME `nanocoat/` 参考移植（非 GitHub fork，revision 未确定）。已完成远端首次发布并验证：`origin/main` = 本地 `main` = `faa404f4b0fbd78cccdd746319a58cc7a938d48c`，远端仓库 `https://github.com/biglorange/nanocoat-bb10`（本地 `origin` 使用 SSH `git@github.com:biglorange/nanocoat-bb10.git`），工作区 clean。
 > - Java 编译兼容目标证据见 `tools/build/env/java-toolchain.json`、`docs/BUILD-AND-VALIDATION.md`、`docs/TOOLCHAIN-REFERENCE.md`：fixture 主 profile `--release 8` → major 52；legacy `-source 8 -target 8` 无 API 锁定；`midp_stubs.py` 编译期 stubs 默认 major 61；product runtime 为 C99 嵌入式 VM；packaging JDK 17 / legacy deploy JDK 8 明确区分。
 > - 本次未操作 Q10、未重跑 M8–M11、未触碰保护路径；根仓库当前 `main` 上随后可能追加文档/注册表提交。
 
@@ -103,7 +101,7 @@
 > **2026-12-23 根仓库最终整理（consolidation）**：状态
 > `ROOT-REPOSITORY-CONSOLIDATED / INDEPENDENT-PROJECTS / TOOLCHAINS-LOCKED / ONE-COMMAND-BUILD / RECOVERABLE`。
 > 根管理仓库仅负责文档、注册表、共享 `modules/midi-synth`、公共构建/部署/恢复工具与验证资产；
-> `projects/retroarch`、`projects/java`、`projects/mrp`、`projects/nanocoat` 均为独立 Git 仓库，
+> `projects/retroarch`、`projects/java`、`projects/mrp` 均为独立 Git 仓库，
 > 根仓库不跟踪其源码、无 gitlink/submodule；M11 已验证 feature commits 原样保留。
 > 所有 BAR 已移至本地 `out/releases/`（不入 Git），M11 正式 BAR 仍为
 > 84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`。
@@ -152,7 +150,7 @@
 >
 > 2026-12-23 M12 最终结项：项目状态 **`PROJECT-CLOSED / MAINTENANCE-ONLY`**；最终结项报告 [`docs/PROJECT-CLOSEOUT.md`](../../../docs/PROJECT-CLOSEOUT.md)。M11 为当前最终验证基线；`official_signing = UNAVAILABLE_PERMANENTLY`（BlackBerry 官方签名服务已关闭，不再作为待办或发布阻断项）；当前最终可用发布方式为已验证的 unsigned release-mode sideload（`VALIDATED`）；未 push。详见第 26 节。
 
-> **第 1–26 节历史说明**：以下各节为不同时间点的历史快照，保留当时的分支/HEAD、设备状态、测试结论与待办记录；其中旧 `bb10`、`bb10-lfs64`、旧 HEAD、历史失败/未测项不得当作当前状态。当前最终五仓库基线、备份、JIT 实验归档与维护策略见顶部摘要及第 27 节。
+> **第 1–26 节历史说明**：以下各节为不同时间点的历史快照，保留当时的分支/HEAD、设备状态、测试结论与待办记录；其中旧 `bb10`、`bb10-lfs64`、旧 HEAD、历史失败/未测项不得当作当前状态。当前最终四仓库基线、备份、JIT 实验归档与维护策略见顶部摘要及第 27 节。
 
 ## 1. 基线（RC）
 
@@ -447,7 +445,7 @@ archives must not be replaced by experimental artifacts.
 ### 14.3 保护边界
 
 - 本轮只做文档状态审计与最小同步；未修改源码、构建脚本、配置、设备、冻结基线或发行物。
-- `bb10-mrp/`、`bb10-nanocoat/`、`ra136-adapt/docs/research/java-font-display/stage-d/`、所有 `evidence/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`.git/` 内部与外部 detached worktree 均未读取/修改。
+- `bb10-mrp/`、`ra136-adapt/docs/research/java-font-display/stage-d/`、所有 `evidence/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`.git/` 内部与外部 detached worktree 均未读取/修改。
 - 未执行 Git staging、commit、push、fetch、pull 或任何构建/测试/设备操作；原有未提交修改与未跟踪资料保留。
 
 ## 15. Java 字体实验资料收尾（2026-12-22 M4）
@@ -476,7 +474,7 @@ archives must not be replaced by experimental artifacts.
   - `ra136-adapt/logs/` 48 个历史日志与 `INDEX.md` → `docs/archive/research/retroarch/logs/`（含既有 raw slog 忽略文件；受保护 evidence 未进入）。
   - `ra136-adapt/scripts/__pycache__/repack-bar-136.cpython-314.pyc` 已清理（生成缓存）。
 - **保留的 legacy 活动资料**：`ra136-adapt/scripts/`（构建/部署/打包活动脚本）、`config/`、`patches/`、`tests/`、`baseline-20261207*/`、`cores/`、`dist/`、`release/`、`runtime/`、`work/`（构建/toolchain 实验工作区）、`README.md`、`KNOWN-ISSUES.md`、`BAR-PACKAGING.md`、`source-inventory.md`、`TOOL-OUTPUT.md` 保留原位；未破坏现有构建/打包脚本路径。
-- **保护目录与 legacy 参考**：`bb10-mrp/`、`bb10-nanocoat/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`ra136-adapt/docs/research/java-font-display/stage-d/`、所有 `evidence/`、外部 detached worktree 全部保持原样；`SquirrelJME/` 保留为 legacy 参考/实验目录，不作为当前正式源码仓库。
+- **保护目录与 legacy 参考**：`bb10-mrp/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`ra136-adapt/docs/research/java-font-display/stage-d/`、所有 `evidence/`、外部 detached worktree 全部保持原样。
 - **备份与恢复**：本轮新增最小 NFS 备份 `$BACKUP_ROOT/BB10-<external-backup>`；`management-sources.tar` 16,138,240 B，SHA256 `24614d570f1ecfb988fd448b06db5b0cce696ab81012f106b8e02f32b66e0140`；`/tmp` 恢复演练 55 文件 / 16,025,157 B / 7 目录，逐文件 SHA256 55/55 OK、权限/目录一致、errors=0；备份 `SHA256SUMS` 24/24 OK。原 M4 成功备份 `BB10-<external-backup>` 保留不覆盖。
 - **Manifest 与索引**：`artifacts/manifests/research-archive-manifest.json` 按原 schema 追加本轮归档条目并校验全部路径/大小/SHA256；`retained_in_place` 仍为 `[]`（保护 evidence 由既有 `excluded_protected` 记录，不纳入归档统计）；`docs/archive/research/java/ra136-adapt/INDEX.md` 保留为 Java 主题索引，新增 `docs/INDEX.md` 为总入口。
 - **Git 边界**：本轮未执行 add/commit/tag/push/fetch/pull/reset/checkout/restore/clean；根仓库原有 13 项未提交修改保留（其中 README、RELEASE-NOTES、docs workflow 及运行状态文档只做路径/索引/状态同步），新增 M5 文档与归档变化保留工作区；正式源码仓库 HEAD/branch/status 未变化。
@@ -680,7 +678,7 @@ archives must not be replaced by experimental artifacts.
 - **章节定位**：本节是 2026-12-23 最终维护收尾的权威记录；顶部摘要与本节的当前基线优先于第 1–26 节历史快照。本轮仅只读核验 Git、既有备份报告/manifest/路径并更新状态文档；未执行 `add/commit/push/fetch/pull/merge/rebase/checkout/switch/restore/clean/tag/gc/prune`，未修改任何源码/构建脚本/配置，未操作 Q10，未构建或发布 BAR，未写入/删除备份。本轮文档改动尚未 commit/push。
 - **发布基线核对方式**：本地只读检查当前分支、HEAD、工作区、本地 remote-tracking refs、提交图与祖先关系；**未 fetch，因此没有重新核验 GitHub 服务器实时状态**。已有推送记录标为 `PUSH_REPORTED_SUCCESS`，本地核验标为 `LOCAL_HEAD_VERIFIED`、`LOCAL_REMOTE_TRACKING_REF_MATCHED` / 未匹配或 ref 缺失，服务器状态统一为 `REMOTE_SERVER_NOT_RECHECKED`。
 
-### A. 五仓库最终发布状态
+### A. 四仓库最终发布状态
 
 | 仓库 | 当前 BB10 基准分支 | 当前 HEAD | 工作区 | 远端发布/本地追踪状态 | GitHub 默认分支 |
 |---|---|---|---|---|---|
@@ -688,9 +686,8 @@ archives must not be replaced by experimental artifacts.
 | RetroArch `projects/retroarch` | `bb10-adapt` | `a8b8453106559e2cb7d2a90ec064ac44daf5254c` | clean | `LOCAL_HEAD_VERIFIED`；`PUSH_REPORTED_SUCCESS`（既有发布记录）；本地无 `origin/bb10-adapt` 追踪 ref（仅有 `origin/master`、`origin/bb10-lfs64`），故 `LOCAL_REMOTE_TRACKING_REF_MATCHED` 不成立；`REMOTE_SERVER_NOT_RECHECKED` | 未记录/`UNKNOWN`（`projects/repositories.json` 为 `null`，本轮未重查远端） |
 | Java `projects/java` | `bb10-clean` | `2f79cf3f75c70908856b3962d2b4b541fc50c589` | clean | `LOCAL_HEAD_VERIFIED`；`origin/bb10-clean` = `2f79cf3…`（`LOCAL_REMOTE_TRACKING_REF_MATCHED`）；`PUSH_REPORTED_SUCCESS`；`REMOTE_SERVER_NOT_RECHECKED` | `main`（`fc787db9561b955bd0946bfe950a9aaf1f4e1b72`，与 BB10 开发基准不同概念） |
 | MRP `projects/mrp` | `bb10-clean` | `9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664` | clean | `LOCAL_HEAD_VERIFIED`；`origin/bb10-clean` = `9b8c2b7…`（`LOCAL_REMOTE_TRACKING_REF_MATCHED`）；`PUSH_REPORTED_SUCCESS`；`REMOTE_SERVER_NOT_RECHECKED` | `main`（`952ddb8a3a037a5fcef78e4c84b24fbb7022628c`，与 BB10 开发基准不同概念） |
-| NanoCoat `projects/nanocoat` | `main` | `cb8f55be75396915e6fe0ef7b685901efba074f9` | clean | `LOCAL_HEAD_VERIFIED`；`origin/main` = `cb8f55b…`（`LOCAL_REMOTE_TRACKING_REF_MATCHED`）；`PUSH_REPORTED_SUCCESS`；`REMOTE_SERVER_NOT_RECHECKED` | `main` |
 
-- **已报告基线与当前 HEAD 关系**：根 orphan `main` 初始提交 `191faa6dd9a31ca3606c87516903d74029d2ff58`、Java merge `a4c70694883f3c2a1343e546a5d881aef7db4b1b`、MRP D1 差异级提交 `303aa7d38170fc92745acee6869ea612d060f372`、NanoCoat `faa404f4b0fbd78cccdd746319a58cc7a938d48c` 都已核对为当前 HEAD 的祖先（RetroArch 已报告基线 `a8b84531…` 与当前 `bb10-adapt` HEAD 相同）。后续 build-system finalization 提交分别为根 `4dc11d7`、Java `2f79cf3`（`build(bb10): remove verified commit build gate`，仅改 `bb10-adapt/scripts/build-nano-136.sh`）、MRP `9b8c2b7`（`build(bb10): remove M11 source baseline gate`，仅改 `tools/build_qnx.sh`）、NanoCoat `cb8f55b`（`build(bb10): fix standalone NanoCoat build paths`，改 `scripts/build-core.sh`、`scripts/build-java-mrp.sh`）。
+- **已报告基线与当前 HEAD 关系**：根 orphan `main` 初始提交 `191faa6dd9a31ca3606c87516903d74029d2ff58`、Java merge `a4c70694883f3c2a1343e546a5d881aef7db4b1b`、MRP D1 差异级提交 `303aa7d38170fc92745acee6869ea612d060f372` 都已核对为当前 HEAD 的祖先（RetroArch 已报告基线 `a8b84531…` 与当前 `bb10-adapt` HEAD 相同）。后续 build-system finalization 提交分别为根 `4dc11d7`、Java `2f79cf3`（`build(bb10): remove verified commit build gate`，仅改 `bb10-adapt/scripts/build-nano-136.sh`）、MRP `9b8c2b7`（`build(bb10): remove M11 source baseline gate`，仅改 `tools/build_qnx.sh`）。
 - **RetroArch 基准分支判定**：`bb10-adapt` 包含 M11 验证提交 `244c8a9ced5f22af911df64dbeb5809280172e4a`（祖先关系已本地验证）并包含 `bb10-lfs64` 的 `93adc9c27a333cbacbe120d8de4f9c6a2012e164`；`bb10-adapt` 相对 M11 提交仅新增 `bb10-adapt/` 适配脚本/补丁/测试等路径；`bb10-lfs64` 是不含 M11 修复的历史基础分支；`fix/bb10-retroarch-qnx-hardening` 是 M11 验证 feature 分支；`master` 为旧上游基线。故当前正式 BB10 开发基准为 `bb10-adapt`，不是 `bb10-lfs64`。`origin/bb10-lfs64`（`9e8edbef…`）为历史远端分叉 ref，与本地 `bb10-lfs64` 非 fast-forward，保持不推送。`CANONICAL_BRANCH_UNRESOLVED` 不适用。
 - **Java/MRP 默认分支说明**：`bb10-clean` 是 BB10 开发基准分支；GitHub 默认分支仍为 `main`（Java `fc787db…`、MRP `952ddb8…`），二者概念不同。默认分支尚未切换不是发布失败；本轮不切换、不 push。
 - **旧历史/实验 refs 保留**：Java 本地保留 `bb10`（`9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e`）、`bb10-adapt`（`6283d07ad3d771e9bc54b7449a3436a331baa8cc`）、M11 feature `fix/bb10-java-libretro-environment`（`308dc496ddfda5f1d2504b807ab922289d5aa47a`）以及本地实验分支 `experiment/20261223/jit-armv7`；旧远端 `origin/bb10` 已按既往记录删除（`bb10 [origin/bb10: gone]`），`upstream` 未动。MRP 本地保留 `bb10`（`fd7d7949999ef942efcd668c05797536e1a4b8e4`）、`bb10-adapt`（`13172414869e4ffe3ab88cf6683be2daa7b40a4f`）、D1 分支 `bb10-d1-midi-decoupling`（`580588121b3d3624a1b0d8d2c8c4e9b37a56c18d`）、M11 feature `fix/bb10-mrp-qnx-pic`（`72124d92d3be2abb53f1d9ff253959f347c0da34`）；旧远端 `origin/bb10` 已删除（`bb10 [origin/bb10: gone]`），`upstream` 未动。未发现未预期分支或 HEAD 偏移；未执行 fetch 故远端实时 refs 未核验。
@@ -705,17 +702,13 @@ archives must not be replaced by experimental artifacts.
 - **Java**：`bb10-clean` HEAD `2f79cf3f75c70908856b3962d2b4b541fc50c589` 的 parent 为 merge commit `a4c70694883f3c2a1343e546a5d881aef7db4b1b`（parents `16221d753b63a95883bc1190f79a69f948594a97` 与 `6283d07ad3d771e9bc54b7449a3436a331baa8cc`，即 `bb10-adapt`）；M11 提交 `308dc496ddfda5f1d2504b807ab922289d5aa47a` 是 `bb10-clean` 的祖先（经 `bb10-adapt` 合入）；`main` 为上游 `fc787db…`（release 0.6.1）。build gate removal 提交 `2f79cf3` 仅改构建脚本 `bb10-adapt/scripts/build-nano-136.sh`，不改变 M11/Java 源码验证基线。
 - **MRP**：`bb10-clean` HEAD `9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664` 的 parent 为 `303aa7d38170fc92745acee6869ea612d060f372`（parent `e8109a090f4b4df14d54ba6118f21da3e7b65593`；仅新增/恢复 `BB10-ADAPTATION.md` 17 行）；`e8109a0` 为 merge commit（parents `25dd5762ac8fc41c37d3da5d1531fcccd468f7fe` 与 `13172414869e4ffe3ab88cf6683be2daa7b40a4f`，含 M11 `72124d92…` 与 D1 等效内容）。D1 分支 `bb10-d1-midi-decoupling`（`580588121b3d3624a1b0d8d2c8c4e9b37a56c18d`）parent 为旧 `bb10` `fd7d794…`，未被合并，旧 `bb10` 历史未进入 `bb10-clean`；其四个代码文件修改（`Makefile.libretro`、`Makefile.qnx`、`Makefile.qnx.native`、`frontends/libretro/libretro.c`）与 `25dd576` 等价，文档差异由 `303aa7d` 恢复。build gate removal 提交 `9b8c2b7` 仅改 `tools/build_qnx.sh`。D1 分支与旧 `bb10` 分支均本地保留，`origin/bb10` 已删除，`upstream` 未动。
 
-### D. NanoCoat 发布
-
-- `main` HEAD `cb8f55be75396915e6fe0ef7b685901efba074f9`；其 parent `faa404f4b0fbd78cccdd746319a58cc7a938d48c` 确实新增顶层 `README.md`、`LICENSE`、`NOTICE`（提交 diff 核对：3 文件 +422 行）；`UPSTREAM.md`（提交 `4e4e716`）准确说明来源于 SquirrelJME 的 `nanocoat/` 子目录、是参考移植/平台适配而非 GitHub fork、上游 revision `unknown / not established`；当前 HEAD `cb8f55b` 仅修复独立 NanoCoat 构建路径（`scripts/build-core.sh`、`scripts/build-java-mrp.sh`）；工作区 clean，`origin/main` 本地追踪 ref 一致，`origin` 为 `git@github.com:biglorange/nanocoat-bb10.git`，默认分支 `main`。
-
 ### E. 灾备最终状态
 
 - **HDD 主备份**：`/home/orange/old_hdd/BB10-DR-BACKUP-20261223-200951-archlinux-146231ac`。既有验收：31,455 项 SHA256 全部 PASS，5 个仓库 Git bundle 验证/恢复通过，M11 正式 BAR 哈希匹配（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`），完整恢复演练 PASS；README `README.md`、报告 `FINAL-REPORT.md`、清单 `manifest/SHA256SUMS`/`manifest/backup-manifest.json`、恢复报告 `restore-drill/restore-report.md`、恢复指南 `recovery/RESTORE-GUIDE.md`/`RECOVERY-CHECKLIST.md` 均存在可读。限制：商业 BBNDK/Gradle 未复制（许可证约束），工具链重装/恢复 `NOT_TESTED`；同主机独立物理盘，不是异地灾备。
 - **HDD Worktree 补充备份**：`/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e`。既有验收：6 个外部 Worktree 原始状态全部保存，11,825 项 SHA256 PASS（11,825 文件 / 1,150,229,972 B / 7 symlinks；源文件 11,764 / 916,048,266 B）；原始 `jit-armv7` 40 个状态条目（26 modified tracked + 14 untracked）可恢复，原始内容与整理后实验分支明确区分。清单/README/恢复报告就绪（`README.md`、`FINAL-REPORT.md`、`manifest/SHA256SUMS`、`restore-drill/RESTORE-DRILL-REPORT.md`、`recovery/WORKTREE-RESTORE-GUIDE.md`、`recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md`）。
 - **实验分支导出实际位置**：位于上述补充备份下的 `/home/orange/old_hdd/BB10-WORKTREE-SUPPLEMENT-20261223-204953-archlinux-1e7a6b6e/experimental-branch-export/`。已存在并核对：`README.md`、`git-bundles/java-experimental.bundle`（22,771,192 B / SHA256 `3fd7c3c7298f9b3e0a319d2b553a515b98b67d351ec51807410cfb1722d8f653`）、`manifest/branches.json`、`manifest/commits.json`、`manifest/filtered-files.json`、`manifest/java-experimental.list-heads.txt`、`manifest/java-experimental.verify.txt`、`manifest/SHA256SUMS`；共 7 个计费文件 / 22,809,876 B（另含 677 B 的 `manifest/SHA256SUMS` 本身）。导出目录内 `recovery/` 为空；实际恢复指南在补充备份的 `recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md`（`experimental-branch-export/recovery/EXPERIMENT-BRANCH-RESTORE-GUIDE.md` 记为 `PATH_NOT_FOUND`，不以同名文件冒充）。
 - **NFS 远端副本**：挂载来源 `192.168.123.12:/disk`，实际挂载点 `/home/orange/data_new_whonnock`，远端目录 `/home/orange/data_new_whonnock/98_download/04_BBOS/BB10-DR-REMOTE-20261223-205420-archlinux-d5d3fb3e`。既有验收：`primary-backup/` 31,455 文件 / 3,298,186,816 B、SHA256 全部通过；`worktree-supplement/` 11,825 文件 / 1,150,229,972 B、全部通过；`experimental-branches/` 7 文件 / 22,809,876 B、全部通过；5+6+实验 bundle 验证通过；远端 README、FINAL-REPORT、`manifest/remote-copy.json`、`manifest/SHA256SUMS`、`restore-drill/RESTORE-DRILL-REPORT.md`、`experimental-branches/README.md` 与清单均存在。独立性：**`REMOTE_HOST_VERIFIED_MEDIA_UNKNOWN`**（已确认独立远端主机；底层物理介质未知；地理位置/异地机房未验证，`geographic_independence = NOT_VERIFIED`，不得宣称已完成地理隔离灾备）。
-- **恢复演练核对**：主备份报告确认五仓库 bundle 恢复、fsck、SHA256 与工作快照恢复 PASS；补充备份报告确认原始 `jit-armv7` Worktree 恢复 PASS（40 status、3,896 files/3 symlinks、0 mismatch）及 JIT 实验分支 bundle 恢复 PASS（5 commits、fsck clean、24 changed paths、无 `.so/.o/.a/.elf/.pyc`）。本轮未重新恢复 3GB 主备份、未重算数万条 SHA256，仅核对已有报告/清单/路径可读。
+- **恢复演练核对**：主备份报告确认四仓库 bundle 恢复、fsck、SHA256 与工作快照恢复 PASS；补充备份报告确认原始 `jit-armv7` Worktree 恢复 PASS（40 status、3,896 files/3 symlinks、0 mismatch）及 JIT 实验分支 bundle 恢复 PASS（5 commits、fsck clean、24 changed paths、无 `.so/.o/.a/.elf/.pyc`）。本轮未重新恢复 3GB 主备份、未重算数万条 SHA256，仅核对已有报告/清单/路径可读。
 - **正式 BAR 路径核对**：当前本地实际存在的 M11 正式 BAR 为 `/home/orange/Work/00_Code/01_BB10/out/releases/m11-20261223/RetroArch.bar`（84,046,266 B / SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`），与 HDD 主备份 `release-artifacts/bars/m11-20261223/RetroArch.bar` 及 NFS `primary-backup/release-artifacts/bars/m11-20261223/RetroArch.bar` 哈希一致。历史 M11/M12 文档记录的 `ra136-adapt/release/RetroArch-BB10-1.3.6.3-ES2-M11-20261223/final/RetroArch.bar` 与 `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261223.bar` 在当前工作区为 `PATH_NOT_FOUND`（consolidation 后产物已移至 `out/releases/`）；不得据此声称路径仍存在，历史验收事实与备份副本不变。
 
 ### F. JIT 实验分支
@@ -728,5 +721,5 @@ archives must not be replaced by experimental artifacts.
 ### G. 最终维护策略与分类
 
 - 当前项目没有必须继续完成的开发任务；不创建 M13；不自动安排任何设备操作；不自动升级源码基线；不自动制作或发布 BAR；未来任何代码、构建、设备、备份或 Git 远端操作必须有明确用户授权。
-- 已关闭事项保持关闭，不得重新列为待办：M11 最终验收、M12 项目结项、D4 Java 字体清晰度、LFS64 集成与用户确认、MRP 同进程多周期生命周期修复、五仓库发布系统整理、五仓库构建系统和基础发布流程、原始 Worktree 补充备份、NFS 远端副本、JIT 实验性分支整理与本地归档。
+- 已关闭事项保持关闭，不得重新列为待办：M11 最终验收、M12 项目结项、D4 Java 字体清晰度、LFS64 集成与用户确认、MRP 同进程多周期生命周期修复、四仓库发布系统整理、四仓库构建系统和基础发布流程、原始 Worktree 补充备份、NFS 远端副本、JIT 实验性分支整理与本地归档。
 - 历史限制/实验状态最终分类：`wavtest_mahjong` 内容特定 native ARM fault = `KNOWN_ISSUE / OUT_OF_SCOPE`；大于 2GiB 测试 = `DEFERRED_BY_USER`；MIDI 实际扬声器输出 = `NOT_REQUIRED`；官方 BlackBerry 签名服务 = `UNAVAILABLE_PERMANENTLY`（不得重新调查）；Docker GCC9 = `ABANDONED_UNAVAILABLE`（不得重试）；Clang 19 + LLD 19 = `RESEARCH_ONLY`；JIT ARMv7 = `ARCHIVED / EXPERIMENTAL / DEFAULT-OFF`；QNX/Q10 JIT 原生执行 = `NOT_TESTED`；NFS 地理隔离 = `NOT_VERIFIED`；NFS 底层物理介质 = `NOT_VERIFIED`。`NOT_TESTED` 不自动生成待办，仅在用户未来明确授权后处理。

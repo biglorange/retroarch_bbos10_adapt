@@ -8,16 +8,14 @@ submodule/gitlink commit pinning is used.
 - Root repo (`main`; old `master` kept only as local recovery ref): documentation, `projects/repositories.json`,
   `modules/midi-synth`, `config/`, `tools/`, `docs/`, `artifacts/`.
 - Independent project repos: `projects/retroarch`, `projects/java`,
-  `projects/mrp`, `projects/nanocoat` — each has its own `.git`, branches,
-  tags, commits and remote.
+  `projects/mrp` — each has its own `.git`, branches, tags, commits and remote.
 - Root `.gitignore` excludes every project directory and `out/`, `toolchain/`,
   `.venv/`, `.env.local` and protected paths. Root index tracks only
   `projects/README.md` and `projects/repositories.json` under `projects/`.
 - Cross-repository governance is maintained once in root `AGENTS.md` and
   `docs/operations/AGENT-POLICY.md`; independent project `AGENTS.md` files are
   thin entries that point back to the root rules and preserve their own
-  technical rules. `projects/nanocoat` retains its upstream `.noai`
-  clean-room constraint and therefore has no AI-generated `AGENTS.md`.
+  technical rules.
 
 ## Branch and baseline ownership
 
@@ -38,11 +36,6 @@ duplicate live HEADs.
   verified feature branch `fix/bb10-mrp-qnx-pic`, and
   `bb10-d1-midi-decoupling`; old remote `origin/bb10` was deleted after
   backup verification.
-- **NanoCoat**: `main`; published and verified at
-  `https://github.com/biglorange/nanocoat-bb10` (local `origin` uses SSH
-  `git@github.com:biglorange/nanocoat-bb10.git`). Upstream provenance
-  (SquirrelJME `nanocoat/`, revision `unknown / not established`, reference
-  port — not a GitHub fork) is documented in `projects/nanocoat/UPSTREAM.md`.
 
 Exact historical verified/M11 OIDs, tree hashes, backup hashes and branch
 evolution evidence are preserved in the archived historical records and
@@ -70,11 +63,6 @@ remains unchanged.
   `origin/bb10` branches were deleted after verifying the target OIDs were
   protected in local Git bundles/backup refs; `upstream` was not pushed or
   modified; local `bb10` branches remain for recovery.
-- NanoCoat `main` is published and verified against `origin/main` at
-  `https://github.com/biglorange/nanocoat-bb10` (local `origin` uses SSH
-  `git@github.com:biglorange/nanocoat-bb10.git`). Top-level
-  `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE` are present. Upstream provenance
-  is documented in `projects/nanocoat/UPSTREAM.md`.
 - MRP D1 branch `bb10-d1-midi-decoupling` was not merged into the old `bb10`
   history; its four code-file changes were already present in `bb10-clean` and
   the missing `BB10-ADAPTATION.md` update was restored, preserving the D1
@@ -85,7 +73,7 @@ remains unchanged.
   skips existing valid Git repos, clones only when a real remote URL exists,
   and prints `REMOTE_PENDING` without guessing URLs when missing.
 
-## Adding a project (e.g. future NanoCat)
+## Adding a project
 
 1. Create `projects/<name>/` with its own `git init` and initial commit.
 2. Add `/projects/<name>/` to root `.gitignore`.
@@ -94,8 +82,8 @@ remains unchanged.
    (audit only) and status.
 4. Do not add submodule/gitlink entries.
 5. Add a thin project `AGENTS.md` pointing to root governance (unless the
-   project has a prohibitive AI/clean-room restriction such as `.noai`, in
-   which case document the boundary in root instead).
+   project has a prohibitive AI/clean-room restriction, in which case document
+   the boundary in root instead).
 
 ## Backups and history recovery
 

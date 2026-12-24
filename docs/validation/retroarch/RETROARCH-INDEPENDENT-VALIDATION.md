@@ -83,7 +83,7 @@ P03 补丁 sha256 为 `f1bb1cb5823ac2b04b45be2f9dee01e9991f7293827d946d3130c505c
 
 | 项目 | 结果 |
 |---|---|
-| Toolchain root | `$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk`（BBNDK 10.3.1 / QNX 7.1） |
+| Toolchain root | `$PROJECT_ROOT/toolchain/bbndk`（BBNDK 10.3.1 / QNX 7.1） |
 | `QNX_HOST` | `.../host_10_3_1_12/linux/x86` |
 | `QNX_TARGET` | `.../target_10_3_1_995/qnx6` |
 | Compiler | `qcc`（QCC 4.6.3），目标 `-Vgcc_ntoarmv7le`；ARMv7le，soft-float ABI |
@@ -105,7 +105,7 @@ P03 补丁 sha256 为 `f1bb1cb5823ac2b04b45be2f9dee01e9991f7293827d946d3130c505c
 - 实际构建命令（归档于 `artifacts/validation/retroarch/qnx-release-lfs64/build-release-lfs64.sh` 和 `dryrun/build-command.txt`）：
 
 ```sh
-. $PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh
+. $PROJECT_ROOT/tools/build/env/qnx.sh
 # 等价于 release-lfs64 flags，输出仅在 /tmp/bb10-retroarch-validation/build-release-lfs64/
 qcc -Vgcc_ntoarmv7le -Wall -Wno-switch -Wno-parentheses -Wno-unused \
   -I"$QNX_TARGET/usr/include/freetype2" \
@@ -408,7 +408,7 @@ Reviewer 确认的静态问题与主 Agent 一致：触摸释放越界写（高�
 - `projects/mrp`：branch `bb10` / `fd7d794…`，保留原五项 D1 修改（`BB10-ADAPTATION.md`、`Makefile.libretro`、`Makefile.qnx`、`Makefile.qnx.native`、`frontends/libretro/libretro.c`）；`mrp-bb10-clean` `bb10-clean` / `25dd5762…` dirty=0；未修改。
 - `modules/midi-synth`：无 `.git`，未修改；Dynarmic 等既有状态未触碰。
 - 历史 release-lfs64 产物：`RetroArch` 与历史 BAR 哈希、大小未变；`ra136-adapt/scripts/build-retroarch-136.sh` 未修改、未运行。
-- 保护区（含 `bb10-mrp/`、`bb10-nanocoat/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`evidence/`、`stage-d/` 等 M5 基线记录项）：`stat` 对比 `protected_changed=0`。
+- 保护区（含 `bb10-mrp/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、`evidence/`、`stage-d/` 等 M5 基线记录项）：`stat` 对比 `protected_changed=0`。
 - 构建输出仅在 `/tmp/bb10-retroarch-validation/` 与批准的 `artifacts/validation/retroarch/`；未覆盖历史归档/发行物；未安装/写入 Q10；未进行 BAR 打包或签名；无 commit/tag/push/fetch/pull/rebase/merge/强推。
 - 说明：`/tmp/bb10-retroarch-validation/` 保留构建目录/快照（受 `/tmp` 配额限制，快照 manifest 与必要证据已归档，未复制完整 build cache/源码树至 artifacts）。
 

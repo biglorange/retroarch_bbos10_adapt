@@ -1,8 +1,8 @@
 # RetroArch 1.3.6 + 当前 VMRP / nano_j2me 核心适配
 
-> **历史技术参考（2026-12-24 文档治理）**：本文件是 2026-12-06/08 适配阶段的历史技术记录，**不代表当前项目状态或当前操作规范**。当前状态唯一以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准；构建/验证见 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)；Q10 真机操作见 [`../operations/Q10-DEVICE-OPERATIONS.md`](../operations/Q10-DEVICE-OPERATIONS.md)。下文中的“当前状态”“需要上机验证的点”、旧包/旧 cores 数值与旧目录路径均为当时历史记录（文中早期描述的 `bb10-mrp/`、`bb10-nanocoat/` 已迁移，不是当前路径）。
+> **历史技术参考（2026-12-24 文档治理）**：本文件是 2026-12-06/08 适配阶段的历史技术记录，**不代表当前项目状态或当前操作规范**。当前状态唯一以根 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md) 为准；构建/验证见 [`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)；Q10 真机操作见 [`../operations/Q10-DEVICE-OPERATIONS.md`](../operations/Q10-DEVICE-OPERATIONS.md)。下文中的“当前状态”“需要上机验证的点”、旧包/旧 cores 数值与旧目录路径均为当时历史记录（文中早期描述的 `bb10-mrp/` 已迁移，不是当前路径）。
 
-本目录是独立适配目录。**不修改** `bb10-mrp/`、`bb10-nanocoat/` 等原有代码目录。
+本目录是独立适配目录。**不修改** `bb10-mrp/` 等原有代码目录。
 
 目标：
 

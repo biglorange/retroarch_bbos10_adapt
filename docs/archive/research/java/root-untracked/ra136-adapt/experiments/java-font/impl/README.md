@@ -78,9 +78,9 @@ ctest --test-dir /tmp/opencode/java-hd-impl/build-host --output-on-failure -j 4
 QNX cross-compile check (isolated build dir; no deploy):
 
 ```sh
-. $PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh
+. $PROJECT_ROOT/tools/build/env/qnx.sh
 cmake -S /tmp/opencode/java-hd-impl/src -B /tmp/opencode/java-hd-impl/build-qnx -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-qnx.cmake \
+  -DCMAKE_TOOLCHAIN_FILE=$PROJECT_ROOT/tools/build/env/bb10-qnx.cmake \
   -DCMAKE_BUILD_TYPE=Release -DNJ_BUILD_TESTS=OFF -DNJ_BUILD_SDL2=OFF \
   -DNJ_BUILD_CLI=OFF -DNJ_BUILD_LIBRETRO=ON -DNJ_LIBRETRO_LETTERBOX=enabled \
   -DNJ_BUILD_POSIX_NETWORK=OFF -DNJ_BUILD_WEB=OFF -DNJ_BUILD_EMBEDDED_PORTS=OFF

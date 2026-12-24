@@ -224,17 +224,6 @@ ra136-adapt/
 
 调研结论：ARMv7 JIT 当前端到端比解释器慢 16–21%，保持实验性、默认关闭；不要继续扩 opcode 覆盖。
 
-#### 2.2.4 备选 SquirrelJME Java 核心（非本次主路径）
-
-| 路径 | 说明 |
-|---|---|
-| `bb10-nanocoat/` | SquirrelJME NanoCoat QNX 移植 |
-| `bb10-mrp/dist/java/squirreljme_libretro_qnx.so` | 备选 Java 核心 |
-| `bb10-mrp/dist/java/runtime/squirreljme-0.3.1-fast.jar` | 类库 |
-| `bb10-mrp/tools/build_java.sh` | 构建/打包 |
-
-已知：该 SquirrelJME 快照的 standalone MIDlet JAR 启动未实现（`sjme_nvm_rom_zipSingleSuiteInit()` 返回 `SJME_ERROR_NOT_IMPLEMENTED`）；实际 J2ME 游戏请用 nano_j2me。
-
 ---
 
 ## 3. BB10 平台专属适配与魔改点
@@ -244,13 +233,13 @@ ra136-adapt/
 统一入口：
 
 ```sh
-. $PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh
+. $PROJECT_ROOT/tools/build/env/qnx.sh
 ```
 
 关键变量：
 
 ```text
-BBNDK_ROOT=$PROJECT_ROOT/bb10-nanocoat/toolchain/bbndk
+BBNDK_ROOT=$PROJECT_ROOT/toolchain/bbndk
 QNX_HOST=.../host_10_3_1_12/linux/x86
 QNX_TARGET=.../target_10_3_1_995/qnx6
 ```
@@ -258,7 +247,7 @@ QNX_TARGET=.../target_10_3_1_995/qnx6
 CMake toolchain：
 
 ```text
-bb10-nanocoat/toolchain/bb10-qnx.cmake
+tools/build/env/bb10-qnx.cmake
 ```
 
 固定：
@@ -519,8 +508,6 @@ native/lib/vmrp_libretro_qnx.so
 native/info/vmrp_libretro.info
 native/lib/nano_j2me_libretro_qnx.so
 native/info/nano_j2me_libretro.info
-native/lib/squirreljme_libretro_qnx.so     # 可选
-native/info/squirreljme_libretro.info      # 可选
 native/retroarch.cfg
 ```
 
@@ -606,7 +593,6 @@ cores 0755, info 0644, config/per-core 0660
 - nano_j2me 音频“噪声”大概率是游戏 MIDI/BGM；已排除削波/不连续。
 - Q10 Wi-Fi 可能停止关联（2026-12-04）；USB CDC/MDLM 在当前 Arch 内核缺模块，不能作为可靠回退。
 - 旧 1.0.2 前端退出游戏会关闭 RetroArch（已知限制，exit fix v3/v4 未提交）。
-- SquirrelJME standalone JAR 启动未实现（`SJME_ERROR_NOT_IMPLEMENTED`），所以 nano_j2me 才是实际 Java 路径。
 
 ### 6.4 1.3.6 迁移特有未验证项
 

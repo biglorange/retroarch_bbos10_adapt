@@ -133,7 +133,7 @@ PY
     fi
 fi
 if [ -z "$PARTICIPATING" ]; then
-    PARTICIPATING="retroarch,java,mrp,nanocoat"
+    PARTICIPATING="retroarch,java,mrp"
 fi
 if [ -z "$BAR" ] || [ ! -s "$BAR" ]; then
     fail "bar: missing BAR artifact"
@@ -181,18 +181,6 @@ if [ -s "$JAVA_SO" ]; then
     check_retro_exports java "$JAVA_SO"
 fi
 
-# --- NanoCoat core (optional; must match actual build participation) ---
-NANO_SO="$OUT/cores/squirreljme_libretro_qnx.so"
-if project_participating nanocoat; then
-    check_elf_common nanocoat "$NANO_SO"
-    if [ -s "$NANO_SO" ]; then
-        check_needed nanocoat "$NANO_SO" libsocket.so libm.so libc.so
-        check_retro_exports nanocoat "$NANO_SO"
-    fi
-else
-    info "elf-nanocoat: skipped (nanocoat not participating in this build)"
-fi
-
 # --- Fast Mini Host smoke tests (no Q10) ---
 if command -v cc >/dev/null 2>&1; then
     # Run the host compiler/test with the host library path, not the QNX host-tool LD_LIBRARY_PATH.
@@ -222,7 +210,6 @@ else
     info "host-mrp-libretro-log: cc unavailable, skipped"
 fi
 info "host-java: full CTest suite not run (not part of fast basic tests)"
-info "host-nanocoat: no fast host smoke selected (not part of fast basic tests)"
 
 rm -rf "$WORK"
 printf 'BASIC_TESTS: %d passed, %d failed\n' "$PASS" "$FAIL"

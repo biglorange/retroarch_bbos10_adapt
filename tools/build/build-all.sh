@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-command BB10 build for RetroArch + MRP (MIDI/no-MIDI) + Java + NanoCoat + BAR.
+# One-command BB10 build for RetroArch + MRP (MIDI/no-MIDI) + Java + BAR.
 # Builds the CURRENT source checkouts; fixed commits/branches/clean trees never gate.
 # Usage:
 #   build-all.sh [--release [--tag TAG]]
@@ -106,7 +106,7 @@ fi
 # Projects participating in this build. The same list drives BOTH version
 # aggregation and actual build steps; only participating projects contribute
 # to build_dirty = root_dirty OR any(participating_project_dirty).
-RAW_PARTICIPATING="${BB10_PARTICIPATING_PROJECTS:-retroarch,java,mrp,nanocoat}"
+RAW_PARTICIPATING="${BB10_PARTICIPATING_PROJECTS:-retroarch,java,mrp}"
 PARTICIPATING=$(python3 "$HERE/source-state.py" normalize-participating --participating "$RAW_PARTICIPATING")
 for _required in retroarch java mrp; do
     case ",$PARTICIPATING," in
@@ -232,12 +232,6 @@ if has_project java; then
 else
     echo "==> build-java (skipped: not in participating projects)"
 fi
-if has_project nanocoat; then
-    run build-nanocoat env BUILD_DIR="$OUT/tmp/nanocoat-$TS" DIST_DIR="$OUT/cores" sh "$PROJECT_ROOT/projects/nanocoat/scripts/build-core.sh"
-else
-    echo "==> build-nanocoat (skipped: not in participating projects)"
-fi
-
 echo "==> package-bar"
 PKG="$OUT/tmp/package-$TS"
 mkdir -p "$PKG/cores" "$PKG/info"

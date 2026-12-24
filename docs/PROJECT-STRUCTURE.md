@@ -13,8 +13,7 @@
 │   ├── README.md, repositories.json
 │   ├── retroarch/            independent Git (BB10 RetroArch source + bb10-adapt)
 │   ├── java/                 independent Git (nano_j2me source + bb10-adapt)
-│   ├── mrp/                  independent Git (VMRP source + bb10-adapt/tools/docs)
-│   └── nanocoat/             independent Git (SquirrelJME NanoCoat BB10 reference adaptation; README/UPSTREAM/LICENSE/NOTICE)
+│   └── mrp/                  independent Git (VMRP source + bb10-adapt/tools/docs)
 ├── modules/midi-synth/       shared MIDI module (no separate .git)
 ├── tools/
 │   ├── build/                build orchestration, env manifests/checks, BAR repack
@@ -36,8 +35,8 @@
 Boundary rules:
 - Root repo does not track any path under `projects/*`, does not track gitlinks and has no `.gitmodules`.
 - Root repo tracks only project registry files (`projects/README.md`, `projects/repositories.json`).
-- Independent projects `projects/retroarch`, `projects/java`, `projects/mrp` contain thin `AGENTS.md` entries pointing to root `AGENTS.md`/`docs/operations/AGENT-POLICY.md` and preserve their own technical rules; `projects/nanocoat` retains its upstream `.noai` clean-room constraint and has no AI-generated `AGENTS.md` (see root `AGENTS.md`).
-- Root `main` is the orphan initial import (no parent) plus documentation commits; RetroArch `bb10-adapt`, Java/MRP `bb10-clean` and NanoCoat `main` are the published primary development branches (Java/MRP GitHub default remains `main`; old `origin/bb10` branches deleted); NanoCoat `main` is published and verified at `https://github.com/biglorange/nanocoat-bb10` (local `origin` SSH) with `README.md`/`UPSTREAM.md`/`LICENSE`/`NOTICE`.
+- Independent projects `projects/retroarch`, `projects/java`, `projects/mrp` contain thin `AGENTS.md` entries pointing to root `AGENTS.md`/`docs/operations/AGENT-POLICY.md` and preserve their own technical rules.
+- Root `main` is the orphan initial import (no parent) plus documentation commits; RetroArch `bb10-adapt` and Java/MRP `bb10-clean` are the published primary development branches (Java/MRP GitHub default remains `main`; old `origin/bb10` branches deleted).
 
-Old directories `bb10-mrp/`, `bb10-nanocoat/`, `SquirrelJME/` and unprotected `ra136-adapt/` content were migrated; remaining original working copies are archived locally under `out/archive/legacy/` (and in the external backup). Only protected `ra136-adapt/` subtrees remain in place untouched and ignored.
+Old directory `bb10-mrp/` and unprotected `ra136-adapt/` content were migrated; remaining original working copies are archived locally under `out/archive/legacy/` (and in the external backup). Only protected `ra136-adapt/` subtrees remain in place untouched and ignored.
 - `modules/midi-synth/` is shared source tracked by the root repo; its build outputs are ignored.

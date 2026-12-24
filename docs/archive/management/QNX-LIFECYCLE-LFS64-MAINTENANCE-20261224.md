@@ -97,7 +97,7 @@ Host 与构建证据：
   - 构建系统提交 `9e11af8c731a7f039808d3cd52153b4d62dfed52`
   - 文档与状态更新提交见最终报告（本次提交）
   - 已正常推送 `origin main`；远端与本地一致
-- 未修改 Java/MRP/NanoCoat 生产源码，未合并历史 `bb10-lfs64` 分支，未 force push，未创建正式发布 Tag/Release，未创建 M13。
+- 未修改 Java/MRP 生产源码，未合并历史 `bb10-lfs64` 分支，未 force push，未创建正式发布 Tag/Release，未创建 M13。
 - 后续正式开发基线：`projects/retroarch` `bb10-adapt` @ `fe9e763e2c9a442e3352ed8d513ee9503e450e1d`（已含 M11 + LFS64 默认 + QNX lifecycle 修复和 host 回归门禁）；根构建系统 `main` 使用 LFS64 默认构建配置和强制 host gate。
 
 ## 8. 证据路径

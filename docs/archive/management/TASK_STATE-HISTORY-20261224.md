@@ -26,10 +26,10 @@
 > **2026-12-23 最终维护收尾（当前状态摘要；权威入口 `PROJECT-STATE.md` 顶部摘要与第 27 节）**
 >
 > - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**；M12 已完成；M11 最终基线 **`FROZEN / COMPLETED`**；不创建 M13，当前无自动执行中的开发任务。
-> - 五仓库最终发布状态已整理并本地只读核对（未 fetch；`REMOTE_SERVER_NOT_RECHECKED`）：根 `main` `4dc11d7c…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`、NanoCoat `main` `cb8f55be…`，工作区均 clean；Java/MRP GitHub default branch 仍为 `main`；RetroArch 本地无 `origin/bb10-adapt` 追踪 ref；push 均为既有成功报告，服务器实时状态未重查。旧发布基线 `191faa6…`/`a4c7069…`/`303aa7d…`/`faa404f…` 均保留在当前历史中。
-> - 灾备：HDD 主备份（31,455 项 SHA256 PASS）、HDD Worktree 补充备份（11,825 项 PASS；原始 `jit-armv7` 40 状态条目；`experimental-branch-export/` 已核对）及 NFS 远端副本（主 31,455 + 补充 11,825 + 实验导出 7 均 PASS）已完成；五仓库恢复演练与 JIT 原始 Worktree/实验分支恢复演练 PASS；`REMOTE_HOST_VERIFIED_MEDIA_UNKNOWN`，地理隔离与底层物理介质 `NOT_VERIFIED`。
+> - 四仓库最终发布状态已整理并本地只读核对（未 fetch；`REMOTE_SERVER_NOT_RECHECKED`）：根 `main` `4dc11d7c…`、RetroArch `bb10-adapt` `a8b84531…`、Java `bb10-clean` `2f79cf3f…`、MRP `bb10-clean` `9b8c2b7a…`，工作区均 clean；Java/MRP GitHub default branch 仍为 `main`；RetroArch 本地无 `origin/bb10-adapt` 追踪 ref；push 均为既有成功报告，服务器实时状态未重查。旧发布基线 `191faa6…`/`a4c7069…`/`303aa7d…` 均保留在当前历史中。
+> - 灾备：HDD 主备份（31,455 项 SHA256 PASS）、HDD Worktree 补充备份（11,825 项 PASS；原始 `jit-armv7` 40 状态条目；`experimental-branch-export/` 已核对）及 NFS 远端副本（主 31,455 + 补充 11,825 + 实验导出 7 均 PASS）已完成；四仓库恢复演练与 JIT 原始 Worktree/实验分支恢复演练 PASS；`REMOTE_HOST_VERIFIED_MEDIA_UNKNOWN`，地理隔离与底层物理介质 `NOT_VERIFIED`。
 > - JIT 实验分支：`projects/java` 本地 `experiment/20261223/jit-armv7` @ `686bcaa9…`，基于当前 `bb10-clean` HEAD `2f79cf3f…`（5 个线性提交，默认关闭，无构建产物误提交）；**`ARCHIVED / EXPERIMENTAL / DEFAULT-OFF / NOT-FOR-RELEASE`**，QNX/Q10 原生执行 `NOT_TESTED`，历史性能比解释器慢 16–21%；不合并、不推送、不删除、不进入正式 BAR。
-> - 本轮维护文档更新已完成（`PROJECT-STATE.md`、`TASK_STATE.md`、`docs/INDEX.md`、`docs/PROJECT-CLOSEOUT.md` 维护后记及最终收尾报告），尚未 commit/push；独立只读 Reviewer 审查结果见 `docs/archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`。未操作 Q10、未构建/发布 BAR、未修改备份或五仓库源码/分支。
+> - 本轮维护文档更新已完成（`PROJECT-STATE.md`、`TASK_STATE.md`、`docs/INDEX.md`、`docs/PROJECT-CLOSEOUT.md` 维护后记及最终收尾报告），尚未 commit/push；独立只读 Reviewer 审查结果见 `docs/archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`。未操作 Q10、未构建/发布 BAR、未修改备份或四仓库源码/分支。
 >
 > **历史说明**：以下 2026-12-23 分支整理/阶段摘要及第 1–10 节为历史时间点记录；旧分支、旧 HEAD、旧待办/未测项不代表当前状态，最新状态以 `PROJECT-STATE.md` 顶部摘要和第 27 节为准。
 
@@ -38,7 +38,6 @@
 > - Java：`bb10-clean` merge `bb10-adapt` → `a4c70694883f3c2a1343e546a5d881aef7db4b1b`，已推送 `origin/bb10-clean`，M11 `308dc496…` 已包含。
 > - MRP：`bb10-clean` merge `bb10-adapt` → `e8109a090f4b4df14d54ba6118f21da3e7b65593`，追加 D1 差异级提交 `303aa7d38170fc92745acee6869ea612d060f372`（仅恢复 `BB10-ADAPTATION.md`，4 个 D1 代码文件已等价包含），已推送 `origin/bb10-clean`；旧 `bb10` 历史未进入；D1 分支本地保留。
 > - **最终收尾**：Java/MRP 的 GitHub default branch 保持 `main`（本次明确不切换）；旧 `origin/bb10` 已在备份核验后删除（Java `354476e…`、MRP `fd7d794…`），`origin/main` 未变，`upstream` 未动，本地 `bb10` 分支保留。
-> - NanoCoat：新增顶层 `README.md`/`LICENSE`/`NOTICE`，本地 `main` = `faa404f4b0fbd78cccdd746319a58cc7a938d48c`（含 `UPSTREAM.md`、`4e4e716`），已由用户手动成功推送到 `https://github.com/biglorange/nanocoat-bb10`；本地 `origin` 实际为 `git@github.com:biglorange/nanocoat-bb10.git`，`origin/main` 与本地 HEAD 完全一致，远端发布已验证，工作区 clean；上游为 SquirrelJME GitHub 镜像 `nanocoat/` 子目录参考移植，非 fork，revision `unknown / not established`。
 
 
 > **2026-12-23 最终整理结果**：根仓库整理完成，最终状态
@@ -46,7 +45,7 @@
 > 独立项目：`projects/retroarch`（`bb10-adapt`，保留 M11 `244c8a9c…`）、
 > `projects/java`（`bb10-adapt`，保留 M11 `308dc496…`）、
 > `projects/mrp`（`bb10-adapt`，保留 M11 `72124d92…`；D1 分支 `bb10-d1-midi-decoupling`；
-> 原 `bb10` `fd7d7949…` 保留）、`projects/nanocoat`（独立 Git，`main`，已发布并验证）。
+> 原 `bb10` `fd7d7949…` 保留）。
 > 本地 BAR/输出在 `out/`（不入 Git）；M11 正式 BAR 仍为 84,046,266 B /
 > SHA256 `9b1063953f5a5c5e0026a8558dc0684bc7b01ee084ad9dcf022da544e2443ddf`。
 > 工具链清单 `tools/build/env/`、一键构建 `./build.sh`、文档见 `docs/INDEX.md`；
@@ -115,7 +114,7 @@
 - 连接：`plink` / `pscp`，key `q10-root/keys/id_rsa.ppk`
 - Host key：`SHA256:OiFtjdurVikFuGGihdplNqdJhjxvKFQSNNigSVB0szU`
 - 主机探测：`169.254.0.1` / `192.168.123.108` / `100.74.248.99`
-- 工具链：`bb10-nanocoat/toolchain/bb10-env.sh`、`bb10-qnx.cmake`
+- 工具链：`tools/build/env/qnx.sh`、`bb10-qnx.cmake`
 - 核心：VMRP（`vmrp_libretro_qnx.so`）、nano_j2me（`nano_j2me_libretro_qnx.so`）
 
 ## 3. 历史已完成（2026-12-09 阶段已实机验证记录）
@@ -220,7 +219,7 @@
 
 - 未获授权不重建 BAR、不改 `deploy-136.sh`、不改核心二进制。
 - 不把 VMRP 退出修复回退为 `exit(0)` / `exit(1)`。
-- 不从 `ra136-adapt/` 直接修改 `bb10-mrp/` 或 `bb10-nanocoat/`。
+- 不从 `ra136-adapt/` 直接修改 `bb10-mrp/` 。
 - `deploy-136.sh --apply`、BAR 安装、任何设备写入必须显式授权；默认 `--check`。
 - 保留 ABI / libretro API 兼容性；不随意改编译器参数。
 - 修改 `deploy-136.sh` / `build_cycle.sh` / `q10ctl` 输出或日志逻辑后，必须跑

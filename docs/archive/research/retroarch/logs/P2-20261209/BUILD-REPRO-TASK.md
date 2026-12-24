@@ -15,7 +15,7 @@
 | 源码基线 | `libretro/RetroArch` merge commit `79bfcb19cef9a937dea337bc56dbf23a25bde2a2`（2017-01-09，PR #4389） |
 | PR 审计对象 | `a620e1f89ac64a6f5b2950c0aae10f8f478ca876`（`Lander-Emulation:qnx-bb10` head） |
 | 原始产物 | `ra136-adapt/dist/RetroArch-1_3_6_3-ES2-ra136-20261207.bar` 内 `native/RetroArch`（1,841,654 B，未 strip） |
-| 工具链 | `bb10-nanocoat/toolchain/bb10-env.sh`（NDK 10.3.1.995，qcc/gcc 4.6.3） |
+| 工具链 | `tools/build/env/qnx.sh`（NDK 10.3.1.995，qcc/gcc 4.6.3） |
 
 原始编译参数取自线上二进制 `.GCC.command.line`：单 TU `griffin/griffin.c`、
 `-O2 -fstack-protector-strong -mfloat-abi=softfp -mfpu=vfpv3-d16 -mthumb

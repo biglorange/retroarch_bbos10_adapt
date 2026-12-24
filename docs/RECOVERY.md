@@ -21,8 +21,8 @@ sh tools/recovery/clone-projects.sh
 
 - Existing valid repositories are never overwritten.
 - Projects with configured remotes are cloned if missing. Current registry
-  records configured remotes for the root and all four projects (RetroArch,
-  Java, MRP, NanoCoat); see `projects/repositories.json`.
+  records configured remotes for the root and all three projects (RetroArch,
+  Java, MRP); see `projects/repositories.json`.
 - Projects without a real remote report `REMOTE_PENDING`; clone them manually
   from their real remote or restore from the external backup. URLs are never
   guessed.
@@ -39,7 +39,8 @@ gates — check actual branch tips with `git` and root `PROJECT-STATE.md`):
 - RetroArch `fix/bb10-retroarch-qnx-hardening` → `244c8a9ced5f22af911df64dbeb5809280172e4a` (and `bb10-lfs64` → `93adc9c27a333cbacbe120d8de4f9c6a2012e164`); current maintenance branch `bb10-adapt` advances through authorized maintenance.
 - Java `fix/bb10-java-libretro-environment` → `308dc496ddfda5f1d2504b807ab922289d5aa47a` (and `bb10` → `9925f37ddbbb558d2aaa61bdb68a979bc6b1cc8e`); current maintenance branch `bb10-clean`.
 - MRP `fix/bb10-mrp-qnx-pic` → `72124d92d3be2abb53f1d9ff253959f347c0da34`; `bb10` → `fd7d7949999ef942efcd668c05797536e1a4b8e4`; D1 branch `bb10-d1-midi-decoupling` (preserved on top of original `bb10`); current maintenance branch `bb10-clean`.
-- NanoCoat `main` remote `origin` `https://github.com/biglorange/nanocoat-bb10` (local SSH `git@github.com:biglorange/nanocoat-bb10.git`); historical first standalone publish snapshot `faa404f4b0fbd78cccdd746319a58cc7a938d48c` retained in history. Current maintenance branch/status is authoritative in root `PROJECT-STATE.md`; external backup recovery entry points are in `docs/INDEX.md` and the archived maintenance reports.
+
+Current maintenance branch/status is authoritative in root `PROJECT-STATE.md`; external backup recovery entry points are in `docs/INDEX.md` and the archived maintenance reports.
 
 ## 4. Restore local toolchains and runtime assets
 
@@ -54,9 +55,8 @@ original vendor installation:
 - `out/manifests/bars.json` records all local BAR hashes and original paths.
 - `config/` and `artifacts/baselines/`, `artifacts/cores/`, `artifacts/runtime/`
   are tracked in root and cloned with the repository.
-- Old directories `bb10-mrp/`, `bb10-nanocoat/`, `SquirrelJME/` and
-  unprotected `ra136-adapt/` content are archived locally in
-  `out/archive/legacy/` and in the external backup. Protected
+- Old directory `bb10-mrp/` and unprotected `ra136-adapt/` content are archived
+  locally in `out/archive/legacy/` and in the external backup. Protected
   `ra136-adapt/docs/research/java-font-display/stage-d/` and evidence dirs
   remain local/protected and are not part of git.
 

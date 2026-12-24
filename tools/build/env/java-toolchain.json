@@ -72,7 +72,17 @@
     }
   },
   "build_tools": {
-    "gradle": {"version": "7.6.6", "path": "toolchain/gradle/gradle-7.6.6", "required_for_build": false, "status": "OPTIONAL", "notes": "Not invoked by current NanoCoat CMake build or nano_j2me CMake build; retained local upstream tooling."}
+    "gradle": {
+      "version": "7.6.6",
+      "path": "toolchain/gradle/gradle-7.6.6",
+      "required_for_build": false,
+      "status": "OPTIONAL",
+      "notes": "Optional host Gradle tooling; not required by current builds."
+    }
   },
-  "environment_variables": {"JAVA_HOME": "/usr/lib/jvm/java-17-openjdk", "PATH": "$JAVA_HOME/bin:$PATH", "JAVA8_LEGACY_HOME": "/usr/lib/jvm/java-8-openjdk"}
+  "environment_variables": {
+    "JAVA_HOME": "/usr/lib/jvm/java-17-openjdk",
+    "PATH": "$JAVA_HOME/bin:$PATH",
+    "JAVA8_LEGACY_HOME": "/usr/lib/jvm/java-8-openjdk"
+  }
 }

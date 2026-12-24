@@ -19,7 +19,6 @@ BlackBerry 10 / Q10 RetroArch 1.3.6.3-ES2 适配与维护根仓库，包含项�
   - `projects/retroarch` — RetroArch 1.3.6 BB10/QNX 前端与适配（`bb10-adapt`）
   - `projects/java` — `nano_j2me` Java ME / Libretro Core（`bb10-clean`）
   - `projects/mrp` — VMRP / MRP Core 与共享 MIDI（`bb10-clean`）
-  - `projects/nanocoat` — NanoCoat BB10 参考移植（`main`）
 - **本地/忽略内容**：`out/`（本地构建产物、BAR、日志）、`toolchain/`、`.venv/`；受保护本地路径 `q10-root/`、`Games/`、`.upstream-git/`、`.opencode/` 等不提交、不迁移。
 
 ## 快速开始

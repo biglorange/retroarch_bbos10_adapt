@@ -54,7 +54,7 @@ QNX cross-build uses `bb10-qnx.cmake` from the BB10 toolchain tree:
 
 ```sh
 cmake -S . -B build-qnx -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE=<bb10-nanocoat>/toolchain/bb10-qnx.cmake \
+  -DCMAKE_TOOLCHAIN_FILE=<workspace>/tools/build/env/bb10-qnx.cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DNJ_BUILD_TESTS=OFF -DNJ_BUILD_SDL2=OFF -DNJ_BUILD_CLI=OFF \
   -DNJ_BUILD_LIBRETRO=ON -DNJ_LIBRETRO_NO_SHUTDOWN=OFF \

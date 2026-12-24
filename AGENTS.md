@@ -14,14 +14,14 @@
 
 本 `AGENTS.md` 与 [`docs/operations/AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md) 是 BB10 跨仓库治理规则的**唯一维护来源**；所有主 Agent、子 Agent、独立会话和子仓库任务均适用。子仓库只保留薄规则入口与自身技术规则，不复制整份根规范。
 
-规则优先级：**系统安全要求、用户当前任务明确授权范围及任何 AI/clean-room/许可/安全禁止性约束 > BB10 根统一治理与安全硬规则 > 子仓库专属技术规则与状态 > Agent 通用工作习惯**。子仓库可以更严格，但不能取消根安全约束；**任何子仓库的 AI/clean-room/许可/安全禁止性约束不可由根规则放宽或绕过**（例如 `projects/nanocoat` 含上游 `.noai`，Agent 不得在其中自行新增/修改文件或工作，除非用户明确处理该政策）。
+规则优先级：**系统安全要求、用户当前任务明确授权范围及任何 AI/clean-room/许可/安全禁止性约束 > BB10 根统一治理与安全硬规则 > 子仓库专属技术规则与状态 > Agent 通用工作习惯**。子仓库可以更严格，但不能取消根安全约束；**任何子仓库的 AI/clean-room/许可/安全禁止性约束不可由根规则放宽或绕过**（例如子仓库若含 `.noai` 等禁止性标记，Agent 不得在其中自行新增/修改文件或工作，除非用户明确处理该政策）。
 
 历史文档（`docs/archive/**`、`docs/PROJECT-CLOSEOUT.md`、`docs/validation/**`）只作证据/参考，不代表当前状态或当前操作规范。
 
 ## 2. 仓库边界
 
 - 根管理仓库负责文档、`projects/repositories.json`、共享 `modules/midi-synth`、`tools/`、`config/`、`artifacts/` 与构建编排。
-- `projects/retroarch`、`projects/java`、`projects/mrp`、`projects/nanocoat` 是**独立 Git 仓库**；根仓库不跟踪其源码、不使用 submodule/gitlink、不固定 commit。
+- `projects/retroarch`、`projects/java`、`projects/mrp` 是**独立 Git 仓库**；根仓库不跟踪其源码、不使用 submodule/gitlink、不固定 commit。
 - 不在根文档/构建维护任务中修改子项目源码、分支或历史；需要修改时必须有明确授权并在对应子仓库按其规则执行。
 - 本地/忽略路径：`out/`、`toolchain/`、`.venv/`、`.env.local`、`.deployData` 不入 Git；`q10-root/`、`Games/`、`.upstream-git/`、`.opencode/`、受保护 `ra136-adapt` 子树不得修改或迁移。
 - 默认项目状态为 `PROJECT-CLOSED / MAINTENANCE-ONLY`；已关闭事项不重新列为待办，不重开历史调查。

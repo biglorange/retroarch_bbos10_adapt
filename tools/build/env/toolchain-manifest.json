@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "BB10 RetroArch / Java / MRP / NanoCoat toolchain registry. Generated from existing scripts, historical successful M11 validation records and current host inspection on 2026-12-23.",
+  "description": "BB10 RetroArch / Java / MRP toolchain registry. Generated from existing scripts, historical successful M11 validation records and current host inspection on 2026-12-23.",
   "status_legend": {
     "LOCKED": "Exact version confirmed and locked",
     "VERSION_RANGE_LOCKED": "Acceptable version range validated",
@@ -288,10 +288,8 @@
       "version": "7.6.6",
       "version_policy": "LOCKED",
       "architecture": "host java",
-      "purpose": "Upstream SquirrelJME tooling retained",
-      "consumers": [
-        "nanocoat optional"
-      ],
+      "purpose": "Optional host Java build tooling",
+      "consumers": [],
       "invocation": "toolchain/gradle/gradle-7.6.6/bin/gradle",
       "required": false,
       "build_profile": "optional",
@@ -300,11 +298,9 @@
       "environment_variables": [
         "JAVA_HOME"
       ],
-      "historical_success_evidence": [
-        "bb10-nanocoat docs history"
-      ],
+      "historical_success_evidence": [],
       "status": "OPTIONAL",
-      "notes": "Current NanoCoat CMake build does not invoke Gradle."
+      "notes": "Optional host tooling; not required or invoked by current builds."
     },
     {
       "tool_name": "blackberry-nativepackager",
@@ -486,10 +482,9 @@
       "version": "3.31.6",
       "version_policy": "VERSION_RANGE_LOCKED",
       "architecture": "x86_64",
-      "purpose": "Configure Java/NanoCoat cross builds",
+      "purpose": "Configure Java cross builds",
       "consumers": [
-        "java",
-        "nanocoat"
+        "java"
       ],
       "invocation": "cmake",
       "required": true,
@@ -512,8 +507,7 @@
       "architecture": "x86_64",
       "purpose": "CMake generator",
       "consumers": [
-        "java",
-        "nanocoat"
+        "java"
       ],
       "invocation": "ninja / cmake -G Ninja",
       "required": true,

@@ -384,7 +384,7 @@ Never overwrite user changes or revert unrelated work without authorization.
 ### 6.9 Preserved BB10/RetroArch-specific constraints
 
 - Preserve the VMRP exit fix (`br_exit`/`mr_exit` callback); do not revert to `exit(0)`/`exit(1)`.
-- Do not modify `bb10-mrp/` or `bb10-nanocoat/` from `ra136-adapt/` work; keep the adaptation directory self-contained.
+- Do not modify `bb10-mrp/` from `ra136-adapt/` work; keep the adaptation directory self-contained.
 
 These constraints are additional to the general baseline, Git, and device-operation rules above.
 

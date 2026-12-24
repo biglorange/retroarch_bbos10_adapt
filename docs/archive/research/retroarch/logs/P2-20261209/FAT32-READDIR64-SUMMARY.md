@@ -19,7 +19,7 @@
    `-m32 -D_FILE_OFFSET_BITS=64` 与 `-m64` 都能列出全部 8 项。control 组三者一致。
 5. **核心评估**：VMRP 与 nano_j2me 都导入 32 位 `readdir`；两者用同一 flag
    重建成功，ABI 差异仅 off_t 家族。**本轮不部署核心**。
-6. **未触碰**：`bb10-mrp/`、`bb10-nanocoat/`、发布 BAR、设备、`deploy-136.sh`。
+6. **未触碰**：`bb10-mrp/`、发布 BAR、设备、`deploy-136.sh`。
 
 ## 未验证
 

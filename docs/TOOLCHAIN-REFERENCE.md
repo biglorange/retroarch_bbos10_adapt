@@ -18,7 +18,7 @@ Human-readable view generated from `tools/build/env/toolchain-manifest.json`. Do
 | uv | host-tool | 0.14.0 | HOST_PROVIDED | production-host | no | Create/install the pinned FreeType venv; `uv venv / uv pip install` |
 | java-jdk-17 | java | 17.0.21.1+2 | LOCKED | production-host | yes | Host javac for fixture/JAR generation and Java-based BBNDK packaging tools; `$JAVA_HOME/bin/java; $JAVA_HOME/bin/javac --release 8 for primary fixtures (some legacy diagnostic scripts use -source 8 -target 8)` |
 | java8-legacy-runtime | java | 1.8.0_514-b01 | HOST_PROVIDED | deploy-legacy | no | Legacy TLSv1 BarDeploy sideload helper only; `/usr/lib/jvm/java-8-openjdk/jre/bin/java` |
-| gradle | java-build-tool | 7.6.6 | OPTIONAL | optional | no | Upstream SquirrelJME tooling retained; `toolchain/gradle/gradle-7.6.6/bin/gradle` |
+| gradle | java-build-tool | 7.6.6 | OPTIONAL | optional | no | Optional host Java build tooling; `toolchain/gradle/gradle-7.6.6/bin/gradle` |
 | blackberry-nativepackager | bar-tool | BBNDK 10.3.1 BarPackager.jar (2014) | LOCKED | optional-package | no | Native BAR packaging host tool; `blackberry-nativepackager (uses JAVA_HOME java)` |
 | blackberry-deploy | deploy-tool | BBNDK 10.3.1 BarDeploy.jar | LOCKED | deploy | no | Device install/uninstall/launch host utility (not executed in consolidation); `blackberry-deploy` |
 | blackberry-barchecker | bar-tool | BBNDK 10.3.1 BarChecker.jar (2014-08-08) | LOCKED | production-host | yes | Validate BAR metadata and contents; `blackberry-barchecker <bar>` |
@@ -26,7 +26,7 @@ Human-readable view generated from `tools/build/env/toolchain-manifest.json`. Do
 | docker-engine | container-runtime | 29.10.2 build 57d3ebd50e (Compose 5.8.1) | HOST_PROVIDED | research | no | Container runtime retained only for research Clang/LLD environment; `docker (research only)` |
 | xiazy-clang19-lld | alternative-compiler | clang 19.1.7 (3+b1), LLD 19.1.7, binutils 2.45 (Debian trixie) | RESEARCH_ONLY | research | no | Research/alternative toolchain; not production; `docker image ghcr.io/xiazy/blackberry10-toolchain@sha256:66e1ff0f8d994bf560ba7dd180c2bef9e595b3fde2a97dd45e6f809ee1ee5feb` |
 | gnu-make | host-build | 4.4.1 | HOST_PROVIDED | production-host | yes | Makefile evaluation; `make` |
-| cmake | host-build | 3.31.6 | HOST_PROVIDED | production-host | yes | Configure Java/NanoCoat cross builds; `cmake` |
+| cmake | host-build | 3.31.6 | HOST_PROVIDED | production-host | yes | Configure Java cross builds; `cmake` |
 | ninja | host-build | 1.13.2 | HOST_PROVIDED | production-host | yes | CMake generator; `ninja / cmake -G Ninja` |
 | gcc-host | host-validation | 16.2.1 | HOST_PROVIDED | host-validation | no | Host unit tests and ASan/UBSan validation only; `gcc` |
 | git | vcs | 2.98.0 | HOST_PROVIDED | production-host | yes | Independent project Git repositories and recovery; `git` |

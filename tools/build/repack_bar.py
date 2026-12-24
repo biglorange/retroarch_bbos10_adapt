@@ -200,16 +200,6 @@ def main() -> int:
             add_tree(nano_info,
                      os.path.join(tmp, "native", "info", "nano_j2me_libretro.info"))
 
-        # Optional SquirrelJME NanoCoat Java core.  RetroArch's BB10 core
-        # scanner maps *_qnx.so to the same base name with .info.
-        java_core = os.path.join(dist, "java", "squirreljme_libretro_qnx.so")
-        java_info = os.path.join(dist, "java", "squirreljme_libretro.info")
-        if os.path.exists(java_core) and os.path.exists(java_info):
-            add_tree(java_core,
-                     os.path.join(tmp, "native", "lib", "squirreljme_libretro_qnx.so"))
-            add_tree(java_info,
-                     os.path.join(tmp, "native", "info", "squirreljme_libretro.info"))
-
         # The runtime files are read from the BB10 system directory, not from
         # the BAR.  They are placed next to the BAR for a manual SD-card copy.
         # Do not embed them in native/lib: RetroArch would try to load them.

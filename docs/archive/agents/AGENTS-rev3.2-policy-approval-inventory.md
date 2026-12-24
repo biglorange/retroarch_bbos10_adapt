@@ -31,7 +31,7 @@ No file was modified. No build, deploy, device access, commit or push was perfor
 5. **Two policy-relevant changes are outside the D-3…D-12 ledger** and therefore have no approval ID at all:
    - §3.6 line 150 reframes the 28%/388k/98% figures as historical measurements, not current telemetry.
    - §3.6 line 153 changes "Daily dashboard:" to "Daily dashboard **target**:", which softens a monitoring rule.
-6. **D-12 is a genuine strengthening, not a clarification.** Original §5.6 carries no rule level; rev3.2 §6.9 is `[HARD]`. Combined with the new D-1 interpretation clause, this makes the VMRP exit fix and the `bb10-mrp/` / `bb10-nanocoat/` boundary non-overridable by task instructions.
+6. **D-12 is a genuine strengthening, not a clarification.** Original §5.6 carries no rule level; rev3.2 §6.9 is `[HARD]`. Combined with the new D-1 interpretation clause, this makes the VMRP exit fix and the `bb10-mrp/` boundary non-overridable by task instructions.
 7. **Two referenced review artifacts do not exist in the workspace**: the "rev2 independent review report" and the "rev3 independent review report". The rev3 coverage review also expected a separate targeted audit report, which is also absent. Approval status for D-1 and D-2 rests only on the current task brief, not on a written approval record.
 
 ---
@@ -285,7 +285,7 @@ Do not pretend to have inspected unavailable files or executed unrun commands. F
   user approval. Default to `--check`.
 - Preserve the VMRP exit fix (`br_exit`/`mr_exit` callback); do not revert to
   `exit(0)`/`exit(1)`.
-- Do not modify `bb10-mrp/` or `bb10-nanocoat/` from `ra136-adapt/` work; keep the
+- Do not modify `bb10-mrp/` from `ra136-adapt/` work; keep the
   adaptation directory self-contained.
 ```
 
@@ -294,7 +294,7 @@ Do not pretend to have inspected unavailable files or executed unrun commands. F
 ### 6.9 [HARD] Safety: Preserved BB10/RetroArch-Specific Constraints
 
 - Preserve the VMRP exit fix (`br_exit`/`mr_exit` callback); do not revert to `exit(0)`/`exit(1)`.
-- Do not modify `bb10-mrp/` or `bb10-nanocoat/` from `ra136-adapt/` work; keep the adaptation directory self-contained.
+- Do not modify `bb10-mrp/` from `ra136-adapt/` work; keep the adaptation directory self-contained.
 
 These constraints remain in force in addition to the general baseline, Git, and device-operation rules above.
 ```
@@ -413,7 +413,7 @@ Grouped by decision type. No recommendation to approve anything is made here.
 6. **D-9** — Adopt "planning targets, not quotas" framing.
 7. **D-10** — Adopt the fresh/cached/tool/output token distinction.
 8. **D-11** — Adopt the explicit no-file-request / no-read / supplied-material-only override sentence.
-9. **D-12** — Promote the VMRP exit fix and `bb10-mrp/`/`bb10-nanocoat/` boundary to `[HARD]`.
+9. **D-12** — Promote the VMRP exit fix and `bb10-mrp/` boundary to `[HARD]`.
 
 **B. Decide on changes that have no D-ID**
 

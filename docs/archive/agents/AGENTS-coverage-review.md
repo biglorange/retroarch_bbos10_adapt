@@ -48,7 +48,7 @@
 - `tail -n 40`、`80 lines`、`plink`、`tools/build_cycle.sh`
 - `deploy-136.sh --check`、`deploy-136.sh --apply`
 - `br_exit`、`mr_exit`、`exit(0)`、`exit(1)`
-- `bb10-mrp/`、`bb10-nanocoat/`、`ra136-adapt/`
+- `bb10-mrp/`、`ra136-adapt/`
 - `need_files`
 - `FACT`、`INFERENCE`、`HYPOTHESIS`、`UNKNOWN`
 - `PASS`、`FAIL`、`NOT TESTED`、`NOT VERIFIED`、`BLOCKED`

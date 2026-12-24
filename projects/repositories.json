@@ -115,51 +115,6 @@
       "worktree_clean": true,
       "build_script_commit": "9b8c2b7a53888f87f3bb6d36d4e3e7e8c6cfb664",
       "build_script_status": "COMMITTED_PUSHED"
-    },
-    {
-      "name": "nanocoat",
-      "path": "projects/nanocoat",
-      "independent_git": true,
-      "remote_configured": true,
-      "remote_url": "git@github.com:biglorange/nanocoat-bb10.git",
-      "observed_branch": "main",
-      "observed_head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "status": "PUBLISHED_SYNCED",
-      "notes": "Published and verified: local main == origin/main; standalone Nanocoat build path and legacy repack helper path fixed and pushed; upstream provenance in UPSTREAM.md.",
-      "upstream_project": "SquirrelJME",
-      "upstream_mirror": "https://github.com/SquirrelJME/SquirrelJME",
-      "upstream_source_directory": "nanocoat/",
-      "upstream_revision": "unknown / not established",
-      "relationship": "BB10 reference port / platform adaptation; not a GitHub fork",
-      "upstream_doc": "projects/nanocoat/UPSTREAM.md",
-      "pushed": true,
-      "remote_main_oid": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "top_level_docs": [
-        "README.md",
-        "UPSTREAM.md",
-        "LICENSE",
-        "NOTICE",
-        "license.mkd",
-        "docs/NOTICE.txt"
-      ],
-      "remote_repository": "https://github.com/biglorange/nanocoat-bb10",
-      "remotes": {
-        "origin": "git@github.com:biglorange/nanocoat-bb10.git"
-      },
-      "branch": "main",
-      "development_branch": "main",
-      "head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "remote_head": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "remote_status": "PUBLISHED",
-      "push_verified": true,
-      "worktree_clean": true,
-      "remote_http_url_mismatch_note": "Local origin is SSH git@github.com:biglorange/nanocoat-bb10.git (same GitHub repository as https://github.com/biglorange/nanocoat-bb10); remote URL was not modified by this task.",
-      "upstream_repository": "https://github.com/SquirrelJME/SquirrelJME",
-      "upstream_source_path": "nanocoat/",
-      "remote_branch": "main",
-      "remote_branch_oid": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "build_script_commit": "cb8f55be75396915e6fe0ef7b685901efba074f9",
-      "build_script_status": "COMMITTED_PUSHED"
     }
   ]
 }

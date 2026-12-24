@@ -64,8 +64,7 @@ isolated custom build output directory; default remains `out/`.
   `untracked_digest`, `source_fingerprint` (audit only), and `version`.
 - Composite version = root repository tag/base + aggregate dirty suffix:
   `build_dirty = root_dirty OR any(participating_project_dirty)`. The default build
-  participates in the root + `retroarch`, `java`, `mrp`, `nanocoat`; NanoCoat is optional and
-  can be excluded via `BB10_PARTICIPATING_PROJECTS=retroarch,java,mrp` (or source-state
+  participates in the root + `retroarch`, `java`, `mrp` (or via source-state
   `--participating`). The same list drives both aggregate dirty calculation and the actual
   build steps: an excluded project is not built, its output is omitted from manifest/artifacts,
   and its dirty state does not change the composite version. `retroarch`, `java` and `mrp`
@@ -125,15 +124,13 @@ isolated custom build output directory; default remains `out/`.
    `out/cores/vmrp_libretro_qnx.so`, `out/cores/vmrp_libretro_qnx-nomidi.so`.
 4. Build Java ME core from current `projects/java`:
    `projects/java/bb10-adapt/scripts/build-nano-136.sh` → `out/cores/nano_j2me_libretro_qnx.so`.
-5. Build NanoCoat core from current `projects/nanocoat`: `projects/nanocoat/scripts/build-core.sh` →
-   `out/cores/squirreljme_libretro_qnx.so`.
-6. Package BAR using stock base `out/releases/stock/RetroArch-1_3_6_3-ES2.bar`,
+5. Package BAR using stock base `out/releases/stock/RetroArch-1_3_6_3-ES2.bar`,
    `tools/build/repack-bar-frontend.py`, `tools/build/repack-bar-136.py`, `config/info`,
    `artifacts/cores/*.info`, `artifacts/baselines/baseline-20261207/MHeiM.ttf`;
    repack tools receive `--application-version <numeric BAR version>`; output filename
    `out/releases/build-<timestamp>/RetroArch-BB10-<bar-version>-ES2-<aggregate-version>-<timestamp>.bar`.
-7. Validate BAR metadata/payloads (`tools/build/validate-bar.py`) and run `blackberry-barchecker`.
-8. In `release` mode only (after build/BAR validation), run `tools/build/run-basic-tests.sh` and
+6. Validate BAR metadata/payloads (`tools/build/validate-bar.py`) and run `blackberry-barchecker`.
+7. In `release` mode only (after build/BAR validation), run `tools/build/run-basic-tests.sh` and
    record `tests_result=PASS`; write manifest. Normal `build` records `tests_result=NOT_RUN`
    (run `./build.sh test` separately). Basic tests cover ELF32/ARM/ABI, required libs,
    libretro exports, BAR metadata/payload/barchecker, manifest LFS64 gate, and the fast MRP
@@ -148,8 +145,7 @@ validation assets remain in `artifacts/` and are not deleted or used as build ga
 
 - **RetroArch**: QCC 4.6.3 `-Vgcc_ntoarmv7le`, single TU `griffin/griffin.c` + 3 NEON asm objects, PIE; canonical `release` has LFS64 (`-D_FILE_OFFSET_BITS=64`) ON by default with compile-time `off_t`/`__OFF_BITS__` ABI check; `release-lfs64` is a compatibility alias; `off32`/`--no-lfs64` is diagnostic-only and rejected by normal build/BAR gates; builds current `projects/retroarch` tree and records Git state only in BUILD-INFO.
 - **MRP / VMRP**: `Makefile.qnx.native`, `CC=qcc`, `VMRP_ENABLE_MIDI=1/0`, `MIDI_DIR=$PROJECT_ROOT/modules/midi-synth`, no TEXTREL; builds current tree without M11/D1 history gates.
-- **Java / nano_j2me**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `NJ_LIBRETRO_LETTERBOX=enabled`, Release, libretro only; builds current tree without VERIFIED_COMMIT/clean gate.
-- **NanoCoat**: CMake + Ninja with `projects/nanocoat/toolchain/bb10-qnx.cmake`, `squirreljme_libretro` target; builds current source tree; upstream revision remains `unknown / not established`.
+- **Java / nano_j2me**: CMake + Ninja with shared `tools/build/env/bb10-qnx.cmake` and `tools/build/env/qnx.sh`, `NJ_LIBRETRO_LETTERBOX=enabled`, Release, libretro only; builds current tree without VERIFIED_COMMIT/clean gate.
 
 ### Java compilation compatibility target (evidence-based)
 

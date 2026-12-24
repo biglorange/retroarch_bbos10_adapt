@@ -54,7 +54,7 @@
 
 | 项目 | 结果 |
 |---|---|
-| BBNDK | 工作区 `bb10-nanocoat/toolchain/bbndk`（BBNDK 10.3.1 / QNX 7.1） |
+| BBNDK | 工作区 `toolchain/bbndk`（BBNDK 10.3.1 / QNX 7.1） |
 | `QNX_HOST` | `.../host_10_3_1_12/linux/x86` |
 | `QNX_TARGET` | `.../target_10_3_1_995/qnx6` |
 | 编译器 | `qcc`（QCC 4.6.3），`-Vgcc_ntoarmv7le -D_QNX_SOURCE`；qcc 支持 `gcc_ntoarmv7le_cpp/gpp` 目标，但 PATH 中无独立 `q++` 命令 |
@@ -78,7 +78,7 @@
 实际构建命令：
 
 ```sh
-. $PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh
+. $PROJECT_ROOT/tools/build/env/qnx.sh
 make -C $WORKTREES_ROOT/mrp-bb10-clean \
   -f Makefile.qnx.native \
   CC=qcc \

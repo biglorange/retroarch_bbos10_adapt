@@ -27,7 +27,7 @@
 
 - [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md) — 原根 `PROJECT-STATE.md` 完整历史原文归档（2026-12-24 前全部维护/阶段记录；非当前权威状态）。
 - [`archive/management/TASK_STATE-HISTORY-20261224.md`](archive/management/TASK_STATE-HISTORY-20261224.md) — 原根 `TASK_STATE.md` 完整历史交接记录归档（根目录已不再保留独立 TASK_STATE）。
-- [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — 2026-12-23 最终维护收尾报告：五仓库发布基线、JIT 实验审计、灾备入口、变更/安全审计。
+- [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — 2026-12-23 最终维护收尾报告：四仓库发布基线、JIT 实验审计、灾备入口、变更/安全审计。
 - [`archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md) — 2026-12-24 维护：LFS64 默认开启、QNX 前端生命周期修复与回归门禁、Q10 最小人工验证。
 - [`archive/management/UNIFIED-LOGGING-20261224.md`](archive/management/UNIFIED-LOGGING-20261224.md) — 2026-12-24 维护补丁：RetroArch 文件日志 + Java/MRP `GET_LOG_INTERFACE` 统一日志、Host/QNX 验证与本地提交。
 - [`archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](archive/management/DEVELOPMENT-GOVERNANCE-20261224.md) — 2026-12-24 跨仓库治理规范：任务生命周期、文档治理、版本引用/参数配置规则、子仓库规则继承、q10ctl 只读盘点与下一项任务计划。

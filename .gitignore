@@ -3,15 +3,12 @@
 /q10-root/
 /Games/
 /.opencode/
-/SquirrelJME/
 /ra136-adapt/
 
 # Independent project repositories (each has its own .git)
 /projects/retroarch/
 /projects/java/
 /projects/mrp/
-/projects/nanocat/
-/projects/nanocoat/
 
 # Local toolchains, virtual environments and secrets
 /toolchain/

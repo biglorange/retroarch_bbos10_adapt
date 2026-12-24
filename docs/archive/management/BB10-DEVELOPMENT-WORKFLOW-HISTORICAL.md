@@ -1,6 +1,6 @@
 # 历史归档：BB10 开发工作流（consolidation 前参考）
 
-> **历史归档说明（2026-12-24 文档治理）**：本文件由原 `docs/BB10-DEVELOPMENT-WORKFLOW.md`（blob `d60622077022017331da5f6e1e4122e0777fbc43`）迁移并重命名，完整保留原文。文件记录 consolidation 之前的开发流程、旧路径（如 `ra136-adapt/scripts/`、`bb10-mrp/`、`bb10-nanocoat/`）与旧项目状态（如 `PAUSED`），**仅作历史参考，不是当前操作规范或当前状态依据**。当前状态见根 [`PROJECT-STATE.md`](../../../PROJECT-STATE.md)，文档索引见 [`docs/INDEX.md`](../../../docs/INDEX.md)，构建/验证见 [`docs/BUILD-AND-VALIDATION.md`](../../../docs/BUILD-AND-VALIDATION.md)，Q10 真机操作边界见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../../docs/operations/Q10-DEVICE-OPERATIONS.md)。
+> **历史归档说明（2026-12-24 文档治理）**：本文件由原 `docs/BB10-DEVELOPMENT-WORKFLOW.md`（blob `d60622077022017331da5f6e1e4122e0777fbc43`）迁移并重命名；正文按当前工作树清理要求做了最小引用更新，其余保留原文。文件记录 consolidation 之前的开发流程、旧路径（如 `ra136-adapt/scripts/`、`bb10-mrp/`）与旧项目状态（如 `PAUSED`），**仅作历史参考，不是当前操作规范或当前状态依据**。当前状态见根 [`PROJECT-STATE.md`](../../../PROJECT-STATE.md)，文档索引见 [`docs/INDEX.md`](../../../docs/INDEX.md)，构建/验证见 [`docs/BUILD-AND-VALIDATION.md`](../../../docs/BUILD-AND-VALIDATION.md)，Q10 真机操作边界见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../../docs/operations/Q10-DEVICE-OPERATIONS.md)。
 
 ---
 
@@ -120,7 +120,7 @@
 
 `[CONFIRMED]` 本阶段保护范围：
 
-- `bb10-mrp/`、`bb10-nanocoat/`
+- `bb10-mrp/`
 - `ra136-adapt/docs/research/java-font-display/stage-d/`
 - 所有 `evidence/`、`q10-root/`、`Games/Java/`
 - `.upstream-git/`、`.opencode/`、`.git/`（含各子仓库 `.git/`）
@@ -154,7 +154,7 @@ Git 边界 `[OBSERVED]`：
 - 三个核心仓库均为独立 Git 仓库，各自独立提交；根管理仓库不追踪 `ra136-adapt/work/` 下内容（`.gitignore`）。
 - `modules/midi-synth` 与 `ra136-adapt/work/src/input_probe` 当前没有独立 Git 仓库且位于根仓库忽略目录；其版本管理方式 `[UNKNOWN]`，修改前需先明确归属与授权。
 - 不得在根仓库使用 `git add -A` 混合提交子仓库或无关工作区内容。
-- 冻结发行物、受保护原始项目目录（`bb10-mrp/`、`bb10-nanocoat/`）不得当作普通开发目录。
+- 冻结发行物、受保护原始项目目录（`bb10-mrp/`）不得当作普通开发目录。
 
 ---
 
@@ -169,7 +169,7 @@ Git 边界 `[OBSERVED]`：
 说明：
 
 - 目标 ABI/架构（生产）`[CONFIRMED]`：ARMv7le、ELF32 little-endian ARM EABI5、softfp；前端 PIE（ET_DYN），核心为 ET_DYN 共享库。
-- `bb10-nanocoat/toolchain/bb10-env.sh` 与 `bb10-qnx.cmake` 为受保护文件，具体环境变量/搜索路径 `[UNKNOWN]`，仅确认生产脚本依赖其提供 `qcc`/sysroot。
+- `tools/build/env/qnx.sh` 与 `bb10-qnx.cmake` 为受保护文件，具体环境变量/搜索路径 `[UNKNOWN]`，仅确认生产脚本依赖其提供 `qcc`/sysroot。
 - Clang 19 备用路线要点见第 5.4 节；GCC9 不出现在任何命令或可选工具链模板中。
 
 ---
@@ -207,7 +207,7 @@ sh ra136-adapt/scripts/build-retroarch-136.sh <off32|off64|release-lfs64|both> [
 
 `[CONFIRMED]` `build-retroarch-136.sh:171-314`：
 
-- 环境：`. "$WS/bb10-nanocoat/toolchain/bb10-env.sh"`（受保护，内部 `[UNKNOWN]`）；`CC=qcc`，`TARGET=-Vgcc_ntoarmv7le`。
+- 环境：`. "$WS/tools/build/env/qnx.sh"`（受保护，内部 `[UNKNOWN]`）；`CC=qcc`，`TARGET=-Vgcc_ntoarmv7le`。
 - 编译参数要点：`-O2 -fstack-protector-strong -mfloat-abi=softfp -mfpu=vfpv3-d16 -mthumb -mlittle-endian -fPIE -frecord-gcc-switches -marm -mcpu=cortex-a9 -mfpu=neon -std=gnu99`；`-Wall -Wno-switch -Wno-parentheses -Wno-unused`；大量 `HAVE_*` 宏（BB10、EGL、GLESv2、GLSL、FREETYPE、NEON、NETWORKING、`_FORTIFY_SOURCE=2` 等）；include `$QNX_TARGET/usr/include/freetype2`、`$QNX_TARGET/../target-override/usr/include`、`$SRC/libretro-common/include`。
 - 编译单元：`griffin/griffin.c` 单 TU，另编译 3 个 NEON 汇编对象（`float_to_s16_neon.S`、`s16_to_float_neon.S`、`sinc_resampler_neon.S`）。
 - 链接：`qcc -Vgcc_ntoarmv7le -fPIE -pie` + `-lbps -lpackageinfo -lsocket -lasound -lOpenAL -lpng -lc -lz -lscreen -lEGL -lGLESv2 -lfreetype -lm`。
@@ -219,7 +219,7 @@ sh ra136-adapt/scripts/build-retroarch-136.sh <off32|off64|release-lfs64|both> [
 | `off64` | `ra136-adapt/work/build/retroarch-136-off64/` | 追加 `-D_FILE_OFFSET_BITS=64` |
 | `release-lfs64` | `ra136-adapt/work/build/release-lfs64/` | 使用 `79bfcb19` 源码 + P03，追加 `-D_FILE_OFFSET_BITS=64`；该目录为脚本独立输出目录；LFS64 已集成正式基线的状态见 2.5 |
 
-- 输出隔离：清理仅限上述白名单目录，使用 `find -mindepth 1 -delete`；不写入 `bb10-mrp/` 或 `bb10-nanocoat/`。
+- 输出隔离：清理仅限上述白名单目录，使用 `find -mindepth 1 -delete`；不写入 `bb10-mrp/`。
 - `BUILD-INFO.txt` 记录：`source_head`、`source_dirty`、`source_status_count`、`source_diff_sha256`、`patch_dir_sha256`、`upstream_commit` 等 `[CONFIRMED]` `PROJECT-STATE.md:86-91`。
 - `-D_FILE_OFFSET_BITS=64` 机制：QNX 据此推导 `__OFF_BITS__=64`，使 `readdir/stat/lseek/fopen/open` 等映射到 `*64` 符号 `[CONFIRMED]` `build-retroarch-136.sh:231-235`。
 
@@ -241,7 +241,7 @@ sh ra136-adapt/scripts/build-retroarch-136.sh <off32|off64|release-lfs64|both> [
 
 - `[CONFIRMED]` 正式源码：`projects/java/`（CMake ≥3.16，C99，项目版本 0.6.1）。
 - `[CONFIRMED]` 正式脚本：`ra136-adapt/scripts/build-nano-136.sh`：
-  - 加载 `bb10-env.sh`，使用工具链文件 `../bb10-nanocoat/toolchain/bb10-qnx.cmake`（受保护，内部 `[UNKNOWN]`）；
+  - 加载 `bb10-env.sh`，使用工具链文件 `../tools/build/env/bb10-qnx.cmake`（受保护，内部 `[UNKNOWN]`）；
   - 构建目录 `ra136-adapt/work/build/nano-letterbox`；
   - CMake/Ninja 参数：`-G Ninja -DCMAKE_BUILD_TYPE=Release -DNJ_BUILD_TESTS=OFF -DNJ_BUILD_SDL2=OFF -DNJ_BUILD_CLI=OFF -DNJ_BUILD_LIBRETRO=ON -DNJ_LIBRETRO_NO_SHUTDOWN=OFF -DNJ_BUILD_POSIX_NETWORK=OFF -DNJ_BUILD_WEB=OFF -DNJ_BUILD_EMBEDDED_PORTS=OFF -DNJ_LIBRETRO_LETTERBOX=enabled`；
   - 构建目标 `nano_j2me_libretro`，输出 `work/build/nano-letterbox/libretro/nano_j2me_libretro.so`；
@@ -453,7 +453,7 @@ GIT_OPTIONAL_LOCKS=0 git -C <repo> --no-optional-locks branch --show-current
 - <明确文件/目录列表>
 
 ## 明确排除范围
-- bb10-mrp/、bb10-nanocoat/
+- bb10-mrp/
 - ra136-adapt/docs/research/java-font-display/stage-d/、D4 项目及所有 evidence/
 - q10-root/、Games/Java/、.upstream-git/、.opencode/、.git/
 - 冻结基线 baseline-*、release/、已发布 dist/ 产物
@@ -507,7 +507,7 @@ GIT_OPTIONAL_LOCKS=0 git -C <repo> --no-optional-locks branch --show-current
 6. **旧源码快照来源**：`off32/off64` 默认源 `work/src/retroarch-136-es2`（ShiftyAxel `f6ebceb…`）为旧快照；原版 2017 前端不可由公开材料精确重建（`PROJECT-STATE.md:55`）。前端 `version.h` 写 `1.4.0`，`pkg/qnx/bar-descriptor.xml` 写 `1.3.6 build 3`；`pkg/qnx/.cproject` 引用旧 `src/` 布局，不能直接作为当前构建入口。
 7. **旧配置与设备路径**：`ra136-adapt/README.md`、`BAR-PACKAGING.md` 部分旧描述把配置写在 appdata `data/`、输入映射写旧键值、回滚路径写 `data/.ra136-adapt-backup-*`；实际 `deploy-136.sh` 与 `KNOWN-ISSUES.md:124-126,157-187` 显示配置在 `/accounts/1000/shared/misc/retroarch/` 并逐键合并，备份在 `$CONFIG_DIR/.ra136-adapt-backup-*`，输入映射以 `config/retroarch-1.3.6.cfg` 与脚本为准。`README.md:265-268`、`source-inventory.md:11-12` 与 `docs/archive/research/toolchain-comparison/TOOLCHAIN-COMPARISON-REPORT.md` 对 VMRP/nano 大小记录也不一致。属文档同步问题。
 8. **其他**：
-   - `bb10-nanocoat/toolchain/bb10-env.sh`、`bb10-qnx.cmake`、`bb10-mrp/tools/repack_bar.py` 内部实现受保护未读取；
+   - `tools/build/env/qnx.sh`、`bb10-qnx.cmake`、`bb10-mrp/tools/repack_bar.py` 内部实现受保护未读取；
    - `modules/midi-synth/README.md:130` 引用 `../docs/MRP_MIDI_AUDIO.md` 实际不存在；
    - `projects/mrp` 的 `Makefile.qnx`（Unicorn）依赖目录在当前布局不存在；
    - 无统一候选产物验收/提升检查表脚本；
@@ -518,7 +518,7 @@ GIT_OPTIONAL_LOCKS=0 git -C <repo> --no-optional-locks branch --show-current
 
 | 类别 | 事项 |
 |---|---|
-| 可能阻止构建/发布（需先解决或明确授权） | VMRP 正式核心精确构建命令/源码快照 `[UNKNOWN]`（311,359 B 与 306,639 B 已分类 `DIFFERENT SOURCE`）；BUILD-INFO 溯源不一致；`build-nano-136.sh` 直接覆盖 `cores/` 的风险；缺少统一验收门禁；`bb10-nanocoat` 工具链内部配置 `[UNKNOWN]` |
+| 可能阻止构建/发布（需先解决或明确授权） | VMRP 正式核心精确构建命令/源码快照 `[UNKNOWN]`（311,359 B 与 306,639 B 已分类 `DIFFERENT SOURCE`）；BUILD-INFO 溯源不一致；`build-nano-136.sh` 直接覆盖 `cores/` 的风险；缺少统一验收门禁 |
 | 仅历史归档/文档同步问题（不阻止当前冻结基线使用） | `release-lfs64` 历史产物索引；嵌套文档副本差异；旧源码快照/旧 `.cproject` 布局；旧 README/BAR-PACKAGING 路径描述；核心大小历史记录不一致；缺失的 `MRP_MIDI_AUDIO.md`；`tests/lowpage_decode_test.c` 未接入 Makefile |
 
 不要为追求文档完整而重新开启已完成技术项目（D4、Java 字体研究、LFS64 已确认集成结论、VMRP 退出修复等）。

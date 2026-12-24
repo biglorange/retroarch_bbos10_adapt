@@ -20,12 +20,12 @@
 
 | 项目 | 实际结果 |
 |---|---|
-| 正式 QNX SDK | 工作区 BBNDK 10.3.1：`bb10-nanocoat/toolchain/bbndk` |
+| 正式 QNX SDK | 工作区 BBNDK 10.3.1：`toolchain/bbndk` |
 | QNX_HOST | `.../bbndk/host_10_3_1_12/linux/x86` |
 | QNX_TARGET | `.../bbndk/target_10_3_1_995/qnx6` |
 | 编译器 | `qcc`，CMake 识别 `QCC 4.6.3`；目标 `-Vgcc_ntoarmv7le`；`-D_QNX_SOURCE` |
-| 工具链文件 | `$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-qnx.cmake` |
-| 环境脚本 | `$PROJECT_ROOT/bb10-nanocoat/toolchain/bb10-env.sh` |
+| 工具链文件 | `$PROJECT_ROOT/tools/build/env/bb10-qnx.cmake` |
+| 环境脚本 | `$PROJECT_ROOT/tools/build/env/qnx.sh` |
 | 主机工具 | CMake 3.31.6、Ninja 1.13.2、GNU make、readelf/objdump/nm/file |
 | sysroot 关键库 | `armle-v7/lib/libc.so`、`libm.so`、`libsocket.so`；`usr/lib/libfreetype.so` 及 `usr/include/freetype2` 存在 |
 | FreeType 依赖 | Java clean 构建使用内建 TTF rasterizer；本轮 QNX 构建未链接外部 FreeType |
@@ -173,7 +173,7 @@
 - clean worktree `java-bb10-clean`：branch `bb10-clean`、HEAD `16221d75…`、dirty=0，源文件未修改；
 - 根仓库 Git HEAD `738cda07…`、index SHA `9c83566…`、config SHA `bf9c…` 未变化；在 M5 文档改动基础上仅新增本轮验证报告/状态与 artifacts 证据；未 stage/commit/tag/push；
 - 编译目录仅位于批准的 `/tmp/bb10-java-validation/`；可复核产物副本归档于 `artifacts/validation/java/`；未覆盖历史归档；
-- 保护区（`bb10-mrp/`、`bb10-nanocoat/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、所有 `evidence/`、`stage-d/`、外部 detached worktree）未修改；
+- 保护区（`bb10-mrp/`、`q10-root/`、`Games/Java/`、`.upstream-git/`、`.opencode/`、所有 `evidence/`、`stage-d/`、外部 detached worktree）未修改；
 - 未执行 Q10 设备操作、BAR 打包或 MRP/RetroArch 验证。
 
 ## 12. 最终状态

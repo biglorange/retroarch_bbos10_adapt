@@ -67,7 +67,7 @@
 - **RetroArch**：没有预编译第三方 `.a/.so` 参与链接；全部为 BB10 10.3.1.995 target sysroot 内的系统库（ALSA、OpenAL、libpng、zlib、FreeType、EGL/GLESv2、libscreen、libbps、libpackageinfo 等）。源码树 `deps/` 内有若干 vendored 源码目录（7zip、civetweb、glm、glslang、libvita2d、nuklear、SPIRV-Cross、stb、zlib），经 `griffin.c` 条件编译/链接，编译单元没有独立外部工具链依赖。
 - **nano_j2me**：无外部库依赖；自带解码器/字库数据。
 - **VMRP**：仅 vendored cJSON + 项目自带 `midi-synth` 源码；无 Unicorn 链接依赖（当前 production backend=`native`）。
-- **系统运行时/ABI 基础**：`libc.so.3`、`libm.so.2`、`libsocket.so.3` 等均来自本地 BBNDK sysroot `bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/`；前端额外 13 项系统库。所有当前产物为 ELF32 ARM EABI5 soft-float ABI，无 `libstdc++`/`libgcc_s` 动态依赖。
+- **系统运行时/ABI 基础**：`libc.so.3`、`libm.so.2`、`libsocket.so.3` 等均来自本地 BBNDK sysroot `toolchain/bbndk/target_10_3_1_995/qnx6/armle-v7/`；前端额外 13 项系统库。所有当前产物为 ELF32 ARM EABI5 soft-float ABI，无 `libstdc++`/`libgcc_s` 动态依赖。
 
 ---
 
@@ -77,7 +77,7 @@
 
 | 项 | 实测值 | 证据 |
 |---|---|---|
-| NDK 路径 | `bb10-nanocoat/toolchain/bbndk`；host `host_10_3_1_12/linux/x86`，target `target_10_3_1_995/qnx6` | `bb10-env.sh`、路径检查 |
+| NDK 路径 | `toolchain/bbndk`；host `host_10_3_1_12/linux/x86`，target `target_10_3_1_995/qnx6` | `tools/build/env/qnx.sh`、路径检查 |
 | `qcc` | `host_10_3_1_12/linux/x86/usr/bin/qcc`（32-bit x86 ELF 包装器）；`qcc -V` 列出 `4.6.3,gcc_ntoarmv7le` 等目标 | `logs/toolchain-checks.txt` |
 | 实际编译器 | `arm-unknown-nto-qnx8.0.0eabi-gcc (GCC) 4.6.3`（**不是仅凭 qcc 名称推断**：直接执行工具链 gcc `--version` 与 `qcc -v` 输出 `cc1` 路径确认） | 同上 |
 | Binutils | `GNU ld (GNU Binutils) 2.24`、`GNU assembler (GNU Binutils) 2.24` | 同上 |

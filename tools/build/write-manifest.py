@@ -150,12 +150,6 @@ def main():
             "variants": ["midi (VMRP_ENABLE_MIDI=1)", "nomidi (VMRP_ENABLE_MIDI=0)"],
             "midi_dir": "modules/midi-synth",
         }),
-        ("nanocoat", "projects/nanocoat", {
-            "toolchain_profile": "qnx-bbndk-10.3.1-qcc-4.6.3",
-            "build_type": "Release",
-            "generator": "Ninja",
-            "target": "squirreljme_libretro",
-        }),
     ]
     sources = {}
     for name, rel, build_cfg in project_defs:
@@ -170,7 +164,6 @@ def main():
         ("mrp_midi", "cores/vmrp_libretro_qnx.so", "mrp"),
         ("mrp_nomidi", "cores/vmrp_libretro_qnx-nomidi.so", "mrp"),
         ("java", "cores/nano_j2me_libretro_qnx.so", "java"),
-        ("nanocoat", "cores/squirreljme_libretro_qnx.so", "nanocoat"),
         ("bar", None, "root"),
     ]
     def recorded_path(full):

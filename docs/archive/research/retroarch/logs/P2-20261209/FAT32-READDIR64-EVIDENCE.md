@@ -84,7 +84,7 @@ griffin/griffin.c            <- 单编译单元（HAVE_GRIFFIN）
 
 - 原始构建是 **单个 TU**（`griffin/griffin.c` #include 其余全部 .c），
   GCC **4.6.3**，`-O2 -fPIE -mcpu=cortex-a9 -mfpu=neon`。
-- 本机 NDK（`bb10-nanocoat/toolchain/bbndk`）恰好同时提供 4.6.3 与 4.8.3，
+- 本机 NDK（`toolchain/bbndk`）恰好同时提供 4.6.3 与 4.8.3，
   本次用 `qcc -Vgcc_ntoarmv7le`（4.6.3）对齐。
 - `.cproject` 里提交的 defines 比真实命令少了 `HAVE_CHEEVOS`、
   `HAVE_LIBRETRODB`、`HAVE_NETWORKING` 等 —— 说明作者本地改过工程但没提交。
@@ -346,7 +346,7 @@ PC 上正常拷卡，而是**通过命令直接写进手机 SD 卡**（shell/scp
 - 核心只换了同一个 flag，未改源码、未改其他编译参数。
 - 本轮**未改** `deploy-136.sh`、`build_cycle.sh`、`q10ctl` 等输出层脚本，
   因此未触发 `selfcheck.sh` 要求；实际操作中也未运行设备脚本。
-- 未写设备、未重建 BAR、未替换核心、未改 `bb10-mrp/` 与 `bb10-nanocoat/`。
+- 未写设备、未重建 BAR、未替换核心、未改 `bb10-mrp/`。
 
 ## 7. 风险与未验证项
 

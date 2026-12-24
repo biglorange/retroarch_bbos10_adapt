@@ -9,7 +9,7 @@
   - §9 `Task Lifecycle and Documentation Governance`：任务分类与授权、MAINTENANCE-ONLY 与重新开放边界、启动检查、多 Agent 协作、文档更新职责表、关闭门禁、已完成任务回归规则。
   - §10 `Version Identity and Commit Reference Policy`：历史证据保留精确 hash；活跃文档不写死开发 HEAD；`PROJECT-STATE.md` 只保留必要正式/维护基线并注明核验日期；hash 清理分类边界。
   - §11 `Runtime Configuration and Tool Parameter Policy`：稳定常量/环境参数/安全约束分类、配置优先级、自动发现与 fail-closed 边界、凭据规则、日常审查项。
-- 根 [`AGENTS.md`](../../../AGENTS.md)：明确根规则是跨仓库治理唯一来源、规则优先级与子仓库禁止性约束优先（含 NanoCoat `.noai`）；补充子仓库规则读取要求、任务生命周期/版本/参数摘要；不恢复根目录 `TASK_STATE.md`。
+- 根 [`AGENTS.md`](../../../AGENTS.md)：明确根规则是跨仓库治理唯一来源、规则优先级与子仓库禁止性约束优先；补充子仓库规则读取要求、任务生命周期/版本/参数摘要；不恢复根目录 `TASK_STATE.md`。
 - [`PROJECT-STATE.md`](../../../PROJECT-STATE.md)：保持唯一权威当前状态；维护基线改为分支级状态并注明本机核验日期（不再追踪普通文档/Git HEAD）；精简 Q10 重复说明；登记下一维护任务 `PLANNED / NOT STARTED`。
 
 ## 2. 子仓库规则接入
@@ -17,8 +17,7 @@
 - `projects/retroarch/AGENTS.md`：薄入口，引用根规则 GitHub URL 与本地父仓库相对路径；保留 `bb10-adapt/README.md` 的 LFS64/生命周期/host gates 规则。
 - `projects/java/AGENTS.md`：薄入口；保留 `README.md`/`docs/`/`bb10-adapt/scripts/build-nano-136.sh` 的构建与 libretro 规则。
 - `projects/mrp/AGENTS.md`：薄入口；保留 `BB10-ADAPTATION.md`/`Makefile.qnx*` 规则与 `br_exit`/`mr_exit` 回调约束。
-- 以上三份文件已分别在各独立子仓库本地提交（未 push）：retroarch `bb10-adapt` `001df2d67`；java `bb10-clean` `23d206a6`；mrp `bb10-clean` `e6c59d0`。NanoCoat 未修改、未提交。
-- `projects/nanocoat`：保留上游 clean-room `.noai`/`.copilotignore`（禁止 AI 使用）；未新增或修改任何 AI 生成规则文件，不创建空提交。根 `AGENTS.md` 与文档明确：Agent 不得在该子仓库自行工作，除非用户明确处理 `.noai` 政策；根治理不能放宽此限制。
+- 以上三份文件已分别在各独立子仓库本地提交（未 push）：retroarch `bb10-adapt` `001df2d67`；java `bb10-clean` `23d206a6`；mrp `bb10-clean` `e6c59d0`。
 
 ## 3. 活跃文档 hash 分类与清理
 
@@ -31,7 +30,7 @@
   - `docs/INDEX.md`：JIT 实验分支条目移除 commit hash 细节，改为分支名 + 外部备份 README/manifest。
   - `docs/PROJECT-CLOSEOUT.md`：保留 M12 历史证据 hash 与正文，增加日期化编者注标注 §2/§11 为当时历史建议。
 - **保留并明确用途**：
-  - `docs/RECOVERY.md`：历史保留分支精确值标注为 rollback/recovery anchor（非当前 HEAD/构建门禁）；保留 NanoCoat 远端 URL 与首次独立发布历史锚点。
+  - `docs/RECOVERY.md`：历史保留分支精确值标注为 rollback/recovery anchor（非当前 HEAD/构建门禁）。
   - `docs/validation/**`、`docs/archive/**`、`artifacts/**`：历史验证/结项证据，原样保留。
   - `docs/architecture/**` 历史快照 hash、`docs/BUILD-ENVIRONMENT.md`/`docs/TOOLCHAIN-REFERENCE.md` 工具链锁定/镜像 digest、`projects/repositories.json` audit-only 快照字段、`projects/retroarch/bb10-adapt/tests/code-fixes/test-build-retroarch-136.sh` 测试夹具、子项目上游 provenance/release 文档：保留用途与边界，不清理。
 - **未修改**：`projects/repositories.json` audit 字段、`docs/validation/**`、`docs/archive/**`、`artifacts/**`、产品源码、`q10ctl`、构建脚本。
@@ -66,7 +65,7 @@
 ## 6. 咨询与审查记录
 
 - ChatGPT 初始咨询（2026-12-24）：建议确认任务状态/生命周期、PROJECT-STATE 仅保留当前+必要基线、活跃文档去重复 hash、最小参数配置、子仓库薄入口；已采纳。其提示的 AGENT-POLICY 编号/截图描述疑点经核对未发现串接/矛盾。
-- 第一轮独立规则设计审查：MUST_FIX 全部吸收（Java 入口路径修正；NanoCoat `.noai` 禁止性约束优先且不伪造提交；提交授权与仅指定文件；完整 hash 分类清单与历史 M11 引用迁移；运行时参数 legacy 例外与适用范围）。SHOULD_FIX 采纳（生命周期按任务规模裁剪、PROJECT-STATE 不扩展成任务板、结项报告仅加日期化编者注、子仓库链接措辞说明镜像可能滞后、报告自洽）。
+- 第一轮独立规则设计审查：MUST_FIX 全部吸收（Java 入口路径修正；提交授权与仅指定文件；完整 hash 分类清单与历史 M11 引用迁移；运行时参数 legacy 例外与适用范围）。SHOULD_FIX 采纳（生命周期按任务规模裁剪、PROJECT-STATE 不扩展成任务板、结项报告仅加日期化编者注、子仓库链接措辞说明镜像可能滞后、报告自洽）。
 - 第二轮独立审查：
   - 视角 1（文档治理/任务生命周期/状态来源）：**PASS，无 MUST_FIX**；5 项 SHOULD_FIX 已处理（规则优先级与禁止性约束合并到最高层；PROJECT-STATE 区分保护路径与子仓库授权修改；AGENT-POLICY 当前状态改为条件化表述；报告移除悬空引用并标注提交状态；报告规划状态注明以 PROJECT-STATE 为准）。
   - 视角 2（版本引用/参数配置/跨仓库继承）：**PASS，无 MUST_FIX**；2 项 SHOULD_FIX 已处理（报告记录子仓库 `AGENTS.md` 本地提交状态；下一任务明确涉及文件与验收边界）。

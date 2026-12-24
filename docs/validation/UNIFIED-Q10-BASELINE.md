@@ -37,8 +37,8 @@
 | 项 | 值 |
 |---|---|
 | BBNDK / QNX | BBNDK 10.3.1 / QNX 7.1 |
-| QNX_HOST | `bb10-nanocoat/toolchain/bbndk/host_10_3_1_12/linux/x86` |
-| QNX_TARGET | `bb10-nanocoat/toolchain/bbndk/target_10_3_1_995/qnx6` |
+| QNX_HOST | `toolchain/bbndk/host_10_3_1_12/linux/x86` |
+| QNX_TARGET | `toolchain/bbndk/target_10_3_1_995/qnx6` |
 | 编译器 | `qcc` QCC 4.6.3，`-Vgcc_ntoarmv7le`；Java/MRP 显式 `-D_QNX_SOURCE`；RetroArch 按正式 flags |
 | 主机工具 | CMake 3.31.6、Ninja 1.13.2、GNU Make、readelf/objdump/nm/file |
 | 目标系统依赖 | `libsocket.so.3`、`libm.so.2`、`libc.so.3`（core）；RetroArch 另有 10 项 QNX 平台库，均见各独立报告 |
