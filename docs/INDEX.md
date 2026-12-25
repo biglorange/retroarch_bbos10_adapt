@@ -32,6 +32,7 @@
 - [`archive/management/UNIFIED-LOGGING-20261224.md`](archive/management/UNIFIED-LOGGING-20261224.md) — 2026-12-24 维护补丁：RetroArch 文件日志 + Java/MRP `GET_LOG_INTERFACE` 统一日志、Host/QNX 验证与本地提交。
 - [`archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](archive/management/DEVELOPMENT-GOVERNANCE-20261224.md) — 2026-12-24 跨仓库治理规范：任务生命周期、文档治理、版本引用/参数配置规则、子仓库规则继承、q10ctl 只读盘点与下一项任务计划。
 - [`archive/management/Q10CTL-MAINTENANCE-20261224.md`](archive/management/Q10CTL-MAINTENANCE-20261224.md) — 2026-12-24 Q10CTL 维护：当前 1.3.6.3 profile、动态 core 期望、日志只读发现、`DEVICE_TMP` 清理、显式 BAR 校验、build-cycle run 关联、离线测试与审查记录（Q10 真机 `NOT TESTED`）。
+- [`archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md) — 2026-12-25/26 MRP 底部状态栏异常只读调查（已结案）：初版记录口述印象、host/guest 刷新与 `video_buffer` 分析；2026-12-26 通过 Q10 截图/文件同一性、host 复现与 guest 写入/脏矩形追踪确认根因为游戏扩展自身地图/对象绘制路径缺少 `240×256` 视口裁剪，blitter 仅按 `240×320` 整屏裁剪导致 tile/对象覆盖状态栏背景；归类为游戏扩展绘制逻辑缺陷，不归类为 MRP 平台通用渲染缺陷，未修源码/设备，状态 `ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`。
 - [`archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md) — consolidation 前开发工作流历史参考（旧路径/旧状态，不作当前规范）。
 - [`archive/management/MIGRATION_HANDOFF.md`](archive/management/MIGRATION_HANDOFF.md) — 2026-12-06 迁移阶段交接历史记录。
 - [`archive/management/COST-PLAN-20261208.md`](archive/management/COST-PLAN-20261208.md)、[`archive/management/LOCAL-ENVIRONMENT-CHANGES.md`](archive/management/LOCAL-ENVIRONMENT-CHANGES.md) — 历史成本计划与本机环境变更记录。

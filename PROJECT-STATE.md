@@ -7,6 +7,7 @@
 - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**。
 - 最终验证基线：**M11 `FROZEN / COMPLETED`**；M12 最终归档与结项已完成。
 - 当前没有自动执行中的开发任务，不创建 M13；仅在用户明确授权的新维护任务中继续。
+- 最近只读调查任务（**`ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`**，2026-12-26；不改变项目结项状态）：**MRP 底部状态栏贴图/背景异常只读调查**。初版（2026-12-25）记录用户口述印象并分析 host/guest 刷新与 `video_buffer`；后续经授权提取 Q10 最近 12 张截图与相关文件、在主机使用同一 runtime/游戏/core 确定性复现，并通过 guest 像素写入、`DrawRect` 调用、dirty tile 监视与 `0x320a94` 脏矩形追踪确认：游戏扩展地图/对象绘制路径缺少 `240×256` 地图视口裁剪，地图渲染器 `0x31d268` 的额外底行 tile（`y=256..271`）和底部对象精灵直接写入 `mr_screenBuf`，而其自带 blitter `0x32fe90` 仅按 `mr_getScreenInfo()` 的 `240×320` 整屏裁剪，覆盖状态栏背景（`0x3186`）；状态栏背景仅在 `[r11+0x26]` 条件满足时重绘（复现 frame 1125/1150），HP/MP/DM 条与图标每帧在上层重绘，故出现底板被世界像素覆盖而条/图标仍可见。归类：**游戏扩展自身绘制逻辑缺陷，非 MRP 平台通用渲染缺陷**；原始 Mythroad 是否另有裁剪语义及 VMRP 是否存在兼容性差异为 `UNVERIFIED`。未实施修复、未修改源码/配置/测试/runtime，未提交/推送，M11 正式 BAR 与历史报告未改；诊断产物仅在忽略目录 `.work/q10-stale-pixels/`。详见 [`docs/archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](docs/archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md) §10。
 - 最近维护任务（**`COMPLETED`**，2026-12-24 本地维护；Q10 真机 **`NOT TESTED`**）：**Q10CTL 运行参数、版本识别与过时硬编码清理**。报告与证据见 [`docs/archive/management/Q10CTL-MAINTENANCE-20261224.md`](docs/archive/management/Q10CTL-MAINTENANCE-20261224.md)。
 - 历史状态与阶段记录：[`docs/archive/management/PROJECT-STATE-HISTORY-20261224.md`](docs/archive/management/PROJECT-STATE-HISTORY-20261224.md)。
 - 文档导航：[`docs/INDEX.md`](docs/INDEX.md)。
