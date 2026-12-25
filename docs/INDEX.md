@@ -7,7 +7,7 @@
 ## 入口与当前状态
 
 - [`../README.md`](../README.md) — 项目介绍、组件、快速开始与导航。
-- [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
+- [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24/26 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
 - [`../AGENTS.md`](../AGENTS.md) — Agent 必读入口与操作规则摘要。
 - [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（任务生命周期、文档治理、版本引用、运行时参数、模型/成本、证据式调试、验证、报告、授权）。
 - [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作规范（涉及 Q10 前强制阅读）**：人机边界、禁止自动打开游戏、系统/截图授权、人工交接、工具真实能力。
@@ -32,6 +32,7 @@
 - [`archive/management/UNIFIED-LOGGING-20261224.md`](archive/management/UNIFIED-LOGGING-20261224.md) — 2026-12-24 维护补丁：RetroArch 文件日志 + Java/MRP `GET_LOG_INTERFACE` 统一日志、Host/QNX 验证与本地提交。
 - [`archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](archive/management/DEVELOPMENT-GOVERNANCE-20261224.md) — 2026-12-24 跨仓库治理规范：任务生命周期、文档治理、版本引用/参数配置规则、子仓库规则继承、q10ctl 只读盘点与下一项任务计划。
 - [`archive/management/Q10CTL-MAINTENANCE-20261224.md`](archive/management/Q10CTL-MAINTENANCE-20261224.md) — 2026-12-24 Q10CTL 维护：当前 1.3.6.3 profile、动态 core 期望、日志只读发现、`DEVICE_TMP` 清理、显式 BAR 校验、build-cycle run 关联、离线测试与审查记录（Q10 真机 `NOT TESTED`）。
+- [`archive/management/QNX-LIBRETRO-LOGGING-REVIEW-20261226.md`](archive/management/QNX-LIBRETRO-LOGGING-REVIEW-20261226.md) — 2026-12-26 QNX Libretro Logging Backend 兼容性审查：确认 Java live-probe 回调丢失缺陷与最小修复、真实双阶段探测回归、Host/ASan/QNX 构建与 MRP/RetroArch 复核、mGBA bridge 对照及残余风险（Q10 真机 `NOT TESTED`）。
 - [`archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md) — 2026-12-25/26 MRP 底部状态栏异常只读调查（已结案）：初版记录口述印象、host/guest 刷新与 `video_buffer` 分析；2026-12-26 通过 Q10 截图/文件同一性、host 复现与 guest 写入/脏矩形追踪确认根因为游戏扩展自身地图/对象绘制路径缺少 `240×256` 视口裁剪，blitter 仅按 `240×320` 整屏裁剪导致 tile/对象覆盖状态栏背景；归类为游戏扩展绘制逻辑缺陷，不归类为 MRP 平台通用渲染缺陷，未修源码/设备，状态 `ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`。
 - [`archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md) — consolidation 前开发工作流历史参考（旧路径/旧状态，不作当前规范）。
 - [`archive/management/MIGRATION_HANDOFF.md`](archive/management/MIGRATION_HANDOFF.md) — 2026-12-06 迁移阶段交接历史记录。
