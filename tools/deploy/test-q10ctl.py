@@ -891,6 +891,133 @@ def main():
           and "screen_photo" not in shot_script.lower()
           and "open(" not in shot_script)
 
+    def run_key_script_fake(script_text, fail_pred):
+        """Execute generated device key helper with a fake ctypes/libscreen."""
+        import sys as _sys
+        import types as _types
+        import os as _os
+        state = {"next_ev": 0, "props": {}, "calls": 0, "all_calls": []}
+
+        class Ref:
+            def __init__(self, obj):
+                self.obj = obj
+
+        class FakeArray:
+            def __init__(self, cls, n):
+                self.items = [cls() for _ in range(n)]
+            def __call__(self):
+                return self.items
+            def __getitem__(self, idx):
+                return self.items[idx]
+            def __setitem__(self, idx, val):
+                self.items[idx] = val
+
+        class FakeMeta(type):
+            def __mul__(cls, n):
+                return FakeArray(cls, n)
+
+        class FakeValue(metaclass=FakeMeta):
+            def __init__(self, value=0):
+                self.value = value
+
+        class FakeLib:
+            def __getattr__(self, name):
+                def fn(*args):
+                    if name == "screen_create_context":
+                        args[0].obj.value = 123
+                        return 0
+                    if name == "screen_get_context_property_iv":
+                        args[2].obj.value = 1
+                        return 0
+                    if name == "screen_get_context_property_pv":
+                        args[2][0] = 456
+                        return 0
+                    if name == "screen_create_event":
+                        state["next_ev"] += 1
+                        ev_id = state["next_ev"]
+                        state["props"][ev_id] = {}
+                        args[0].obj.value = ev_id
+                        return 0
+                    if name == "screen_set_event_property_iv":
+                        state["props"].setdefault(args[0], {})[args[1]] = args[2].obj.value
+                        return 0
+                    if name == "screen_inject_event":
+                        props = state["props"].get(args[1], {})
+                        state["calls"] += 1
+                        rec = {"sym": props.get(28),
+                               "down": bool(props.get(25, 0) & 1),
+                               "call": state["calls"]}
+                        state["all_calls"].append(rec)
+                        return -1 if fail_pred(rec) else 0
+                    if name in ("screen_destroy_event", "screen_destroy_context"):
+                        return 0
+                    raise AssertionError("unexpected libscreen call: %s" % name)
+                return fn
+
+        fake_ctypes = _types.ModuleType("ctypes")
+        fake_ctypes.c_int = FakeValue
+        fake_ctypes.c_void_p = FakeValue
+        fake_ctypes.POINTER = lambda _t: object
+        fake_ctypes.byref = Ref
+        fake_ctypes.cast = lambda arr, _t: arr
+        fake_ctypes.CDLL = lambda _name: FakeLib()
+        old_ctypes = _sys.modules.get("ctypes")
+        old_stdout = _sys.stdout
+        old_geteuid = _os.geteuid
+        buf = io.StringIO()
+        _sys.modules["ctypes"] = fake_ctypes
+        _sys.stdout = buf
+        _os.geteuid = lambda: 0
+        rc = 0
+        try:
+            try:
+                exec(compile(script_text, "<key-helper>", "exec"),
+                     {"__name__": "__main__"})
+            except SystemExit as exc:
+                rc = exc.code
+        finally:
+            _sys.stdout = old_stdout
+            _os.geteuid = old_geteuid
+            if old_ctypes is None:
+                _sys.modules.pop("ctypes", None)
+            else:
+                _sys.modules["ctypes"] = old_ctypes
+        lines = [line for line in buf.getvalue().splitlines() if line.strip()]
+        meta = json.loads(lines[-1]) if lines else {}
+        return rc, meta, state["all_calls"]
+
+    rc_kt, meta_kt, calls_kt = run_key_script_fake(
+        mod.build_key_script([97, 98], "tap", 1), lambda _e: False)
+    check("key helper fake runtime sends down in order and up in reverse",
+          rc_kt == 0 and meta_kt.get("ok") is True
+          and [(c["sym"], c["down"]) for c in calls_kt] == [
+              (97, True), (98, True), (98, False), (97, False)], (rc_kt, meta_kt, calls_kt))
+    rc_kd, meta_kd, calls_kd = run_key_script_fake(
+        mod.build_key_script([11, 22], "down", 0),
+        lambda e: e["down"] and e["sym"] == 22)
+    events_kd = [(e["sym"], e["down"], e["rc"]) for e in meta_kd.get("events", [])]
+    check("key explicit down partial failure releases attempted keys in reverse",
+          rc_kd == 1 and meta_kd.get("ok") is False
+          and events_kd == [(11, True, 0), (22, True, -1),
+                            (22, False, 0), (11, False, 0)], (rc_kd, meta_kd, events_kd))
+    rc_kdr, meta_kdr, _ = run_key_script_fake(
+        mod.build_key_script([11, 22], "down", 0),
+        lambda e: (e["down"] and e["sym"] == 22) or
+                  ((not e["down"]) and e["sym"] == 11))
+    events_kdr = [(e["sym"], e["down"], e["rc"]) for e in meta_kdr.get("events", [])]
+    check("key partial failure still attempts all releases when one release fails",
+          rc_kdr == 1 and meta_kdr.get("ok") is False
+          and events_kdr == [(11, True, 0), (22, True, -1),
+                             (22, False, 0), (11, False, -1)], (rc_kdr, meta_kdr, events_kdr))
+    rc_ku, meta_ku, calls_ku = run_key_script_fake(
+        mod.build_key_script([1, 2, 3], "up", 0),
+        lambda e: (not e["down"]) and e["sym"] == 2)
+    events_ku = [(e["sym"], e["down"], e["rc"]) for e in meta_ku.get("events", [])]
+    check("key explicit up continues releasing remaining keys after an error",
+          rc_ku == 1 and meta_ku.get("ok") is False
+          and events_ku == [(1, False, 0), (2, False, -1), (3, False, 0)]
+          and len(calls_ku) == 3, (rc_ku, meta_ku, events_ku))
+
     # PPM parser / PNG encoder.
     import struct as _struct
     import zlib as _zlib
@@ -1129,6 +1256,31 @@ def main():
                   and "KEYS = [61981, 61982]" in seen_combo.get("script", "")
                   and "HOLD_MS = 1000" in seen_combo.get("script", "")
                   and len(combo_res.get("events", [])) == 4, (rc_combo, combo_res))
+            # audit write failure must fail closed (non-zero) even if injection succeeded
+            old_connect = mod.connect
+            old_raw = mod.run_plink_raw
+            old_append = mod.append_input_event
+            old_stdout = sys.stdout
+            mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+            mod.run_plink_raw = fake_key_plink
+            mod.append_input_event = lambda _record: "disk full"
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc_audit = mod.cmd_key(types.SimpleNamespace(
+                        key="a", combo=None, action="tap", hold_ms=50,
+                        label="unit-audit-fail", json=True))
+            finally:
+                mod.connect = old_connect
+                mod.run_plink_raw = old_raw
+                mod.append_input_event = old_append
+                sys.stdout = old_stdout
+            audit_res = json.loads(buf.getvalue())
+            check("cmd_key fails closed when audit write fails",
+                  rc_audit == 1 and audit_res.get("ok") is False
+                  and audit_res.get("audit_error") == "disk full"
+                  and "audit write failed" in (audit_res.get("error") or ""),
+                  (rc_audit, audit_res))
             # invalid key rejected before any connection/device call
             called = {"connect": 0}
             old_connect = mod.connect

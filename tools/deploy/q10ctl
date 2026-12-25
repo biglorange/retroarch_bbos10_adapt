@@ -404,31 +404,59 @@ def main():
         seq = [__SEQ_START__]
         def inject(sym, down):
             ev = c_void_p()
-            rc = create_event(byref(ev))
-            if rc == 0:
-                for prop, val in ((47, 7),  # TYPE = SCREEN_EVENT_KEYBOARD
-                                  (25, 0x40 | (1 if down else 0)),  # SYM_VALID|KEY_DOWN
-                                  (28, sym),  # KEY_SYM
-                                  (79, seq[0])):  # SEQUENCE_ID
-                    v = c_int(val)
-                    rc = set_event_iv(ev, prop, byref(v))
-                    if rc != 0:
-                        break
-            if rc == 0:
-                rc = inject_event(disp, ev)
-            if ev.value:
-                destroy_event(ev)
-            META["events"].append({"sym": sym, "down": bool(down), "rc": rc, "seq": seq[0]})
+            rc = -1
+            err = None
+            try:
+                rc = create_event(byref(ev))
+                if rc == 0:
+                    for prop, val in ((47, 7),  # TYPE = SCREEN_EVENT_KEYBOARD
+                                      (25, 0x40 | (1 if down else 0)),  # SYM_VALID|KEY_DOWN
+                                      (28, sym),  # KEY_SYM
+                                      (79, seq[0])):  # SEQUENCE_ID
+                        v = c_int(val)
+                        rc = set_event_iv(ev, prop, byref(v))
+                        if rc != 0:
+                            break
+                if rc == 0:
+                    rc = inject_event(disp, ev)
+            except Exception as exc:
+                rc = -1
+                err = "%s: %s" % (type(exc).__name__, exc)
+            finally:
+                if ev.value:
+                    try:
+                        destroy_event(ev)
+                    except Exception:
+                        pass
+            rec = {"sym": sym, "down": bool(down), "rc": rc, "seq": seq[0]}
+            if err:
+                rec["error"] = err
+            META["events"].append(rec)
             seq[0] += 1
             return rc
         if ACTION == "down":
+            attempted = []
+            err = None
             for sym in KEYS:
-                if inject(sym, True) != 0:
-                    raise RuntimeError("inject down 0x%x failed" % sym)
+                attempted.append(sym)
+                rc = inject(sym, True)
+                if rc != 0:
+                    err = "inject down 0x%x failed" % sym
+                    break
+            if err:
+                # Best-effort release every attempted key in reverse order so a
+                # partial combo failure cannot leave earlier keys stuck down.
+                for sym in reversed(attempted):
+                    inject(sym, False)
+                raise RuntimeError(err)
         elif ACTION == "up":
+            first_err = None
             for sym in KEYS:
-                if inject(sym, False) != 0:
-                    raise RuntimeError("inject up 0x%x failed" % sym)
+                rc = inject(sym, False)
+                if rc != 0 and first_err is None:
+                    first_err = "inject up 0x%x failed" % sym
+            if first_err:
+                raise RuntimeError(first_err)
         else:
             err = None
             try:
@@ -2624,7 +2652,13 @@ def cmd_key(args):
     audit["audit_path"] = str(INPUT_EVENTS_PATH)
     audit_err = append_input_event(audit)
     if audit_err:
+        result["ok"] = False
         result["audit_error"] = audit_err
+        msg = "audit write failed: %s" % audit_err
+        if result.get("error"):
+            result["error"] = "%s; %s" % (result["error"], msg)
+        else:
+            result["error"] = msg
     emit(result, args.json)
     return 0 if result.get("ok") else 1
 

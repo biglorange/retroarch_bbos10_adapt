@@ -280,8 +280,8 @@ python3 tools/deploy/q10ctl key --key a --label verify-a --json
 python3 tools/deploy/q10ctl key --key shift --action down --label shift-down --json
 python3 tools/deploy/q10ctl key --key shift --action up --label shift-up --json
 
-# Combo (down all in order, hold, up all in reverse)
-python3 tools/deploy/q10ctl key --combo volume-up+volume-down --hold-ms 1000 --json
+# Combo (down all in order, hold, up all in reverse); harmless example
+python3 tools/deploy/q10ctl key --combo shift+a --hold-ms 100 --json
 ```
 
 - Implementation: same root Python/stdin bootstrap; creates
@@ -306,17 +306,24 @@ python3 tools/deploy/q10ctl key --combo volume-up+volume-down --hold-ms 1000 --j
   Every invocation appends a JSON audit record (label, host, action, hold,
   key names/symbols, context flags, per-event sequence/down/rc, duration,
   error if any) to `out/logs/input-events.jsonl` (ignored local directory).
-  Exit `0` means all `screen_inject_event` calls returned 0 (not a guarantee
-  that UI behavior is desirable); `1` transport/injection failure; `2` usage.
+  `--action down` failure best-effort releases all attempted keys in reverse;
+  `--action up` attempts every key even if one fails; per-event results are
+  recorded. Exit `0` means all `screen_inject_event` calls returned 0 and the
+  local audit was written (not a guarantee that UI behavior is desirable);
+  `1` transport/injection failure, partial-release failure or audit write
+  failure; `2` usage.
 - **Safety**: explicit current-task authorization and explicit one-shot calls
   only; never automatic/looped/scripted UI sequences, never to open games,
   approve system/Allow dialogs, enter credentials, or perform destructive UI
   actions. Key injection can change focus/lock state; record and restore when
-  authorized. Do not routinely trigger system screenshot hotkeys
-  (`volume-up+volume-down`) because they invoke the PPS `screencapture` path
-  (system dialog/photo save side effects); root libscreen screenshot does not
-  need that shortcut. System hotkey/combo support is retained for explicitly
-  authorized, non-destructive tests only.
+  authorized. A physical/system-level `volume-up+volume-down` hotkey is handled
+  at the input/`nowplaying` layer and invokes PPS `screenPhotoSave`/
+  `screencapture` (device photo + dialog side effects); **`q10ctl key` does not
+  trigger that path** because `screen_inject_event` only reaches the focused
+  screen/window layer (verified 2026-12-26: combo rc=0, no camera/PPS/log/UI
+  change). Do not rely on `q10ctl key` for system screenshots; root libscreen
+  screenshot is the capture path. System hotkey/combo support is retained for
+  explicitly authorized, non-destructive tests only.
 
 ## Legacy one-shot commands
 
@@ -352,10 +359,33 @@ failed/not usable, `4` final archive created but evidence incomplete.
 - Custom ARM ELF execution in writable paths is blocked by QNX pathtrust
   (`Operation not permitted`); rootfs.trusted is read-only and not modified.
   The established route uses only the existing system Python/libscreen and
-  root permissions, with no device files.
+  root permissions, with no device files. The root helper is not a device
+  script modification: it is a fixed read-only Python helper streamed over SSH
+  stdin to the trusted system interpreter; no file is written on Q10.
 - `libscreen` display-manager screenshot (`screen_read_display`) and input
   provider (`screen_inject_event`) both returned 0 under root; system
   `Allow` dialogs remain manual-only and are not touched by `q10ctl`.
+
+### Root libscreen screenshot vs simulated-key system screenshot
+
+Authorized comparison test on Q10 (2026-12-26, user explicitly authorized Q10
+screenshot testing):
+
+| Method | Measured result | Conclusion |
+|---|---|---|
+| Root libscreen `q10ctl screenshot` | One command; wall 13.996 s for first timed capture and 12.777 s after hotkey test (device helper 11.772 s / 11.413 s; most time is QNX Python pixel conversion). Produced valid 720×720 PNG directly in Host archive; no device files/dialog/Allow. | More convenient/reliable: single explicit command, headless PNG+metadata+SHA256SUMS, fewer steps and no device write/UI side effect. Full system-shortcut + retrieval chain timing was not measured, so no measured end-to-end speed superiority is claimed. |
+| Simulated key combo `q10ctl key --combo volume-up+volume-down --hold-ms 2000` | Wall 5.127 s; all four `screen_inject_event` calls rc=0; but no new `/accounts/1000/shared/camera` file, no new `nowplaying`/`screencapture` slog entries, `/pps/services/multimedia/screencapture/status` unchanged (`state:c:saved`), no dialog/UI change. | Not usable as a screenshot trigger through libscreen keyboard injection: `screen_inject_event` targets focused window/screen layer, while the system volume/screenshot hotkey is handled at the input/nowplaying layer (`button_screencapture` → `msg::screenPhotoSave` to `/pps/services/multimedia/screencapture/control`). |
+
+System screenshot path observed in existing logs would save a PNG under
+`/accounts/1000/shared/camera/IMG_*.png` (device write), show dialog/notification
+and then require discovery/transfer/cleanup. Root libscreen screenshot avoids
+all of those steps; the key-injection path is retained only for explicit,
+authorized non-destructive input verification, not for screenshot capture.
+The complete system-shortcut + retrieval timing is `NOT TESTED`; convenience
+and side-effect comparison, not unmeasured speed claims, is the basis for
+choosing root libscreen.
+Potential future optimization: stream raw RGBA and convert on Host instead of
+the device-side per-pixel Python loop, which should cut the ~11 s helper time.
 
 ## Validation status
 
@@ -366,7 +396,8 @@ failed/not usable, `4` final archive created but evidence incomplete.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/PPM/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result: `test-q10ctl.py` 133 passed, 0 failed; see the maintenance
+  Current result: `test-q10ctl.py` 138 passed, 0 failed (including partial key
+  failure release and audit-failure fail-closed tests); see the maintenance
   report and final task report for exact counts/evidence.
 - Real Q10 validation (2026-12-25) is recorded in
   `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
@@ -385,9 +416,14 @@ failed/not usable, `4` final archive created but evidence incomplete.
   the Q10 from home/instant-actions to search UI, `q10ctl screenshot` captured
   the changed UI, and `q10ctl key --key back` restored the byte-identical home
   screenshot; `q10ctl key --key shift --action down` then `--action up`
-  returned 0 for both single-half actions. No game was opened, no system
-  `Allow` dialog was triggered/answered, no device file was written, and all
-  temporary probe files were cleaned up.
+  returned 0 for both single-half actions. Later authorized comparison test:
+  root screenshot timed 13.996 s/12.777 s wall (helper 11.772 s/11.413 s) and
+  produced host PNG; simulated volume-up+volume-down combo returned rc=0 in
+  5.127 s but triggered no screen capture (camera unchanged, PPS/logs/UI
+  unchanged, no new dialog). Full system-shortcut + retrieval timing is
+  `NOT TESTED`. No game was opened, no system `Allow` dialog was
+  triggered/answered, no device file was written, and all temporary probe
+  files were cleaned up.
 
 ## Safety constraints
 

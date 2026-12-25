@@ -73,6 +73,7 @@ Q10 的游戏选择和打开**必须由用户手工完成**。
 Q10 通过系统截图服务（如 `/base/bin/screencapture` 及其 PPS 入口，或系统截图手势）截图会触发系统授权弹窗。
 
 - 已确认：`screencapture` 通过 `/pps/services/dialog/system-control` 的 `AlertDialog` 请求用户确认（`screencapture.confirmation.title/body`，按钮 `Deny`/`Allow`）；这是系统级人工授权，Agent 不得代替用户确认。
+- **系统截图实现路径（实测日志）**：物理截图组合/系统截图由 `nowplaying` 等系统层触发 `msg::screenPhotoSave` 到 `/pps/services/multimedia/screencapture/control`，`screencapture` 保存 PNG 到 `/accounts/1000/shared/camera/IMG_*.png` 并显示对话框/通知；因此它会产生设备存储写入、系统 UI 交互和后续文件提取需求。该路径仍只允许用户明确授权的一次性人工/受控测试，不得自动点击 `Allow`/通知按钮，不得作为常规截图采集机制。
 - 在已获当前任务明确授权的前提下，Agent 最多可请求一次系统截图。
 - **每次系统截图都需要用户单独手动确认 `Allow`**；一次授权只对应用户确认的那次截图。
 - 不得自动点击 `Allow`，不得通过 `q10ctl key`、命令、模拟输入、直接写 PPS 或修改配置自动确认/绕过。
@@ -87,6 +88,7 @@ Q10 通过系统截图服务（如 `/base/bin/screencapture` 及其 PPS 入口�
 - **权限/API 事实**：`screen_create_context(SCREEN_DISPLAY_MANAGER_CONTEXT)` 要求进程有效 UID 为 root 且对 `/dev/screen/.dpymgr` 有读写权限（设备 `root` 满足）；`libscreen.so.1` 已存在；`screen_read_display()` 将显示内容读入 RGBA8888 pixmap（实测显示 720×720，2 个 display，主显示索引 0，stride 2944）。`screen_create_context`、`screen_get_*`、`screen_create_pixmap*`、`screen_set_pixmap_property_iv`、`screen_read_display` 均返回 0。
 - **设备端实现方式**：使用设备现有系统 Python 3.2 + `ctypes` 调用 `libscreen`。BB10 Python 对 euid 0 禁用 `-c` 并限制脚本主路径到 trusted path，因此由 root SSH 以 `setuidgid apps` 启动系统 Python、从 SSH stdin 读取固定帮助脚本，脚本调用 `os.setuid(0)` 恢复 root euid 后加载 `libscreen`；不创建设备文件、不修改 `pathtrust`/`/etc/rootfs.trusted`、不放自定义 ELF、不写设备系统目录。截图 PPM 数据经 SSH stdout 返回，Host 转 PNG 并归档。
 - **授权边界**：仅在当前任务明确授权时，由 `q10ctl screenshot` 或 `q10ctl capture`（默认含截图，`--no-screenshot` 可跳过）显式执行；每次调用生成本地 `out/logs/test-runs/<run_id>/` 归档（`screenshot.png`、`meta.json`、`SHA256SUMS`），设备侧只读。不得自动、循环或批量截图；截图失败返回退出码 `3`，不得当作重试信号循环执行。
+- **与模拟按键/系统截图比较（2026-12-26 实测）**：root libscreen 方法单条命令直接返回 PNG（当前 QNX Python 像素转换耗时使总时间约 12.8–14.0s；设备无文件写入、无弹窗、无需取回/清理）；`q10ctl key` 注入 `volume-up+volume-down` 组合键虽 5.1s 返回 rc=0，但未触发系统截图（无 camera 新文件、无 `nowplaying`/`screencapture` 日志、无 PPS/界面变化），且若触发系统路径还会写入设备 Camera、显示对话框并需要额外读取/清理。故 root libscreen 截图更方便、步骤与设备副作用更少且更适合无交互维护；系统完整截图链路（触发+允许/等待+取回/清理）耗时未测（`NOT TESTED`），不作实测端到端速度声明。
 - **不替代系统授权**：root libscreen 截图是独立特权读取路径，不授权、不代替也不掩盖第 6.1 节的系统截图 `Allow` 流程；若存在待处理系统授权弹窗，不得用 root 截图继续绕过或自动处理。涉及 `screencapture` 手势/系统截图授权时仍按 6.1 人工交接。
 
 ### 6.3 root libscreen 按键输入注入（`q10ctl key`）
@@ -96,7 +98,7 @@ Q10 通过系统截图服务（如 `/base/bin/screencapture` 及其 PPS 入口�
 - **API/权限事实**：`screen_create_context(SCREEN_INPUT_PROVIDER_CONTEXT)` 要求对 `/dev/screen/.provider` 有读写权限（root 满足；`SCREEN_WINDOW_MANAGER_CONTEXT` 需 `/dev/screen/.winmgr` 读写，可作为 fallback）。`screen_create_event()` + `screen_set_event_property_iv()`（`TYPE=SCREEN_EVENT_KEYBOARD`、`KEY_FLAGS=SCREEN_FLAG_KEY_SYM_VALID` + down 时 `SCREEN_FLAG_KEY_DOWN`、`KEY_SYM=<QNX keycode>`、`SEQUENCE_ID`）后调用 `screen_inject_event(display, ev)` 返回 0。实测 Q10 主显示索引 0 可注入。
 - **Q10 键符号**：Q10 物理键 map 中 `back=0xF232`（`KEYCODE_AC_BACK`）、`menu=0xF067`、`send=0xF221`、`end=0xF222`；标准字母/数字为 ASCII（`a=0x61`），功能键来自 `sys/keycodes.h`（`volume-up=0xF21D`、`volume-down=0xF21E`、`return=0xF00D`、`space=0x20` 等）。`q10ctl key` 支持 `--action tap|down|up`、`--combo k1+k2...`、`--hold-ms`；down 与 up 必须成对（`tap`/`combo` 在设备脚本内保证 down 后尝试 up；显式 `down` 后须另行 `up`），combo 按顺序 down、反序 up。
 - **授权边界**：`q10ctl key` 是唯一的 UI 影响型设备操作。仅限当前任务明确授权且确有非破坏性输入验证/明确操作需求时，由用户要求显式调用；每次调用写本地审计 `out/logs/input-events.jsonl`。不得自动/循环/脚本化序列；不得用于自动打开游戏、接受系统授权或截图 `Allow`、输入密码/凭据、解锁认证、修改用户数据、删除/通话/支付等破坏性动作或通用 GUI 自动化。按键可能改变锁屏/焦点/前台界面，必须在报告中记录；发现状态变化应在授权下恢复并评估残余影响。
-- **测试限制**：仅做非破坏性按键验证（如实测 `a` 打开搜索后以 `back` 返回主界面，以及 `shift` down/up）；禁止以“验证”为名触发系统截图组合键（Volume Up+Volume Down）等会调用 `screencapture`/触发 `Allow` 或写照片/产生副作用的热键。root 截图能力直接使用 libscreen，不依赖系统截图手势，因此系统快捷键复用的收益低，不作为常规采集或自动化路径。
+- **测试限制与比较结论**：仅做非破坏性按键验证（如实测 `a` 打开搜索后以 `back` 返回主界面，以及 `shift` down/up）。2026-12-26 在用户明确授权的截图比较测试中，执行一次 `q10ctl key --combo volume-up+volume-down --hold-ms 2000`（libscreen 事件注入全部 rc=0），**未触发**系统截图：无新 camera 文件、`/pps/services/multimedia/screencapture/status` 未变、无 `nowplaying`/`screencapture` 新日志、无对话框、界面无变化；说明 `screen_inject_event` 只进入聚焦窗口/屏幕层，不能触发 `nowplaying`/物理按键层的系统截图快捷键。默认仍禁止将系统截图组合键作为验证/自动化手段；后续只有在用户再次明确授权且记录副作用/清理方案时才可做一次性系统热键（或 `screenPhotoSave`）比较测试，且仍不得自动确认系统弹窗。root libscreen 截图直接读取显示，不依赖该热键，是当前推荐、步骤与副作用更少的截图路径（见第 6.2 节与维护报告）。
 - 传输失败/超时必须停止并只读检查，不循环重试；如发生异常或状态不明，暂停并人工交接。
 
 ## 7. 人工交接与防止自动化死循环
@@ -163,6 +165,7 @@ Q10 通过系统截图服务（如 `/base/bin/screencapture` 及其 PPS 入口�
 - 通用治理规则（所有设备/通道）：[`AGENT-POLICY.md`](AGENT-POLICY.md) §14
 - M12 结项报告（历史）：[`../PROJECT-CLOSEOUT.md`](../PROJECT-CLOSEOUT.md)
 - 2026-12-24 Q10 最小人工验证：[`../archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](../archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md)
+- 2026-12-26 Q10 root 截图/按键能力与多仓库集成：[`../archive/management/Q10-ROOT-CAPTURE-INPUT-INTEGRATION-20261226.md`](../archive/management/Q10-ROOT-CAPTURE-INPUT-INTEGRATION-20261226.md)
 - M8–M11 历史证据：`artifacts/validation/q10/`
 
 ## 10. Q10 运行时性能采集规范（强制）
