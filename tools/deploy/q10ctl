@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""q10ctl - Phase 1 read-only capture controller for the BlackBerry Q10 / RetroArch rig.
+"""q10ctl - read-only capture, root screenshot/key probe and runtime performance controller.
 
-Commands (Phase 1 only):
-    q10ctl status --json
+Commands:
+    q10ctl status [--json]
+    q10ctl live [--label <label>] [--run-id <id>] [--interval <s>] [--duration <s>] [--json]
+    q10ctl finalize --run-id <id> --user-confirmed [--compression auto|host|device]
+                    [--stability-wait <s>] [--json]
+    q10ctl screenshot --label <label> [--json]
+    q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
+               [--hold-ms <ms>] [--label <label>] [--json]
     q10ctl capture --label <label> [--no-screenshot] [--json]
     q10ctl collect-logs [--label <label>] [--json]
 
@@ -10,39 +16,97 @@ Current default profile targets the installed RetroArch 1.3.6.3 BB10 app
 (com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas).  A historical 1.0.2 profile is
 kept as a clearly named non-default reference dict only.
 
+Runtime performance collection is two-phase: `live` polls low-frequency,
+filtered, bounded incremental log/status data during the test; `finalize`
+runs only after explicit user confirmation, fetches the complete log once,
+compresses (device gzip stream over SSH or host-side after one-shot transfer),
+verifies size/cksum/SHA256, and archives it.  No full log transfer/compression
+occurs during `live`.
+
 Safety boundaries enforced by this tool:
   * SSH uses plink/pscp with -batch and a pinned host key. Host key checking is
     never disabled and unknown keys are never auto-accepted.
-  * Only read operations run on the device. There are no device writes or
-    temporary device directories.
+  * Only read operations run on the device for status/log/screenshot; key
+    injection is the sole UI-affecting operation and only via the explicit
+    `key` command. There are no device writes or temporary device directories;
+    live/finalize only read status/log bytes.
   * The original logs, core, config, appdata and game files are never moved,
     modified or deleted.
-  * No input injection, no launch, no kill/reboot, no core dump collection.
-  * Screenshots are only taken when a tool with a confirmed safe, file-writing
-    interface exists. As of Phase 1 no such tool is confirmed, so capture
-    records the blocker instead of guessing arguments (see README-q10ctl.md).
+  * No launch, no kill/reboot, no core dump collection, no automatic game open
+    or GUI automation loop.
+  * Root screenshot uses the existing QNX libscreen display-manager context
+    (`screen_read_display`) through the system Python and does not click or
+    bypass a pending system dialog; `screencapture`/PPS Allow dialogs remain
+    manual-only. Key probe uses a root QNX input-provider context
+    (`screen_inject_event`); every invocation is explicit and audited locally.
 
 Exit codes:
     0  success
-    1  device unreachable / transport failure
-    2  usage error
-    3  capture finished but the screenshot tool is not safely usable
+    1  device unreachable / transport failure (or key injection failure)
+    2  usage error (including finalize without --user-confirmed)
+    3  screenshot capture failed / not safely usable
+    4  final archive created but evidence incomplete (not PASS)
 """
 
 import argparse
+import base64
+import contextlib
+import gzip
 import hashlib
 import json
 import os
 import posixpath
 import re
 import secrets
+import signal
+import struct
 import subprocess
 import sys
+import threading
+import time
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.1"
+TOOL_VERSION = "1.3"
 SCHEMA = "q10ctl/phase1/1"
+RUNTIME_SCHEMA = "q10ctl/runtime/1"
+
+# Runtime performance collection limits (bounded by design; no daemon, no
+# full-log traffic during a test).  These are fixed safety limits, not
+# environment-configurable knobs.
+LIVE_INTERVAL_DEFAULT = 10.0
+LIVE_INTERVAL_MIN = 2.0
+LIVE_INTERVAL_MAX = 60.0
+LIVE_DURATION_DEFAULT = 1800.0
+LIVE_DURATION_MAX = 7200.0
+LIVE_POLL_TIMEOUT = 12
+LIVE_MAX_CHUNK = 4096
+LIVE_MAX_BACKLOG = 131072
+LIVE_MAX_PENDING = 8192
+LIVE_MAX_SEEN_LINES = 4000
+FINAL_STABILITY_WAIT_DEFAULT = 2.0
+FINAL_STABILITY_WAIT_MAX = 30.0
+FINAL_TRANSFER_TIMEOUT = 300
+FINAL_STATUS_TIMEOUT = 30
+# `auto` uses device-side gzip for logs at least this size when gzip exists on
+# the device; it streams gzip output over the existing SSH channel (no device
+# temporary file and no device storage use beyond reading the log).
+AUTO_DEVICE_GZIP_MIN_BYTES = 262144
+
+# Root screenshot / key-injection transport limits and fixed constants.
+SCREENSHOT_TIMEOUT = 30
+SCREENSHOT_MAX_DIM = 4096
+SCREENSHOT_MAX_PIXELS = 16 * 1024 * 1024
+KEY_TIMEOUT = 15
+KEY_HOLD_DEFAULT_MS = 50
+KEY_HOLD_MAX_MS = 5000
+KEY_MAX_COMBO = 8
+ROOT_PYTHON_REMOTE = (
+    "export PATH=/proc/boot:/base/bin:/base/usr/bin:/bin:/usr/bin; "
+    "PYTHONHOME=/usr /usr/bin/setuidgid apps /usr/bin/python3.2 -c "
+    "\"import os,sys; os.setuid(0); exec(sys.stdin.read())\""
+)
 
 # ---------------------------------------------------------------------------
 # Fixed rig constants (do not make these user-overridable: the pinned host key
@@ -57,6 +121,7 @@ MRP_DIR = SCRIPT_DIR.parent
 BB10_DIR = MRP_DIR.parent
 DEFAULT_KEY = BB10_DIR / "q10-root" / "keys" / "id_rsa.ppk"
 TEST_RUNS_DIR = BB10_DIR / "out" / "logs" / "test-runs"
+INPUT_EVENTS_PATH = BB10_DIR / "out" / "logs" / "input-events.jsonl"
 
 CURRENT_PROFILE = {
     "name": "retroarch-1.3.6.3",
@@ -116,27 +181,283 @@ except ValueError as _exc:
     print("q10ctl: error: %s" % _exc, file=sys.stderr)
     raise SystemExit(2)
 
-# Screenshot tool findings from Phase 1 inspection (see README.md). No entry is
-# "safe" yet, therefore capture never runs a screenshot command.
-SCREENSHOT_BLOCKER = {
-    "status": "blocked",
-    "reason": (
-        "No screenshot tool with a confirmed safe file-output interface was "
-        "found on the device. Phase 1 refuses to guess arguments."
+# Root Q10 screenshot capability confirmed on the device: use libscreen
+# display-manager context + screen_read_display via the system Python helper.
+# This is a privileged root read-only display capture, not the PPS-driven
+# screencapture app (which raises a manual Allow dialog).
+SCREENSHOT_TOOL = {
+    "status": "available",
+    "method": (
+        "root system Python 3.2 + ctypes libscreen: "
+        "screen_create_context(SCREEN_DISPLAY_MANAGER_CONTEXT, 8) + "
+        "screen_read_display into RGBA8888 pixmap, streamed as P6 PPM over SSH"
     ),
-    "evidence": [
-        "/base/usr/bin/snapshot: QNX OpenGL ES demo. Its own usage string is "
-        "'usage: snapshot [options]' with only -size=[w]x[h] and -format=[str]; "
-        "it opens a window and prints '<n> frames in <s> seconds = <fps> FPS'. "
-        "No output-file option exists.",
-        "/base/bin/screencapture: system service ('/base/bin/screencapture -U ... -vvvv') "
-        "driven over PPS by the screenshot gesture; it saves a photo through "
-        "camera_roll_set_path, not to a caller-supplied path.",
-        "/sbin/screen -h: 'bad command line' (QNX screen service client, not a "
-        "screenshot CLI).",
-        "libscreen screen_read_display capture is explicitly Phase 1.5 scope.",
+    "device_write": False,
+    "requires": [
+        "root SSH (pinned host key)",
+        "effective uid 0",
+        "/dev/screen/.dpymgr read/write access",
+        "libscreen.so.1 on device",
     ],
+    "system_dialog": "none; does not call screencapture or touch PPS dialog",
+    "limitations": (
+        "explicit task authorization only; one capture per authorized invocation; "
+        "never automatic/looped; no snapshot demo or screencapture app"
+    ),
 }
+
+# QNX key symbols (sys/keycodes.h and Q10 keypad config symbols).  Names are
+# normalized lowercase with underscores converted to hyphens.
+Q10_KEY_ALIASES = {
+    "return": 0xF00D, "enter": 0xF00D,
+    "escape": 0xF01B, "esc": 0xF01B,
+    "backspace": 0xF008, "tab": 0xF009, "space": 0x20,
+    "delete": 0xF0FF, "del": 0xF0FF,
+    "left": 0xF051, "right": 0xF053, "up": 0xF052, "down": 0xF054,
+    "home": 0xF050,
+    "menu": 0xF067,
+    "send": 0xF221,
+    "end": 0xF222,
+    "q10-end": 0xF222,
+    "back": 0xF232,
+    "volume-up": 0xF21D, "volume-down": 0xF21E,
+    "mute": 0xF21C, "power": 0xF200,
+    "left-shift": 0xF0E1, "shift": 0xF0E1, "right-shift": 0xF0E2,
+    "left-ctrl": 0xF0E3, "ctrl": 0xF0E3, "right-ctrl": 0xF0E4,
+    "left-alt": 0xF0E9, "alt": 0xF0E9, "right-alt": 0xF0EA,
+    "caps-lock": 0xF0E5,
+}
+for _ch in "abcdefghijklmnopqrstuvwxyz0123456789":
+    Q10_KEY_ALIASES[_ch] = ord(_ch)
+
+# Device-side root Python helpers are fed over SSH stdin (no device files).
+SCREENSHOT_SCRIPT = r'''
+import os, sys, json, ctypes
+from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
+
+MAX_DIM = __MAX_DIM__
+MAX_PIXELS = __MAX_PIXELS__
+META = {"ok": False, "euid": os.geteuid(), "max_dim": MAX_DIM}
+
+def emit_meta():
+    sys.stderr.write("Q10CTL_SCREEN_META=" + json.dumps(META, sort_keys=True) + "\n")
+    sys.stderr.flush()
+
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("root euid required (euid=%d)" % os.geteuid())
+    lib = CDLL("libscreen.so.1")
+    def bind(name, args, rest=c_int):
+        fn = getattr(lib, name)
+        fn.argtypes = args
+        fn.restype = rest
+        return fn
+    create_context = bind("screen_create_context", [POINTER(c_void_p), c_int])
+    destroy_context = bind("screen_destroy_context", [c_void_p])
+    ctx_iv = bind("screen_get_context_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    ctx_pv = bind("screen_get_context_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    disp_iv = bind("screen_get_display_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    create_pixmap = bind("screen_create_pixmap", [POINTER(c_void_p), c_void_p])
+    destroy_pixmap = bind("screen_destroy_pixmap", [c_void_p])
+    set_pixmap_iv = bind("screen_set_pixmap_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    create_pixmap_buf = bind("screen_create_pixmap_buffer", [c_void_p])
+    get_pixmap_pv = bind("screen_get_pixmap_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    get_buf_pv = bind("screen_get_buffer_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    get_buf_iv = bind("screen_get_buffer_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    read_display = bind("screen_read_display", [c_void_p, c_void_p, c_int, POINTER(c_int), c_int])
+    ctx = c_void_p()
+    pix = c_void_p()
+    try:
+        r = create_context(byref(ctx), 8)  # SCREEN_DISPLAY_MANAGER_CONTEXT
+        META["context_flags"] = 8
+        if r != 0:
+            raise RuntimeError("screen_create_context(display_manager) rc=%d" % r)
+        nd = c_int(-1)
+        r = ctx_iv(ctx, 59, byref(nd))  # DISPLAY_COUNT
+        if r != 0 or nd.value < 1:
+            raise RuntimeError("display_count rc=%d n=%d" % (r, nd.value))
+        META["display_count"] = nd.value
+        disps = (c_void_p * nd.value)()
+        r = ctx_pv(ctx, 60, cast(disps, POINTER(c_void_p)))  # DISPLAYS
+        if r != 0:
+            raise RuntimeError("displays rc=%d" % r)
+        chosen = None
+        for i in range(nd.value):
+            size = (c_int * 2)()
+            r = disp_iv(disps[i], 40, size)  # SIZE
+            if r == 0 and size[0] > 0 and size[1] > 0:
+                w, h = size[0], size[1]
+                if w > MAX_DIM or h > MAX_DIM or w * h > MAX_PIXELS:
+                    raise RuntimeError("display %d size %dx%d exceeds limits" % (i, w, h))
+                chosen = (i, disps[i], w, h)
+                break
+        if chosen is None:
+            raise RuntimeError("no display with positive size")
+        idx, disp, w, h = chosen
+        META.update({"display_index": idx, "width": w, "height": h})
+        r = create_pixmap(byref(pix), ctx)
+        if r != 0:
+            raise RuntimeError("screen_create_pixmap rc=%d" % r)
+        fmt = c_int(8)  # SCREEN_FORMAT_RGBA8888
+        usage = c_int((1 << 3) | (1 << 1) | (1 << 2))  # NATIVE|READ|WRITE
+        bufsize = (c_int * 2)(w, h)
+        for prop, val in ((5, bufsize), (14, fmt), (48, usage)):
+            r = set_pixmap_iv(pix, prop, val)
+            if r != 0:
+                raise RuntimeError("set pixmap property %d rc=%d" % (prop, r))
+        r = create_pixmap_buf(pix)
+        if r != 0:
+            raise RuntimeError("screen_create_pixmap_buffer rc=%d" % r)
+        bufs = (c_void_p * 1)()
+        r = get_pixmap_pv(pix, 37, cast(bufs, POINTER(c_void_p)))  # RENDER_BUFFERS
+        if r != 0 or not bufs[0]:
+            raise RuntimeError("render_buffers rc=%d" % r)
+        ptr = c_void_p()
+        stride = c_int()
+        r1 = get_buf_pv(bufs[0], 34, byref(ptr))  # POINTER
+        r2 = get_buf_iv(bufs[0], 44, byref(stride))  # STRIDE
+        if r1 != 0 or r2 != 0 or not ptr.value or stride.value < w * 4:
+            raise RuntimeError("buffer pointer/stride r=%d,%d stride=%d" % (r1, r2, stride.value))
+        r = read_display(disp, bufs[0], 0, None, 0)
+        if r != 0:
+            raise RuntimeError("screen_read_display rc=%d" % r)
+        META.update({"stride": stride.value, "format": "RGBA8888", "ppm_format": "P6 RGB888"})
+        raw = ctypes.string_at(ptr.value, stride.value * h)
+        out = bytearray(w * h * 3)
+        pos = 0
+        for y in range(h):
+            row = raw[y * stride.value:y * stride.value + w * 4]
+            for x in range(w):
+                out[pos:pos + 3] = row[x * 4:x * 4 + 3]
+                pos += 3
+        META["rgb_bytes"] = len(out)
+        sink = sys.stdout.buffer if hasattr(sys.stdout, "buffer") else sys.stdout
+        sink.write(("P6\n%d %d\n255\n" % (w, h)).encode("ascii"))
+        sink.write(bytes(out))
+        sink.flush()
+        META["ok"] = True
+    finally:
+        if pix.value:
+            destroy_pixmap(pix)
+        if ctx.value:
+            destroy_context(ctx)
+
+try:
+    main()
+except Exception as exc:
+    META["error"] = "%s: %s" % (type(exc).__name__, exc)
+finally:
+    emit_meta()
+sys.exit(0 if META.get("ok") else 1)
+'''
+
+KEY_SCRIPT = r'''
+import os, sys, json, time, ctypes
+from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
+
+KEYS = __KEYS__
+ACTION = __ACTION__
+HOLD_MS = __HOLD_MS__
+META = {"ok": False, "euid": os.geteuid(), "keys": KEYS, "action": ACTION, "hold_ms": HOLD_MS, "events": []}
+
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("root euid required (euid=%d)" % os.geteuid())
+    lib = CDLL("libscreen.so.1")
+    def bind(name, args, rest=c_int):
+        fn = getattr(lib, name)
+        fn.argtypes = args
+        fn.restype = rest
+        return fn
+    create_context = bind("screen_create_context", [POINTER(c_void_p), c_int])
+    destroy_context = bind("screen_destroy_context", [c_void_p])
+    ctx_iv = bind("screen_get_context_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    ctx_pv = bind("screen_get_context_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    create_event = bind("screen_create_event", [POINTER(c_void_p)])
+    destroy_event = bind("screen_destroy_event", [c_void_p])
+    set_event_iv = bind("screen_set_event_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    inject_event = bind("screen_inject_event", [c_void_p, c_void_p])
+    ctx = c_void_p()
+    try:
+        r = create_context(byref(ctx), 2)  # SCREEN_INPUT_PROVIDER_CONTEXT
+        flags = 2
+        name = "input_provider"
+        if r != 0:
+            ctx = c_void_p()
+            r = create_context(byref(ctx), 1)  # SCREEN_WINDOW_MANAGER_CONTEXT fallback
+            flags = 1
+            name = "window_manager"
+        META["context_flags"] = flags
+        META["context_name"] = name
+        if r != 0:
+            raise RuntimeError("screen_create_context rc=%d" % r)
+        nd = c_int(-1)
+        r = ctx_iv(ctx, 59, byref(nd))
+        if r != 0 or nd.value < 1:
+            raise RuntimeError("display_count rc=%d n=%d" % (r, nd.value))
+        META["display_count"] = nd.value
+        disps = (c_void_p * nd.value)()
+        r = ctx_pv(ctx, 60, cast(disps, POINTER(c_void_p)))
+        if r != 0:
+            raise RuntimeError("displays rc=%d" % r)
+        disp = disps[0]
+        seq = [__SEQ_START__]
+        def inject(sym, down):
+            ev = c_void_p()
+            rc = create_event(byref(ev))
+            if rc == 0:
+                for prop, val in ((47, 7),  # TYPE = SCREEN_EVENT_KEYBOARD
+                                  (25, 0x40 | (1 if down else 0)),  # SYM_VALID|KEY_DOWN
+                                  (28, sym),  # KEY_SYM
+                                  (79, seq[0])):  # SEQUENCE_ID
+                    v = c_int(val)
+                    rc = set_event_iv(ev, prop, byref(v))
+                    if rc != 0:
+                        break
+            if rc == 0:
+                rc = inject_event(disp, ev)
+            if ev.value:
+                destroy_event(ev)
+            META["events"].append({"sym": sym, "down": bool(down), "rc": rc, "seq": seq[0]})
+            seq[0] += 1
+            return rc
+        if ACTION == "down":
+            for sym in KEYS:
+                if inject(sym, True) != 0:
+                    raise RuntimeError("inject down 0x%x failed" % sym)
+        elif ACTION == "up":
+            for sym in KEYS:
+                if inject(sym, False) != 0:
+                    raise RuntimeError("inject up 0x%x failed" % sym)
+        else:
+            err = None
+            try:
+                for sym in KEYS:
+                    if inject(sym, True) != 0:
+                        err = "inject down 0x%x failed" % sym
+                        break
+                time.sleep(max(0, HOLD_MS) / 1000.0)
+            finally:
+                for sym in reversed(KEYS):
+                    if inject(sym, False) != 0 and err is None:
+                        err = "inject up 0x%x failed" % sym
+            if err:
+                raise RuntimeError(err)
+        if any(e["rc"] != 0 for e in META["events"]):
+            raise RuntimeError("one or more screen_inject_event calls failed")
+        META["ok"] = True
+    finally:
+        if ctx.value:
+            destroy_context(ctx)
+
+try:
+    main()
+except Exception as exc:
+    META["error"] = "%s: %s" % (type(exc).__name__, exc)
+print(json.dumps(META, sort_keys=True))
+sys.stdout.flush()
+sys.exit(0 if META.get("ok") else 1)
+'''
 
 # Keys summarised from retroarch.cfg for the menu/input picture.
 MENU_KEYS = [
@@ -179,13 +500,133 @@ if [ -d "$LOGDIR" ]; then
     echo "LOG_DIR_EXISTS=1"
     for _f in "$LOGDIR/log" "$LOGDIR"/retroarch-*.log; do
         [ -f "$_f" ] || continue
-        echo "LOG_ENTRY=$_f|$(cksum "$_f" | awk '{print $1" "$2}')"
+        set -- $(cksum "$_f")
+        _ck=$1; _sz=$2
+        echo "LOG_ENTRY=$_f|$_ck $_sz"
+        if stat -c '%Y' "$_f" >/dev/null 2>&1; then
+            _mt=$(stat -c '%Y' "$_f")
+        else
+            _mt=$(ls -ldn "$_f" 2>/dev/null | awk '{print $6" "$7" "$8}')
+        fi
+        _fc=$(dd if="$_f" bs=256 count=1 2>/dev/null | cksum | awk '{print $1" "$2}')
+        echo "LOG_META=$_f|$_sz|$_mt|$_fc"
     done
 else
     echo "LOG_DIR_EXISTS=0"
 fi
+if which gzip >/dev/null 2>&1; then echo "TOOL_GZIP=1"; else echo "TOOL_GZIP=0"; fi
+if which tar >/dev/null 2>&1; then echo "TOOL_TAR=1"; else echo "TOOL_TAR=0"; fi
+if [ -d "$LOGDIR" ]; then
+    _free=$(df -k "$LOGDIR" 2>/dev/null | awk 'NR==2 {print $4}')
+    echo "STORAGE_FREE_KB=$_free"
+fi
 pidin ar 2>/dev/null | awk '$2 ~ /RetroArch/ {print "RA_PROC="$1" "$2}'
 echo "Q10CTL_END"
+'''
+
+LIVE_PROBE_SCRIPT = r'''
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+LOGDIR="@@LOGDIR@@"
+PREV_PATH="@@PREV_PATH@@"
+OFFSET=@@OFFSET@@
+MAXCHUNK=@@MAXCHUNK@@
+MAXBACKLOG=@@MAXBACKLOG@@
+NONCE="@@NONCE@@"
+echo "Q10CTL_LIVE_BEGIN"
+echo "HOSTNAME=$(uname -n)"
+echo "LOG_DIR_EXISTS=$([ -d "$LOGDIR" ] && echo 1 || echo 0)"
+LOGPATH=$(for _f in "$LOGDIR"/retroarch-*.log "$LOGDIR/log"; do
+    [ -f "$_f" ] || continue
+    echo "$_f"
+done | awk '
+function parse_name(name, out) {
+    out = "00000000000000 0000000000 0000000000 0";
+    if (name == "log") return out;
+    if (match(name, /^retroarch-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]-[0-9]+(-[0-9]+)?\.log$/)) {
+        stamp = substr(name, 11, 8) substr(name, 20, 6);
+        rest = substr(name, 27);
+        sub(/\.log$/, "", rest);
+        n = split(rest, b, "-");
+        pid = b[1] + 0;
+        suf = (n > 1) ? b[2] + 0 : 0;
+        return sprintf("%s %010d %010d 1", stamp, pid, suf);
+    }
+    return "";
+}
+{
+    name = $0;
+    sub(/^.*\//, "", name);
+    key = parse_name(name);
+    if (key != "" && key > bestkey) { bestkey = key; best = $0; }
+}
+END { print best }
+')
+if [ -n "$LOGPATH" ] && [ -f "$LOGPATH" ]; then
+    echo "LOG_PATH=$LOGPATH"
+    echo "LOG_NAME=${LOGPATH##*/}"
+    if stat -c '%s %Y' "$LOGPATH" >/dev/null 2>&1; then
+        set -- $(stat -c '%s %Y' "$LOGPATH")
+        _size=$1; _mtime=$2
+    else
+        set -- $(ls -ldn "$LOGPATH" 2>/dev/null)
+        _size=$5; _mtime="$6 $7 $8"
+    fi
+    echo "LOG_SIZE=$_size"
+    echo "LOG_MTIME=$_mtime"
+    echo "LOG_FIRST_CKSUM=$(dd if="$LOGPATH" bs=256 count=1 2>/dev/null | cksum | awk '{print $1" "$2}')"
+    _changed=0
+    if [ "$PREV_PATH" != "$LOGPATH" ]; then
+        _offset=0
+        _changed=1
+    else
+        _offset=$OFFSET
+    fi
+    if [ "$_size" -lt "$_offset" ]; then
+        _offset=0
+        _changed=1
+    fi
+    echo "LOG_CHANGED=$_changed"
+    _backlog=$((_size - _offset))
+    _skipped=0
+    if [ "$_backlog" -gt "$MAXBACKLOG" ]; then
+        _skipped=$((_backlog - MAXCHUNK))
+        _offset=$((_offset + _skipped))
+        _backlog=$((_backlog - _skipped))
+    fi
+    if [ "$_backlog" -gt "$MAXCHUNK" ]; then
+        _len=$MAXCHUNK
+    elif [ "$_backlog" -lt 0 ]; then
+        _len=0
+    else
+        _len=$_backlog
+    fi
+    echo "DATA_OFFSET=$_offset"
+    echo "DATA_LEN=$_len"
+    echo "DATA_SKIPPED=$_skipped"
+    echo "Q10CTL_DATA_BEGIN_$NONCE"
+    if [ "$_len" -gt 0 ]; then
+        dd if="$LOGPATH" bs=1 skip="$_offset" count="$_len" 2>/dev/null
+    fi
+    echo ""
+    echo "Q10CTL_DATA_END_$NONCE"
+else
+    echo "LOG_PATH="
+    echo "LOG_NAME="
+    echo "LOG_SIZE=0"
+    echo "LOG_MTIME="
+    echo "LOG_FIRST_CKSUM="
+    echo "LOG_CHANGED=0"
+    echo "DATA_OFFSET=0"
+    echo "DATA_LEN=0"
+    echo "DATA_SKIPPED=0"
+    echo "Q10CTL_DATA_BEGIN_$NONCE"
+    echo ""
+    echo "Q10CTL_DATA_END_$NONCE"
+fi
+if which gzip >/dev/null 2>&1; then echo "TOOL_GZIP=1"; else echo "TOOL_GZIP=0"; fi
+if which tar >/dev/null 2>&1; then echo "TOOL_TAR=1"; else echo "TOOL_TAR=0"; fi
+pidin ar 2>/dev/null | awk '$2 ~ /RetroArch/ {print "RA_PROC="$1" "$2}'
+echo "Q10CTL_LIVE_END"
 '''
 
 PROBE_OK = "Q10CTL_PROBE_OK"
@@ -369,6 +810,7 @@ def parse_probe(stdout):
     cfg_keys = []
     procs = []
     log_entries = []
+    log_meta = {}
     inside = False
     for line in stdout.replace("\r", "").splitlines():
         line = line.strip()
@@ -397,8 +839,25 @@ def parse_probe(stdout):
                     "size": int(parts[1]),
                     "name": os.path.basename(path),
                 })
+        elif key == "LOG_META":
+            path, sep, rest = value.partition("|")
+            if sep and path:
+                bits = rest.split("|", 2)
+                if len(bits) == 3:
+                    log_meta[path] = {
+                        "size": bits[0].strip(),
+                        "mtime": bits[1].strip(),
+                        "first_cksum": bits[2].strip(),
+                    }
         else:
             fields[key] = value
+    for entry in log_entries:
+        meta = log_meta.get(entry["path"])
+        if meta:
+            entry["mtime"] = meta.get("mtime", "")
+            entry["first_cksum"] = meta.get("first_cksum", "")
+            if meta.get("size", "").isdigit():
+                entry["size"] = int(meta["size"])
     return fields, cfg_keys, procs, log_entries
 
 
@@ -522,11 +981,23 @@ def build_status(conn, profile=None):
         "dir": profile["log_dir"],
         "dir_exists": fields.get("LOG_DIR_EXISTS") == "1",
         "path": selected_log["path"] if selected_log else None,
+        "name": selected_log["name"] if selected_log else None,
         "exists": selected_log is not None,
         "candidate_count": len(log_entries),
         "cksum": selected_log["cksum"] if selected_log else None,
         "size": selected_log["size"] if selected_log else None,
+        "mtime": selected_log.get("mtime", "") if selected_log else None,
+        "first_cksum": selected_log.get("first_cksum", "") if selected_log else None,
     }
+    try:
+        device_tools = {
+            "gzip": fields.get("TOOL_GZIP") == "1",
+            "tar": fields.get("TOOL_TAR") == "1",
+            "storage_free_kb": int(fields["STORAGE_FREE_KB"])
+            if fields.get("STORAGE_FREE_KB", "").isdigit() else None,
+        }
+    except Exception:
+        device_tools = {"gzip": False, "tar": False, "storage_free_kb": None}
 
     # --- RetroArch process ---
     retroarch = {
@@ -550,7 +1021,7 @@ def build_status(conn, profile=None):
         "config": "ok" if config["exists"] else "missing",
         "logs": "ok" if logs["exists"] else "missing",
         "retroarch": "running" if retroarch["running"] else "not_running",
-        "screenshot": "blocked",
+        "screenshot": "available",
     }
 
     return {
@@ -562,7 +1033,8 @@ def build_status(conn, profile=None):
         "config": config,
         "logs": logs,
         "retroarch": retroarch,
-        "screenshot_tool": SCREENSHOT_BLOCKER,
+        "device_tools": device_tools,
+        "screenshot_tool": SCREENSHOT_TOOL,
         "checks": checks,
     }
 
@@ -581,14 +1053,14 @@ def full_status():
             "config": {},
             "logs": {},
             "retroarch": {"running": None, "pid": None, "name": None, "processes": []},
-            "screenshot_tool": SCREENSHOT_BLOCKER,
+            "screenshot_tool": SCREENSHOT_TOOL,
             "checks": {
                 "ssh": "fail",
                 "core": "unknown",
                 "config": "unknown",
                 "logs": "unknown",
                 "retroarch": "unknown",
-                "screenshot": "blocked",
+                "screenshot": "unknown",
             },
         }, False, conn
     status = build_status(conn)
@@ -741,6 +1213,1141 @@ def pull_log(host, run_dir, profile=None, remote_path=None):
     }
 
 
+def posix_cksum_file(path):
+    """Return the POSIX `cksum` value for a file, read in streaming chunks."""
+    crc = 0
+    table = _CKSUM_TABLE
+    length = 0
+    with open(path, "rb") as fh:
+        while True:
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                break
+            for byte in chunk:
+                crc = (table[((crc >> 24) ^ byte) & 0xFF] ^ ((crc << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
+            length += len(chunk)
+    while length:
+        crc = (table[((crc >> 24) ^ (length & 0xFF)) & 0xFF] ^ ((crc << 8) & 0xFFFFFFFF)) & 0xFFFFFFFF
+        length >>= 8
+    return (~crc) & 0xFFFFFFFF
+
+
+def _sha256_stream_and_copy(src, dst=None):
+    h = hashlib.sha256()
+    out = open(dst, "wb") if dst else None
+    try:
+        with open(src, "rb") as fh:
+            while True:
+                chunk = fh.read(1 << 20)
+                if not chunk:
+                    break
+                h.update(chunk)
+                if out:
+                    out.write(chunk)
+    finally:
+        if out:
+            out.close()
+    return h.hexdigest()
+
+
+@contextlib.contextmanager
+def collection_lock(command):
+    """Host-side single-collector lock.  One live/final/archive task at a time."""
+    ensure_test_runs()
+    lock_dir = TEST_RUNS_DIR / ".q10ctl.lock"
+    owner = lock_dir / "owner.json"
+    acquired = False
+    try:
+        acquired = _try_mkdir(lock_dir)
+        if not acquired:
+            stale = False
+            try:
+                info = json.loads(owner.read_text(encoding="utf-8"))
+                pid = int(info.get("pid"))
+                if pid > 0 and pid != os.getpid():
+                    try:
+                        os.kill(pid, 0)
+                    except ProcessLookupError:
+                        stale = True
+                    except PermissionError:
+                        pass
+            except Exception:
+                stale = False
+            if stale:
+                try:
+                    owner.unlink(missing_ok=True)
+                    lock_dir.rmdir()
+                except Exception:
+                    pass
+                acquired = _try_mkdir(lock_dir)
+            if not acquired:
+                raise RuntimeError(
+                    "another q10ctl collection task is already active (%s)" % lock_dir)
+        owner.write_text(json.dumps({
+            "pid": os.getpid(),
+            "command": command,
+            "started_utc": utc_now(),
+        }, sort_keys=True) + "\n", encoding="utf-8")
+        try:
+            yield
+        finally:
+            try:
+                owner.unlink(missing_ok=True)
+                lock_dir.rmdir()
+            except Exception:
+                pass
+    finally:
+        if acquired and lock_dir.exists() and not owner.exists():
+            try:
+                lock_dir.rmdir()
+            except Exception:
+                pass
+
+
+def _try_mkdir(path):
+    try:
+        path.mkdir()
+        return True
+    except FileExistsError:
+        return False
+
+
+def run_plink_raw(host, remote_cmd, stdin_bytes=None, timeout=TRANSPORT_TIMEOUT,
+                  stdout_path=None):
+    """Run a remote command via plink (bytes stdout, pinned host key/batch)."""
+    key = str(DEFAULT_KEY)
+    if not Path(key).is_file():
+        die("SSH key not found: " + key)
+    cmd = [
+        PLINK, "-ssh", "-batch",
+        "-hostkey", HOSTKEY,
+        "-i", key,
+        "%s@%s" % (SSH_USER, host),
+        remote_cmd,
+    ]
+    out_fh = open(stdout_path, "wb") if stdout_path else None
+    try:
+        proc = subprocess.run(
+            cmd,
+            input=stdin_bytes,
+            stdout=out_fh if out_fh else subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        if out_fh:
+            out_fh.close()
+        return 124, None, "timed out after %ss" % timeout
+    except FileNotFoundError:
+        die("plink not found (install PuTTY tools or set PLINK)")
+    finally:
+        if out_fh:
+            out_fh.close()
+    err = proc.stderr.decode("utf-8", "replace") if isinstance(proc.stderr, bytes) else (proc.stderr or "")
+    return proc.returncode, proc.stdout, err
+
+
+def parse_key_spec(spec):
+    """Resolve a named QNX/Q10 key or explicit 0x hex keysym to an int."""
+    if not isinstance(spec, str):
+        raise ValueError("key must be a string")
+    raw = spec.strip()
+    if not raw:
+        raise ValueError("empty key name")
+    if raw.lower().startswith("0x"):
+        try:
+            value = int(raw, 16)
+        except ValueError:
+            raise ValueError("invalid hex keysym: %s" % spec)
+        if value < 0 or value > 0xFFFFFFFF:
+            raise ValueError("keysym out of range: %s" % spec)
+        return value
+    name = raw.lower().replace("_", "-")
+    if name in Q10_KEY_ALIASES:
+        return Q10_KEY_ALIASES[name]
+    raise ValueError("unknown key name: %s (use a documented name or 0xHEX)" % spec)
+
+
+def parse_key_list(specs, combo=False):
+    if not specs:
+        raise ValueError("no keys specified")
+    if len(specs) > KEY_MAX_COMBO:
+        raise ValueError("too many keys (max %d)" % KEY_MAX_COMBO)
+    names = []
+    syms = []
+    for spec in specs:
+        sym = parse_key_spec(spec)
+        names.append(spec.strip())
+        syms.append(sym)
+    return names, syms
+
+
+def build_key_script(syms, action, hold_ms):
+    if action not in ("tap", "down", "up"):
+        raise ValueError("invalid key action")
+    if not syms or len(syms) > KEY_MAX_COMBO:
+        raise ValueError("invalid key count")
+    if any(not isinstance(sym, int) or sym < 0 or sym > 0xFFFFFFFF for sym in syms):
+        raise ValueError("invalid keysym")
+    if not isinstance(hold_ms, int) or hold_ms < 0 or hold_ms > KEY_HOLD_MAX_MS:
+        raise ValueError("invalid hold-ms")
+    return (
+        KEY_SCRIPT
+        .replace("__KEYS__", json.dumps(syms))
+        .replace("__ACTION__", json.dumps(action))
+        .replace("__HOLD_MS__", str(hold_ms))
+        .replace("__SEQ_START__", str(1000 + (os.getpid() % 8000000)))
+    )
+
+
+def _as_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return str(value)
+
+
+def _screen_meta_from_stderr(stderr):
+    meta = None
+    for line in _as_text(stderr).replace("\r", "").splitlines():
+        if line.startswith("Q10CTL_SCREEN_META="):
+            try:
+                meta = json.loads(line.split("=", 1)[1])
+            except Exception:
+                meta = None
+    return meta
+
+
+def capture_root_screenshot(host):
+    """Capture the primary display via root libscreen and return PPM bytes."""
+    started = time.monotonic()
+    script = (SCREENSHOT_SCRIPT
+              .replace("__MAX_DIM__", str(SCREENSHOT_MAX_DIM))
+              .replace("__MAX_PIXELS__", str(SCREENSHOT_MAX_PIXELS)))
+    try:
+        rc, out, err = run_plink_raw(
+            host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
+            timeout=SCREENSHOT_TIMEOUT)
+    except Exception as exc:
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": "transport error: %s" % exc,
+            "duration_ms": round((time.monotonic() - started) * 1000.0, 1),
+        }
+    duration_ms = round((time.monotonic() - started) * 1000.0, 1)
+    meta = _screen_meta_from_stderr(err)
+    if rc != 0 or not isinstance(meta, dict) or not meta.get("ok"):
+        reason = None
+        if isinstance(meta, dict):
+            reason = meta.get("error")
+        if not reason:
+            reason = (err or "").strip()[-500:] or "screenshot helper failed (rc=%s)" % rc
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": reason,
+            "raw_rc": rc,
+            "device_meta": meta or {},
+            "stderr_tail": (err or "")[-1000:],
+            "duration_ms": duration_ms,
+        }
+    if not out:
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": "empty screenshot stream",
+            "raw_rc": rc,
+            "device_meta": meta,
+            "duration_ms": duration_ms,
+        }
+    return {
+        "ok": True,
+        "status": "ok",
+        "method": "root_libscreen_screen_read_display",
+        "ppm": out,
+        "device_meta": meta,
+        "raw_rc": rc,
+        "duration_ms": duration_ms,
+        "stderr_tail": (err or "")[-500:],
+    }
+
+
+def parse_ppm_rgb(data):
+    if not isinstance(data, (bytes, bytearray)) or len(data) < 16:
+        raise ValueError("invalid PPM: too short")
+    m = re.match(br"^P6\s+(\d+)\s+(\d+)\s+255\s", bytes(data[:128]))
+    if not m:
+        raise ValueError("invalid PPM header (expected P6 w h 255)")
+    width, height = int(m.group(1)), int(m.group(2))
+    if width < 1 or height < 1 or width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM:
+        raise ValueError("PPM dimensions out of range: %dx%d" % (width, height))
+    if width * height > SCREENSHOT_MAX_PIXELS:
+        raise ValueError("PPM pixel count exceeds limit")
+    payload = bytes(data[m.end():])
+    expected = width * height * 3
+    if len(payload) != expected:
+        raise ValueError("PPM payload size mismatch: got %d expected %d" %
+                         (len(payload), expected))
+    return width, height, payload
+
+
+def _png_chunk(tag, payload):
+    return (struct.pack(">I", len(payload)) + tag + payload
+            + struct.pack(">I", zlib.crc32(tag + payload) & 0xFFFFFFFF))
+
+
+def encode_png_rgb(width, height, rgb):
+    if len(rgb) != width * height * 3:
+        raise ValueError("RGB payload size mismatch")
+    raw = bytearray()
+    rowlen = width * 3
+    for y in range(height):
+        raw.append(0)
+        base = y * rowlen
+        raw.extend(rgb[base:base + rowlen])
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (b"\x89PNG\r\n\x1a\n"
+            + _png_chunk(b"IHDR", ihdr)
+            + _png_chunk(b"IDAT", zlib.compress(bytes(raw), 6))
+            + _png_chunk(b"IEND", b""))
+
+
+def save_screenshot_artifact(run_dir, shot):
+    captured_utc = utc_now()
+    if not shot.get("ok"):
+        meta = {
+            "status": "failed",
+            "reason": shot.get("reason") or "screenshot failed",
+            "method": shot.get("method") or "root_libscreen_screen_read_display",
+            "captured_utc": captured_utc,
+            "duration_ms": shot.get("duration_ms"),
+            "device_write": False,
+        }
+        if shot.get("device_meta"):
+            meta["device_meta"] = shot["device_meta"]
+        if shot.get("stderr_tail"):
+            meta["stderr_tail"] = shot["stderr_tail"]
+        return meta
+    try:
+        width, height, rgb = parse_ppm_rgb(shot["ppm"])
+        png = encode_png_rgb(width, height, rgb)
+        dest = run_dir / "screenshot.png"
+        if dest.exists():
+            raise RuntimeError("screenshot.png already exists")
+        dest.write_bytes(png)
+        source_ppm = shot["ppm"]
+        dm = shot.get("device_meta") or {}
+        return {
+            "status": "ok",
+            "file": "screenshot.png",
+            "format": "png",
+            "width": width,
+            "height": height,
+            "bytes": len(png),
+            "sha256": hashlib.sha256(png).hexdigest(),
+            "source": {
+                "format": "P6 PPM RGB888 (from libscreen RGBA8888)",
+                "bytes": len(source_ppm),
+                "sha256": hashlib.sha256(source_ppm).hexdigest(),
+                "device_rgb_bytes": dm.get("rgb_bytes"),
+                "device_stride": dm.get("stride"),
+                "device_format": dm.get("format"),
+            },
+            "display_index": dm.get("display_index"),
+            "display_count": dm.get("display_count"),
+            "context_flags": dm.get("context_flags"),
+            "method": "root_libscreen_screen_read_display",
+            "permission": "root + SCREEN_DISPLAY_MANAGER_CONTEXT (/dev/screen/.dpymgr rw)",
+            "device_write": False,
+            "captured_utc": captured_utc,
+            "duration_ms": shot.get("duration_ms"),
+        }
+    except Exception as exc:
+        return {
+            "status": "failed",
+            "reason": "screenshot processing failed: %s" % exc,
+            "method": shot.get("method") or "root_libscreen_screen_read_display",
+            "captured_utc": captured_utc,
+            "duration_ms": shot.get("duration_ms"),
+            "device_write": False,
+        }
+
+
+def parse_key_helper_output(stdout):
+    meta = None
+    for line in _as_text(stdout).replace("\r", "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+        except Exception:
+            continue
+        if isinstance(obj, dict) and "events" in obj and "ok" in obj:
+            meta = obj
+    return meta
+
+
+def append_input_event(record):
+    try:
+        path = Path(INPUT_EVENTS_PATH)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, sort_keys=True) + "\n")
+        return None
+    except Exception as exc:
+        return str(exc)
+
+
+def run_root_key(host, syms, action, hold_ms):
+    started = time.monotonic()
+    script = build_key_script(syms, action, hold_ms)
+    try:
+        rc, out, err = run_plink_raw(
+            host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
+            timeout=KEY_TIMEOUT)
+    except Exception as exc:
+        return {
+            "ok": False,
+            "method": "root_libscreen_screen_inject_event",
+            "host": host,
+            "action": action,
+            "hold_ms": hold_ms,
+            "keysym_codes": syms,
+            "events": [],
+            "duration_ms": round((time.monotonic() - started) * 1000.0, 1),
+            "error": "transport error: %s" % exc,
+        }
+    duration_ms = round((time.monotonic() - started) * 1000.0, 1)
+    meta = parse_key_helper_output(out)
+    ok = bool(rc == 0 and isinstance(meta, dict) and meta.get("ok"))
+    result = {
+        "ok": ok,
+        "method": "root_libscreen_screen_inject_event",
+        "permission": (
+            "root + libscreen %s context (flags=%s; provider context preferred, "
+            "window_manager fallback available)" % (
+                (meta or {}).get("context_name") or "unknown",
+                (meta or {}).get("context_flags"))),
+        "host": host,
+        "action": action,
+        "hold_ms": hold_ms,
+        "keysym_codes": syms,
+        "context_flags": (meta or {}).get("context_flags"),
+        "context_name": (meta or {}).get("context_name"),
+        "display_count": (meta or {}).get("display_count"),
+        "events": (meta or {}).get("events") or [],
+        "raw_rc": rc,
+        "duration_ms": duration_ms,
+    }
+    if not ok:
+        error = None
+        if isinstance(meta, dict):
+            error = meta.get("error")
+        if not error:
+            error = (_as_text(err).strip()[-500:]
+                     or _as_text(out).strip()[-500:]
+                     or "key helper failed (rc=%s)" % rc)
+        result["error"] = error
+        result["stderr_tail"] = _as_text(err)[-1000:]
+    return result
+
+
+def _validate_runtime_log_dir(profile):
+    value = profile.get("log_dir")
+    if not isinstance(value, str) or not value or "'" in value or '"' in value \
+            or "`" in value or "$" in value or "\n" in value:
+        raise ValueError("invalid profile log_dir")
+    return value
+
+
+def _log_path_allowed(path, profile):
+    if not isinstance(path, str) or not path:
+        return False
+    return _log_entry_allowed(
+        {"path": path, "name": posixpath.basename(path)}, profile["log_dir"])
+
+
+def build_live_probe_script(profile, offset, prev_path, nonce):
+    log_dir = _validate_runtime_log_dir(profile)
+    if prev_path and not _log_path_allowed(prev_path, profile):
+        prev_path = ""
+    for label, value in (("prev_path", prev_path), ("nonce", nonce)):
+        if any(ch in value for ch in ("'", '"', "`", "$", "\n")):
+            raise ValueError("unsafe live probe parameter: %s" % label)
+    if not isinstance(offset, int) or offset < 0:
+        raise ValueError("invalid live offset")
+    if not re.fullmatch(r"[0-9a-f]{8,64}", nonce):
+        raise ValueError("invalid live nonce")
+    return (
+        LIVE_PROBE_SCRIPT
+        .replace("@@LOGDIR@@", log_dir)
+        .replace("@@PREV_PATH@@", prev_path)
+        .replace("@@OFFSET@@", str(offset))
+        .replace("@@MAXCHUNK@@", str(LIVE_MAX_CHUNK))
+        .replace("@@MAXBACKLOG@@", str(LIVE_MAX_BACKLOG))
+        .replace("@@NONCE@@", nonce)
+    )
+
+
+def parse_live_output(stdout_bytes, nonce):
+    """Parse the sentinel-delimited live poll response; never guesses."""
+    begin = ("Q10CTL_DATA_BEGIN_%s" % nonce).encode("ascii")
+    end = ("Q10CTL_DATA_END_%s" % nonce).encode("ascii")
+    pos = stdout_bytes.find(begin)
+    if pos < 0:
+        raise ValueError("live response missing BEGIN marker")
+    start = pos + len(begin)
+    if stdout_bytes[start:start + 1] == b"\n":
+        start += 1
+    prefix = stdout_bytes[:pos].decode("utf-8", "replace")
+    prefix_fields = {}
+    for line in prefix.replace("\r", "").splitlines():
+        if "=" in line:
+            key, _, value = line.partition("=")
+            if key not in ("Q10CTL_LIVE_BEGIN", "Q10CTL_LIVE_END"):
+                prefix_fields[key] = value.strip()
+    if "DATA_LEN" not in prefix_fields:
+        raise ValueError("live response missing DATA_LEN")
+    expected_len = int(prefix_fields.get("DATA_LEN") or 0)
+    if expected_len < 0:
+        raise ValueError("live response negative DATA_LEN")
+    if expected_len > LIVE_MAX_CHUNK:
+        raise ValueError("live response DATA_LEN exceeds max chunk")
+    data = stdout_bytes[start:start + expected_len]
+    if len(data) != expected_len:
+        raise ValueError("live data length mismatch: got %d expected %d" % (len(data), expected_len))
+    rest = stdout_bytes[start + expected_len:]
+    if rest[:1] != b"\n":
+        raise ValueError("live response missing data/END delimiter")
+    rest = rest[1:]
+    if not rest.startswith(end):
+        raise ValueError("live response END marker not at expected boundary")
+    suffix = rest[len(end):].decode("utf-8", "replace")
+    fields = dict(prefix_fields)
+    procs = []
+    for source in (prefix, suffix):
+        for line in source.replace("\r", "").splitlines():
+            line = line.strip()
+            if "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            if key == "RA_PROC":
+                parts = value.split(None, 1)
+                if len(parts) == 2 and parts[0].isdigit():
+                    procs.append({"pid": int(parts[0]), "name": parts[1]})
+            elif key not in ("Q10CTL_LIVE_BEGIN", "Q10CTL_LIVE_END"):
+                fields[key] = value
+    if "Q10CTL_LIVE_END" not in suffix:
+        raise ValueError("live response missing LIVE_END")
+    return {
+        "hostname": fields.get("HOSTNAME", ""),
+        "procs": procs,
+        "log_path": fields.get("LOG_PATH") or None,
+        "log_name": fields.get("LOG_NAME") or None,
+        "log_size": int(fields.get("LOG_SIZE") or 0),
+        "log_mtime": fields.get("LOG_MTIME", ""),
+        "log_first_cksum": fields.get("LOG_FIRST_CKSUM", ""),
+        "log_changed": fields.get("LOG_CHANGED") == "1",
+        "data_offset": int(fields.get("DATA_OFFSET") or 0),
+        "data_len": int(fields.get("DATA_LEN") or 0),
+        "data_skipped": int(fields.get("DATA_SKIPPED") or 0),
+        "device_tools": {
+            "gzip": fields.get("TOOL_GZIP") == "1",
+            "tar": fields.get("TOOL_TAR") == "1",
+        },
+        "data": data,
+        "bytes_received": len(stdout_bytes),
+    }
+
+
+# Filter rules derived from the real RetroArch/core log format observed in
+# repository evidence (RetroArch [INFO/WARN/ERROR] :: ... and VMRP: / [VMRP] /
+# crash signal lines).  Live output is auxiliary; complete evidence stays in
+# the device log.
+LIVE_ERROR_RE = re.compile(
+    r"\[(?:ERROR|FATAL)\]|\bSIG(?:SEGV|ABRT|BUS|ILL|FPE)\b|"
+    r"terminated SIG|segmentation fault|core dumped|assertion failed|"
+    r"out of memory|failed to (?:load|open|init|start)|fatal error", re.I)
+LIVE_WARN_RE = re.compile(r"\[WARN\]", re.I)
+LIVE_LIFECYCLE_PATTERNS = [
+    re.compile(p, re.I) for p in (
+        r"=== Build", r"\bVersion:", r"Capabilities:",
+        r"Loading dynamic libretro core", r"Loading core", r"Core name", r"Core version",
+        r"Loading content file", r"正在加载内容文件", r"Content loading skipped",
+        r"Environ GET_LOG_INTERFACE", r"Environ SET_SUPPORT_NO_GAME",
+        r"Environ SET_PIXEL_FORMAT", r"Environ SYSTEM_DIRECTORY",
+        r"Video @", r"Found GL context", r"\[EGL\]", r"\[GL\]: (?:VSync|Loaded|Using)",
+        r"\bSHUTDOWN\b", r"\bunload", r"\bdeinit", r"core (?:loaded|unloaded)",
+        r"Game loaded", r"Content loaded", r"(?:Starting|Started|Stopped|Exiting) ",
+        r"save state", r"load state", r"state save", r"state load",
+        r"fast[- ]forward", r"\brunning\b", r"\brun ended\b",
+    )
+]
+LIVE_PERF_RE = re.compile(
+    r"\b(?:fps|frame[ _-]?time|frametime|dropped frames?|frame drop|"
+    r"monitor refresh|performance|profil(?:e|ing)|timing|stats?|heap|memory|"
+    r"audio buffer|underrun|overrun|vsync|swap|present)\b", re.I)
+LIVE_PREFIX_RE = re.compile(r"^(?:RetroArch |VMRP\b|\[VMRP\]|\[nano_j2me\]|\[q10ctl\])")
+
+
+def classify_live_line(line):
+    """Return category for a filtered live event, or None for ordinary noise."""
+    s = line.strip()
+    if not s:
+        return None
+    if LIVE_ERROR_RE.search(s):
+        return "error"
+    if LIVE_WARN_RE.search(s):
+        return "warn"
+    if s.startswith("VMRP:") or s.startswith("[VMRP]"):
+        return "lifecycle"
+    if any(p.search(s) for p in LIVE_LIFECYCLE_PATTERNS):
+        return "lifecycle"
+    if LIVE_PREFIX_RE.search(s) and LIVE_PERF_RE.search(s):
+        return "performance"
+    return None
+
+
+def _append_jsonl(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(obj, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def _save_live_state(run_dir, state):
+    live_dir = run_dir / "live"
+    live_dir.mkdir(parents=True, exist_ok=True)
+    tmp = live_dir / (".live-state.%s.tmp" % secrets.token_hex(4))
+    target = live_dir / "live-state.json"
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                   encoding="utf-8")
+    os.replace(tmp, target)
+
+
+def _load_live_state(run_dir):
+    path = run_dir / "live" / "live-state.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "schema": RUNTIME_SCHEMA,
+        "run_id": None,
+        "poll_count": 0,
+        "fail_count": 0,
+        "resync_count": 0,
+        "log": None,
+        "last_error": None,
+    }
+
+
+def new_live_state(run_id):
+    return {
+        "schema": RUNTIME_SCHEMA,
+        "run_id": run_id,
+        "poll_count": 0,
+        "fail_count": 0,
+        "resync_count": 0,
+        "log": None,
+        "last_error": None,
+        "last_poll_utc": None,
+        "last_success_utc": None,
+    }
+
+
+def update_live_state(state, resp, run_id, poll_index, collected_utc, duration_ms=0.0):
+    """Apply one parsed live poll to state; returns (poll_record, events)."""
+    events = []
+    record = {
+        "run_id": run_id,
+        "poll_index": poll_index,
+        "collected_utc": collected_utc,
+        "duration_ms": round(duration_ms, 2),
+        "ok": True,
+        "host_side": True,
+        "retroarch_running": bool(resp.get("procs")),
+        "retroarch_processes": resp.get("procs") or [],
+        "log_path": resp.get("log_path"),
+        "log_name": resp.get("log_name"),
+        "log_size": resp.get("log_size"),
+        "log_mtime": resp.get("log_mtime", ""),
+        "log_first_cksum": resp.get("log_first_cksum", ""),
+        "data_offset": resp.get("data_offset"),
+        "data_len": resp.get("data_len"),
+        "data_skipped": resp.get("data_skipped", 0),
+        "bytes_received": resp.get("bytes_received", 0),
+        "filtered_events": 0,
+        "duplicates_suppressed": 0,
+        "resync": False,
+        "action": "no_change",
+        "new_offset": None,
+    }
+    prev = state.get("log") or {}
+    new_path = resp.get("log_path")
+    if not new_path:
+        record["action"] = "log_missing"
+        state["log"] = {"path": None, "missing": True, "offset": 0,
+                        "pending_b64": "", "seen": []}
+        state["last_poll_utc"] = collected_utc
+        state["last_success_utc"] = collected_utc
+        return record, events
+
+    new_size = int(resp.get("log_size") or 0)
+    new_fp = resp.get("log_first_cksum") or ""
+    old_path = prev.get("path")
+    old_offset = int(prev.get("offset") or 0)
+    old_size = int(prev.get("size") or 0)
+    old_fp = prev.get("first_cksum") or ""
+    prev_missing = bool(prev.get("missing")) or (old_path is None and bool(prev))
+    changed_path = old_path is not None and old_path != new_path
+    fingerprint_changed = (
+        old_path == new_path and old_fp and new_fp and old_fp != new_fp
+        and old_size >= 256 and new_size >= 256)
+    truncated = (old_path == new_path and old_offset > new_size)
+
+    reset_reason = None
+    if changed_path:
+        reset_reason = "rotation"
+    elif prev_missing:
+        reset_reason = "log_reappeared"
+    elif fingerprint_changed:
+        reset_reason = "replaced"
+    elif truncated:
+        reset_reason = "truncated"
+
+    if reset_reason in ("truncated", "replaced"):
+        state["log"] = {
+            "path": new_path,
+            "name": resp.get("log_name"),
+            "size": new_size,
+            "mtime": resp.get("log_mtime", ""),
+            "first_cksum": new_fp,
+            "offset": 0,
+            "pending_b64": "",
+            "seen": [],
+            "missing": False,
+        }
+        state["resync_count"] = int(state.get("resync_count") or 0) + 1
+        state["last_poll_utc"] = collected_utc
+        state["last_success_utc"] = collected_utc
+        record.update({
+            "action": "resync_" + reset_reason,
+            "resync": True,
+            "discarded_bytes": resp.get("data_len", 0),
+            "new_offset": 0,
+        })
+        return record, events
+
+    if reset_reason in ("rotation", "log_reappeared") or (
+            resp.get("log_changed") and old_path is not None):
+        state["resync_count"] = int(state.get("resync_count") or 0) + 1
+        state["log"] = {
+            "path": new_path,
+            "name": resp.get("log_name"),
+            "size": new_size,
+            "mtime": resp.get("log_mtime", ""),
+            "first_cksum": new_fp,
+            "offset": 0,
+            "pending_b64": "",
+            "seen": [],
+            "missing": False,
+        }
+        record["resync"] = True
+        record["action"] = "resync_" + (reset_reason or "changed")
+        prev_offset = 0
+
+    newlog = state["log"]
+    if newlog is None or newlog.get("path") != new_path:
+        newlog = {
+            "path": new_path,
+            "name": resp.get("log_name"),
+            "size": new_size,
+            "mtime": resp.get("log_mtime", ""),
+            "first_cksum": new_fp,
+            "offset": 0,
+            "pending_b64": "",
+            "seen": [],
+            "missing": False,
+        }
+        state["log"] = newlog
+        prev_offset = 0
+    else:
+        prev_offset = int(newlog.get("offset") or 0)
+
+    data = resp.get("data") or b""
+    data_offset = int(resp.get("data_offset") or 0)
+    data_len = int(resp.get("data_len") or 0)
+    skipped = int(resp.get("data_skipped") or 0)
+    record["data_offset"] = data_offset
+    record["data_len"] = data_len
+    record["data_skipped"] = skipped
+    if len(data) != data_len:
+        raise ValueError("live data length mismatch in state update")
+
+    if data_offset == 0 and prev_offset != 0 and resp.get("log_changed"):
+        prev_offset = 0
+    if data_offset != prev_offset:
+        if data_offset < prev_offset or (data_offset == 0 and prev_offset > 0):
+            state["log"] = {
+                "path": new_path, "name": resp.get("log_name"), "size": new_size,
+                "mtime": resp.get("log_mtime", ""), "first_cksum": new_fp,
+                "offset": 0, "pending_b64": "", "seen": [], "missing": False,
+            }
+            state["resync_count"] = int(state.get("resync_count") or 0) + 1
+            state["last_poll_utc"] = collected_utc
+            state["last_success_utc"] = collected_utc
+            record.update({"action": "resync_offset_reset", "resync": True,
+                           "discarded_bytes": data_len, "new_offset": 0})
+            return record, events
+        # Forward gap (backlog skip): never join bytes across the gap.
+        newlog["pending_b64"] = ""
+        state["resync_count"] = int(state.get("resync_count") or 0) + 1
+        record["resync"] = True
+        record["action"] = "resync_backlog_skip"
+        start_mid = data_offset > 0
+    else:
+        start_mid = False
+
+    pending = base64.b64decode(newlog.get("pending_b64") or "")
+    if start_mid:
+        idx = data.find(b"\n")
+        combined = data[idx + 1:] if idx >= 0 else b""
+    else:
+        combined = pending + data
+    parts = combined.split(b"\n")
+    trailing = parts.pop() if parts else b""
+    if len(trailing) > LIVE_MAX_PENDING:
+        trailing = b""
+        record["pending_overflow"] = True
+    newlog["pending_b64"] = base64.b64encode(trailing).decode("ascii")
+
+    seen = set(newlog.get("seen") or [])
+    seen_order = list(newlog.get("seen") or [])
+    duplicates = 0
+    matched = 0
+    source_offset = (pending and not start_mid)
+    line_start_off = max(0, data_offset - (len(pending) if source_offset else 0))
+    cursor = line_start_off
+    for raw_line in parts:
+        line_bytes = raw_line.rstrip(b"\r")
+        line = line_bytes.decode("utf-8", "replace").strip()
+        line_off = cursor
+        cursor += len(raw_line) + 1
+        if not line:
+            continue
+        h = hashlib.sha1(line.encode("utf-8", "replace")).hexdigest()
+        if h in seen:
+            duplicates += 1
+            continue
+        category = classify_live_line(line)
+        if category is None:
+            continue
+        seen.add(h)
+        seen_order.append(h)
+        matched += 1
+        events.append({
+            "run_id": run_id,
+            "poll_index": poll_index,
+            "collected_utc": collected_utc,
+            "log_name": resp.get("log_name"),
+            "log_path": new_path,
+            "source_offset": line_off,
+            "category": category,
+            "text": line[:4096],
+        })
+    if len(seen_order) > LIVE_MAX_SEEN_LINES:
+        seen_order = seen_order[-LIVE_MAX_SEEN_LINES:]
+    newlog["seen"] = seen_order
+    newlog.update({
+        "path": new_path,
+        "name": resp.get("log_name"),
+        "size": new_size,
+        "mtime": resp.get("log_mtime", ""),
+        "first_cksum": new_fp,
+        "offset": data_offset + data_len,
+        "missing": False,
+    })
+    state["last_poll_utc"] = collected_utc
+    state["last_success_utc"] = collected_utc
+    if data_len and record.get("action") == "no_change":
+        record["action"] = "read"
+    record.update({
+        "filtered_events": matched,
+        "duplicates_suppressed": duplicates,
+        "new_offset": data_offset + data_len,
+        "backlog_bytes": max(0, new_size - (data_offset + data_len)),
+        "device_tools": resp.get("device_tools") or {},
+    })
+    return record, events
+
+
+def live_poll_once(host, run_dir, profile, state, poll_index, interval,
+                   collected_utc=None):
+    """Perform one bounded SSH live poll, persist poll/events/state."""
+    collected_utc = collected_utc or utc_now()
+    started_mono = time.monotonic()
+    prev = state.get("log") or {}
+    prev_path = prev.get("path") or ""
+    if prev_path and not _log_path_allowed(prev_path, profile):
+        prev_path = ""
+    offset = int(prev.get("offset") or 0)
+    nonce = secrets.token_hex(8)
+    record = {
+        "run_id": state.get("run_id"),
+        "poll_index": poll_index,
+        "collected_utc": collected_utc,
+        "host": host,
+        "ok": False,
+        "error": None,
+        "duration_ms": None,
+        "bytes_received": 0,
+        "filtered_events": 0,
+        "duplicates_suppressed": 0,
+        "resync": False,
+        "action": "error",
+    }
+    events = []
+    try:
+        script = build_live_probe_script(profile, offset, prev_path, nonce)
+        rc, out_bytes, err = run_plink_raw(
+            host, "sh -s", script.encode("utf-8"), timeout=LIVE_POLL_TIMEOUT)
+        duration_ms = (time.monotonic() - started_mono) * 1000.0
+        record["duration_ms"] = round(duration_ms, 2)
+        if rc != 0 or out_bytes is None:
+            raise RuntimeError("ssh rc=%s %s" % (rc, (err or "")[-300:]))
+        resp = parse_live_output(out_bytes, nonce)
+        record, events = update_live_state(
+            state, resp, state.get("run_id"), poll_index, collected_utc, duration_ms)
+        record["host"] = host
+        record["ok"] = True
+        record["error"] = None
+    except Exception as exc:
+        duration_ms = (time.monotonic() - started_mono) * 1000.0
+        record["duration_ms"] = round(duration_ms, 2)
+        record["ok"] = False
+        record["error"] = str(exc)[:500]
+        state["fail_count"] = int(state.get("fail_count") or 0) + 1
+        state["last_error"] = record["error"]
+    state["poll_count"] = max(int(state.get("poll_count") or 0), poll_index + 1)
+    _append_jsonl(run_dir / "live" / "live-polls.jsonl", record)
+    for ev in events:
+        _append_jsonl(run_dir / "live" / "live-events.jsonl", ev)
+    _save_live_state(run_dir, state)
+    return record, events
+
+
+def _final_log_snapshot(status):
+    logs = status.get("logs") or {}
+    return {
+        "path": logs.get("path"),
+        "name": logs.get("name"),
+        "exists": bool(logs.get("exists")),
+        "size": logs.get("size"),
+        "mtime": logs.get("mtime"),
+        "cksum": logs.get("cksum"),
+        "first_cksum": logs.get("first_cksum"),
+    }
+
+
+def _snap_identity(snap):
+    return (snap.get("path"), snap.get("size"), snap.get("cksum"), snap.get("mtime"))
+
+
+def _append_final_attempt(run_dir, obj):
+    _append_jsonl(run_dir / "live" / "final-attempts.jsonl", obj)
+
+
+def _choose_compression(requested, status, log_size):
+    tools = status.get("device_tools") or {}
+    gzip_available = bool(tools.get("gzip"))
+    size = int(log_size or 0)
+    if requested == "device":
+        if not gzip_available:
+            return None, "device gzip requested but device gzip is unavailable"
+        return "device", "explicit device compression requested; device gzip available"
+    if requested == "host":
+        return "host", "explicit host compression requested"
+    if gzip_available and size >= AUTO_DEVICE_GZIP_MIN_BYTES:
+        return "device", (
+            "auto: device gzip available and log size %d >= %d bytes; "
+            "streaming gzip avoids transferring raw log over SSH"
+            % (size, AUTO_DEVICE_GZIP_MIN_BYTES))
+    if not gzip_available:
+        return "host", "auto: device gzip unavailable; compress on host after one-shot transfer"
+    return "host", (
+        "auto: log size %d < %d bytes; one-shot raw transfer + host compression"
+        % (size, AUTO_DEVICE_GZIP_MIN_BYTES))
+
+
+def _compress_file_host(raw_path, gz_path):
+    started = time.monotonic()
+    with open(raw_path, "rb") as src, open(gz_path, "wb") as raw_out:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out,
+                           compresslevel=9, mtime=0) as gz:
+            while True:
+                chunk = src.read(1 << 20)
+                if not chunk:
+                    break
+                gz.write(chunk)
+    return round((time.monotonic() - started) * 1000.0, 1)
+
+
+def _decompress_gzip(gz_path, raw_path):
+    with gzip.open(gz_path, "rb") as src, open(raw_path, "wb") as dst:
+        while True:
+            chunk = src.read(1 << 20)
+            if not chunk:
+                break
+            dst.write(chunk)
+
+
+def _transfer_device_gzip(host, profile, remote_path, run_dir):
+    if not _log_path_allowed(remote_path, profile):
+        return {"ok": False, "error": "remote log path outside profile log dir"}
+    if any(ch in remote_path for ch in ('"', "'", "`", "$", "\n")):
+        return {"ok": False, "error": "unsafe remote log path"}
+    logs_dir = run_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    nonce = secrets.token_hex(4)
+    tmp_gz = logs_dir / (".log.gz.tmp.%s" % nonce)
+    tmp_raw = logs_dir / (".log.tmp.%s" % nonce)
+    script = (
+        'PATH=/usr/bin:/bin:/usr/sbin:/sbin\n'
+        'LOG="%s"\n'
+        'gzip -c "$LOG"\n' % remote_path
+    )
+    started = time.monotonic()
+    try:
+        rc, _ignored, err = run_plink_raw(
+            host, "sh -s", script.encode("utf-8"),
+            timeout=FINAL_TRANSFER_TIMEOUT, stdout_path=tmp_gz)
+        transfer_s = round(time.monotonic() - started, 3)
+        if rc != 0 or not tmp_gz.is_file() or tmp_gz.stat().st_size == 0:
+            return {"ok": False, "error": "device gzip stream failed rc=%s: %s" % (rc, (err or "")[-300:]),
+                    "transfer_s": transfer_s, "method": "device"}
+        _decompress_gzip(tmp_gz, tmp_raw)
+        raw_size = tmp_raw.stat().st_size
+        raw_sha = _sha256_stream_and_copy(tmp_raw)
+        raw_ck = posix_cksum_file(tmp_raw)
+        gz_size = tmp_gz.stat().st_size
+        gz_sha = _sha256_stream_and_copy(tmp_gz)
+        return {
+            "ok": True, "method": "device",
+            "transfer_s": transfer_s,
+            "tmp_gz": tmp_gz, "tmp_raw": tmp_raw,
+            "gz_size": gz_size, "gz_sha256": gz_sha,
+            "raw_size": raw_size, "raw_sha256": raw_sha,
+            "raw_cksum": raw_ck,
+            "decompressed": True,
+        }
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "device gzip transfer timed out", "method": "device"}
+    except Exception as exc:
+        return {"ok": False, "error": "device gzip transfer failed: %s" % exc, "method": "device"}
+
+
+def _transfer_host_raw(host, profile, remote_path, run_dir):
+    if not _log_path_allowed(remote_path, profile):
+        return {"ok": False, "error": "remote log path outside profile log dir"}
+    logs_dir = run_dir / "logs"
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    nonce = secrets.token_hex(4)
+    tmp_raw = logs_dir / (".log.tmp.%s" % nonce)
+    tmp_gz = logs_dir / (".log.gz.tmp.%s" % nonce)
+    key = str(DEFAULT_KEY)
+    cmd = [
+        PSCP, "-batch",
+        "-hostkey", HOSTKEY,
+        "-i", key,
+        "%s@%s:%s" % (SSH_USER, host, remote_path),
+        str(tmp_raw),
+    ]
+    started = time.monotonic()
+    try:
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, errors="replace", timeout=FINAL_TRANSFER_TIMEOUT)
+        transfer_s = round(time.monotonic() - started, 3)
+        if proc.returncode != 0 or not tmp_raw.is_file():
+            return {"ok": False, "error": (proc.stderr or proc.stdout).strip()[-400:],
+                    "method": "host", "transfer_s": transfer_s}
+        raw_size = tmp_raw.stat().st_size
+        raw_sha = _sha256_stream_and_copy(tmp_raw)
+        raw_ck = posix_cksum_file(tmp_raw)
+        compress_ms = _compress_file_host(tmp_raw, tmp_gz)
+        gz_size = tmp_gz.stat().st_size
+        gz_sha = _sha256_stream_and_copy(tmp_gz)
+        return {
+            "ok": True, "method": "host",
+            "transfer_s": transfer_s, "host_compress_ms": compress_ms,
+            "tmp_gz": tmp_gz, "tmp_raw": tmp_raw,
+            "gz_size": gz_size, "gz_sha256": gz_sha,
+            "raw_size": raw_size, "raw_sha256": raw_sha,
+            "raw_cksum": raw_ck,
+            "decompressed": False,
+        }
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "pscp timed out", "method": "host"}
+    except Exception as exc:
+        return {"ok": False, "error": "host transfer failed: %s" % exc, "method": "host"}
+
+
+def _write_meta_atomic(run_dir, meta):
+    tmp = run_dir / (".meta.json.%s.tmp" % secrets.token_hex(4))
+    tmp.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(tmp, run_dir / "meta.json")
+
+
+def _find_run_dir(run_id):
+    if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]+", run_id) \
+            or run_id in (".", "..") or ".." in run_id:
+        raise ValueError("invalid run_id")
+    ensure_test_runs()
+    run_dir = (TEST_RUNS_DIR / run_id).resolve()
+    root = TEST_RUNS_DIR.resolve()
+    if run_dir.parent != root or not (run_dir / "meta.json").is_file():
+        raise FileNotFoundError("run_id not found under %s: %s" % (TEST_RUNS_DIR, run_id))
+    return run_dir
+
+
+def _new_runtime_run(label):
+    label = label or "runtime"
+    run_id = make_run_id(label)
+    run_dir = TEST_RUNS_DIR / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    (run_dir / "live").mkdir()
+    meta = {
+        "schema": RUNTIME_SCHEMA,
+        "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+        "profile": profile_identity(),
+        "run_id": run_id,
+        "label": label,
+        "kind": "live-session",
+        "created_utc": utc_now(),
+        "run_dir": str(run_dir),
+        "live": {},
+        "final": None,
+    }
+    _write_meta_atomic(run_dir, meta)
+    return run_id, run_dir, meta
+
+
+def emit_live_event(ev):
+    print("EVENT %s [%s] %s" % (ev.get("collected_utc"), ev.get("category"),
+                                ev.get("text", "")[:300]), file=sys.stderr, flush=True)
+
+
+def print_live_poll(rec):
+    print("POLL #%s %s ok=%s action=%s dur=%sms bytes=%s data=%s events=%s dup=%s" % (
+        rec.get("poll_index"), rec.get("collected_utc"), rec.get("ok"),
+        rec.get("action"), rec.get("duration_ms"), rec.get("bytes_received", 0),
+        rec.get("data_len", 0), rec.get("filtered_events", 0),
+        rec.get("duplicates_suppressed", 0)), file=sys.stderr, flush=True)
+
+
 def emit(result, as_json):
     if as_json:
         print(json.dumps(result, indent=2, sort_keys=True))
@@ -749,13 +2356,47 @@ def emit(result, as_json):
 
 
 def print_human(result):
-    if result.get("kind"):
+    kind = result.get("kind")
+    if kind == "screenshot":
         print("run_id:  %s" % result.get("run_id"))
         print("label:   %s" % result.get("label"))
         print("run dir: %s" % result.get("run_dir"))
         scr = result.get("screenshot") or {}
         print("screenshot: %s" % scr.get("status"))
-        if scr.get("reason"):
+        if scr.get("status") == "ok":
+            print("file:    %s (%sx%s, %s bytes)" % (
+                scr.get("file"), scr.get("width"), scr.get("height"), scr.get("bytes")))
+            print("sha256:  %s" % scr.get("sha256"))
+            print("method:  %s" % scr.get("method"))
+        elif scr.get("reason"):
+            print("  " + scr["reason"])
+        print("meta:    meta.json")
+        print("sums:    SHA256SUMS")
+        return
+    if kind == "key-event":
+        print("key:     %s action=%s host=%s" % (
+            "ok" if result.get("ok") else "failed", result.get("action"), result.get("host")))
+        keys = result.get("keys") or []
+        print("keys:    " + ", ".join("%s(0x%x)" % (k.get("name"), k.get("sym"))
+                                      for k in keys))
+        print("context: %s flags=%s events=%d duration_ms=%s" % (
+            result.get("context_name"), result.get("context_flags"),
+            len(result.get("events") or []), result.get("duration_ms")))
+        if result.get("error"):
+            print("error:   %s" % result["error"])
+        if result.get("audit_error"):
+            print("audit:   %s" % result["audit_error"])
+        return
+    if kind:
+        print("run_id:  %s" % result.get("run_id"))
+        print("label:   %s" % result.get("label"))
+        print("run dir: %s" % result.get("run_dir"))
+        scr = result.get("screenshot") or {}
+        print("screenshot: %s" % scr.get("status"))
+        if scr.get("status") == "ok":
+            print("  file=%s %sx%s sha256=%s" % (
+                scr.get("file"), scr.get("width"), scr.get("height"), scr.get("sha256")))
+        elif scr.get("reason"):
             print("  " + scr["reason"])
         logs = result.get("logs") or {}
         print("logs: %s (%s bytes)" % (logs.get("status"), logs.get("bytes")))
@@ -795,7 +2436,9 @@ def print_status_human(result):
     print("retroarch:  %s pid=%s name=%s" % (
         c.get("retroarch"), ra.get("pid"), ra.get("name")))
     print("screenshot: %s (%s)" % (
-        c.get("screenshot"), (result.get("screenshot_tool") or {}).get("reason")))
+        c.get("screenshot"),
+        (result.get("screenshot_tool") or {}).get("method")
+        or (result.get("screenshot_tool") or {}).get("reason")))
 
 
 # ---------------------------------------------------------------------------
@@ -836,12 +2479,15 @@ def _archive(args, kind, take_screenshot):
 
     screenshot = {"status": "skipped", "reason": "not requested"}
     if take_screenshot:
-        screenshot = dict(SCREENSHOT_BLOCKER)
-        screenshot["attempted_utc"] = utc_now()
-        print(
-            "q10ctl: screenshot blocked: " + screenshot["reason"],
-            file=sys.stderr,
-        )
+        shot = capture_root_screenshot(conn["host"])
+        screenshot = save_screenshot_artifact(run_dir, shot)
+        if screenshot.get("status") == "ok":
+            print("q10ctl: screenshot ok -> %s (%sx%s, sha256=%s)" % (
+                screenshot.get("file"), screenshot.get("width"),
+                screenshot.get("height"), screenshot.get("sha256")), file=sys.stderr)
+        else:
+            print("q10ctl: screenshot failed: %s" % screenshot.get("reason"),
+                  file=sys.stderr)
 
     remote_log = (status.get("logs") or {}).get("path")
     logs = pull_log(conn["host"], run_dir, remote_path=remote_log)
@@ -863,8 +2509,10 @@ def _archive(args, kind, take_screenshot):
     }
     _finish_run(run_dir, meta)
 
+    ok = bool(logs.get("ok") and (not take_screenshot
+                                  or screenshot.get("status") == "ok"))
     result = {
-        "ok": logs.get("ok", False),
+        "ok": ok,
         "kind": kind,
         "run_id": run_id,
         "label": label,
@@ -873,25 +2521,525 @@ def _archive(args, kind, take_screenshot):
         "logs": logs,
     }
     emit(result, args.json)
-    if take_screenshot and screenshot.get("status") == "blocked":
+    if take_screenshot and screenshot.get("status") != "ok":
         return 3
     return 0 if logs.get("ok") else 1
 
 
+def cmd_screenshot(args):
+    try:
+        with collection_lock("screenshot"):
+            conn, reachable = connect()
+            if not reachable:
+                result = {
+                    "ok": False,
+                    "kind": "screenshot",
+                    "error": "device unreachable on all addresses",
+                    "connection": conn,
+                }
+                emit(result, args.json)
+                return 1
+            label = args.label or "screenshot"
+            run_id = make_run_id(label)
+            run_dir = TEST_RUNS_DIR / run_id
+            run_dir.mkdir(parents=True, exist_ok=False)
+            shot = capture_root_screenshot(conn["host"])
+            screenshot = save_screenshot_artifact(run_dir, shot)
+            meta = {
+                "schema": SCHEMA,
+                "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+                "run_id": run_id,
+                "label": label,
+                "kind": "screenshot",
+                "created_utc": utc_now(),
+                "run_dir": str(run_dir),
+                "connection": conn,
+                "screenshot_tool": SCREENSHOT_TOOL,
+                "screenshot": screenshot,
+            }
+            _finish_run(run_dir, meta)
+            result = {
+                "ok": screenshot.get("status") == "ok",
+                "kind": "screenshot",
+                "run_id": run_id,
+                "label": label,
+                "run_dir": str(run_dir),
+                "screenshot": screenshot,
+                "connection": conn,
+            }
+            emit(result, args.json)
+            return 0 if screenshot.get("status") == "ok" else 3
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
+
+
+def cmd_key(args):
+    if args.key is not None:
+        specs = [args.key]
+    else:
+        specs = [part.strip() for part in (args.combo or "").split("+")]
+        if any(not part for part in specs):
+            print("q10ctl: error: invalid empty key in --combo", file=sys.stderr)
+            return 2
+    try:
+        names, syms = parse_key_list(specs, combo=args.combo is not None)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    if args.hold_ms < 0 or args.hold_ms > KEY_HOLD_MAX_MS:
+        print("q10ctl: error: --hold-ms must be 0..%d" % KEY_HOLD_MAX_MS,
+              file=sys.stderr)
+        return 2
+    label = args.label or "key"
+    conn, reachable = connect()
+    created = utc_now()
+    if not reachable:
+        result = {
+            "ok": False,
+            "kind": "key-event",
+            "host": None,
+            "connection": conn,
+            "label": label,
+            "action": args.action,
+            "hold_ms": args.hold_ms,
+            "keys": [{"name": n, "sym": s} for n, s in zip(names, syms)],
+            "events": [],
+            "created_utc": created,
+            "error": "device unreachable on all addresses",
+        }
+    else:
+        res = run_root_key(conn["host"], syms, args.action, args.hold_ms)
+        res.update({
+            "kind": "key-event",
+            "label": label,
+            "connection": conn,
+            "keys": [{"name": n, "sym": s} for n, s in zip(names, syms)],
+            "created_utc": created,
+        })
+        result = res
+    audit = dict(result)
+    audit["schema"] = "q10ctl/key-event/1"
+    audit["tool"] = {"name": "q10ctl", "version": TOOL_VERSION}
+    audit["audit_path"] = str(INPUT_EVENTS_PATH)
+    audit_err = append_input_event(audit)
+    if audit_err:
+        result["audit_error"] = audit_err
+    emit(result, args.json)
+    return 0 if result.get("ok") else 1
+
+
 def cmd_capture(args):
-    return _archive(args, "capture", take_screenshot=not args.no_screenshot)
+    try:
+        with collection_lock("capture"):
+            return _archive(args, "capture", take_screenshot=not args.no_screenshot)
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
 
 
 def cmd_collect_logs(args):
     if not args.label:
         args.label = "collect-logs"
-    return _archive(args, "collect-logs", take_screenshot=False)
+    try:
+        with collection_lock("collect-logs"):
+            return _archive(args, "collect-logs", take_screenshot=False)
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
+
+
+def cmd_live(args):
+    if not (LIVE_INTERVAL_MIN <= args.interval <= LIVE_INTERVAL_MAX):
+        print("q10ctl: error: --interval must be %.1f..%.1f seconds" % (
+            LIVE_INTERVAL_MIN, LIVE_INTERVAL_MAX), file=sys.stderr)
+        return 2
+    if not (0 < args.duration <= LIVE_DURATION_MAX):
+        print("q10ctl: error: --duration must be >0 and <=%.0f seconds" % LIVE_DURATION_MAX,
+              file=sys.stderr)
+        return 2
+    try:
+        lock_cm = collection_lock("live")
+        lock_cm.__enter__()
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
+    try:
+        if args.run_id:
+            run_dir = _find_run_dir(args.run_id)
+            meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+            if meta.get("kind") != "live-session":
+                print("q10ctl: error: run is not a live-session: %s" % args.run_id,
+                      file=sys.stderr)
+                return 1
+            if meta.get("final") or (run_dir / "final.json").exists():
+                print("q10ctl: error: run is already finalized: %s" % args.run_id,
+                      file=sys.stderr)
+                return 1
+            run_id = args.run_id
+        else:
+            run_id, run_dir, meta = _new_runtime_run(args.label)
+        state = _load_live_state(run_dir)
+        state["run_id"] = run_id
+        state["schema"] = RUNTIME_SCHEMA
+        print("q10ctl: live run_id=%s run_dir=%s interval=%.1fs duration=%.0fs" % (
+            run_id, run_dir, args.interval, args.duration), file=sys.stderr, flush=True)
+        _save_live_state(run_dir, state)
+
+        stop_event = threading.Event()
+
+        def _handler(_signum, _frame):
+            stop_event.set()
+
+        old_int = signal.getsignal(signal.SIGINT)
+        old_term = signal.getsignal(signal.SIGTERM)
+        try:
+            signal.signal(signal.SIGINT, _handler)
+            signal.signal(signal.SIGTERM, _handler)
+        except ValueError:
+            old_int = old_term = None
+        started = time.monotonic()
+        host = None
+        polls = 0
+        ok_polls = 0
+        errors = 0
+        timeouts = 0
+        total_events = 0
+        total_bytes = 0
+        total_data_bytes = 0
+        stop_reason = "duration"
+        try:
+            while not stop_event.is_set():
+                elapsed = time.monotonic() - started
+                if elapsed >= args.duration:
+                    break
+                poll_index = int(state.get("poll_count") or 0)
+                if host is None:
+                    conn, reachable = connect()
+                    if reachable:
+                        host = conn["host"]
+                t_poll = time.monotonic()
+                if host is not None:
+                    rec, events = live_poll_once(host, run_dir, PROFILE, state, poll_index,
+                                                 args.interval)
+                    if rec.get("ok"):
+                        ok_polls += 1
+                        for ev in events:
+                            emit_live_event(ev)
+                    else:
+                        errors += 1
+                        err_text = rec.get("error") or ""
+                        if "timed out" in err_text or "rc=124" in err_text:
+                            timeouts += 1
+                        host = None
+                    print_live_poll(rec)
+                else:
+                    rec = {
+                        "run_id": run_id,
+                        "poll_index": poll_index,
+                        "collected_utc": utc_now(),
+                        "host": None,
+                        "ok": False,
+                        "error": "device unreachable on all addresses or reconnect failed",
+                        "duration_ms": 0.0,
+                        "bytes_received": 0,
+                        "filtered_events": 0,
+                        "duplicates_suppressed": 0,
+                        "resync": False,
+                        "action": "error",
+                    }
+                    state["fail_count"] = int(state.get("fail_count") or 0) + 1
+                    state["last_error"] = rec["error"]
+                    state["poll_count"] = poll_index + 1
+                    _append_jsonl(run_dir / "live" / "live-polls.jsonl", rec)
+                    _save_live_state(run_dir, state)
+                    print_live_poll(rec)
+                    errors += 1
+                polls += 1
+                total_bytes += int(rec.get("bytes_received") or 0)
+                total_data_bytes += int(rec.get("data_len") or 0)
+                total_events += int(rec.get("filtered_events") or 0)
+                remaining = args.duration - (time.monotonic() - started)
+                if remaining <= 0 or stop_event.is_set():
+                    break
+                wait = min(args.interval - (time.monotonic() - t_poll), remaining)
+                if wait < 1.0:
+                    wait = min(1.0, remaining)
+                if wait > 0:
+                    stop_event.wait(wait)
+        finally:
+            if old_int is not None:
+                try:
+                    signal.signal(signal.SIGINT, old_int)
+                    signal.signal(signal.SIGTERM, old_term)
+                except ValueError:
+                    pass
+        stop_reason = "signal" if stop_event.is_set() else "duration"
+        elapsed = round(time.monotonic() - started, 3)
+        summary = {
+            "run_id": run_id,
+            "run_dir": str(run_dir),
+            "kind": "live-session",
+            "ok": True,
+            "had_errors": errors > 0,
+            "interval_s": args.interval,
+            "duration_s": elapsed,
+            "stop_reason": stop_reason,
+            "polls": polls,
+            "ok_polls": ok_polls,
+            "errors": errors,
+            "timeouts": timeouts,
+            "filtered_events": total_events,
+            "bytes_received": total_bytes,
+            "data_bytes_received": total_data_bytes,
+            "polls_log": str(run_dir / "live" / "live-polls.jsonl"),
+            "events_log": str(run_dir / "live" / "live-events.jsonl"),
+            "state_file": str(run_dir / "live" / "live-state.json"),
+        }
+        meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+        meta["live"] = summary
+        meta["updated_utc"] = utc_now()
+        _write_meta_atomic(run_dir, meta)
+        if args.json:
+            emit(summary, True)
+        else:
+            print("q10ctl: live summary run_id=%s polls=%d ok=%d errors=%d events=%d "
+                  "bytes_received=%d duration=%.1fs stop=%s" % (
+                      run_id, polls, ok_polls, errors, total_events,
+                      total_bytes, elapsed, stop_reason), file=sys.stderr)
+        return 0
+    finally:
+        try:
+            lock_cm.__exit__(None, None, None)
+        except Exception:
+            pass
+
+
+def cmd_finalize(args):
+    if not args.user_confirmed:
+        print("q10ctl: waiting for manual confirmation: confirm the test has ended, "
+              "then pass --user-confirmed (no device operation performed)", file=sys.stderr)
+        return 2
+    try:
+        run_dir = _find_run_dir(args.run_id)
+    except Exception as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+    if meta.get("final") or (run_dir / "final.json").exists():
+        print("q10ctl: error: run is already finalized; refusing to overwrite: %s" % args.run_id,
+              file=sys.stderr)
+        return 1
+    try:
+        lock_cm = collection_lock("finalize")
+        lock_cm.__enter__()
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
+    attempt = {
+        "run_id": args.run_id,
+        "started_utc": utc_now(),
+        "compression_requested": args.compression,
+        "user_confirmed": True,
+    }
+    try:
+        conn, reachable = connect()
+        if not reachable:
+            attempt.update({"ok": False, "error": "device unreachable on all addresses",
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: device unreachable on all addresses", file=sys.stderr)
+            return 1
+        host = conn["host"]
+        st1 = build_status(conn)
+        if not st1.get("ok"):
+            attempt.update({"ok": False, "error": "pre status failed: %s" % st1.get("error"),
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: pre-final status failed", file=sys.stderr)
+            return 1
+        if args.stability_wait > 0:
+            time.sleep(args.stability_wait)
+        st2 = build_status(conn)
+        if not st2.get("ok"):
+            attempt.update({"ok": False, "error": "second status failed: %s" % st2.get("error"),
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: second pre-final status failed", file=sys.stderr)
+            return 1
+        snap1 = _final_log_snapshot(st1)
+        snap2 = _final_log_snapshot(st2)
+        still_changing = _snap_identity(snap1) != _snap_identity(snap2)
+        expected = snap2
+        if not expected.get("exists") or not expected.get("path"):
+            attempt.update({"ok": False, "error": "no selected device log at finalization",
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: no selected device log", file=sys.stderr)
+            return 1
+        method, reason = _choose_compression(
+            args.compression, st2, expected.get("size") or 0)
+        if method is None:
+            attempt.update({"ok": False, "error": reason, "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: %s" % reason, file=sys.stderr)
+            return 1
+        logs_dir = run_dir / "logs"
+        logs_dir.mkdir(parents=True, exist_ok=True)
+        final_raw = logs_dir / "log"
+        final_gz = logs_dir / "log.gz"
+        if final_raw.exists() or final_gz.exists():
+            attempt.update({"ok": False, "error": "final log files already exist",
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: final log files already exist", file=sys.stderr)
+            return 1
+        transfer_started = time.monotonic()
+        if method == "device":
+            tr = _transfer_device_gzip(host, PROFILE, expected["path"], run_dir)
+        else:
+            tr = _transfer_host_raw(host, PROFILE, expected["path"], run_dir)
+        transfer_wall_s = round(time.monotonic() - transfer_started, 3)
+        if not tr.get("ok"):
+            attempt.update({"ok": False, "error": tr.get("error"),
+                            "compression_method": method,
+                            "transfer_wall_s": transfer_wall_s,
+                            "finished_utc": utc_now()})
+            _append_final_attempt(run_dir, attempt)
+            print("q10ctl: error: %s" % tr.get("error"), file=sys.stderr)
+            return 1
+        tmp_raw = tr["tmp_raw"]
+        tmp_gz = tr["tmp_gz"]
+        if final_raw.exists() or final_gz.exists():
+            print("q10ctl: error: final log files already exist", file=sys.stderr)
+            return 1
+        os.replace(tmp_raw, final_raw)
+        os.replace(tmp_gz, final_gz)
+        post_ok = False
+        post_err = None
+        st3 = {}
+        try:
+            st3 = build_status(conn)
+            post_ok = bool(st3.get("ok"))
+            if not post_ok:
+                post_err = st3.get("error") or "post status not ok"
+        except Exception as exc:
+            post_err = str(exc)
+        snap_post = _final_log_snapshot(st3) if post_ok else {}
+        unchanged_after = bool(
+            post_ok and _snap_identity(snap_post) == _snap_identity(expected))
+        size_match = (expected.get("size") is not None
+                      and int(tr["raw_size"]) == int(expected["size"]))
+        cksum_match = (expected.get("cksum") is not None
+                       and tr["raw_cksum"] == expected["cksum"])
+        compressed_ok = bool(
+            tr.get("gz_size", 0) > 0 and final_gz.is_file() and final_raw.is_file())
+        evidence_complete = bool(
+            not still_changing and post_ok and unchanged_after and size_match
+            and cksum_match and compressed_ok)
+        final_obj = {
+            "schema": RUNTIME_SCHEMA,
+            "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+            "profile": profile_identity(),
+            "run_id": args.run_id,
+            "finalized_utc": utc_now(),
+            "user_confirmed_test_end": True,
+            "connection": conn,
+            "stability_wait_s": args.stability_wait,
+            "pre_device_log_first": snap1,
+            "expected_device_log": snap2,
+            "still_changing_between_pre_checks": still_changing,
+            "retroarch_running_at_final": bool(
+                (st2.get("retroarch") or {}).get("running")),
+            "retroarch_processes_at_final": (st2.get("retroarch") or {}).get("processes", []),
+            "device_tools": st2.get("device_tools") or {},
+            "compression": {
+                "requested": args.compression,
+                "method": method,
+                "reason": reason,
+                "transfer_wall_s": transfer_wall_s,
+                "device_streamed_gzip": method == "device",
+                "host_compress_ms": tr.get("host_compress_ms"),
+            },
+            "files": {
+                "raw": {
+                    "path": "logs/log",
+                    "bytes": tr["raw_size"],
+                    "sha256": tr["raw_sha256"],
+                    "cksum": tr["raw_cksum"],
+                },
+                "compressed": {
+                    "path": "logs/log.gz",
+                    "bytes": tr["gz_size"],
+                    "sha256": tr["gz_sha256"],
+                },
+            },
+            "post_device_log": snap_post if post_ok else None,
+            "post_check": {"ok": post_ok, "error": post_err},
+            "checks": {
+                "size_match_device": size_match,
+                "cksum_match_device": cksum_match,
+                "compressed_ok": compressed_ok,
+                "post_status_ok": post_ok,
+                "device_log_unchanged_after_transfer": unchanged_after,
+                "log_stable_between_pre_checks": not still_changing,
+            },
+            "evidence_complete": evidence_complete,
+            "status": "complete" if evidence_complete else "incomplete",
+        }
+        tmp_final = run_dir / (".final.json.%s.tmp" % secrets.token_hex(4))
+        tmp_final.write_text(json.dumps(final_obj, indent=2, sort_keys=True) + "\n",
+                             encoding="utf-8")
+        os.replace(tmp_final, run_dir / "final.json")
+        meta = json.loads((run_dir / "meta.json").read_text(encoding="utf-8"))
+        meta["final"] = final_obj
+        meta["updated_utc"] = utc_now()
+        _write_meta_atomic(run_dir, meta)
+        write_sha256sums(run_dir)
+        attempt.update({
+            "ok": evidence_complete,
+            "status": final_obj["status"],
+            "compression_method": method,
+            "raw_bytes": tr["raw_size"],
+            "compressed_bytes": tr["gz_size"],
+            "transfer_wall_s": transfer_wall_s,
+            "finished_utc": utc_now(),
+        })
+        _append_final_attempt(run_dir, attempt)
+        result = dict(final_obj)
+        result["exit_code"] = 0 if evidence_complete else 4
+        if args.json:
+            emit(result, True)
+        else:
+            print("q10ctl: final status=%s run_id=%s raw=%d compressed=%d method=%s" % (
+                final_obj["status"], args.run_id, tr["raw_size"], tr["gz_size"], method),
+                file=sys.stderr)
+            print(json.dumps(final_obj, indent=2, sort_keys=True))
+        return 0 if evidence_complete else 4
+    except Exception as exc:
+        attempt.update({"ok": False, "error": "finalize error: %s" % exc,
+                        "finished_utc": utc_now()})
+        try:
+            _append_final_attempt(run_dir, attempt)
+        except Exception:
+            pass
+        print("q10ctl: error: finalize failed: %s" % exc, file=sys.stderr)
+        return 1
+    finally:
+        try:
+            lock_cm.__exit__(None, None, None)
+        except Exception:
+            pass
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="q10ctl",
-        description="Phase 1 read-only capture controller for the Q10 MRP rig.",
+        description=(
+            "Read-only capture, root libscreen screenshot/key probe and runtime "
+            "performance info controller for the Q10 rig. Explicit task authorization "
+            "is required for every device operation; no automatic UI automation."
+        ),
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -904,17 +3052,71 @@ def main(argv=None):
     p_capture.add_argument(
         "--no-screenshot",
         action="store_true",
-        help="skip the (currently blocked) screenshot and archive logs only",
+        help="skip the root libscreen screenshot and archive logs/status only",
     )
     p_capture.add_argument("--json", action="store_true", help="emit JSON")
     p_capture.set_defaults(func=cmd_capture)
+
+    p_screenshot = sub.add_parser(
+        "screenshot", help="capture the primary display via root libscreen (explicit authorization)")
+    p_screenshot.add_argument("--label", required=True, help="run label, e.g. manual-home")
+    p_screenshot.add_argument("--json", action="store_true", help="emit JSON")
+    p_screenshot.set_defaults(func=cmd_screenshot)
+
+    p_key = sub.add_parser(
+        "key", help="inject key down/up/tap or a combo via root libscreen (explicit authorization)")
+    key_group = p_key.add_mutually_exclusive_group(required=True)
+    key_group.add_argument("--key", help="single key name (e.g. a, back, volume-up) or 0xHEX keysym")
+    key_group.add_argument("--combo", help="combo of keys joined by '+', e.g. shift+a")
+    p_key.add_argument("--action", choices=("tap", "down", "up"), default="tap",
+                       help="tap sends down+up; down/up sends one half (default tap)")
+    p_key.add_argument("--hold-ms", type=int, default=KEY_HOLD_DEFAULT_MS,
+                       help="hold duration for tap/combo (default %d, max %d ms)" % (
+                           KEY_HOLD_DEFAULT_MS, KEY_HOLD_MAX_MS))
+    p_key.add_argument("--label", default="key", help="audit label (default key)")
+    p_key.add_argument("--json", action="store_true", help="emit JSON")
+    p_key.set_defaults(func=cmd_key)
 
     p_logs = sub.add_parser("collect-logs", help="archive the current device log into a new run")
     p_logs.add_argument("--label", default=None, help="run label")
     p_logs.add_argument("--json", action="store_true", help="emit JSON")
     p_logs.set_defaults(func=cmd_collect_logs)
 
+    p_live = sub.add_parser(
+        "live", help="low-frequency filtered live status/log sampling into a run archive")
+    p_live.add_argument("--label", default="runtime", help="new run label")
+    p_live.add_argument("--run-id", default=None, help="resume an existing live-session run")
+    p_live.add_argument("--interval", type=float, default=LIVE_INTERVAL_DEFAULT,
+                        help="poll interval seconds (default %.0f, min %.0f, max %.0f)" % (
+                            LIVE_INTERVAL_DEFAULT, LIVE_INTERVAL_MIN, LIVE_INTERVAL_MAX))
+    p_live.add_argument("--duration", type=float, default=LIVE_DURATION_DEFAULT,
+                        help="maximum session duration seconds (default %.0f, max %.0f)" % (
+                            LIVE_DURATION_DEFAULT, LIVE_DURATION_MAX))
+    p_live.add_argument("--json", action="store_true", help="emit final summary JSON")
+    p_live.set_defaults(func=cmd_live)
+
+    p_final = sub.add_parser(
+        "finalize", help="after manual test-end confirmation, archive full log once")
+    p_final.add_argument("--run-id", required=True, help="live-session run_id to finalize")
+    p_final.add_argument(
+        "--user-confirmed", action="store_true",
+        help="required: the user has confirmed the test has ended")
+    p_final.add_argument(
+        "--compression", choices=("auto", "host", "device"), default="auto",
+        help="compression location: auto (default), host (after one-shot pull), "
+             "or device (gzip stream over SSH)")
+    p_final.add_argument(
+        "--stability-wait", type=float, default=FINAL_STABILITY_WAIT_DEFAULT,
+        help="seconds between two pre-final log checks (default %.1f, max %.0f)" % (
+            FINAL_STABILITY_WAIT_DEFAULT, FINAL_STABILITY_WAIT_MAX))
+    p_final.add_argument("--json", action="store_true", help="emit final JSON result")
+    p_final.set_defaults(func=cmd_finalize)
+
     args = parser.parse_args(argv)
+    if getattr(args, "stability_wait", 0) < 0 or getattr(args, "stability_wait", 0) > FINAL_STABILITY_WAIT_MAX:
+        print("q10ctl: error: --stability-wait must be 0..%.0f seconds" % FINAL_STABILITY_WAIT_MAX,
+              file=sys.stderr)
+        return 2
     return args.func(args)
 
 

@@ -16,6 +16,9 @@
 /.env.local
 /.deployData
 
+# Repository-local temporary work artifacts (root repository only)
+/.work/
+
 # Build outputs and BARs are local only
 /out/
 *.bar

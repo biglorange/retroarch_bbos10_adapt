@@ -4,6 +4,7 @@
 01_BB10/
 ├── README.md, AGENTS.md, PROJECT-STATE.md   # 根目录仅保留这 3 个 Markdown 入口
 ├── build.sh, Makefile, .gitignore, .gitattributes
+├── opencode.json             # OpenCode 项目级配置：Compaction 参数、Explore/Reviewer 只读权限与提示词（V2 字段）
 ├── docs/                     unified documentation + operations + validation + research archive
 │   ├── INDEX.md              文档总索引
 │   ├── operations/           Q10-DEVICE-OPERATIONS.md, AGENT-POLICY.md

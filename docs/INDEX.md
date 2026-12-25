@@ -7,11 +7,11 @@
 ## 入口与当前状态
 
 - [`../README.md`](../README.md) — 项目介绍、组件、快速开始与导航。
-- [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24/26 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
+- [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24/25/26 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
 - [`../AGENTS.md`](../AGENTS.md) — Agent 必读入口与操作规则摘要。
-- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（任务生命周期、文档治理、版本引用、运行时参数、模型/成本、证据式调试、验证、报告、授权）。
-- [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作规范（涉及 Q10 前强制阅读）**：人机边界、禁止自动打开游戏、系统/截图授权、人工交接、工具真实能力。
-- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` CLI 说明与限制（只读三命令；无 launch/输入/可靠截图）。
+- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（任务生命周期、文档治理、版本引用、运行时参数、缺失软件与工具处理、临时文件与工作产物存放、设备运行时性能采集通用规则 §14、Agent 协作与独立审查、上下文/检查点、Compaction/Token 成本、证据式调试、验证、报告、授权）。
+- [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作规范（涉及 Q10 前强制阅读）**：人机边界、禁止自动打开游戏、系统/截图授权、人工交接、工具真实能力、Q10 运行时性能采集规范 §10（测试期本地完整日志 + 低频过滤实时信息、测试结束后一次性校验归档）。
+- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` CLI 说明与限制（`status`/`live`/`finalize`/`screenshot`/`key`/`capture`/`collect-logs`；设备侧除显式 `key` 输入注入外只读；root libscreen 截图不触发/不处理系统 Allow 弹窗；无 launch/GUI 自动化；测试期实时增量过滤与测试后完整日志校验归档）。
 
 ## 当前项目文档（结构与构建）
 
@@ -31,9 +31,17 @@
 - [`archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md`](archive/management/QNX-LIFECYCLE-LFS64-MAINTENANCE-20261224.md) — 2026-12-24 维护：LFS64 默认开启、QNX 前端生命周期修复与回归门禁、Q10 最小人工验证。
 - [`archive/management/UNIFIED-LOGGING-20261224.md`](archive/management/UNIFIED-LOGGING-20261224.md) — 2026-12-24 维护补丁：RetroArch 文件日志 + Java/MRP `GET_LOG_INTERFACE` 统一日志、Host/QNX 验证与本地提交。
 - [`archive/management/DEVELOPMENT-GOVERNANCE-20261224.md`](archive/management/DEVELOPMENT-GOVERNANCE-20261224.md) — 2026-12-24 跨仓库治理规范：任务生命周期、文档治理、版本引用/参数配置规则、子仓库规则继承、q10ctl 只读盘点与下一项任务计划。
-- [`archive/management/Q10CTL-MAINTENANCE-20261224.md`](archive/management/Q10CTL-MAINTENANCE-20261224.md) — 2026-12-24 Q10CTL 维护：当前 1.3.6.3 profile、动态 core 期望、日志只读发现、`DEVICE_TMP` 清理、显式 BAR 校验、build-cycle run 关联、离线测试与审查记录（Q10 真机 `NOT TESTED`）。
+- [`archive/management/Q10CTL-MAINTENANCE-20261224.md`](archive/management/Q10CTL-MAINTENANCE-20261224.md) — 2026-12-24 Q10CTL 维护：当前 1.3.6.3 profile、动态 core 期望、日志只读发现、`DEVICE_TMP` 清理、显式 BAR 校验、build-cycle run 关联、离线测试与审查记录（维护时 Q10 真机 `NOT TESTED`）。
+- [`archive/management/Q10CTL-DEVICE-VALIDATION-20261224.md`](archive/management/Q10CTL-DEVICE-VALIDATION-20261224.md) — 2026-12-24 Q10CTL 1.3.6.3 真机只读验收（`PASS WITH ISSUES — DEVICE VALIDATION COMPLETED`）：设备/应用识别、core 期望值与不一致检测、日志缺失处理、未验证场景及无设备副作用证据。
+- [`archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`](archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md) — 2026-12-25 前序 Q10 运行时性能采集机制维护：`q10ctl live`/`finalize`、统一日志 dev BAR 构建核验与安装、真机 live/轮转/归档校验、MRP 贴图错误观察记录与游戏阶段日志限制。
+- [`archive/management/Q10-UNIFIED-LOG-CHAIN-20261225.md`](archive/management/Q10-UNIFIED-LOG-CHAIN-20261225.md) — 2026-12-25 Q10 RetroArch 统一日志链路缺失修复：主根因（内容重入重置日志 + blocked config load 跳过重配置）与 MRP probe 回调清空次根因、最小修复、Host/Q10 回归、同一日志完整生命周期证据与独立 Reviewer 记录。
+- [`archive/management/Q10-CORE-STARTUP-CRASH-20261225.md`](archive/management/Q10-CORE-STARTUP-CRASH-20261225.md) — 2026-12-25 Q10 启动核心闪退专项修复：既有 core dump/调用链根因（MRP 错误 no-game 能力 → 启动核心入口/失败路径 → NULL QNX 输入数据）、MRP/RetroArch 空指针与空内容列表最小加固、Host 回归、新 BAR/Q10 人工验证（启动核心不可见、正常游戏运行/退出）与 Reviewer 记录。
+- [`archive/management/MAINTENANCE-PROTECTION-20261225.md`](archive/management/MAINTENANCE-PROTECTION-20261225.md) — 2026-12-25 维护成果总保护与源码基线整理：两次维护报告/验证证据核验、新独立恢复备份与旧备份复核、28 工作区文件恢复校验、根/RetroArch/MRP/Java 未提交修改归属清单（M11 基线、前序修改、两次维护修改）及无修改/无提交/无清理边界确认。
 - [`archive/management/QNX-LIBRETRO-LOGGING-REVIEW-20261226.md`](archive/management/QNX-LIBRETRO-LOGGING-REVIEW-20261226.md) — 2026-12-26 QNX Libretro Logging Backend 兼容性审查：确认 Java live-probe 回调丢失缺陷与最小修复、真实双阶段探测回归、Host/ASan/QNX 构建与 MRP/RetroArch 复核、mGBA bridge 对照及残余风险（Q10 真机 `NOT TESTED`）。
+- [`archive/management/MRP-AUTO-EXIT-20261226.md`](archive/management/MRP-AUTO-EXIT-20261226.md) — 2026-12-26 MRP 游戏主动退出自动返回 RetroArch 主菜单：根因（未发送 `RETRO_ENVIRONMENT_SHUTDOWN`）、RetroArch 标准内容关闭生命周期/QNX 前端核对、最小 MRP 修复、标志复位/重复退出/手动关闭/重新加载回归、QNX MIDI/no-MIDI 构建与 Reviewer 记录（Q10 真机留待下一次设备维护顺带验证）。
 - [`archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md) — 2026-12-25/26 MRP 底部状态栏异常只读调查（已结案）：初版记录口述印象、host/guest 刷新与 `video_buffer` 分析；2026-12-26 通过 Q10 截图/文件同一性、host 复现与 guest 写入/脏矩形追踪确认根因为游戏扩展自身地图/对象绘制路径缺少 `240×256` 视口裁剪，blitter 仅按 `240×320` 整屏裁剪导致 tile/对象覆盖状态栏背景；归类为游戏扩展绘制逻辑缺陷，不归类为 MRP 平台通用渲染缺陷，未修源码/设备，状态 `ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`。
+- [`archive/management/AGENT-GOVERNANCE-20261224.md`](archive/management/AGENT-GOVERNANCE-20261224.md) — 2026-12-24 Agent 治理维护：单 Agent/最小委派、独立只读 Reviewer 门槛与流程、上下文检查点/压缩恢复、总 Token 成本控制、OpenCode V2 项目级 Reviewer 配置验证与独立审查记录。
+- [`archive/management/OPENCODE-AGENT-OPTIMIZATION-20261224.md`](archive/management/OPENCODE-AGENT-OPTIMIZATION-20261224.md) — 2026-12-24 OpenCode Agent 优化：v2.6.7 配置/模型/权限/Compaction 源码与运行验证、Explore/Reviewer 只读配置与提示词、压缩参数选择、Token/成本观测、全局旧字段迁移与独立审查记录。
 - [`archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md`](archive/management/BB10-DEVELOPMENT-WORKFLOW-HISTORICAL.md) — consolidation 前开发工作流历史参考（旧路径/旧状态，不作当前规范）。
 - [`archive/management/MIGRATION_HANDOFF.md`](archive/management/MIGRATION_HANDOFF.md) — 2026-12-06 迁移阶段交接历史记录。
 - [`archive/management/COST-PLAN-20261208.md`](archive/management/COST-PLAN-20261208.md)、[`archive/management/LOCAL-ENVIRONMENT-CHANGES.md`](archive/management/LOCAL-ENVIRONMENT-CHANGES.md) — 历史成本计划与本机环境变更记录。

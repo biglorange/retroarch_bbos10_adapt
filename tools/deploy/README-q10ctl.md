@@ -1,28 +1,53 @@
-# q10ctl — Phase 1 capture controller (Q10 / RetroArch)
+# q10ctl — Q10 capture, root libscreen screenshot/key probe and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。本工具只读、不支持 launch/输入注入/可靠截图；`capture` 的截图 `blocked`/exit 3 是预期结果，不得循环重试。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。设备操作仍需当前任务明确授权；`q10ctl` 不自动启动/停止 RetroArch 或游戏，不做自动 GUI/弹窗处理。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发系统 Allow 弹窗）；`key` 仅作显式、非破坏性按键验证/明确操作，不得用于自动化、打开游戏或确认弹窗。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
-Read-only test-rig controller for the BlackBerry Q10 RetroArch + MRP setup.
-Phase 1 implements only three host commands:
+Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
+Commands:
 
 ```
-q10ctl status --json
+q10ctl status [--json]
+q10ctl live [--label <label>] [--run-id <id>] [--interval <s>] [--duration <s>] [--json]
+q10ctl finalize --run-id <id> --user-confirmed [--compression auto|host|device]
+                [--stability-wait <s>] [--json]
+q10ctl screenshot --label <label> [--json]
+q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
+           [--hold-ms <ms>] [--label <label>] [--json]
 q10ctl capture --label <label> [--no-screenshot] [--json]
 q10ctl collect-logs [--label <label>] [--json]
 ```
 
-Everything else (core dumps, bundles, input injection, game launch, GUI
-automation, audio judgement, libscreen capture) is deliberately absent.
-It also does not read `content_history.lpl` and cannot retrieve the recent
-games list. No input/launch/permission automation exists in this tool.
-No device write or device temporary directory is created.
+`status`, `live`, `finalize`, `collect-logs`, `screenshot`, `capture` are
+device read-only (no device files, temporary directories, daemon, or writes).
+`key` is the only UI-affecting command: explicit root libscreen key injection
+with local audit; it never launches apps/games or accepts dialogs. `live` +
+`finalize` implement the two-phase runtime performance collection policy:
 
-## Requirements
+- **During a test**: RetroArch/core writes the complete log locally on Q10;
+  the host performs low-frequency, filtered, incremental live polling only.
+- **After the user confirms the test ended**: one final full-log archive is
+  fetched (and compressed either by streaming device-side `gzip` over SSH or
+  after a host-side one-shot `pscp` transfer), verified, and archived.
+- **Screenshots**: `screenshot` and default `capture` use root libscreen
+  `screen_read_display` (`SCREEN_DISPLAY_MANAGER_CONTEXT`) to capture the
+  primary display to a local `screenshot.png`; the system `screencapture`/PPS
+  Allow dialog path is not invoked.
+- **Keys**: `key` uses root libscreen `screen_inject_event`
+  (`SCREEN_INPUT_PROVIDER_CONTEXT`, `.provider` rw) for explicit `tap`/`down`/
+  `up`/combo events and appends a local audit record to
+  `out/logs/input-events.jsonl`.
+
+No device daemon, no device temporary directory, no device writes, no game
+launch, no RetroArch start/stop, no content_history modification. System
+`Allow` dialogs still require manual user confirmation; root libscreen
+screenshot/key paths are not a substitute for that workflow.
+
+## Requirements and connection policy
 
 - Python 3 (standard library only)
 - PuTTY `plink` and `pscp` on `PATH`
-- SSH key `q10-root/keys/id_rsa.ppk`
-- Device reachable on one of, in this order:
+- SSH key `q10-root/keys/id_rsa.ppk` (protected, never copied/logged)
+- Fixed address probe order for `q10ctl`:
   1. `192.168.123.108`
   2. `169.254.0.1`
   3. `100.74.248.99`
@@ -37,7 +62,16 @@ touched.
 Only three external overrides are supported: `PLINK`, `PSCP`, and
 `Q10_MAX_LOG_BYTES`. SSH user (`root`), key path, host key, fixed address
 order, profile identity and paths are fixed constants and cannot be overridden
-by environment variables.
+by environment variables. `live`/`finalize` do not add any host/hostkey/key
+override.
+
+Other existing repo transport paths (`deploy-136.sh` LAN/USB/Tailscale with its
+explicit deployment overrides, `migrate-content-136.sh` explicit host) are not
+reimplemented here; per governance, any runtime performance collection through
+any supported transport must follow the same two-phase policy: no full-log
+transfer/compression during the test, one final verified collection after user
+confirmation. This tool validates its own fixed Tailscale/address-list path;
+other connection paths are not exercised by q10ctl tests.
 
 ## Current 1.3.6.3 profile (default)
 
@@ -62,122 +96,309 @@ directory for the fixed historical name `log` and current-format
 by timestamp/PID/collision-suffix numeric order; the historical fixed name is
 accepted only as a fallback when no timestamped log exists. Paths outside the
 profile log directory are rejected. If no candidate exists, `logs` is
-reported missing and `collect-logs` fails closed instead of guessing a path.
-Real-device log filename/existence is **NOT_TESTED** in this offline
-maintenance pass.
+reported missing and `collect-logs`/`finalize` fail closed instead of guessing.
+The device-side selection in `live` uses the same naming contract.
 
 `Q10_MAX_LOG_BYTES` must be a non-negative integer (default `33554432`);
 `0` explicitly disables trimming. Invalid or negative values fail closed with
-a clear error.
+a clear error. **Trimming applies only to the legacy `capture`/`collect-logs`
+one-shot paths**; `finalize` always archives the complete log without trimming
+and verifies it against device size/cksum.
 
-## Usage
+## Two-phase runtime performance collection
 
-```sh
-cd /path/to/01_BB10   # repository root
+### A. During the test: `q10ctl live`
 
-# 1A: device/runtime state as JSON (only under explicit task authorization)
-./tools/deploy/q10ctl status --json
+`live` is a low-frequency host-side poller using the existing SSH connection.
+It creates a unique run archive under `out/logs/test-runs/<run_id>/` (or
+resumes an existing live-session with `--run-id`). It never transfers the full
+log or runs compression during the test.
 
-# 1E: archive the current log into a fresh run directory
-./tools/deploy/q10ctl collect-logs --label 1e-after-1a
+Each poll is one bounded read-only SSH request (`sh -s` script over `plink`):
 
-# 1B/1C/1D: archive a labelled moment. Screenshot is blocked in Phase 1:
-# no safe screenshot tool exists, so capture records the blocker and exits 3,
-# while still archiving meta.json, logs/log and SHA256SUMS.
-# Do not loop or batch retry capture waiting for a screenshot.
-# The three commands below are independent manual-moment examples, not a
-# script to run in sequence/batch.
-./tools/deploy/q10ctl capture --label 1b-qml-main
-./tools/deploy/q10ctl capture --label 1c-tab-switched
-./tools/deploy/q10ctl capture --label 1d-game-running
+1. Process state (`pidin ar` RetroArch lines).
+2. Current device log selection, file name, size, mtime and a short first-256
+   byte fingerprint (no full-file checksum during live polling).
+3. Only new bytes after the stored byte offset, capped by hard limits:
+   - `--interval`: default `10 s`, allowed `2..60 s`
+   - `--duration`: default `1800 s`, max `7200 s`; SIGINT/SIGTERM stops early
+     and still writes the session summary/state
+   - single SSH poll timeout: `12 s`
+   - max new bytes per poll: `4096`
+   - backlog skip threshold: `131072` bytes (if more log bytes are pending,
+     live polling skips to the tail chunk, records skipped bytes, and does not
+     transfer a large historical backlog)
+4. The remote script streams only the requested byte slice (`dd`, read-only)
+   wrapped in per-poll random markers; the host validates exact byte length
+   before advancing its offset.
 
-# Logs-only snapshot with exit 0 (no screenshot attempt)
-./tools/deploy/q10ctl capture --label manual-check --no-screenshot
-```
+State machine rules (`live/live-state.json`, `live/live-polls.jsonl`,
+`live/live-events.jsonl`):
 
-`status` is human-readable without `--json`. `capture` and `collect-logs`
-print a summary unless `--json` is given.
+- First log appearance: reads from offset 0 (with backlog cap).
+- Growth: advances byte offset only after a successful parse.
+- Partial line: held in pending bytes (base64) until newline; never emitted as
+  a fragment.
+- Truncation (`size < offset`), same-name replacement (first-256-byte fingerprint
+  change once old size >= 256), path rotation (including a restarted RetroArch
+  creating a new PID-named log), and log missing/reappear are detected and
+  cause a resync: old pending/seen event state is cleared and new/old log bytes
+  are never concatenated. A restart is recognized through the resulting log
+  path/rotation/truncation/fingerprint change, not by independent PID history
+  comparison.
+- A forward backlog gap marks `resync_backlog_skip` and drops any partial first
+  line instead of joining across the gap.
+- SSH timeout/failure writes an error poll record (`ok:false`, duration,
+  error), leaves the previous valid state/log offset untouched, and does not
+  affect Q10 local logging; the next scheduled poll retries (bounded by
+  `--duration`, no tight retry loop).
+- Filtered events are deduplicated per active log (exact line hash); ordinary
+  debug/remap/GLSL spam is discarded. Filter categories:
+  - `error`: RetroArch `[ERROR]`/`[FATAL]`, signal/crash/termination lines,
+    failed-load/fatal patterns
+  - `warn`: RetroArch `[WARN]`
+  - `lifecycle`: `VMRP:`/`[VMRP]` lines and selected RetroArch/core/GL/EGL/
+    content/core load/unload/state/fast-forward lifecycle INFO lines
+  - `performance`: only if a real matching performance/FPS/frame/stats line
+    exists in the log (not assumed)
+- Real-time info is auxiliary; the complete device log remains the primary
+  evidence.
 
-Exit codes: `0` success, `1` unreachable/transport failure, `2` usage,
-`3` capture done but screenshot blocked.
+Outputs per live session: `meta.json` (kind `live-session`), `live/live-polls.jsonl`,
+`live/live-events.jsonl`, `live/live-state.json`, optional resume, and session
+summary (`live` object in `meta.json`). Human-readable `EVENT`/`POLL` lines go
+to stderr; `--json` prints a clean JSON summary on stdout.
 
-## What `status` reports
+### B. After user confirmation: `q10ctl finalize`
 
-- `profile`: current profile name, Package-Name/Package-Id, full app ID, version
-- `connection`: successful host, pinned host key, per-address attempts
-- `core`: path, exists, device cksum/size, expected cksum/size/source, `match`
-  (or `null` when local expected artifact is unavailable), check `unverified`
-- `config`: path, exists, digest (`cksum` on this firmware because the device
-  has no `sha256sum`), size, `menu_keys` (menu toggle key/btn/axis, menu driver,
-  fullscreen; repeated keys are counted under `_repeat_counts`)
-- `logs`: directory, dir existence, selected path, candidate count, cksum, size
-- `retroarch`: running flag, pid, process name, all matching processes
-- `checks`: `ssh`, `core`, `config`, `logs`, `retroarch`, `screenshot`
-- `screenshot_tool`: blocker status and the evidence behind it
+`finalize --run-id <id> --user-confirmed` **refuses without `--user-confirmed`**
+(exit 2, no device operation): the user must confirm the game test has ended.
+Agent must not infer/declare test completion merely from one signal.
 
-## Run archive layout
+Sequence (all final operations occur only after user confirmation):
 
-Each run gets a unique `run_id` (`<UTC timestamp>-<label>-<random>`); existing
-runs are never reused or overwritten.
+1. Acquire the single-collector host lock (fails if `live` or another
+   `capture`/`collect-logs`/`finalize` is active). Existing final archives are
+   never overwritten (second `finalize` fails closed).
+2. Read-only device status twice separated by `--stability-wait` (default 2 s,
+   max 30 s); compare selected log path, size, mtime and `cksum` to detect a
+   still-changing log. Record both snapshots and `still_changing` flag.
+3. Record device log path/name/size/mtime/`cksum`, process state (running vs
+   not, distinct from game/test state), device tool availability (`gzip`,
+   `tar`, storage) from the probe.
+4. Choose compression location (`--compression`):
+   - `device`: stream `gzip -c "$LOG"` over the existing SSH connection
+     directly to host; **no device temporary files and no device storage
+     writes**; decompress on host and verify.
+   - `host`: one-shot `pscp` of the full raw log to host, then compress on host.
+     This does **not** reduce network transfer (host compression only).
+   - `auto` (default): device streaming gzip when device gzip is available and
+     log size >= `262144` bytes (`AUTO_DEVICE_GZIP_MIN_BYTES`), otherwise host
+     compression. Real-device timing/tool checks are recorded in validation
+     reports; if device compression is unavailable/slow the explicit `host`
+     option remains available.
+5. After transfer, read-only device status is queried again; the archive is
+   marked **incomplete** (exit 4, not PASS) if either pre-check differed, post
+   status is unavailable/changed, raw size/cksum differs from the device, or
+   compressed output is missing/invalid. Files and metadata are still kept as
+   evidence.
+6. Host computes streaming SHA256 for raw and compressed files; device only
+   has POSIX `cksum`, so host verifies `size` + POSIX `cksum` against device
+   and records SHA256 for archival.
+7. Write `final.json`, update `meta.json`, write `SHA256SUMS` for the run
+   archive. Original device log is never modified/deleted.
+
+Exit code `4` means final archive was created but evidence is incomplete (e.g.
+log still changing or checksum/size mismatch); it is not a PASS.
+
+#### Archive layout for a live/final run
 
 ```
 out/logs/test-runs/<run_id>/
-  meta.json       # run id, label, connection, profile, status, log/screenshot info
-  logs/log        # copy of the selected device log, original untouched
-  SHA256SUMS      # host-computed hashes of every other file
-  screen-000.png  # only if a safe screenshot tool exists (not in Phase 1)
+  meta.json                 # run_id, label, profile, live summary, final object
+  final.json                # final verification/compression/status detail
+  SHA256SUMS                # host-computed hashes of every file in run dir
+  live/
+    live-state.json         # last committed offset/pending/dedupe state
+    live-polls.jsonl        # one record per poll/attempt (time, duration, bytes, action, error)
+    live-events.jsonl       # filtered events linked to run_id/poll_index/time/log/offset
+    final-attempts.jsonl    # finalize attempt records (including failures)
+  logs/
+    log                     # complete raw device log snapshot (exact bytes)
+    log.gz                  # gzip archive (streamed device-side or host-side)
 ```
 
 `test-runs/` is kept out of git by a generated `test-runs/.gitignore`
-containing `*`. `build-cycle.sh` does not pick a global "latest" directory: it
-passes a unique cycle label, reads the JSON result, and validates the returned
-`run_dir` and `meta.json` against that label/run_id/root before using it.
+containing `*`. Existing runs are never reused or overwritten. `q10ctl` holds a
+host-side `.q10ctl.lock` directory during `live`/`finalize`/`capture`/
+`collect-logs`/`screenshot`; stale locks are recovered only when owner pid is
+verified not alive.
+
+## Root screenshot (`screenshot` / `capture`)
+
+```sh
+# Explicitly authorized single root libscreen screenshot (device read-only)
+python3 tools/deploy/q10ctl screenshot --label manual-home --json
+
+# Capture status/log archive plus screenshot by default; skip screenshot if needed
+python3 tools/deploy/q10ctl capture --label manual-snapshot --json
+python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
+```
+
+- Implementation: root SSH launches existing system Python 3.2 via
+  `setuidgid apps` (BB10 Python disables `-c` for euid 0 and restricts script
+  main paths to trusted paths), feeds a fixed helper script over SSH stdin,
+  calls `os.setuid(0)` to restore root euid, then `ctypes` loads
+  `libscreen.so.1`. It creates a `SCREEN_DISPLAY_MANAGER_CONTEXT` (flags `8`),
+  which requires euid 0 and read/write access to `/dev/screen/.dpymgr`, creates
+  an RGBA8888 native/read/write pixmap sized to the first display with positive
+  size, and calls `screen_read_display(disp, buf, 0, NULL, 0)`. The PPM RGB
+  stream is returned over SSH stdout and converted on the host to PNG with
+  stdlib `zlib`/`struct`.
+- Confirmed device result: 720×720 primary display (2 displays, index 0,
+  stride 2944), screenshot bytes match the visible Q10 UI and are non-empty.
+- Archive output for `screenshot` (and `capture`):
+  - `out/logs/test-runs/<run_id>/meta.json`
+  - `out/logs/test-runs/<run_id>/screenshot.png` (`width`, `height`, `bytes`,
+    `sha256`, source PPM sha256, capture method/permission metadata)
+  - `out/logs/test-runs/<run_id>/SHA256SUMS`
+  - `capture` additionally stores `logs/log` (or failure status) and `status`.
+- `--json` emits the result JSON; failure returns exit code `3` and records
+  `screenshot.status = "failed"` with reason. Do not loop retries.
+- This path does **not** call `/base/bin/screencapture`, does not write PPS
+  dialog state, and does not trigger/click the system `Allow` dialog. System
+  `screencapture`/gesture authorization remains manual-only per
+  `Q10-DEVICE-OPERATIONS.md`; root capture is not a substitute for it.
+
+## Root key injection (`key`)
+
+```sh
+# One tap (down + up) of a named key, with local audit
+python3 tools/deploy/q10ctl key --key a --label verify-a --json
+
+# Explicit down/up pair for a harmless modifier
+python3 tools/deploy/q10ctl key --key shift --action down --label shift-down --json
+python3 tools/deploy/q10ctl key --key shift --action up --label shift-up --json
+
+# Combo (down all in order, hold, up all in reverse)
+python3 tools/deploy/q10ctl key --combo volume-up+volume-down --hold-ms 1000 --json
+```
+
+- Implementation: same root Python/stdin bootstrap; creates
+  `SCREEN_INPUT_PROVIDER_CONTEXT` (flags `2`; fallback
+  `SCREEN_WINDOW_MANAGER_CONTEXT` flags `1`) requiring root access to
+  `/dev/screen/.provider` (or `.winmgr`); creates a `SCREEN_EVENT_KEYBOARD`
+  event, sets `SCREEN_PROPERTY_TYPE`, `SCREEN_PROPERTY_KEY_FLAGS`
+  (`SCREEN_FLAG_SYM_VALID` + `SCREEN_FLAG_KEY_DOWN` for down; up omits DOWN),
+  `SCREEN_PROPERTY_KEY_SYM` and `SCREEN_PROPERTY_SEQUENCE_ID`, then calls
+  `screen_inject_event(display, ev)`. Tap/combo always attempts up events in a
+  `finally` block after down; explicit `down` requires a later `up`.
+- Named keys: `a`–`z`, `0`–`9`, `return`/`enter`, `escape`/`esc`,
+  `backspace`, `tab`, `space`, `delete`/`del`, arrow keys, `home`,
+  `menu` (`0xF067`), `send` (`0xF221`), `end`/`q10-end` (`0xF222`),
+  `back` (`0xF232`, `KEYCODE_AC_BACK`), `volume-up` (`0xF21D`),
+  `volume-down` (`0xF21E`), `mute` (`0xF21C`), `power` (`0xF200`),
+  `shift`/`left-shift`, `right-shift`, `ctrl`/`left-ctrl`, `right-ctrl`,
+  `alt`/`left-alt`, `right-alt`, `caps-lock`; explicit `0xHEX` keysyms are
+  also accepted. Q10 physical mapping values were checked against device
+  `/etc/system/config/keypad_bb35*.conf` and `sys/keycodes.h`.
+- Limits: combo max 8 keys, hold `0..5000 ms` (default 50 ms); timeout `15 s`.
+  Every invocation appends a JSON audit record (label, host, action, hold,
+  key names/symbols, context flags, per-event sequence/down/rc, duration,
+  error if any) to `out/logs/input-events.jsonl` (ignored local directory).
+  Exit `0` means all `screen_inject_event` calls returned 0 (not a guarantee
+  that UI behavior is desirable); `1` transport/injection failure; `2` usage.
+- **Safety**: explicit current-task authorization and explicit one-shot calls
+  only; never automatic/looped/scripted UI sequences, never to open games,
+  approve system/Allow dialogs, enter credentials, or perform destructive UI
+  actions. Key injection can change focus/lock state; record and restore when
+  authorized. Do not routinely trigger system screenshot hotkeys
+  (`volume-up+volume-down`) because they invoke the PPS `screencapture` path
+  (system dialog/photo save side effects); root libscreen screenshot does not
+  need that shortcut. System hotkey/combo support is retained for explicitly
+  authorized, non-destructive tests only.
+
+## Legacy one-shot commands
+
+```sh
+# Status (read-only; explicit task authorization required)
+./tools/deploy/q10ctl status --json
+
+# One-shot manual snapshot (NOT for live polling/full final runtime archive)
+./tools/deploy/q10ctl capture --label manual-check --no-screenshot
+./tools/deploy/q10ctl collect-logs --label build-cycle
+```
+
+`status` reports profile, connection, core, config digest/menu keys, selected
+log path/name/size/mtime/cksum, RetroArch process, device tools and
+`screenshot: available` plus `screenshot_tool` metadata. `capture`/`collect-logs`
+create a new unique run archive each call; **do not call them repeatedly in a
+loop**. `collect-logs` trims logs over `Q10_MAX_LOG_BYTES` (legacy behavior);
+runtime performance tests must use `live` + `finalize` instead.
+
+Exit codes: `0` success, `1` unreachable/transport/archive/key-injection
+failure, `2` usage (including missing `--user-confirmed`), `3` screenshot
+failed/not usable, `4` final archive created but evidence incomplete.
+
+## Screenshot/key research findings (2026-12-26)
+
+- `/base/usr/bin/snapshot` is a QNX OpenGL ES demo, not a screenshot tool.
+- `/base/bin/screencapture` is a PPS-driven system screenshot service; its
+  strings and device behavior show the Allow prompt comes from the
+  `/pps/services/dialog/system-control` AlertDialog
+  (`screencapture.confirmation.*`) triggered through `screenPhotoSave`; it
+  saves through camera-roll APIs, not to a caller-supplied path.
+- `/sbin/screen` is a screen service client, not a capture CLI.
+- Custom ARM ELF execution in writable paths is blocked by QNX pathtrust
+  (`Operation not permitted`); rootfs.trusted is read-only and not modified.
+  The established route uses only the existing system Python/libscreen and
+  root permissions, with no device files.
+- `libscreen` display-manager screenshot (`screen_read_display`) and input
+  provider (`screen_inject_event`) both returned 0 under root; system
+  `Allow` dialogs remain manual-only and are not touched by `q10ctl`.
+
+## Validation status
+
+- Offline tests (`tools/deploy/test-q10ctl.py`, `tools/deploy/selfcheck.sh`)
+  cover profile/identity/security, log selection, live filtering/state
+  transitions (growth/dedupe/partial line/truncation/rotation/replacement/
+  backlog/SSH failure), single-collector lock, host/device finalize paths,
+  still-changing/cksum mismatch handling, no-overwrite rules, compression
+  unavailable failure, root screenshot metadata/PPM/PNG/archive paths, key
+  aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
+  Current result: `test-q10ctl.py` 133 passed, 0 failed; see the maintenance
+  report and final task report for exact counts/evidence.
+- Real Q10 validation (2026-12-25) is recorded in
+  `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
+  Q10: new-BAR unified file logs, `status`/`live` polling, real log growth and
+  process/log rotation (`resync_rotation`), filtered lifecycle/warn/performance
+  events, `finalize --user-confirmed --compression host`, device size/cksum and
+  Host SHA256/gzip checks, and archive SHA256SUMS verification. Q10 has no
+  `gzip`, so device-side compression is unavailable and was verified only by
+  the fail-closed offline test. Game-phase full log capture was limited: the
+  user-observed MRP session did not leave VMRP/core lines in the archived
+  device log even though the user reported a normal RetroArch exit on the
+  second attempt (the cause remains unresolved); this and other untested
+  scenarios are marked `NOT TESTED`/`PARTIAL`, never assumed PASS.
+- Real Q10 root screenshot/key validation (2026-12-26): `q10ctl screenshot`
+  captured a 720×720 PNG and verified SHA256SUMS; `q10ctl key --key a` changed
+  the Q10 from home/instant-actions to search UI, `q10ctl screenshot` captured
+  the changed UI, and `q10ctl key --key back` restored the byte-identical home
+  screenshot; `q10ctl key --key shift --action down` then `--action up`
+  returned 0 for both single-half actions. No game was opened, no system
+  `Allow` dialog was triggered/answered, no device file was written, and all
+  temporary probe files were cleaned up.
 
 ## Safety constraints
 
-- Device writes: **none** in Phase 1. The status/config/log probe is read-only
-  (streamed over SSH stdin as `sh -s`); `pscp` only reads the selected log.
-- Read-only device operations: `uname`, `cksum`, `grep`, `pidin ar`, `test`,
-  `awk` (and `sha256sum` only if present; no `ls`/`sed` write operations).
+- Device writes: none. Commands only read process/log/status/display data and
+  (for explicit `key`) inject libscreen key events; no device temp directory,
+  no launch/kill/reboot, no automatic GUI automation.
 - Never moved/deleted/modified: original logs, core dumps, appdata,
-  `retroarch.cfg`, core `.so`, game files.
-- No kill, reboot, launch, input injection, GUI automation, automatic
-  RetroArch operation, or device temporary directory writes.
-- Host hashes (`SHA256SUMS`, `logs.sha256`) are computed after the pull.
-
-## Screenshot discovery (Phase 1 blocker)
-
-Inspected with `snapshot -h`, `snapshot --help`, execution, and host-side
-`strings` on copies pulled read-only:
-
-- `/base/usr/bin/snapshot` is a QNX OpenGL ES **demo**, not a screenshot tool.
-  Its usage is `usage: snapshot [options]` with only `-size=[w]x[h]` and
-  `-format=[str]`; it opens a window, prints
-  `<n> frames in <s> seconds = <fps> FPS`, and has no output-file option.
-- `/base/bin/screencapture` is the running system screenshot **service**
-  (`-U ... -vvvv`), driven over PPS by the screenshot gesture. It saves
-  through `camera_roll_set_path`, not to a caller-supplied path.
-- `/sbin/screen -h` returns `bad command line`; it is the QNX screen service
-  client, not a capture CLI.
-- `libscreen` `screen_read_display` capture is explicitly Phase 1.5 scope.
-
-Therefore `capture` does not execute any screenshot command. It records
-`screenshot.status = "blocked"` with this evidence and exits 3, while still
-archiving logs. A failed screenshot is an accepted Phase 1 result.
-
-## Phase 1 status
-
-- **1A / 1E**: implemented; the current 1.3.6.3 profile and log discovery have
-  offline tests in `test-q10ctl.py` / `selfcheck.sh`; Q10 device validation for
-  the current profile is **NOT_TESTED** in this maintenance pass.
-- **1B/1C/1D**: no screenshot possible in Phase 1 (blocker above).
-  The commands exist so a user/parent can archive logs at the right manual
-  moment; no attempt is made to drive the UI. Do not mark 1C/1D passed without
-  a real screenshot captured at that moment.
-
-## Not implemented (by design)
-
-`collect-coredump`, `bundle`, input injection, game launch, automatic
-RetroArch operation, audio judgement, libscreen capture. No MRP source,
-build, RetroArch config, device appdata, or core files are modified by this
-tool.
+  `retroarch.cfg`, core `.so`, game files, system security policy.
+- No automatic game launch, no playlist/config modification to trigger launch,
+  no automatic permission/screenshot handling.
+- Host-side lock prevents overlapping collectors; failed polls/finalization
+  preserve prior valid data and append error attempts; failed screenshots stay
+  in local archive metadata and are not retried in a loop.
+- SSH always `-batch` with pinned host key; key/password never logged.

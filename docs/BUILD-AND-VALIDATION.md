@@ -186,4 +186,4 @@ as not API-locked to Java 8.
 - FreeType venv mismatch: reports expected vs actual Python/Pillow/FreeType; run `./build.sh setup`.
 - Java mismatch: reports expected OpenJDK `17.0.21.1+2`; set `JAVA_HOME` to that exact JDK.
 - Stock base BAR missing: restore `out/releases/stock/RetroArch-1_3_6_3-ES2.bar` from the external backup; base stock BAR is required for the historical repack flow.
-- Q10 operations: not part of build; `deploy-136.sh` defaults to read-only `--check`; `--apply`/`--restore` require explicit approval. 完整 Q10 真机边界、人工授权/交接规则与工具能力见 [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md)（涉及 Q10 前强制阅读）；`q10ctl` 只读三命令见 [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md)。
+- Q10 operations: not part of build; `deploy-136.sh` defaults to read-only `--check`; `--apply`/`--restore` require explicit approval. 完整 Q10 真机边界、人工授权/交接规则与工具能力见 [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md)（涉及 Q10 前强制阅读）；`q10ctl` 命令与 root 截图/按键能力边界见 [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md)。

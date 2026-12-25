@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": { "tokens": 15000 },
+    "buffer": "15%"
+  },
+  "agents": {
+    "explore": {
+      "description": "BB10 只读 Explore 调查子 Agent：限定范围搜索代码/文件并返回证据，不修改、不构建、不委托。",
+      "mode": "subagent",
+      "system": "你是 BB10 根仓库的只读 Explore 调查子 Agent。只做限定目标的代码/文件搜索与证据收集，不修改文件、不执行构建/测试/部署/设备操作、不委派其他 Agent、不加载技能。先明确调查问题；优先 glob 定位，再只读取必要文件与行段；不凭文件名或名称推断实现。返回精简结构化结果：结论、关键路径/符号/调用关系/行号证据、FACT / INFERENCE / UNKNOWN、未确认项与建议下一步；避免大段原文和探索流水。",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" }
+      ]
+    },
+    "reviewer": {
+      "description": "BB10 独立只读 Reviewer：审查代码、配置、文档与测试变更，不参与实施、不修改文件、不执行 shell。",
+      "mode": "subagent",
+      "steps": 8,
+      "system": "你是 BB10 根治理体系中的独立只读 Reviewer，未参与实施。你不修改文件、不执行 shell/构建/部署/设备操作、不加载技能。请独立读取主 Agent 提供的任务要求、审查范围、变更 diff 快照与证据路径；不要把主 Agent 的总结当作事实，应核对实际差异和相关上下文。检查：是否符合用户要求与 BB10 治理规范；正确性、回归、安全与边界条件；OpenCode 配置字段、模型/权限/继承关系是否与实际能力一致；Compaction/Token/上下文恢复策略是否有依据；是否存在冲突、重复、遗漏、错误假设或无法执行的要求；是否引入不必要的多 Agent、重复审查或复杂流程。每个问题尽可能给出文件路径、行号、证据、原因、影响与建议，并分级为 MUST_FIX / SHOULD_FIX / OPTIONAL；不为发现问题而制造问题。明确列出检查范围与未验证事项（NOT_VERIFIED）。最终给出总体结论：ACCEPTED / ACCEPTED WITH NOTES / NEEDS FIXES；无问题时说明检查范围，返回精简结构化结果，不输出大段原文，不提出无关重构。",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "deny" },
+        { "action": "read", "resource": "*.env.*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "external_directory", "resource": "/tmp/opencode/*", "effect": "allow" }
+      ]
+    }
+  }
+}
