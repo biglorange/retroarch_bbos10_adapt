@@ -1,6 +1,6 @@
 # QNX Libretro Logging Backend 兼容性审查维护报告（2026-12-26）
 
-> 独立维护任务报告；项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13，不改动 M11 正式基线/历史证据，未执行 Git commit/push/tag，未操作 Q10 设备。当前权威状态见 [`../../../PROJECT-STATE.md`](../../../PROJECT-STATE.md)。
+> 独立维护任务报告；项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13，不改动 M11 正式基线/历史证据，未执行 Git push/tag，未操作 Q10 设备。本次任务源码/文档已完成本地提交（见 §7）。当前权威状态见 [`../../../PROJECT-STATE.md`](../../../PROJECT-STATE.md)。
 
 ## 1. 任务范围与最终状态
 
@@ -131,6 +131,6 @@
 - `projects/java/src/port/libretro/nj_port_libretro.c`：修复 `lr_refresh_log_callback()` 与 `retro_init()` 回调注册生命周期。
 - `projects/java/tests/test_libretro_log.c`：新增 live probe 双阶段回归。
 - `docs/archive/management/QNX-LIBRETRO-LOGGING-REVIEW-20261226.md`（本报告）、`PROJECT-STATE.md`、`docs/INDEX.md`：维护记录登记。
-- `projects/java`：`bb10-clean`，未提交变更仅上述 2 文件（前序任务未提交变更未触碰）；未 commit/push/tag。
+- `projects/java`：`bb10-clean`，本地提交 `186afcc1`（`fix(java): preserve libretro logger across environment probes`），仅包含上述 2 文件；未 push/tag，工作区干净。前序任务未提交变更未触碰。
 - `projects/retroarch`、`projects/mrp`：本次未新增修改，前序任务未提交修改保持原样。
-- 根仓库：仅文档/状态/索引变更；`out/`、`.work/` 均未入 Git；历史报告、M11 正式 BAR、备份与设备证据未改。
+- 根仓库：`main` 本地提交 `6266bee`（`docs: record QNX libretro logging review`），仅选择性暂存本报告、`PROJECT-STATE.md` 任务相关增量与 `docs/INDEX.md` 登记；其他任务已有修改保持未暂存/未提交，未 push/tag。`out/`、`.work/` 均未入 Git；历史报告、M11 正式 BAR、备份与设备证据未改。随后仅追加本次提交状态说明的文档收尾提交（不改变源码/测试/验证结论）。
