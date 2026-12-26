@@ -952,6 +952,9 @@ def main():
                         props = state["props"].get(args[1], {})
                         state["calls"] += 1
                         rec = {"sym": props.get(28),
+                               "cap": props.get(24),
+                               "flags": props.get(25, 0),
+                               "mod": props.get(26),
                                "down": bool(props.get(25, 0) & 1),
                                "call": state["calls"]}
                         state["all_calls"].append(rec)
@@ -999,6 +1002,10 @@ def main():
           rc_kt == 0 and meta_kt.get("ok") is True
           and [(c["sym"], c["down"]) for c in calls_kt] == [
               (97, True), (98, True), (98, False), (97, False)], (rc_kt, meta_kt, calls_kt))
+    check("key helper sets KEY_CAP/KEY_SYM, CAP_VALID|SYM_VALID and modifiers",
+          all(c["cap"] == c["sym"] and (c["flags"] & 0xC1) == (0xC0 | int(c["down"]))
+              and (c["flags"] & 0x2) == 0 and c["mod"] == 0
+              for c in calls_kt), calls_kt)
     rc_kd, meta_kd, calls_kd = run_key_script_fake(
         mod.build_key_script([11, 22], "down", 0),
         lambda e: e["down"] and e["sym"] == 22)
@@ -1025,15 +1032,17 @@ def main():
           and events_ku == [(1, False, 0), (2, False, -1), (3, False, 0)]
           and len(calls_ku) == 3, (rc_ku, meta_ku, events_ku))
 
-    # Raw RGBA stride parser/convert + PNG encoder.
+    # Raw little-endian BGRA stride parser/convert + PNG encoder.
     import struct as _struct
     import zlib as _zlib
-    raw_small = (bytes([255, 0, 0, 255, 0, 255, 0, 255]) + b"\xaa" * 4 +
-                 bytes([0, 0, 255, 255, 255, 255, 255, 255]) + b"\x55" * 4)
+    # BGRA byte order: red=(0,0,255,255), green=(0,255,0,255),
+    # blue=(255,0,0,255), white=(255,255,255,255), with padding in stride.
+    raw_small = (bytes([0, 0, 255, 255, 0, 255, 0, 255]) + b"\xaa" * 4 +
+                 bytes([255, 0, 0, 255, 255, 255, 255, 255]) + b"\x55" * 4)
     rgb_small = bytes([255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255])
-    sw, sh, srgb = 2, 2, mod.rgba_raw_to_rgb(raw_small, 2, 2, 12)
+    sw, sh, srgb = 2, 2, mod.bgra_raw_to_rgb(raw_small, 2, 2, 12)
     png_small = mod.encode_png_rgb(sw, sh, srgb)
-    check("raw RGBA stride converter yields RGB and PNG encoder writes PNG signature/IHDR",
+    check("raw BGRA stride converter swaps R/B, yields RGB and PNG encoder writes PNG signature/IHDR",
           srgb == rgb_small
           and png_small.startswith(b"\x89PNG\r\n\x1a\n")
           and b"IHDR" in png_small and b"IDAT" in png_small
@@ -1055,16 +1064,17 @@ def main():
             (b"x" * 12, 0, 1, 12), (b"x" * 12, 4, 1, 12), (b"x" * 16, 2, 2, 12)]:
         rejected = False
         try:
-            mod.rgba_raw_to_rgb(bad_raw, bw, bh, bst)
+            mod.bgra_raw_to_rgb(bad_raw, bw, bh, bst)
         except ValueError:
             rejected = True
-        check("invalid raw RGBA rejected: %r/%d/%d/%d" % (len(bad_raw), bw, bh, bst), rejected)
+        check("invalid raw BGRA rejected: %r/%d/%d/%d" % (len(bad_raw), bw, bh, bst), rejected)
 
     # Mocked screenshot helper and archive.
     fake_raw = bytes([1, 2, 3, 255, 4, 5, 6, 255]) + b"\xaa" * 4
     fake_meta = {"ok": True, "width": 2, "height": 1, "display_index": 0,
                  "display_count": 2, "context_flags": 8, "stride": 12,
-                 "format": "RGBA8888", "raw_bytes": len(fake_raw),
+                 "format": "RGBA8888", "pixel_order": "BGRA",
+                 "raw_bytes": len(fake_raw),
                  "setup_ms": 1.0, "read_ms": 2.0, "copy_ms": 0.5,
                  "write_ms": 3.0, "total_ms": 6.5}
     old_raw = mod.run_plink_raw
@@ -1072,9 +1082,10 @@ def main():
         mod.run_plink_raw = lambda host, cmd, stdin_bytes=None, timeout=None, stdout_path=None: (
             0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
         shot = mod.capture_root_screenshot("192.168.123.108")
-        check("capture_root_screenshot parses helper metadata and raw RGBA",
+        check("capture_root_screenshot parses helper metadata and raw BGRA",
               shot.get("ok") and shot.get("raw") == fake_raw
-              and shot.get("device_meta", {}).get("width") == 2)
+              and shot.get("device_meta", {}).get("width") == 2
+              and shot.get("device_meta", {}).get("pixel_order") == "BGRA")
         mod.run_plink_raw = lambda *a, **k: (
             0, fake_raw[:-1], "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
         shot_trunc = mod.capture_root_screenshot("192.168.123.108")
@@ -1086,6 +1097,12 @@ def main():
         shot_fmt = mod.capture_root_screenshot("192.168.123.108")
         check("capture_root_screenshot rejects unexpected pixel format",
               not shot_fmt.get("ok") and "pixel format" in (shot_fmt.get("reason") or ""))
+        bad_order_meta = dict(fake_meta, pixel_order="RGBA")
+        mod.run_plink_raw = lambda *a, **k: (
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(bad_order_meta) + "\n")
+        shot_order = mod.capture_root_screenshot("192.168.123.108")
+        check("capture_root_screenshot rejects unexpected pixel byte order",
+              not shot_order.get("ok") and "pixel order" in (shot_order.get("reason") or ""))
         mod.run_plink_raw = lambda *a, **k: (
             1, b"", "Q10CTL_SCREEN_META=" + json.dumps({"ok": False, "error": "denied"}) + "\n")
         shot_bad = mod.capture_root_screenshot("192.168.123.108")

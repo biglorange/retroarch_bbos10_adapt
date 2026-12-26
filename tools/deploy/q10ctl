@@ -192,8 +192,9 @@ SCREENSHOT_TOOL = {
     "method": (
         "root system Python 3.2 + ctypes libscreen: "
         "screen_create_context(SCREEN_DISPLAY_MANAGER_CONTEXT, 8) + "
-        "screen_read_display into RGBA8888 pixmap, streams raw stride RGBA over SSH; "
-        "Host crops padding, converts RGBA->RGB and encodes PNG"
+        "screen_read_display into RGBA8888 pixmap (little-endian BGRA byte order), "
+        "streams raw stride BGRA over SSH; Host crops padding, converts BGRA->RGB "
+        "and encodes PNG"
     ),
     "device_write": False,
     "requires": [
@@ -336,7 +337,8 @@ def main():
         raw = ctypes.string_at(ptr.value, raw_bytes)
         copy_ms = (time.time() - t_copy) * 1000.0
         META.update({
-            "stride": stride.value, "format": "RGBA8888", "raw_bytes": len(raw),
+            "stride": stride.value, "format": "RGBA8888", "pixel_order": "BGRA",
+            "raw_bytes": len(raw),
             "setup_ms": round(setup_ms, 2), "read_ms": round(read_ms, 2),
             "copy_ms": round(copy_ms, 2),
         })
@@ -426,7 +428,9 @@ def main():
                 rc = create_event(byref(ev))
                 if rc == 0:
                     for prop, val in ((47, 7),  # TYPE = SCREEN_EVENT_KEYBOARD
-                                      (25, 0x40 | (1 if down else 0)),  # SYM_VALID|KEY_DOWN
+                                      (24, sym),  # KEY_CAP
+                                      (25, 0x40 | 0x80 | (1 if down else 0)),  # SYM_VALID|CAP_VALID|KEY_DOWN
+                                      (26, 0),  # KEY_MODIFIERS
                                       (28, sym),  # KEY_SYM
                                       (79, seq[0])):  # SEQUENCE_ID
                         v = c_int(val)
@@ -1464,7 +1468,7 @@ def _screen_meta_from_stderr(stderr):
 
 
 def capture_root_screenshot(host):
-    """Capture primary display via root libscreen; return raw stride RGBA bytes."""
+    """Capture primary display via root libscreen; return raw stride BGRA bytes."""
     started = time.monotonic()
     script = (SCREENSHOT_SCRIPT
               .replace("__MAX_DIM__", str(SCREENSHOT_MAX_DIM))
@@ -1520,6 +1524,16 @@ def capture_root_screenshot(host):
             "device_meta": meta,
             "duration_ms": duration_ms,
         }
+    if meta.get("pixel_order") != "BGRA":
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": "unexpected raw pixel order: %r" % (meta.get("pixel_order"),),
+            "raw_rc": rc,
+            "device_meta": meta,
+            "duration_ms": duration_ms,
+        }
     expected = meta.get("raw_bytes")
     if (not isinstance(expected, int) or expected <= 0
             or expected > SCREENSHOT_MAX_BYTES or expected != len(out)):
@@ -1545,23 +1559,28 @@ def capture_root_screenshot(host):
     }
 
 
-def rgba_raw_to_rgb(data, width, height, stride):
-    """Validate RGBA8888 stride buffer and convert to tightly packed RGB888."""
+def bgra_raw_to_rgb(data, width, height, stride):
+    """Validate little-endian BGRA stride buffer and convert to packed RGB888.
+
+    QNX Screen SCREEN_FORMAT_RGBA8888 readback on Q10/armle is stored in
+    little-endian BGRA byte order; the first byte of each pixel is blue, not
+    red.  Host conversion swaps R/B while dropping alpha and stride padding.
+    """
     if not isinstance(data, (bytes, bytearray)):
-        raise ValueError("invalid raw RGBA payload type")
+        raise ValueError("invalid raw BGRA payload type")
     if not all(isinstance(v, int) for v in (width, height, stride)):
-        raise ValueError("invalid raw RGBA dimensions/stride")
+        raise ValueError("invalid raw BGRA dimensions/stride")
     if width < 1 or height < 1 or width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM:
-        raise ValueError("raw RGBA dimensions out of range: %dx%d" % (width, height))
+        raise ValueError("raw BGRA dimensions out of range: %dx%d" % (width, height))
     if width * height > SCREENSHOT_MAX_PIXELS:
-        raise ValueError("raw RGBA pixel count exceeds limit")
+        raise ValueError("raw BGRA pixel count exceeds limit")
     if stride < width * 4 or stride > SCREENSHOT_MAX_BYTES:
-        raise ValueError("invalid raw RGBA stride: %d" % stride)
+        raise ValueError("invalid raw BGRA stride: %d" % stride)
     expected = stride * height
     if expected > SCREENSHOT_MAX_BYTES:
-        raise ValueError("raw RGBA payload exceeds byte limit")
+        raise ValueError("raw BGRA payload exceeds byte limit")
     if len(data) != expected:
-        raise ValueError("raw RGBA payload size mismatch: got %d expected %d" %
+        raise ValueError("raw BGRA payload size mismatch: got %d expected %d" %
                          (len(data), expected))
     rgb = bytearray(width * height * 3)
     rowbytes = width * 4
@@ -1569,11 +1588,10 @@ def rgba_raw_to_rgb(data, width, height, stride):
     for y in range(height):
         row = data[y * stride:y * stride + rowbytes]
         base = y * rowlen
-        rgb[base:base + rowlen:3] = row[0::4]
+        rgb[base:base + rowlen:3] = row[2::4]
         rgb[base + 1:base + rowlen:3] = row[1::4]
-        rgb[base + 2:base + rowlen:3] = row[2::4]
+        rgb[base + 2:base + rowlen:3] = row[0::4]
     return bytes(rgb)
-
 
 def _png_chunk(tag, payload):
     return (struct.pack(">I", len(payload)) + tag + payload
@@ -1617,12 +1635,14 @@ def save_screenshot_artifact(run_dir, shot):
         dm = shot.get("device_meta") or {}
         if dm.get("format") != "RGBA8888":
             raise ValueError("unexpected device pixel format: %r" % (dm.get("format"),))
+        if dm.get("pixel_order") != "BGRA":
+            raise ValueError("unexpected device pixel order: %r" % (dm.get("pixel_order"),))
         width = dm.get("width")
         height = dm.get("height")
         stride = dm.get("stride")
         raw = shot.get("raw")
         t_convert = time.monotonic()
-        rgb = rgba_raw_to_rgb(raw, width, height, stride)
+        rgb = bgra_raw_to_rgb(raw, width, height, stride)
         convert_ms = round((time.monotonic() - t_convert) * 1000.0, 2)
         t_png = time.monotonic()
         png = encode_png_rgb(width, height, rgb)
@@ -1651,7 +1671,8 @@ def save_screenshot_artifact(run_dir, shot):
             "bytes": len(png),
             "sha256": hashlib.sha256(png).hexdigest(),
             "source": {
-                "format": "raw RGBA8888 stride streamed over SSH; Host crop+RGBA->RGB+PNG",
+                "format": "raw BGRA8888 stride streamed over SSH (QNX RGBA8888 little-endian); Host crop+BGRA->RGB+PNG",
+                "byte_order": "BGRA",
                 "bytes": len(raw),
                 "sha256": hashlib.sha256(raw).hexdigest(),
                 "width": width,
