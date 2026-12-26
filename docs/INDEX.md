@@ -11,7 +11,7 @@
 - [`../AGENTS.md`](../AGENTS.md) — Agent 必读入口与操作规则摘要。
 - [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — 跨任务治理与工作流细则（任务生命周期、文档治理/权威分工、版本引用、运行时参数、缺失软件与工具处理、临时文件、设备性能采集通用规则 §14、Agent 协作与独立审查、上下文/检查点、Token 成本、证据式调试、验证与报告）。Q10 操作/权限规则只链接 `Q10-DEVICE-OPERATIONS.md`。
 - [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作/权限/能力唯一权威（涉及 Q10 前强制阅读）**：任务授权与权限分级（任务授权内常规只读/有界测试自动化不再逐条要求开发者/root 权限；敏感写操作需任务明确点名；锁屏/凭据/真实系统确认人工交接）、已验证的 root libscreen 截图（标准路径、不触发系统 Allow）、直接启动、键盘/触摸注入、工具矩阵与真实限制、数据备份恢复、限次/异常停止、Q10 运行时性能采集规范 §10。
-- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` 1.6 CLI/实现/验证细节（九命令：`status`/`live`/`finalize`/`screenshot`/`key`/`click`/`launch`/`capture`/`collect-logs`；root libscreen 截图/按键/触摸实现，白名单一次性启动请求与父目录符号链接拒绝，审计/归档/退出码，实时增量过滤与测试后完整日志校验归档，历史真机验证记录）。权限与安全规则以 `Q10-DEVICE-OPERATIONS.md` 为准。
+- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` 1.7 CLI/实现/验证细节（十二命令：`status`/`live`/`finalize`/`screenshot`/`key`/`click`/`swipe`/`drag`/`multitouch`/`launch`/`capture`/`collect-logs`；root libscreen 截图/按键/安全触摸引擎实现，白名单一次性启动请求与父目录符号链接拒绝，审计/归档/退出码，实时增量过滤与测试后完整日志校验归档，历史真机验证记录）。权限与安全规则以 `Q10-DEVICE-OPERATIONS.md` 为准。
 
 ## 当前项目文档（结构与构建）
 
@@ -25,6 +25,7 @@
 
 ## 近期维护与历史归档
 
+- [`archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`](archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md) — 2026-12-26 Q10 Automation Phase 3 — 输入自动化与运行时状态可靠性：`q10ctl` 1.7 共享有界触摸引擎/`swipe`/`drag`/`multitouch` 与真机 fixture 验证；QNX keymap Tab/Escape/Minus/Equals 补齐与回调验证；Java 按钮默认表现对齐；MRP/Java/FCEUmm 退出/关闭内容菜单归一化到主菜单；代表性 MRP/Java 游戏兼容性（含《愤怒的小鸟》游戏级 ARM fault 与 Java 触摸边界）；无凭据锁屏上滑自动解锁研究（2 个锁屏事件各 1 次成功，规范固化每锁屏事件最多 2 次）；新 dev BAR `build-20261226-161156` 安装、数据恢复 375 项（372 saves + 3 配置/历史文件）一致、测试/构建/审查记录。
 - [`archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md) — 2026-12-26 Q10 规范/权限整合与 Phase 2 游戏输入兼容性验证：权限分级（任务授权内常规只读/有界自动化无需逐条开发者/root 门槛；敏感写操作需任务点名；锁屏/凭据/真实系统确认人工交接）、root 截图无需 Allow、直接启动标准路径；MRP《神兽传说》与 Java（植物大战僵尸/贪吃蛇3/Pac-Man）方向/确认/取消/功能键真机映射；QNX pointer count/touch_map/MOVE 修复 `bad00947c` 与 `multitouchdemo` 真机验证；新 dev BAR `build-20261226-134618` 安装与运行时验证、Java live logger 真机确认；用户数据恢复与最终状态；测试 165/0、selfcheck 59/0/1 skipped、build check/test PASS 与独立审查记录（Java 游戏级触摸受限/未测项）。
 - [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md) — 原根 `PROJECT-STATE.md` 完整历史原文归档（2026-12-24 前全部维护/阶段记录；非当前权威状态）。
 - [`archive/management/TASK_STATE-HISTORY-20261224.md`](archive/management/TASK_STATE-HISTORY-20261224.md) — 原根 `TASK_STATE.md` 完整历史交接记录归档（根目录已不再保留独立 TASK_STATE）。
