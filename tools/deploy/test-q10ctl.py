@@ -11,8 +11,11 @@ import io
 import json
 import os
 import re
+import signal
+import subprocess
 import sys
 import tempfile
+import time
 import types
 from pathlib import Path
 
@@ -182,6 +185,228 @@ def run_touch_script_host(script, fail_rule=None):
     lines = [line for line in buf.getvalue().splitlines() if line.strip()]
     meta = json.loads(lines[-1]) if lines else None
     return code, meta, injected
+
+
+def run_keep_awake_script_fake(script, cleanup_mode="ok", cleanup_query_fails=False,
+                               destroy_window_rc=0, destroy_context_rc=0,
+                               cleanup_destroy_context_rc=0):
+    """Execute the keep-awake helper against a fake libscreen/time/signal."""
+    state = {
+        "now": 0.0,
+        "destroy_context_calls": 0,
+        "keep_awakes": 0,
+        "ctx_count": 0,
+        "ctx": None,
+        "props": {},
+        "active": False,
+        "posted": False,
+        "window_created": False,
+        "window_destroyed": False,
+        "contexts_destroyed": 0,
+        "events": [],
+        "memset": [],
+    }
+
+    class _Meta(type):
+        def __mul__(cls, count):
+            def make(*vals):
+                out = []
+                for i in range(count):
+                    if i < len(vals):
+                        v = vals[i]
+                        out.append(v.value if hasattr(v, "value") else int(v))
+                    else:
+                        out.append(0)
+                return out
+            return make
+
+    class FakeCInt(metaclass=_Meta):
+        def __init__(self, value=0):
+            self.value = int(value)
+
+    class FakeCVoid(metaclass=_Meta):
+        def __init__(self):
+            self.value = 0
+
+    class Byref:
+        def __init__(self, obj):
+            self.obj = obj
+
+    def byref(obj):
+        return Byref(obj)
+
+    def pointer(_cls):
+        return _cls
+
+    def cast(obj, _typ):
+        return obj
+
+    class FakeFunction:
+        def __init__(self, lib, name):
+            self.lib = lib
+            self.name = name
+            self.argtypes = None
+            self.restype = None
+
+        def __call__(self, *args):
+            name = self.name
+            if name == "screen_create_context":
+                state["ctx_count"] += 1
+                args[0].obj.value = 100 + state["ctx_count"]
+                state["events"].append(("create_context", state["ctx_count"]))
+                return 0
+            if name == "screen_destroy_context":
+                state["destroy_context_calls"] += 1
+                call_no = state["destroy_context_calls"]
+                rc_destroy = 0
+                if call_no == 1:
+                    rc_destroy = destroy_context_rc
+                else:
+                    rc_destroy = cleanup_destroy_context_rc
+                state["events"].append(("destroy_context", call_no, rc_destroy))
+                if rc_destroy != 0:
+                    return rc_destroy
+                state["contexts_destroyed"] += 1
+                return 0
+            if name == "screen_get_context_property_iv":
+                state["ctx_id"] = args[0].value
+                if args[1] == 59:
+                    args[2].obj.value = 1
+                return 0
+            if name == "screen_get_context_property_pv":
+                if args[1] == 60:
+                    args[2][0] = ("display", state.get("ctx_id"))
+                return 0
+            if name == "screen_get_display_property_iv":
+                token = args[0]
+                ctx_id = token[1] if isinstance(token, tuple) else None
+                if cleanup_query_fails and state["ctx_count"] >= 2 \
+                        and ctx_id == 100 + state["ctx_count"]:
+                    return -1
+                args[2].obj.value = state["keep_awakes"]
+                return 0
+            if name == "screen_create_window":
+                state["window_created"] = True
+                args[0].obj.value = 200 + state["ctx_count"]
+                state["events"].append(("create_window",))
+                return 0
+            if name == "screen_destroy_window":
+                if destroy_window_rc != 0:
+                    state["events"].append(("destroy_window", destroy_window_rc))
+                    return destroy_window_rc
+                state["window_destroyed"] = True
+                state["active"] = False
+                state["events"].append(("destroy_window",))
+                if cleanup_mode == "ok":
+                    state["keep_awakes"] = 0
+                elif cleanup_mode == "wrong":
+                    state["keep_awakes"] = 2
+                return 0
+            if name == "screen_set_window_property_iv":
+                prop = args[1]
+                vals = list(args[2]) if isinstance(args[2], (list, tuple)) else [args[2]]
+                state["props"][prop] = vals
+                state["events"].append(("set", prop, vals))
+                return 0
+            if name == "screen_create_window_buffers":
+                state["events"].append(("create_buffers", args[1]))
+                return 0
+            if name == "screen_get_window_property_pv":
+                args[2][0] = "buf0"
+                return 0
+            if name == "screen_get_buffer_property_pv":
+                args[2].obj.value = 4096
+                return 0
+            if name == "screen_get_buffer_property_iv":
+                args[2].obj.value = 64
+                return 0
+            if name == "screen_post_window":
+                state["posted"] = True
+                state["events"].append(("post",))
+                # Real screen_post_window resets ZORDER and VISIBLE.
+                state["props"][54] = [0]
+                state["props"][51] = [0]
+                return 0
+            if name == "screen_flush_context":
+                state["events"].append(("flush", args[1]))
+                p = state["props"]
+                if (state["window_created"] and state["posted"]
+                        and not state["window_destroyed"]
+                        and p.get(80) == [1] and p.get(54) == [100000]
+                        and p.get(51) == [1] and p.get(46) == [3]
+                        and p.get(57) == [2] and p.get(16) == [255]):
+                    state["active"] = True
+                    state["keep_awakes"] = 1
+                return 0
+            raise AssertionError("unexpected libscreen call %s" % name)
+
+    class FakeLib:
+        def __init__(self):
+            self.funcs = {}
+
+        def __getattr__(self, name):
+            if name not in self.funcs:
+                self.funcs[name] = FakeFunction(self, name)
+            return self.funcs[name]
+
+    fake_ctypes = types.ModuleType("ctypes")
+    fake_ctypes.c_int = FakeCInt
+    fake_ctypes.c_void_p = FakeCVoid
+    fake_ctypes.POINTER = pointer
+    fake_ctypes.byref = byref
+    fake_ctypes.CDLL = lambda name: FakeLib()
+    fake_ctypes.cast = cast
+    def fake_memset(addr, val, size):
+        state["memset"].append((addr, val, size))
+    fake_ctypes.memset = fake_memset
+
+    fake_time = types.ModuleType("time")
+    fake_time.time = lambda: state["now"]
+    def fake_sleep(dt):
+        state["now"] += float(dt)
+    fake_time.sleep = fake_sleep
+
+    fake_signal = types.ModuleType("signal")
+    fake_signal.SIGTERM = 15
+    fake_signal.SIGINT = 2
+    fake_signal.signal = lambda *a: None
+
+    old_ctypes = sys.modules.get("ctypes")
+    old_time = sys.modules.get("time")
+    old_signal = sys.modules.get("signal")
+    sys.modules["ctypes"] = fake_ctypes
+    sys.modules["time"] = fake_time
+    sys.modules["signal"] = fake_signal
+    buf = io.StringIO()
+    code = 0
+    try:
+        with contextlib.redirect_stdout(buf):
+            try:
+                exec(compile(script, "<keep-awake-helper>", "exec"),
+                     {"__name__": "__main__"})
+            except SystemExit as exc:
+                code = exc.code if isinstance(exc.code, int) else 1
+    finally:
+        if old_ctypes is None:
+            sys.modules.pop("ctypes", None)
+        else:
+            sys.modules["ctypes"] = old_ctypes
+        if old_time is None:
+            sys.modules.pop("time", None)
+        else:
+            sys.modules["time"] = old_time
+        if old_signal is None:
+            sys.modules.pop("signal", None)
+        else:
+            sys.modules["signal"] = old_signal
+    ready = done = None
+    for line in buf.getvalue().splitlines():
+        line = line.strip()
+        if line.startswith("Q10CTL_KEEP_AWAKE_READY="):
+            ready = json.loads(line.split("=", 1)[1])
+        elif line.startswith("Q10CTL_KEEP_AWAKE_DONE="):
+            done = json.loads(line.split("=", 1)[1])
+    return code, ready, done, state
 
 
 def main():
@@ -2157,6 +2382,335 @@ def main():
               and "unit-secret-leak-check" not in fail_meta
               and fail_res.get("request_consumed") is False,
               (rc_fail, fail_res, launches))
+
+    # keep-awake script generation/parsing/command.
+    kwa_script = mod.build_keep_awake_script(5)
+    compile(kwa_script, "<keep-awake-helper>", "exec")
+    check("keep-awake script is valid bounded Python with required property order",
+          "DURATION_S = 5" in kwa_script
+          and "HEARTBEAT_S = 1.0" in kwa_script
+          and "ZORDER = 100000" in kwa_script
+          and "create_context(byref(ctx), 1)" in kwa_script
+          and "setp(103, [1])" in kwa_script
+          and "setp(54, [ZORDER])" in kwa_script
+          and "setp(51, [1])" in kwa_script
+          and "setp(80, [1])" in kwa_script
+          and "setp(46, [3])" in kwa_script
+          and "setp(16, [255])" in kwa_script
+          and "ctypes.memset(ptr.value, 0, stride.value * 16)" in kwa_script
+          and "setp(54, [ZORDER])\n        setp(51, [1])\n        rc = flush_ctx(ctx, 0)" in kwa_script
+          and "Q10CTL_KEEP_AWAKE_READY=" in kwa_script
+          and "Q10CTL_KEEP_AWAKE_DONE=" in kwa_script
+          and "keep_awakes_after_cleanup" in kwa_script
+          and "os.getppid() != parent0" in kwa_script,
+          kwa_script[:400])
+    for bad_dur in (0, -1, mod.KEEP_AWAKE_DURATION_MAX + 1, "5", True):
+        ok_bad = False
+        try:
+            mod.build_keep_awake_script(bad_dur)
+        except ValueError:
+            ok_bad = True
+        check("keep-awake rejects invalid duration %r" % (bad_dur,), ok_bad)
+
+    # Execute the generated helper against a fake libscreen/time/signal to
+    # verify real property order, post reapply/flush, buffer zeroing and cleanup.
+    helper_script = mod.build_keep_awake_script(2)
+    code_ok, ready_h, done_h, st_ok = run_keep_awake_script_fake(helper_script)
+    expected_props = [
+        (103, [1]), (54, [100000]), (51, [1]), (14, [8]), (48, [14]),
+        (5, [16, 16]), (40, [16, 16]), (35, [0, 0]), (46, [3]),
+        (57, [2]), (80, [1]), (16, [255]),
+    ]
+    set_events = [e for e in st_ok["events"] if e[0] == "set"]
+    post_idx = next((i for i, e in enumerate(st_ok["events"]) if e[0] == "post"), -1)
+    post_events = st_ok["events"][post_idx + 1:post_idx + 4] if post_idx >= 0 else []
+    check("keep-awake helper fake lifecycle applies required props/post/flush and cleans up",
+          code_ok == 0
+          and isinstance(ready_h, dict) and ready_h.get("ok") is True
+          and ready_h.get("keep_awakes_before") == 0
+          and ready_h.get("keep_awakes_after") == 1
+          and isinstance(done_h, dict) and done_h.get("ok") is True
+          and done_h.get("close_reason", done_h.get("stop_reason")) == "duration"
+          and done_h.get("window_destroyed") is True
+          and done_h.get("context_destroyed") is True
+          and done_h.get("cleanup_baseline_confirmed") is True
+          and done_h.get("keep_awakes_after_cleanup") == 0
+          and set_events[:len(expected_props)] == [("set", p, v) for p, v in expected_props]
+          and post_idx >= 0
+          and post_events == [("set", 54, [100000]), ("set", 51, [1]), ("flush", 0)]
+          and st_ok["memset"] == [(4096, 0, 64 * 16)]
+          and st_ok["ctx_count"] == 2
+          and st_ok["contexts_destroyed"] == 2
+          and st_ok["events"].index(("destroy_window",)) < st_ok["events"].index(("create_context", 2)),
+          (code_ok, ready_h, done_h, st_ok["events"], st_ok["memset"]))
+
+    code_stale, ready_s, done_s, st_s = run_keep_awake_script_fake(
+        helper_script, cleanup_mode="stale")
+    check("keep-awake helper fails closed when cleanup KEEP_AWAKES != baseline",
+          code_stale == 1 and isinstance(done_s, dict)
+          and done_s.get("ok") is False
+          and done_s.get("cleanup_baseline_confirmed") is False
+          and done_s.get("keep_awakes_after_cleanup") == 1
+          and "did not return to baseline" in (done_s.get("error") or ""),
+          (code_stale, done_s))
+
+    code_qf, ready_q, done_q, st_q = run_keep_awake_script_fake(
+        helper_script, cleanup_query_fails=True)
+    check("keep-awake helper fails closed when cleanup query fails",
+          code_qf == 1 and isinstance(done_q, dict)
+          and done_q.get("ok") is False
+          and done_q.get("cleanup_baseline_confirmed") is False
+          and "keep_awakes_after_cleanup" not in done_q
+          and "cleanup query" in (done_q.get("error") or ""))
+
+    code_dw, ready_dw, done_dw, st_dw = run_keep_awake_script_fake(
+        helper_script, destroy_window_rc=-1)
+    check("keep-awake helper fails closed when destroy_window returns nonzero",
+          code_dw == 1 and isinstance(done_dw, dict)
+          and done_dw.get("ok") is False
+          and done_dw.get("window_destroyed") is False
+          and "destroy_window failed rc=-1" in (done_dw.get("error") or ""),
+          (code_dw, done_dw))
+
+    code_dc, ready_dc, done_dc, st_dc = run_keep_awake_script_fake(
+        helper_script, destroy_context_rc=-1)
+    check("keep-awake helper fails closed when destroy_context returns nonzero",
+          code_dc == 1 and isinstance(done_dc, dict)
+          and done_dc.get("ok") is False
+          and done_dc.get("window_destroyed") is True
+          and done_dc.get("context_destroyed") is False
+          and "destroy_context failed rc=-1" in (done_dc.get("error") or ""),
+          (code_dc, done_dc))
+
+    code_cd, ready_cd, done_cd, st_cd = run_keep_awake_script_fake(
+        helper_script, cleanup_destroy_context_rc=-1)
+    check("keep-awake helper fails closed when cleanup query context destroy fails",
+          code_cd == 1 and isinstance(done_cd, dict)
+          and done_cd.get("ok") is False
+          and done_cd.get("window_destroyed") is True
+          and done_cd.get("context_destroyed") is True
+          and done_cd.get("cleanup_baseline_confirmed") is False
+          and "cleanup query destroy_context failed rc=-1" in (done_cd.get("error") or ""),
+          (code_cd, done_cd))
+    ready_out = {
+        "ok": True, "pid": 123, "ppid": 7, "duration_s": 5,
+        "keep_awakes_before": 0, "keep_awakes_after": 1,
+        "context_created": True, "window_created": True,
+    }
+    done_out = dict(ready_out, window_destroyed=True, context_destroyed=True,
+                    cleanup_baseline_confirmed=True,
+                    keep_awakes_after_cleanup=0, stop_reason="duration")
+    raw_out = ("Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready_out) + "\n\n" +
+               "Q10CTL_KEEP_AWAKE_DONE=" + json.dumps(done_out) + "\n")
+    parsed_ready, parsed_done = mod.parse_keep_awake_output(raw_out)
+    check("keep-awake output parser extracts READY and DONE records",
+          parsed_ready == ready_out and parsed_done == done_out
+          and mod.parse_keep_awake_output("no markers") == (None, None))
+
+    old_connect = mod.connect
+    old_raw = mod.run_plink_raw
+    old_emit = mod.emit
+    old_stdout = sys.stdout
+    seen = {}
+    mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+    def fake_ka_raw(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
+        seen["host"] = host
+        seen["cmd"] = cmd
+        seen["script"] = stdin_bytes.decode("utf-8")
+        seen["timeout"] = timeout
+        return 0, raw_out, ""
+    mod.run_plink_raw = fake_ka_raw
+    mod.emit = lambda result, as_json: print(json.dumps(result))
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc_ka = mod.cmd_keep_awake(types.SimpleNamespace(
+                duration=5, label="unit-keep-awake", json=True))
+    finally:
+        mod.connect = old_connect
+        mod.run_plink_raw = old_raw
+        mod.emit = old_emit
+        sys.stdout = old_stdout
+    ka_res = json.loads(buf.getvalue())
+    check("cmd_keep_awake runs helper, verifies ready/done and cleanup baseline",
+          rc_ka == 0 and ka_res.get("ok") is True
+          and ka_res.get("kind") == "keep-awake-event"
+          and ka_res.get("label") == "unit-keep-awake"
+          and ka_res.get("duration_s") == 5
+          and ka_res.get("ready") == ready_out
+          and ka_res.get("done") == done_out
+          and seen.get("host") == "192.168.123.108"
+          and seen.get("cmd") == mod.ROOT_PYTHON_REMOTE
+          and seen.get("timeout") == 5 + mod.KEEP_AWAKE_TIMEOUT_MARGIN
+          and "DURATION_S = 5" in seen.get("script", ""),
+          (rc_ka, ka_res, seen))
+
+    # keep-awake failures and bad cleanup must fail closed.
+    for name, raw, rc_exp in (
+        ("not-ready", "Q10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+            dict(done_out, ok=False, error="window not counted")) + "\n", 1),
+        ("cleanup-incomplete", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready_out) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+             dict(done_out, window_destroyed=False)) + "\n", 1),
+        ("baseline-not-restored", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready_out) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+             dict(done_out, keep_awakes_after_cleanup=1)) + "\n", 1),
+        ("cleanup-confirmed-missing", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready_out) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+             {k: v for k, v in done_out.items()
+              if k != "cleanup_baseline_confirmed"}) + "\n", 1),
+        ("cleanup-read-missing", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready_out) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+             {k: v for k, v in done_out.items()
+              if k != "keep_awakes_after_cleanup"}) + "\n", 1),
+        ("cleanup-below-baseline", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(
+             dict(ready_out, keep_awakes_before=2, keep_awakes_after=3)) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(
+             dict(done_out, keep_awakes_before=2, keep_awakes_after=3,
+                  keep_awakes_after_cleanup=1)) + "\n", 1),
+        ("ready-baseline-missing", "Q10CTL_KEEP_AWAKE_READY=" + json.dumps(
+             {k: v for k, v in ready_out.items() if k != "keep_awakes_before"}) +
+         "\nQ10CTL_KEEP_AWAKE_DONE=" + json.dumps(done_out) + "\n", 1),
+    ):
+        mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+        mod.run_plink_raw = lambda host, cmd, stdin_bytes=None, timeout=None, stdout_path=None, _raw=raw: (0, _raw, "")
+        mod.emit = lambda result, as_json: print(json.dumps(result))
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_fail_ka = mod.cmd_keep_awake(types.SimpleNamespace(
+                    duration=5, label="unit-ka-" + name, json=True))
+        finally:
+            mod.connect = old_connect
+            mod.run_plink_raw = old_raw
+            mod.emit = old_emit
+            sys.stdout = old_stdout
+        fail_ka = json.loads(buf.getvalue())
+        check("cmd_keep_awake fails closed on %s" % name,
+              rc_fail_ka == rc_exp and fail_ka.get("ok") is False
+              and bool(fail_ka.get("error")), (rc_fail_ka, fail_ka))
+    mod.connect = lambda: ({"host": None}, False)
+    mod.emit = lambda result, as_json: print(json.dumps(result))
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc_unreach = mod.cmd_keep_awake(types.SimpleNamespace(
+                duration=5, label="unreach", json=True))
+    finally:
+        mod.connect = old_connect
+        mod.run_plink_raw = old_raw
+        mod.emit = old_emit
+        sys.stdout = old_stdout
+    unreach_res = json.loads(buf.getvalue())
+    check("cmd_keep_awake unreachable device fails without input",
+          rc_unreach == 1 and unreach_res.get("ok") is False
+          and "unreachable" in (unreach_res.get("error") or ""),
+          (rc_unreach, unreach_res))
+    mod.connect = old_connect
+    mod.emit = lambda result, as_json: None
+    old_called = {"n": 0}
+    mod.connect = lambda: (old_called.__setitem__("n", old_called["n"] + 1) or {"host": "x"}, True)
+    try:
+        rc_bad = mod.cmd_keep_awake(types.SimpleNamespace(duration=0, label="bad", json=True))
+    finally:
+        mod.connect = old_connect
+        mod.run_plink_raw = old_raw
+        mod.emit = old_emit
+    check("cmd_keep_awake invalid duration exits 2 before connect",
+          rc_bad == 2 and old_called["n"] == 0, (rc_bad, old_called))
+    # KeyboardInterrupt (Ctrl-C) and SIGTERM handler path fails closed with 130.
+    mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+    def fake_ka_interrupt(*a, **kw):
+        raise KeyboardInterrupt()
+    mod.run_plink_raw = fake_ka_interrupt
+    mod.emit = lambda result, as_json: print(json.dumps(result))
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc_int = mod.cmd_keep_awake(types.SimpleNamespace(
+                duration=5, label="unit-ka-int", json=True))
+    finally:
+        mod.connect = old_connect
+        mod.run_plink_raw = old_raw
+        mod.emit = old_emit
+        sys.stdout = old_stdout
+    int_res = json.loads(buf.getvalue())
+    check("cmd_keep_awake interrupt fails closed with exit 130 and unconfirmed remote cleanup",
+          rc_int == 130 and int_res.get("ok") is False
+          and int_res.get("local_ssh_terminated") is True
+          and int_res.get("remote_cleanup_confirmed") is False
+          and "not confirmed" in (int_res.get("error") or ""),
+          (rc_int, int_res))
+
+    # Process-level SIGINT/SIGTERM tests: actual q10ctl child starts a fake
+    # plink long-running child; the signal must make q10ctl exit 130 and
+    # terminate that child (simulating closing the SSH session).
+    with tempfile.TemporaryDirectory(prefix="q10ctl-ka-sig-") as td:
+        td = Path(td)
+        fake_plink = td / "fake_plink.py"
+        fake_plink.write_text(
+            "#!/usr/bin/env python3\n"
+            "import os, sys, time\n"
+            "last = sys.argv[-1] if len(sys.argv) > 1 else ''\n"
+            "if 'Q10CTL_PROBE_OK' in last:\n"
+            "    print('Q10CTL_PROBE_OK')\n"
+            "    print('UNIT-HOST')\n"
+            "    sys.exit(0)\n"
+            "open(os.environ['Q10CTL_TEST_PIDFILE'], 'w').write(str(os.getpid()))\n"
+            "time.sleep(60)\n",
+            encoding="utf-8")
+        fake_plink.chmod(0o755)
+        for sig, sig_name in ((signal.SIGINT, "SIGINT"), (signal.SIGTERM, "SIGTERM")):
+            pidfile = td / ("pid-" + sig_name.lower())
+            env = dict(os.environ)
+            env["PLINK"] = str(fake_plink)
+            env["Q10CTL_TEST_PIDFILE"] = str(pidfile)
+            host_proc = subprocess.Popen(
+                [sys.executable, str(Q10CTL_PATH), "keep-awake",
+                 "--duration", "60", "--label", "unit-sig-" + sig_name.lower(),
+                 "--json"],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+            fake_pid = None
+            deadline = time.monotonic() + 8.0
+            while time.monotonic() < deadline:
+                if pidfile.is_file() and pidfile.read_text().strip().isdigit():
+                    fake_pid = int(pidfile.read_text().strip())
+                    break
+                if host_proc.poll() is not None:
+                    break
+                time.sleep(0.05)
+            if fake_pid is None:
+                out_sig, err_sig = host_proc.communicate(timeout=5)
+                check("keep-awake %s signal child setup" % sig_name, False,
+                      (host_proc.returncode, out_sig, err_sig))
+                continue
+            host_proc.send_signal(sig)
+            out_sig, err_sig = host_proc.communicate(timeout=10)
+            child_alive = True
+            child_deadline = time.monotonic() + 4.0
+            while time.monotonic() < child_deadline:
+                try:
+                    os.kill(fake_pid, 0)
+                except ProcessLookupError:
+                    child_alive = False
+                    break
+                time.sleep(0.05)
+            if child_alive:
+                try:
+                    os.kill(fake_pid, signal.SIGKILL)
+                except Exception:
+                    pass
+            try:
+                sig_res = json.loads(out_sig)
+            except Exception:
+                sig_res = {}
+            check("keep-awake %s process-level exits 130 and terminates SSH child" % sig_name,
+                  host_proc.returncode == 130
+                  and not child_alive
+                  and sig_res.get("ok") is False
+                  and sig_res.get("local_ssh_terminated") is True
+                  and sig_res.get("remote_cleanup_confirmed") is False,
+                  (host_proc.returncode, child_alive, out_sig, err_sig))
 
     print("Q10CTL_TESTS: %d passed, %d failed" % (PASS, FAIL))
     return 0 if FAIL == 0 else 1

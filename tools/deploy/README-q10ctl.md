@@ -23,6 +23,7 @@ q10ctl drag (--from X,Y --to X,Y | --path "X,Y;X,Y;...")
 q10ctl multitouch --pointer <id:x,y> [--pointer ...] [--move <id:x,y> ...]
             [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
             [--end-hold-ms <ms>] [--label <label>] [--json]
+q10ctl keep-awake [--duration <seconds>] [--label <label>] [--json]
 q10ctl launch --content <device-path> [--core <name-or-path>]
            [--label <label>] [--json]
 q10ctl capture --label <label> [--no-screenshot] [--json]
@@ -34,9 +35,12 @@ device read-only (no device files, temporary directories, daemon, or writes).
 `key` and touch gestures (`click`/`swipe`/`drag`/`multitouch`) are
 UI-affecting root libscreen input injections with local audit; they never
 launch apps/games or accept dialogs unless explicitly invoked for an observed,
-authorized action. Touch gestures share one bounded pointer-event engine. `launch` writes one application-private
-one-shot request file (validated content/core paths) and invokes BarDeploy
-`-launchApp` once. `live` + `finalize` implement the two-phase runtime
+authorized action. Touch gestures share one bounded pointer-event engine.
+`keep-awake` creates one bounded transparent root libscreen window with
+`KEEP_AWAKE` idle mode while active; it writes no device files and changes no
+persistent config, and stops on duration expiry or signal/connection close.
+`launch` writes one application-private one-shot request file (validated
+content/core paths) and invokes BarDeploy `-launchApp` once. `live` + `finalize` implement the two-phase runtime
 performance collection policy:
 
 - **During a test**: RetroArch/core writes the complete log locally on Q10;
@@ -280,7 +284,7 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation (`q10ctl` 1.7): root SSH launches existing system Python 3.2
+- Implementation (`q10ctl` 1.8): root SSH launches existing system Python 3.2
   via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
   /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
   script main paths to trusted paths). `on` grants only the process-scoped
@@ -486,6 +490,61 @@ python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
   tests: q10ctl 208/0, selfcheck 59/0/1 skipped, RetroArch host regressions +
   keymap PASS, build check/test PASS. Full report:
   `docs/archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`.
+- Q10 bounded keep-awake / Security Timer Reset (2026-12-26): `q10ctl` 1.8
+  `keep-awake` validated on Q10. Active helper reports display
+  `KEEP_AWAKES=1` and keeps `isDeviceLocked::notLocked` for >3 minutes without
+  input (including RetroArch launch/run/exit of Pac-Man); after stop it reports
+  `KEEP_AWAKES=0`, no remaining helper/RetroArch process, and normal ~2-minute
+  auto-lock resumes (`passwordLocked`/`screenLocked`). No device files, PPS
+  writes, persistent config, BAR, or source changes were made; test-created
+  Pac-Man saves were removed and `content_history.lpl` restored to the Phase 3
+  baseline. Tests: q10ctl 234/0 (including fake-libscreen helper lifecycle,
+  exact-baseline cleanup/query-failure checks and process-level SIGINT/SIGTERM
+  SSH-child termination), selfcheck and `./build.sh test` PASS. Full
+  report: `docs/archive/management/Q10-KEEP-AWAKE-SECURITY-TIMER-RESET-20261226.md`.
+
+## Bounded keep-awake (`keep-awake`)
+
+```sh
+# Hold a transparent KEEP_AWAKE window for a bounded session (default 1800 s,
+# max 14400 s). Stop earlier with Ctrl-C/SIGTERM or by closing the host session.
+python3 tools/deploy/q10ctl keep-awake --duration 600 --label long-test --json
+```
+
+- Mechanism: root Python 3.2 + libscreen, `SCREEN_WINDOW_MANAGER_CONTEXT`
+  (flags `1`, `/dev/screen/.winmgr` required). Creates a 16x16 RGBA8888
+  window at `0,0`; sets `SELF_LAYOUT=1` (103), `ZORDER=100000` (54),
+  `VISIBLE=1` (51) before other properties and again after
+  `screen_post_window` (post resets both), `FORMAT=RGBA8888` (8),
+  `USAGE=NATIVE|READ|WRITE` (14), `BUFFER_SIZE`/`SIZE` `16x16`,
+  `TRANSPARENCY=SOURCE_OVER` (3), `SENSITIVITY=NEVER` (2),
+  `IDLE_MODE=KEEP_AWAKE` (1), `GLOBAL_ALPHA=255`, and a zeroed transparent
+  buffer (pixel alpha 0) created with `screen_create_window_buffers(1)` then
+  posted and flushed. It reads display `SCREEN_PROPERTY_KEEP_AWAKES` (82)
+  before/after and refuses success unless the count increases.
+- Stop/cleanup: helper emits `READY` JSON, then a newline heartbeat each
+  second; it stops on duration expiry, SIGTERM/SIGINT, closed stdout/session,
+  changed parent PID, or if `KEEP_AWAKE` drops unexpectedly. `finally`
+  destroys the window/context, opens a fresh context to query display
+  `KEEP_AWAKES`, and requires the query to succeed and return exactly the
+  pre-activation baseline (`cleanup_baseline_confirmed=true`), then emits
+  `DONE` JSON. Host `cmd_keep_awake` fails closed unless helper rc=0,
+  READY/DONE ok, window and context destroyed, explicit
+  `cleanup_baseline_confirmed=true`, and integer baseline/active/cleanup
+  readings satisfy active > baseline and cleanup == baseline. Exit `0`
+  success, `1` execution/cleanup failure, `2` invalid duration. No BAR,
+  daemon, device file, PPS write, or persistent device configuration is
+  created; normal auto-lock behavior resumes when the window is destroyed.
+- Scope/limits: duration `1..14400 s` (default `1800 s`). This is a runtime
+  test aid within an explicitly authorized Q10 test task; it does not modify
+  the device lock timeout or bypass lock-screen authentication. It requires
+  no password/credential (`Q10_PASSWORD` is not used). Every call is bounded
+  and can be stopped by terminating the host command/SSH connection. Local
+  SIGINT/SIGTERM explicitly terminates the local `plink` child process and
+  exits `130`; the emitted JSON marks `local_ssh_terminated=true` and
+  `remote_cleanup_confirmed=false` (remote cleanup is expected via closed
+  stdout/heartbeat or PPID change but must be verified separately, e.g. by a
+  follow-up query).
 
 ## Direct content launch (`launch`)
 
@@ -656,7 +715,7 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result (q10ctl 1.7): `test-q10ctl.py` 208 passed, 0 failed
+  Current result (q10ctl 1.8): `test-q10ctl.py` 234 passed, 0 failed
   (covering raw BGRA channel-order/stride/padding conversion, CAP/SYM key
   event properties, shared touch engine/click/swipe/drag/multitouch
   events/order/bounds/audit/fail-closed paths, launch

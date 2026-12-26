@@ -19,6 +19,7 @@ Commands:
     q10ctl multitouch --pointer <id:x,y> [--pointer ...] [--move <id:x,y> ...]
                 [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
                 [--end-hold-ms <ms>] [--label <label>] [--json]
+    q10ctl keep-awake [--duration <seconds>] [--label <label>] [--json]
     q10ctl launch --content <device-path> [--core <core-name-or-path>]
                [--label <label>] [--json]
     q10ctl capture --label <label> [--no-screenshot] [--json]
@@ -39,8 +40,10 @@ Safety boundaries enforced by this tool:
   * SSH uses plink/pscp with -batch and a pinned host key. Host key checking is
     never disabled and unknown keys are never auto-accepted.
   * `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot` read device
-    data (archives/screenshots are written on the Host); `key`/`click` inject
-    explicit input events and write local audit; `launch` writes only the
+    data (archives/screenshots are written on the Host); `keep-awake` creates
+    one bounded transparent root libscreen window with KEEP_AWAKE idle mode
+    (no device files or persistent config); `key`/`click` inject explicit input
+    events and write local audit; `launch` writes only the
     application-private one-shot launch request and invokes BarDeploy once
     (requires Q10_PASSWORD, redacted from logs). Covered touch gestures
     (`click`/`swipe`/`drag`/`multitouch`) share one bounded pointer-event
@@ -95,7 +98,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.7"
+TOOL_VERSION = "1.8"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -146,6 +149,11 @@ TOUCH_MAX_POINTERS = 8
 TOUCH_MAX_EVENTS = 512
 TOUCH_MAX_TOTAL_MS = 15000
 TOUCH_TIMEOUT = 30
+KEEP_AWAKE_DURATION_DEFAULT = 1800
+KEEP_AWAKE_DURATION_MAX = 14400
+KEEP_AWAKE_HEARTBEAT_S = 1.0
+KEEP_AWAKE_TIMEOUT_MARGIN = 30
+KEEP_AWAKE_ZORDER = 100000
 LAUNCH_REQUEST_NAME = "q10-launch-request"
 LAUNCH_REQUEST_MAX_BYTES = 2048
 LAUNCH_PATH_MAX = 1024
@@ -564,6 +572,253 @@ except Exception as exc:
 print(json.dumps(META, sort_keys=True))
 sys.stdout.flush()
 sys.exit(0 if META.get("ok") else 1)
+'''
+
+KEEP_AWAKE_SCRIPT = r'''
+import os, sys, json, time, ctypes, signal
+from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
+
+DURATION_S = __DURATION__
+HEARTBEAT_S = __HEARTBEAT_S__
+ZORDER = __ZORDER__
+META = {
+    "ok": False,
+    "pid": os.getpid(),
+    "ppid": os.getppid(),
+    "duration_s": DURATION_S,
+    "context_created": False,
+    "window_created": False,
+    "window_destroyed": False,
+    "context_destroyed": False,
+}
+STOP = {"requested": False}
+
+def emit(prefix, obj):
+    try:
+        sys.stdout.write(prefix + json.dumps(obj, sort_keys=True) + "\n")
+        sys.stdout.flush()
+        return True
+    except Exception:
+        return False
+
+def on_signal(signum, frame):
+    STOP["requested"] = True
+
+def main():
+    lib = CDLL("libscreen.so.1")
+    def bind(name, args, rest=c_int):
+        fn = getattr(lib, name)
+        fn.argtypes = args
+        fn.restype = rest
+        return fn
+    create_context = bind("screen_create_context", [POINTER(c_void_p), c_int])
+    destroy_context = bind("screen_destroy_context", [c_void_p])
+    ctx_iv = bind("screen_get_context_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    ctx_pv = bind("screen_get_context_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    disp_iv = bind("screen_get_display_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    create_window = bind("screen_create_window", [POINTER(c_void_p), c_void_p])
+    destroy_window = bind("screen_destroy_window", [c_void_p])
+    win_set_iv = bind("screen_set_window_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    win_get_pv = bind("screen_get_window_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    buf_get_pv = bind("screen_get_buffer_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    buf_get_iv = bind("screen_get_buffer_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    create_bufs = bind("screen_create_window_buffers", [c_void_p, c_int])
+    post_window = bind("screen_post_window", [c_void_p, c_void_p, c_int, POINTER(c_int), c_int])
+    flush_ctx = bind("screen_flush_context", [c_void_p, c_int])
+    ctx = c_void_p()
+    win = c_void_p()
+    disp = None
+    baseline = None
+    try:
+        rc = create_context(byref(ctx), 1)  # SCREEN_WINDOW_MANAGER_CONTEXT
+        META["context_rc"] = rc
+        if rc != 0 or not ctx.value:
+            raise RuntimeError("screen_create_context(window_manager) failed rc=%d" % rc)
+        META["context_created"] = True
+        nd = c_int(-1)
+        rc = ctx_iv(ctx, 59, byref(nd))
+        if rc != 0 or nd.value < 1:
+            raise RuntimeError("display_count rc=%d n=%d" % (rc, nd.value))
+        disps = (c_void_p * nd.value)()
+        rc = ctx_pv(ctx, 60, cast(disps, POINTER(c_void_p)))
+        if rc != 0:
+            raise RuntimeError("displays rc=%d" % rc)
+        disp = disps[0]
+        def get_ka():
+            v = c_int(-1)
+            r = disp_iv(disp, 82, byref(v))
+            return v.value if r == 0 else -1
+        baseline = get_ka()
+        META["keep_awakes_before"] = baseline
+        if baseline < 0:
+            raise RuntimeError("get_display KEEP_AWAKES failed")
+        rc = create_window(byref(win), ctx)
+        META["window_rc"] = rc
+        if rc != 0 or not win.value:
+            raise RuntimeError("screen_create_window failed rc=%d" % rc)
+        META["window_created"] = True
+        def setp(prop, values):
+            arr = (c_int * len(values))(*values)
+            r = win_set_iv(win, prop, cast(arr, POINTER(c_int)))
+            if r != 0:
+                raise RuntimeError("screen_set_window_property_iv(%d) failed rc=%d" % (prop, r))
+        # Required order: ZORDER/VISIBLE before props, then again after post.
+        setp(103, [1])       # SCREEN_PROPERTY_SELF_LAYOUT
+        setp(54, [ZORDER])   # SCREEN_PROPERTY_ZORDER
+        setp(51, [1])        # SCREEN_PROPERTY_VISIBLE
+        setp(14, [8])        # SCREEN_PROPERTY_FORMAT = RGBA8888
+        setp(48, [14])       # SCREEN_PROPERTY_USAGE = NATIVE|READ|WRITE
+        setp(5, [16, 16])    # SCREEN_PROPERTY_BUFFER_SIZE
+        setp(40, [16, 16])   # SCREEN_PROPERTY_SIZE
+        setp(35, [0, 0])     # SCREEN_PROPERTY_POSITION
+        setp(46, [3])        # SCREEN_PROPERTY_TRANSPARENCY = SOURCE_OVER
+        setp(57, [2])        # SCREEN_PROPERTY_SENSITIVITY = NEVER
+        setp(80, [1])        # SCREEN_PROPERTY_IDLE_MODE = KEEP_AWAKE
+        setp(16, [255])      # SCREEN_PROPERTY_GLOBAL_ALPHA = 255
+        rc = create_bufs(win, 1)
+        if rc != 0:
+            raise RuntimeError("screen_create_window_buffers failed rc=%d" % rc)
+        bufs = (c_void_p * 1)()
+        rc = win_get_pv(win, 37, cast(bufs, POINTER(c_void_p)))
+        if rc != 0 or not bufs[0]:
+            raise RuntimeError("get render buffers rc=%d" % rc)
+        ptr = c_void_p()
+        rc = buf_get_pv(bufs[0], 34, byref(ptr))
+        if rc != 0 or not ptr.value:
+            raise RuntimeError("get buffer pointer rc=%d" % rc)
+        stride = c_int()
+        rc = buf_get_iv(bufs[0], 44, byref(stride))
+        if rc != 0 or stride.value < 16 * 4:
+            raise RuntimeError("get buffer stride rc=%d stride=%d" % (rc, stride.value))
+        ctypes.memset(ptr.value, 0, stride.value * 16)  # fully transparent pixels
+        dirty = (c_int * 4)(0, 0, 15, 15)
+        rc = post_window(win, bufs[0], 1, dirty, 0)
+        if rc != 0:
+            raise RuntimeError("screen_post_window failed rc=%d" % rc)
+        setp(54, [ZORDER])
+        setp(51, [1])
+        rc = flush_ctx(ctx, 0)
+        if rc != 0:
+            raise RuntimeError("screen_flush_context failed rc=%d" % rc)
+        time.sleep(0.4)
+        ka = get_ka()
+        META["keep_awakes_after"] = ka
+        if ka <= baseline:
+            raise RuntimeError("keep_awake window not counted (keep_awakes=%s baseline=%s)" % (ka, baseline))
+        META["ok"] = True
+        emit("Q10CTL_KEEP_AWAKE_READY=", META)
+        start = time.time()
+        last_hb = start
+        last_check = start
+        parent0 = META["ppid"]
+        while True:
+            if STOP["requested"]:
+                META["stop_reason"] = "signal"
+                break
+            now = time.time()
+            if now - start >= DURATION_S:
+                META["stop_reason"] = "duration"
+                break
+            if os.getppid() != parent0:
+                META["stop_reason"] = "parent-exit"
+                break
+            if now - last_hb >= HEARTBEAT_S:
+                last_hb = now
+                try:
+                    sys.stdout.write("\n")
+                    sys.stdout.flush()
+                except Exception:
+                    META["stop_reason"] = "stdout-closed"
+                    break
+            if now - last_check >= 2.0:
+                last_check = now
+                ka = get_ka()
+                if ka <= baseline:
+                    raise RuntimeError("keep_awake window lost (keep_awakes=%s)" % ka)
+            time.sleep(0.2)
+    except Exception as exc:
+        if not META.get("error"):
+            META["error"] = "%s: %s" % (type(exc).__name__, exc)
+    finally:
+        try:
+            if win.value:
+                rc_dw = destroy_window(win)
+                if rc_dw != 0:
+                    raise RuntimeError("destroy_window failed rc=%d" % rc_dw)
+                META["window_destroyed"] = True
+                win = c_void_p()
+        except Exception as exc:
+            if not META.get("error"):
+                META["error"] = "destroy_window: %s" % exc
+        try:
+            if ctx.value:
+                rc_dc = destroy_context(ctx)
+                if rc_dc != 0:
+                    raise RuntimeError("destroy_context failed rc=%d" % rc_dc)
+                META["context_destroyed"] = True
+                ctx = c_void_p()
+        except Exception as exc:
+            if not META.get("error"):
+                META["error"] = "destroy_context: %s" % exc
+        cleanup_ok = False
+        try:
+            if not (META.get("context_created") and META.get("window_destroyed")
+                    and baseline is not None):
+                raise RuntimeError("cleanup baseline not queryable (missing context/window/baseline)")
+            time.sleep(0.2)
+            qctx = c_void_p()
+            try:
+                r = create_context(byref(qctx), 1)
+                if r != 0 or not qctx.value:
+                    raise RuntimeError("cleanup query context failed rc=%d" % r)
+                nd = c_int(-1)
+                rc_q = ctx_iv(qctx, 59, byref(nd))
+                if rc_q != 0 or nd.value < 1:
+                    raise RuntimeError(
+                        "cleanup query display_count rc=%d n=%d" % (rc_q, nd.value))
+                qds = (c_void_p * nd.value)()
+                rc_q = ctx_pv(qctx, 60, cast(qds, POINTER(c_void_p)))
+                if rc_q != 0 or not qds[0]:
+                    raise RuntimeError("cleanup query displays rc=%d" % rc_q)
+                v = c_int(-1)
+                rc_q = disp_iv(qds[0], 82, byref(v))
+                if rc_q != 0 or v.value < 0:
+                    raise RuntimeError(
+                        "cleanup query KEEP_AWAKES rc=%d value=%d" % (rc_q, v.value))
+                META["keep_awakes_after_cleanup"] = v.value
+                if v.value != baseline:
+                    if not META.get("error"):
+                        META["error"] = (
+                            "keep_awakes did not return to baseline (%s != %s)"
+                            % (v.value, baseline))
+                else:
+                    cleanup_ok = True
+            finally:
+                if qctx.value:
+                    rc_qd = destroy_context(qctx)
+                    if rc_qd != 0:
+                        raise RuntimeError(
+                            "cleanup query destroy_context failed rc=%d" % rc_qd)
+        except Exception as exc:
+            cleanup_ok = False
+            if not META.get("error"):
+                META["error"] = "cleanup query: %s" % exc
+        META["cleanup_baseline_confirmed"] = bool(cleanup_ok)
+        META["ok"] = bool(META.get("ok") and META.get("window_destroyed")
+                          and META.get("context_destroyed") and cleanup_ok
+                          and not META.get("error"))
+        emit("Q10CTL_KEEP_AWAKE_DONE=", META)
+    return 0 if META["ok"] else 1
+
+signal.signal(signal.SIGTERM, on_signal)
+signal.signal(signal.SIGINT, on_signal)
+try:
+    rc = main()
+except Exception as exc:
+    META["error"] = "%s: %s" % (type(exc).__name__, exc)
+    emit("Q10CTL_KEEP_AWAKE_DONE=", META)
+    rc = 1
+sys.exit(rc)
 '''
 
 TOUCH_SCRIPT = r'''
@@ -1578,24 +1833,57 @@ def run_plink_raw(host, remote_cmd, stdin_bytes=None, timeout=TRANSPORT_TIMEOUT,
     ]
     out_fh = open(stdout_path, "wb") if stdout_path else None
     try:
-        proc = subprocess.run(
-            cmd,
-            input=stdin_bytes,
-            stdout=out_fh if out_fh else subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        if out_fh:
-            out_fh.close()
-        return 124, None, "timed out after %ss" % timeout
-    except FileNotFoundError:
-        die("plink not found (install PuTTY tools or set PLINK)")
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                stdin=subprocess.PIPE,
+                stdout=out_fh if out_fh else subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+        except FileNotFoundError:
+            die("plink not found (install PuTTY tools or set PLINK)")
+        try:
+            out, err = proc.communicate(input=stdin_bytes, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+            try:
+                proc.communicate(timeout=5)
+            except Exception:
+                pass
+            return 124, None, "timed out after %ss" % timeout
+        except BaseException:
+            # SIGINT/SIGTERM (KeyboardInterrupt) must actively close the SSH
+            # client process; otherwise it could keep the remote helper alive.
+            try:
+                proc.terminate()
+            except Exception:
+                pass
+            try:
+                proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+                try:
+                    proc.wait(timeout=2)
+                except Exception:
+                    pass
+            except Exception:
+                pass
+            try:
+                proc.communicate(timeout=1)
+            except Exception:
+                pass
+            raise
+        err_text = err.decode("utf-8", "replace") if isinstance(err, bytes) else (err or "")
+        return proc.returncode, out, err_text
     finally:
         if out_fh:
             out_fh.close()
-    err = proc.stderr.decode("utf-8", "replace") if isinstance(proc.stderr, bytes) else (proc.stderr or "")
-    return proc.returncode, proc.stdout, err
 
 
 def parse_key_spec(spec):
@@ -1891,6 +2179,42 @@ def build_touch_events_script(events):
 def build_touch_script(x, y, hold_ms):
     # Backward-compatible single-tap wrapper over the shared touch engine.
     return build_touch_events_script(build_click_events(x, y, hold_ms))
+
+
+def build_keep_awake_script(duration_s, heartbeat_s=None, zorder=None):
+    if not isinstance(duration_s, int) or isinstance(duration_s, bool) \
+            or duration_s < 1 or duration_s > KEEP_AWAKE_DURATION_MAX:
+        raise ValueError("duration must be 1..%d seconds" % KEEP_AWAKE_DURATION_MAX)
+    if heartbeat_s is None:
+        heartbeat_s = KEEP_AWAKE_HEARTBEAT_S
+    if zorder is None:
+        zorder = KEEP_AWAKE_ZORDER
+    if not isinstance(zorder, int) or isinstance(zorder, bool) or zorder < 0 or zorder > 2147483647:
+        raise ValueError("invalid zorder")
+    return (
+        KEEP_AWAKE_SCRIPT
+        .replace("__DURATION__", str(duration_s))
+        .replace("__HEARTBEAT_S__", repr(float(heartbeat_s)))
+        .replace("__ZORDER__", str(zorder))
+    )
+
+
+def parse_keep_awake_output(stdout):
+    ready = None
+    done = None
+    for line in _as_text(stdout).replace("\r", "").splitlines():
+        line = line.strip()
+        if line.startswith("Q10CTL_KEEP_AWAKE_READY="):
+            try:
+                ready = json.loads(line.split("=", 1)[1])
+            except Exception:
+                ready = None
+        elif line.startswith("Q10CTL_KEEP_AWAKE_DONE="):
+            try:
+                done = json.loads(line.split("=", 1)[1])
+            except Exception:
+                done = None
+    return ready, done
 
 
 def _as_text(value):
@@ -3499,6 +3823,93 @@ def cmd_multitouch(args):
          "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
 
 
+def cmd_keep_awake(args):
+    label = args.label or "keep-awake"
+    try:
+        script = build_keep_awake_script(args.duration)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    conn, reachable = connect()
+    created = utc_now()
+    result = {
+        "ok": False,
+        "kind": "keep-awake-event",
+        "label": label,
+        "connection": conn,
+        "created_utc": created,
+        "duration_s": args.duration,
+        "timeout_s": args.duration + KEEP_AWAKE_TIMEOUT_MARGIN,
+    }
+    if not reachable:
+        result["error"] = "device unreachable on all addresses"
+        emit(result, args.json)
+        return 1
+    started = time.monotonic()
+    host = conn["host"]
+    old_term = signal.getsignal(signal.SIGTERM)
+    def _term_handler(signum, frame):
+        raise KeyboardInterrupt()
+    try:
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, _term_handler)
+        rc, out, err = run_plink_raw(
+            host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
+            timeout=args.duration + KEEP_AWAKE_TIMEOUT_MARGIN)
+    except KeyboardInterrupt:
+        result["error"] = ("interrupted; local SSH client terminated; remote helper cleanup "
+                           "is not confirmed by this command (it should stop on closed "
+                           "stdout/heartbeat or PPID change)")
+        result["local_ssh_terminated"] = True
+        result["remote_cleanup_confirmed"] = False
+        result["duration_ms"] = round((time.monotonic() - started) * 1000.0, 1)
+        emit(result, args.json)
+        return 130
+    except Exception as exc:
+        result["error"] = "transport error: %s" % exc
+        result["duration_ms"] = round((time.monotonic() - started) * 1000.0, 1)
+        emit(result, args.json)
+        return 1
+    finally:
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, old_term)
+    result["duration_ms"] = round((time.monotonic() - started) * 1000.0, 1)
+    ready, done = parse_keep_awake_output(out)
+    result["ready"] = ready
+    result["done"] = done
+    result["raw_rc"] = rc
+    ready_before = ready.get("keep_awakes_before") if isinstance(ready, dict) else None
+    ready_after = ready.get("keep_awakes_after") if isinstance(ready, dict) else None
+    cleanup_after = done.get("keep_awakes_after_cleanup") if isinstance(done, dict) else None
+    def _is_int(value):
+        return isinstance(value, int) and not isinstance(value, bool)
+    if rc != 0:
+        result["error"] = "keep-awake helper failed (rc=%s)" % rc
+    elif not isinstance(ready, dict) or not ready.get("ok"):
+        result["error"] = "keep-awake helper did not become active"
+    elif not isinstance(done, dict) or not done.get("ok"):
+        result["error"] = (done or {}).get("error") or "keep-awake helper did not stop cleanly"
+    elif not done.get("window_destroyed") or not done.get("context_destroyed"):
+        result["error"] = "keep-awake helper cleanup incomplete"
+    elif done.get("cleanup_baseline_confirmed") is not True:
+        result["error"] = "keep-awake cleanup baseline not confirmed"
+    elif not all(_is_int(v) for v in (ready_before, ready_after, cleanup_after)):
+        result["error"] = "keep-awake baseline verification incomplete"
+    elif ready_after <= ready_before:
+        result["error"] = "keep-awake helper did not increase display KEEP_AWAKES"
+    elif cleanup_after != ready_before:
+        result["error"] = ("display keep_awakes did not return to baseline (%s != %s)"
+                           % (cleanup_after, ready_before))
+    else:
+        result["ok"] = True
+    if not result["ok"] and not result.get("error"):
+        result["error"] = "keep-awake helper failed"
+    if not result["ok"] and err:
+        result["stderr_tail"] = _as_text(err)[-500:]
+    emit(result, args.json)
+    return 0 if result["ok"] else 1
+
+
 def _launch_path_ok(path):
     if not isinstance(path, str) or not path.startswith("/") \
             or len(path) > LAUNCH_PATH_MAX or path == "/" or path.endswith("/"):
@@ -4311,6 +4722,17 @@ def main(argv=None):
                          help="audit label (default multitouch)")
     p_multi.add_argument("--json", action="store_true", help="emit JSON")
     p_multi.set_defaults(func=cmd_multitouch)
+
+    p_keep = sub.add_parser(
+        "keep-awake",
+        help="hold a bounded root libscreen KEEP_AWAKE window to prevent idle lock")
+    p_keep.add_argument(
+        "--duration", type=int, default=KEEP_AWAKE_DURATION_DEFAULT,
+        help="seconds to hold active (default %d, max %d)" % (
+            KEEP_AWAKE_DURATION_DEFAULT, KEEP_AWAKE_DURATION_MAX))
+    p_keep.add_argument("--label", default="keep-awake", help="result label")
+    p_keep.add_argument("--json", action="store_true", help="emit JSON")
+    p_keep.set_defaults(func=cmd_keep_awake)
 
     p_launch = sub.add_parser(
         "launch", help="write one-shot content request and launch the app once via BarDeploy")
