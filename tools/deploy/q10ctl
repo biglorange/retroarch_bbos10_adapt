@@ -3449,7 +3449,7 @@ def cmd_swipe(args):
     return _run_touch_gesture(
         args, "swipe", events, "q10ctl/touch-event/1", "touch-event",
         {"points": [list(p) for p in points],
-         "duration_ms": args.duration_ms, "steps": args.steps,
+         "gesture_duration_ms": args.duration_ms, "steps": args.steps,
          "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
 
 
@@ -3468,7 +3468,7 @@ def cmd_drag(args):
     return _run_touch_gesture(
         args, "drag", events, "q10ctl/touch-event/1", "touch-event",
         {"points": [list(p) for p in points],
-         "duration_ms": args.duration_ms, "steps": args.steps,
+         "gesture_duration_ms": args.duration_ms, "steps": args.steps,
          "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
 
 
@@ -3495,7 +3495,7 @@ def cmd_multitouch(args):
         args, "multitouch", events, "q10ctl/touch-event/1", "touch-event",
         {"pointers": [list(p) for p in pointers],
          "targets": {str(k): list(v) for k, v in sorted(targets.items())},
-         "duration_ms": args.duration_ms, "steps": args.steps,
+         "gesture_duration_ms": args.duration_ms, "steps": args.steps,
          "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
 
 

@@ -1785,6 +1785,8 @@ def main():
           and swipe_res.get("gesture") == "swipe"
           and swipe_res.get("points") == [[10, 10], [110, 50]]
           and swipe_res.get("planned_events") == 6
+          and swipe_res.get("gesture_duration_ms") == 200
+          and isinstance(swipe_res.get("duration_ms"), (int, float))
           and len(swipe_res.get("events", [])) == 6
           and seen_swipe.get("remote_cmd") == mod.ROOT_PYTHON_REMOTE
           and [e["op"] for e in seen_swipe.get("events", [])] ==
@@ -1806,6 +1808,8 @@ def main():
     drag_res = json.loads(raw_drag)
     check("cmd_drag supports long-press movement and audits gesture",
           rc_drag == 0 and drag_res.get("gesture") == "drag"
+          and drag_res.get("gesture_duration_ms") == 200
+          and isinstance(drag_res.get("duration_ms"), (int, float))
           and drag_res.get("hold_ms") == 700 and drag_res.get("end_hold_ms") == 100
           and seen_drag["events"][0]["delay_ms"] == 700
           and sum(e["delay_ms"] for e in seen_drag["events"]) == 1000
@@ -1829,6 +1833,8 @@ def main():
           and multi_res.get("pointers") == [[0, 100, 100], [1, 500, 100]]
           and multi_res.get("targets") == {"0": [300, 100], "1": [300, 400]}
           and multi_res.get("planned_events") == 8
+          and multi_res.get("gesture_duration_ms") == 200
+          and isinstance(multi_res.get("duration_ms"), (int, float))
           and len(multi_res.get("events", [])) == 8
           and [e["op"] for e in multi_ev] ==
               ["down", "down", "move", "move", "move", "move", "up", "up"]
