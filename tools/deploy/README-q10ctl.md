@@ -258,16 +258,23 @@ python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
   read/write access to `/dev/screen/.dpymgr`), creates an RGBA8888
   native/read/write pixmap sized to the first display with positive size,
   calls `screen_read_display(disp, buf, 0, NULL, 0)`, reads the raw stride
-  buffer once with `ctypes.string_at`, and streams those raw RGBA bytes to SSH
+  buffer once with `ctypes.string_at`, and streams those raw stride bytes to SSH
   stdout in 64 KiB `os.write` chunks (no per-pixel Python conversion on the
-  device). The Host validates metadata/length/stride/pixel-format/byte limit,
-  crops row padding, converts RGBA to tightly packed RGB with byte slicing, and
-  encodes PNG using stdlib `zlib`/`struct`. No device file is written and no
-  PathTrust state is changed by the production path.
+  device). QNX `SCREEN_FORMAT_RGBA8888` readback on Q10/armle is stored in
+  little-endian **BGRA** byte order; the helper records `pixel_order="BGRA"`
+  and the Host validates it, crops row padding, swaps R/B to tightly packed
+  RGB (`bgra_raw_to_rgb`), and encodes PNG using stdlib `zlib`/`struct`. No
+  device file is written and no PathTrust state is changed by the production
+  path.
 - Confirmed device result: 720×720 primary display (2 displays, index 0,
-  RGBA8888, stride 2944, 2,119,680 raw bytes); alpha observed 255; new raw+Host
-  pipeline output is pixel-identical to the previous PPM implementation except
-  dynamic status-bar pixels (clock/battery) between captures.
+  RGBA8888 / little-endian BGRA byte order, stride 2944, 2,119,680 raw bytes);
+  alpha observed 255. Color-order bug found in Q10 Phase 0 verification
+  (2026-12-26): both the earlier PPM and pre-fix raw implementations treated
+  byte 0 as red, swapping red/blue (blue Q10 home/RetroArch UI appeared
+  orange). Current Host conversion swaps R/B; re-captured home screenshot is
+  blue (`run 20261226T034037Z-q10-phase0-final-home-clean-194603`). The earlier
+  PPM-vs-raw pixel comparison proved internal consistency only, not color
+  accuracy.
 - Archive output for `screenshot` (and `capture`):
   - `out/logs/test-runs/<run_id>/meta.json`
   - `out/logs/test-runs/<run_id>/screenshot.png` (`width`, `height`, `bytes`,
@@ -302,10 +309,17 @@ python3 tools/deploy/q10ctl key --combo shift+a --hold-ms 100 --json
   `SCREEN_WINDOW_MANAGER_CONTEXT` flags `1`) requiring root access to
   `/dev/screen/.provider` (or `.winmgr`); creates a `SCREEN_EVENT_KEYBOARD`
   event, sets `SCREEN_PROPERTY_TYPE`, `SCREEN_PROPERTY_KEY_FLAGS`
-  (`SCREEN_FLAG_SYM_VALID` + `SCREEN_FLAG_KEY_DOWN` for down; up omits DOWN),
-  `SCREEN_PROPERTY_KEY_SYM` and `SCREEN_PROPERTY_SEQUENCE_ID`, then calls
-  `screen_inject_event(display, ev)`. Tap/combo always attempts up events in a
-  `finally` block after down; explicit `down` requires a later `up`.
+  (`SYM_VALID|CAP_VALID` + `KEY_DOWN` for down; up omits DOWN),
+  `SCREEN_PROPERTY_KEY_CAP=<QNX keycode>`,
+  `SCREEN_PROPERTY_KEY_SYM=<QNX keycode>`, `SCREEN_PROPERTY_KEY_MODIFIERS=0`
+  and `SCREEN_PROPERTY_SEQUENCE_ID`, then calls
+  `screen_inject_event(display, ev)`. The earlier Phase 0 SYM-only event
+  omitted `KEY_CAP`, which RetroArch's `qnx_input` reads; the in-game test with
+  that code exited RetroArch, and sending both CAP and SYM restored normal
+  in-game input. This is an evidence-supported mechanism explanation, not an
+  isolated A/B proof of the sole trigger (see below). Tap/combo always attempts
+  up events in a `finally` block after down; explicit `down` requires a later
+  `up`.
 - Named keys: `a`–`z`, `0`–`9`, `return`/`enter`, `escape`/`esc`,
   `backspace`, `tab`, `space`, `delete`/`del`, arrow keys, `home`,
   `menu` (`0xF067`), `send` (`0xF221`), `end`/`q10-end` (`0xF222`),
@@ -430,8 +444,9 @@ choosing root libscreen.
   old temp path reported `untrusted` and direct execution was rejected, and
   the task temporary-file scan was `0`. No persistent `/base/etc/rootfs.trusted`
   or device security setting was modified.
-- **Final implementation**: optimized Python `q10ctl` 1.4 streams raw RGBA via
-  `os.write` chunks and moves stride crop/RGBA->RGB/PNG to the Host. Measured
+- **Final implementation**: optimized Python `q10ctl` 1.4 streams raw BGRA
+  (QNX RGBA8888 little-endian readback) via `os.write` chunks and moves stride
+  crop/BGRA->RGB/PNG to the Host. Measured
   on Q10 across seven trials (three pre-reboot, four post-reboot; final
   hardened build included): old per-pixel PPM implementation 12.8–14.0 s wall
   / 11.4–11.8 s helper; new raw implementation 4.42–10.42 s end-to-end wall
@@ -454,10 +469,11 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result: `test-q10ctl.py` 142 passed, 0 failed (including raw RGBA
-  stride/padding conversion, length/format fail-closed checks, partial key
-  failure release and audit-failure tests); see the maintenance report and
-  final task report for exact counts/evidence.
+  Current result: `test-q10ctl.py` 144 passed, 0 failed (including raw BGRA
+  channel-order/stride/padding conversion, CAP/SYM key event properties,
+  metadata pixel-order/length/format fail-closed checks, partial key failure
+  release and audit-failure tests); `selfcheck.sh` 59 passed, 0 failed, 1
+  skipped (known concurrent-prune limitation).
 - Real Q10 validation (2026-12-25) is recorded in
   `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
   Q10: new-BAR unified file logs, `status`/`live` polling, real log growth and
@@ -497,6 +513,19 @@ choosing root libscreen.
   (marked `NOT TESTED`). No game was opened, no system `Allow` dialog was
   triggered/answered, no device temp files remain (scan 0), and runtime
   PathTrust state was cleared by the authorized normal reboot and verified.
+- Q10 Phase 0 game-automation prerequisite validation (2026-12-26): backed up
+  the device state and installed the latest dev BAR `dev-g6435714` plus synced
+  cores (MRP `1760131243/311782`, Java `220144093/2961669`); verified in-game
+  root screenshot (720×720, BGRA→RGB fixed), fixed `q10ctl key` CAP/SYM
+  injection and validated `shift` opening RetroArch Quick Menu and F1
+  (`0xF0BE`) closing it in game; verified MRP normal exit logs
+  `SHUTDOWN → dummy core → unload/deinit` and automatic return to RetroArch
+  UI (specifically an empty Quick Menu; one `backspace` reaches Main Menu);
+  archived complete log via `live` + `finalize --user-confirmed` (18,373 B
+  raw, cksum `627285425`, SHA256 `670e01f2...`, all checks true and
+  SHA256SUMS OK); restored `content_history.lpl` and confirmed designated
+  `gsscs` save tree unchanged. Full report:
+  `docs/archive/management/Q10-PHASE0-AUTOMATION-PREREQUISITES-20261226.md`.
 
 ## Safety constraints
 
