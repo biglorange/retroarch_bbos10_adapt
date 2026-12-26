@@ -1,6 +1,6 @@
 # q10ctl — Q10 capture, root libscreen screenshot/key/touch and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）和锁屏/凭据/未知界面仍按规范处理。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key`/`click` 为已审计的通用输入注入；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`/`swipe`/`drag`/`multitouch`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）和锁屏/凭据/未知界面仍按规范处理。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key` 与 `click`/`swipe`/`drag`/`multitouch` 为已审计的通用输入注入（触摸手势共享同一有界 pointer 事件引擎）；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
 Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
 Commands:
@@ -14,6 +14,15 @@ q10ctl screenshot --label <label> [--json]
 q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
            [--hold-ms <ms>] [--label <label>] [--json]
 q10ctl click --x <px> --y <px> [--hold-ms <ms>] [--label <label>] [--json]
+q10ctl swipe (--from X,Y --to X,Y | --path "X,Y;X,Y;...")
+            [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+            [--end-hold-ms <ms>] [--label <label>] [--json]
+q10ctl drag (--from X,Y --to X,Y | --path "X,Y;X,Y;...")
+           [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+           [--end-hold-ms <ms>] [--label <label>] [--json]
+q10ctl multitouch --pointer <id:x,y> [--pointer ...] [--move <id:x,y> ...]
+            [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+            [--end-hold-ms <ms>] [--label <label>] [--json]
 q10ctl launch --content <device-path> [--core <name-or-path>]
            [--label <label>] [--json]
 q10ctl capture --label <label> [--no-screenshot] [--json]
@@ -22,9 +31,10 @@ q10ctl collect-logs [--label <label>] [--json]
 
 `status`, `live`, `finalize`, `collect-logs`, `screenshot`, `capture` are
 device read-only (no device files, temporary directories, daemon, or writes).
-`key` and `click` are UI-affecting root libscreen input injections with local
-audit; they never launch apps/games or accept dialogs unless explicitly invoked
-for an observed, authorized action. `launch` writes one application-private
+`key` and touch gestures (`click`/`swipe`/`drag`/`multitouch`) are
+UI-affecting root libscreen input injections with local audit; they never
+launch apps/games or accept dialogs unless explicitly invoked for an observed,
+authorized action. Touch gestures share one bounded pointer-event engine. `launch` writes one application-private
 one-shot request file (validated content/core paths) and invokes BarDeploy
 `-launchApp` once. `live` + `finalize` implement the two-phase runtime
 performance collection policy:
@@ -40,8 +50,11 @@ performance collection policy:
   Allow dialog path is not invoked.
 - **Keys/touch**: `key` uses root libscreen `screen_inject_event`
   (`SCREEN_INPUT_PROVIDER_CONTEXT`, `.provider` rw) for explicit `tap`/`down`/
-  `up`/combo events; `click` injects a single touch down/release at explicit
-  screen coordinates. Both append a local audit record to
+  `up`/combo events. Touch commands share a bounded pointer-event engine:
+  `click` taps, `swipe`/`drag` move one pointer along an explicit
+  `--from/--to` or `--path` waypoint list, and `multitouch` presses/moves/
+  releases multiple explicit pointer ids; every gesture ends with guaranteed
+  release cleanup. All append a local audit record to
   `out/logs/input-events.jsonl`.
 - **Direct launch**: `launch` validates absolute content/core paths against
   fixed whitelist roots, atomically writes `<appdata>/data/q10-launch-request`,
@@ -265,7 +278,7 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation (`q10ctl` 1.6): root SSH launches existing system Python 3.2
+- Implementation (`q10ctl` 1.7): root SSH launches existing system Python 3.2
   via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
   /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
   script main paths to trusted paths). `on` grants only the process-scoped
@@ -343,7 +356,8 @@ python3 tools/deploy/q10ctl key --combo shift+a --hold-ms 100 --json
   up events in a `finally` block after down; explicit `down` requires a later
   `up`.
 - Named keys: `a`–`z`, `0`–`9`, `return`/`enter`, `escape`/`esc`,
-  `backspace`, `tab`, `space`, `delete`/`del`, arrow keys, `home`,
+  `backspace`, `tab`, `space`, `minus`/`hyphen` (`0x2D`), `equals`/`equal`
+  (`0x3D`), `delete`/`del`, arrow keys, `home`,
   `menu` (`0xF067`), `send` (`0xF221`), `end`/`q10-end` (`0xF222`),
   `back` (`0xF232`, `KEYCODE_AC_BACK`), `volume-up` (`0xF21D`),
   `volume-down` (`0xF21E`), `mute` (`0xF21C`), `power` (`0xF200`),
@@ -377,34 +391,66 @@ python3 tools/deploy/q10ctl key --combo shift+a --hold-ms 100 --json
   hotkey/combo support is retained for explicitly authorized, non-destructive
   tests only.
 
-## Root touch injection (`click`)
+## Root touch injection (`click`/`swipe`/`drag`/`multitouch`)
 
 ```sh
 # Explicit single touch tap at caller-supplied screen coordinates, audited
 python3 tools/deploy/q10ctl click --x 360 --y 360 --label tap-center --json
+
+# Explicit single-finger path swipe (linear or semicolon-separated waypoints)
+python3 tools/deploy/q10ctl swipe --from 200,360 --to 520,360 \
+  --duration-ms 300 --steps 12 --label swipe-right --json
+python3 tools/deploy/q10ctl swipe --path "200,360;360,300;520,360" \
+  --duration-ms 400 --steps 16 --label path-arc --json
+
+# Press/hold/drag and long-press movement (hold start/end are bounded)
+python3 tools/deploy/q10ctl drag --from 200,360 --to 520,360 \
+  --hold-ms 700 --duration-ms 300 --end-hold-ms 100 --label longpress-drag --json
+
+# Simultaneous independent pointers, optional per-pointer move targets
+python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
+  --move 0:180,360 --move 1:540,360 --duration-ms 300 --steps 12 \
+  --hold-ms 120 --label two-finger --json
 ```
 
-- Implementation: same root Python/libscreen bootstrap and input-provider
-  context, event type `SCREEN_EVENT_MTOUCH_TOUCH` (100) then
-  `SCREEN_EVENT_MTOUCH_RELEASE` (102). Properties are set in order: `TYPE`,
-  `DEVICE_INDEX=10`, `TOUCH_ID=0`, `TOUCH_ORIENTATION=1`,
-  `TOUCH_PRESSURE=1`, `TOUCH_TYPE=FINGER(0)`, `SEQUENCE_ID`, then
-  `POSITION(35)`, `SIZE(40)` `{5,5}`, `SOURCE_POSITION(41)` `{x,y}`,
-  `SOURCE_SIZE(42)`; arrays before `TYPE` fail. Down is followed by a bounded
-  hold (default 80 ms, max 5000 ms) and release is always attempted in a
-  `finally` block. Every invocation appends a `q10ctl/click-event/1` audit
-  record to `out/logs/input-events.jsonl`. Coordinates are caller-supplied
-  generic screen pixels; no game-specific coordinates/names are embedded.
-- Device validation (2026-12-26): in a directly launched game screen (test
-  sound prompt “是否开启声音?/开启/关闭”, 720×720 screenshot SHA256
-  `8d50b7e5...`), one caller-specified `click` invocation (coordinates/hold
-  supplied at runtime by the operator; not embedded in the tool) changed the
-  screen to the game title screen (SHA256 `f474df89...`). Earlier attempts with
-  only touch id/type/source-position returned rc=0 but produced no UI change;
-  a property order error (arrays before TYPE) returned rc=-1 before injection.
-  These failures remain in `.work/q10-phase0-followup/`. The system
-  `screencapture` path is not used by q10ctl; credential/lock-screen automation
-  remains out of scope and requires manual handoff.
+- Implementation: all four commands use the same root Python/libscreen
+  bootstrap and input-provider context, feeding a bounded list of pointer
+  events to one helper. Event types are `SCREEN_EVENT_MTOUCH_TOUCH` (100),
+  `SCREEN_EVENT_MTOUCH_MOVE` (101) and `SCREEN_EVENT_MTOUCH_RELEASE` (102).
+  Properties are set in order: `TYPE`, `DEVICE_INDEX=10`, `TOUCH_ID`,
+  `TOUCH_ORIENTATION=1`, `TOUCH_PRESSURE=1`, `TOUCH_TYPE=FINGER(0)`,
+  `SEQUENCE_ID`, then `POSITION(35)`, `SIZE(40)` `{5,5}`,
+  `SOURCE_POSITION(41)` `{x,y}`, `SOURCE_SIZE(42)`; arrays before `TYPE` fail.
+  Each pointer id is tracked; a `finally` block releases any pointer still
+  down if an injection fails partway through. Delays are applied after each
+  event (hold on down, per-step movement delays, end hold before up).
+- Geometry/limits (fixed safety bounds, not tunable): coordinates `0..4095`;
+  max 8 concurrent pointer ids (`0..7`); path max 16 waypoints;
+  duration `0..5000 ms` (default 300); steps `1..32` (default 12, path
+  segments always receive at least one step); start/end hold `0..5000 ms`;
+  max 512 events per invocation and max 15000 ms total delay; helper timeout
+  30 s. Coordinates, pointer ids, paths, durations and steps are explicit
+  caller arguments; no game-specific coordinates/names are embedded.
+- Audit: `click` keeps the `q10ctl/click-event/1` record (single tap
+  down/release, default hold 80 ms); `swipe`/`drag`/`multitouch` write
+  `q10ctl/touch-event/1` with `gesture`, points/pointer parameters and the
+  per-event result list. Exit `0` means all injections returned 0 and audit
+  succeeded; `1` injection/transport/partial-release/audit failure; `2` usage.
+- Safety: same current-task authorization, bounded sequences and observed-UI
+  rules as `key`; touch gestures must not target lock-screen/credentials/
+  unknown dialogs or destructive controls. Every gesture is bounded and
+  audited; no unbounded drag loop.
+- Device validation (2026-12-26): prior single-tap validation in a directly
+  launched game screen (test sound prompt “是否开启声音?/开启/关闭”, 720×720
+  screenshot SHA256 `8d50b7e5...`) changed the screen to the game title screen
+  (SHA256 `f474df89...`). Earlier attempts with only touch id/type/
+  source-position returned rc=0 but produced no UI change; a property order
+  error (arrays before TYPE) returned rc=-1 before injection. These failures
+  remain in `.work/q10-phase0-followup/`. The system `screencapture` path is
+  not used by q10ctl; credential/lock-screen automation remains out of scope
+  and requires manual handoff. Phase 3 shared-engine/gesture device validation
+  is recorded in the Phase 3 maintenance report under `docs/archive/management/`
+  at task close.
 
 ## Direct content launch (`launch`)
 
@@ -575,9 +621,10 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result (q10ctl 1.6): `test-q10ctl.py` 165 passed, 0 failed
+  Current result (q10ctl 1.7): `test-q10ctl.py` 208 passed, 0 failed
   (covering raw BGRA channel-order/stride/padding conversion, CAP/SYM key
-  event properties, touch click touch/release properties/order/audit, launch
+  event properties, shared touch engine/click/swipe/drag/multitouch
+  events/order/bounds/audit/fail-closed paths, launch
   path/request/BarDeploy/redaction/refusal tests, metadata
   pixel-order/length/format fail-closed checks, partial key failure release
   and audit-failure tests);

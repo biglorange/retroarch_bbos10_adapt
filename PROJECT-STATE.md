@@ -47,7 +47,7 @@
 - **统一日志**：RetroArch 提供 `log_to_file`（默认 `false`）/`log_dir`（BB10 QNX 默认 `<appdata>/logs`）与每次运行独立日志文件；MRP/Java Core 接入 `GET_LOG_INTERFACE`；Q10 运行时日志归档遵循 `Q10-DEVICE-OPERATIONS.md` §10。
 - **MRP 自动退出**：MRP Core 在退出最终黑帧后单次发送 `RETRO_ENVIRONMENT_SHUTDOWN`；Q10 真机落点为空 `快捷菜单 (VMRP 1.0)`（一次 `backspace` 回主菜单），该状态机归一化仍为未处理项。
 - **MRP 底部状态栏贴图异常**：**`ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`**；游戏扩展自身绘制缺少 `240×256` 视口裁剪，非 MRP 平台通用渲染缺陷，未修源码。报告：[`docs/archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](docs/archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md)。
-- **Q10 工具**：`q10ctl` 1.6 提供 `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`/`key`/`click`/`launch` 九个命令；root libscreen 截图不触发/不需要系统 Allow；直接启动已验证；输入注入与启动均审计、限次、工具实现游戏无关。操作权限与安全边界见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
+- **Q10 工具**：`q10ctl` 1.7 提供 `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`/`key`/`click`/`swipe`/`drag`/`multitouch`/`launch` 十二个命令（`click`/`swipe`/`drag`/`multitouch` 共享有界 pointer 事件引擎）；root libscreen 截图不触发/不需要系统 Allow；直接启动已验证；输入注入与启动均审计、限次、工具实现游戏无关。操作权限与安全边界见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
 - `Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。
 
 ## 4. 正式发布基线（M11，唯一正式 BAR）

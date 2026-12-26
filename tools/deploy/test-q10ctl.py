@@ -55,6 +55,135 @@ def load_module(name, env=None):
                     os.environ[key] = value
 
 
+def run_touch_script_host(script, fail_rule=None):
+    """Execute the generated device helper with a fake ctypes/libscreen."""
+    adapted = script.replace("if os.geteuid() != 0:", "if False:")
+    adapted = adapted.replace('"euid": os.geteuid()', '"euid": 0')
+    injected = []
+    next_ev = {"id": 1}
+    event_props = {}
+
+    class _Meta(type):
+        def __mul__(cls, count):
+            def make(*vals):
+                out = []
+                for i in range(count):
+                    if i < len(vals):
+                        v = vals[i]
+                        out.append(v.value if hasattr(v, "value") else int(v))
+                    else:
+                        out.append(0)
+                return out
+            return make
+
+    class FakeCInt(metaclass=_Meta):
+        def __init__(self, value=0):
+            self.value = int(value)
+
+    class FakeCVoid(metaclass=_Meta):
+        def __init__(self):
+            self.value = 0
+
+    class Byref:
+        def __init__(self, obj):
+            self.obj = obj
+
+    def byref(obj):
+        return Byref(obj)
+
+    def pointer(_cls):
+        return _cls
+
+    def cast(obj, _typ):
+        return obj
+
+    class FakeFunction:
+        def __init__(self, lib, name):
+            self.lib = lib
+            self.name = name
+            self.argtypes = None
+            self.restype = None
+
+        def __call__(self, *args):
+            name = self.name
+            if name == "screen_create_context":
+                args[0].obj.value = 1
+                return 0
+            if name == "screen_destroy_context":
+                return 0
+            if name == "screen_get_context_property_iv":
+                if args[1] == 59:
+                    args[2].obj.value = 1
+                return 0
+            if name == "screen_get_context_property_pv":
+                if args[1] == 60:
+                    args[2][0] = "display"
+                return 0
+            if name == "screen_create_event":
+                eid = next_ev["id"]
+                next_ev["id"] += 1
+                args[0].obj.value = eid
+                event_props[eid] = {}
+                return 0
+            if name == "screen_destroy_event":
+                return 0
+            if name == "screen_set_event_property_iv":
+                ev = args[0].value if hasattr(args[0], "value") else args[0]
+                arg = args[2]
+                if isinstance(arg, Byref):
+                    val = arg.obj.value
+                elif isinstance(arg, list):
+                    val = tuple(arg)
+                else:
+                    val = arg
+                event_props.setdefault(ev, {})[args[1]] = val
+                return 0
+            if name == "screen_inject_event":
+                ev = args[1].value if hasattr(args[1], "value") else args[1]
+                props = dict(event_props.get(ev, {}))
+                injected.append(props)
+                if fail_rule and fail_rule(props):
+                    return -1
+                return 0
+            raise AssertionError("unexpected libscreen call %s" % name)
+
+    class FakeLib:
+        def __init__(self):
+            self.funcs = {}
+
+        def __getattr__(self, name):
+            if name not in self.funcs:
+                self.funcs[name] = FakeFunction(self, name)
+            return self.funcs[name]
+
+    fake_ctypes = types.ModuleType("ctypes")
+    fake_ctypes.c_int = FakeCInt
+    fake_ctypes.c_void_p = FakeCVoid
+    fake_ctypes.POINTER = pointer
+    fake_ctypes.byref = byref
+    fake_ctypes.CDLL = lambda name: FakeLib()
+    fake_ctypes.cast = cast
+    old_ctypes = sys.modules.get("ctypes")
+    sys.modules["ctypes"] = fake_ctypes
+    buf = io.StringIO()
+    code = 0
+    try:
+        with contextlib.redirect_stdout(buf):
+            try:
+                exec(compile(adapted, "<touch-helper>", "exec"),
+                     {"__name__": "__main__"})
+            except SystemExit as exc:
+                code = exc.code if isinstance(exc.code, int) else 1
+    finally:
+        if old_ctypes is None:
+            sys.modules.pop("ctypes", None)
+        else:
+            sys.modules["ctypes"] = old_ctypes
+    lines = [line for line in buf.getvalue().splitlines() if line.strip()]
+    meta = json.loads(lines[-1]) if lines else None
+    return code, meta, injected
+
+
 def main():
     mod = load_module("q10ctl_test_main")
     cur = mod.CURRENT_PROFILE
@@ -846,6 +975,10 @@ def main():
           and mod.parse_key_spec("A") == 0x61
           and mod.parse_key_spec("back") == 0xF232
           and mod.parse_key_spec("menu") == 0xF067
+          and mod.parse_key_spec("tab") == 0xF009
+          and mod.parse_key_spec("escape") == 0xF01B
+          and mod.parse_key_spec("minus") == 0x2D
+          and mod.parse_key_spec("equals") == 0x3D
           and mod.parse_key_spec("volume-up") == 0xF21D
           and mod.parse_key_spec("volume-down") == 0xF21E
           and mod.parse_key_spec("0xF01B") == 0xF01B
@@ -1341,76 +1474,438 @@ def main():
             check("cmd_key invalid key exits 2 without device connect",
                   rc_badkey == 2 and called["connect"] == 0)
 
-    # touch click script/command: single tap down+release with audit.
-    touch_script = mod.build_touch_script(580, 695, 80)
-    check("build_touch_script sets coordinates, touch/release event types and hold",
-          "X = 580" in touch_script and "Y = 695" in touch_script
-          and "HOLD_MS = 80" in touch_script
-          and "inject(100, X, Y, \"touch\")" in touch_script
-          and "inject(102, X, Y, \"release\")" in touch_script
-          and "(73, 0)" in touch_script and "(112, 0)" in touch_script
+    # Shared bounded touch engine + click/swipe/drag/multitouch commands.
+    click_events = mod.build_click_events(580, 695, 80)
+    check("build_click_events produces single-pointer down/hold/up lifecycle",
+          click_events == [
+              {"op": "down", "id": 0, "x": 580, "y": 695, "delay_ms": 80},
+              {"op": "up", "id": 0, "x": 580, "y": 695, "delay_ms": 0}],
+          click_events)
+    touch_script = mod.build_touch_events_script(click_events)
+    compile(touch_script, "<q10ctl-touch-helper>", "exec")
+    check("shared touch helper compiles and sets ordered touch/release properties",
+          'KIND_BY_OP = {"down": 100, "move": 101, "up": 102}' in touch_script
+          and "(73, touch_id)" in touch_script and "(112, 0)" in touch_script
           and "(35, pos)" in touch_script and "(41, pos)" in touch_script
           and "(40, size)" in touch_script and "(42, size)" in touch_script
-          and touch_script.index("(47, kind)") < touch_script.index("(35, pos)"))
+          and touch_script.index("(47, kind)") < touch_script.index("(35, pos)")
+          and '"op": "down"' in touch_script and '"x": 580' in touch_script
+          and 'active[touch_id] = (x, y)' in touch_script
+          and 'for touch_id in sorted(active.keys()):' in touch_script
+          and 'inject("up", x, y, touch_id, 0)' in touch_script
+          and '"planned_events": len(EVENTS)' in touch_script)
     bad_click = False
     try:
         mod.build_touch_script(-1, 0, 80)
     except ValueError:
         bad_click = True
     check("build_touch_script rejects out-of-range coordinates", bad_click)
+
+    # Execute the generated helper against a fake libscreen to verify the real
+    # event sequence, property values and partial-failure release cleanup.
+    host_multi = mod.build_multitouch_events(
+        [(0, 100, 100), (1, 500, 100)], {0: (300, 100)}, 0, 2, 0, 0)
+    host_multi_script = mod.build_touch_events_script(host_multi)
+    code_ok, meta_ok, injected_ok = run_touch_script_host(host_multi_script)
+    check("generated touch helper executes ordered multi-pointer event lifecycle",
+          code_ok == 0 and meta_ok.get("ok") is True
+          and meta_ok.get("planned_events") == 6
+          and len(meta_ok.get("events", [])) == 6
+          and [p.get(47) for p in injected_ok] == [100, 100, 101, 101, 102, 102]
+          and [p.get(73) for p in injected_ok] == [0, 1, 0, 0, 0, 1]
+          and all(p.get(10) == 10 and p.get(112) == 0 and p.get(76) == 1
+                  and p.get(77) == 1 and isinstance(p.get(79), int)
+                  for p in injected_ok)
+          and injected_ok[0].get(41) == (100, 100)
+          and injected_ok[0].get(35) == (100, 100)
+          and injected_ok[0].get(40) == (5, 5)
+          and injected_ok[0].get(42) == (5, 5)
+          and injected_ok[2].get(41) == (200, 100)
+          and injected_ok[3].get(41) == (300, 100),
+          (code_ok, meta_ok, injected_ok))
+    code_fail, meta_fail, injected_fail = run_touch_script_host(
+        host_multi_script,
+        lambda p: p.get(47) == 100 and p.get(73) == 1)
+    check("failed second pointer down still releases every attempted pointer",
+          code_fail == 1 and meta_fail.get("ok") is False
+          and "inject down failed for touch 1" in (meta_fail.get("error") or "")
+          and [e["type"] for e in meta_fail["events"]] == ["down", "down", "up", "up"]
+          and [e["touch_id"] for e in meta_fail["events"]] == [0, 1, 0, 1]
+          and [e["rc"] for e in meta_fail["events"]] == [0, -1, 0, 0]
+          and [p.get(47) for p in injected_fail] == [100, 100, 102, 102]
+          and [p.get(73) for p in injected_fail] == [0, 1, 0, 1],
+          (code_fail, meta_fail, injected_fail))
+    code_cfail, meta_cfail, injected_cfail = run_touch_script_host(
+        host_multi_script,
+        lambda p: ((p.get(47) == 100 and p.get(73) == 1)
+                   or (p.get(47) == 102 and p.get(73) == 0)))
+    check("cleanup release failure is recorded and helper fails closed",
+          code_cfail == 1 and meta_cfail.get("ok") is False
+          and [e["type"] for e in meta_cfail["events"]] == ["down", "down", "up", "up"]
+          and [e["rc"] for e in meta_cfail["events"]] == [0, -1, -1, 0]
+          and [p.get(47) for p in injected_cfail] == [100, 100, 102, 102],
+          (code_cfail, meta_cfail, injected_cfail))
+
+    # Point/path parsers and geometry builders.
+    check("parse_touch_point/path accept bounded integer geometry",
+          mod.parse_touch_point("360,155") == (360, 155)
+          and mod.parse_touch_path("10,10; 20,30 ;40,50") == [(10, 10), (20, 30), (40, 50)])
+    for bad_point in ("1", "1,2,3", "-1,2", "1,5000", "a,b"):
+        rejected = False
+        try:
+            mod.parse_touch_point(bad_point)
+        except ValueError:
+            rejected = True
+        check("parse_touch_point rejects %r" % bad_point, rejected)
+    for bad_path in ("", "1,2", "1,2;;3,4", ";", "1,2;5000,2"):
+        rejected = False
+        try:
+            mod.parse_touch_path(bad_path)
+        except ValueError:
+            rejected = True
+        check("parse_touch_path rejects %r" % bad_path, rejected)
+    too_many = ";".join("%d,0" % i for i in range(mod.TOUCH_WAYPOINTS_MAX + 1))
+    rejected = False
+    try:
+        mod.parse_touch_path(too_many)
+    except ValueError:
+        rejected = True
+    check("parse_touch_path rejects more than max waypoints", rejected)
+
+    swipe_events = mod.build_path_events([(0, 0), (100, 50)], 300, 6, 0, 0)
+    swipe_moves = [e for e in swipe_events if e["op"] == "move"]
+    check("linear swipe interpolates bounded moves with exact endpoints/duration",
+          len(swipe_events) == 8
+          and swipe_events[0] == {"op": "down", "id": 0, "x": 0, "y": 0, "delay_ms": 0}
+          and swipe_events[-1] == {"op": "up", "id": 0, "x": 100, "y": 50, "delay_ms": 0}
+          and len(swipe_moves) == 6
+          and swipe_moves[0]["x"] == 17 and swipe_moves[0]["y"] == 8
+          and swipe_moves[-1]["x"] == 100 and swipe_moves[-1]["y"] == 50
+          and sum(e["delay_ms"] for e in swipe_events) == 300
+          and all(a["x"] <= b["x"] and a["y"] <= b["y"]
+                  for a, b in zip(swipe_moves, swipe_moves[1:])),
+          swipe_events)
+    path_events = mod.build_path_events([(0, 0), (100, 0), (100, 50)], 400, 4, 0, 0)
+    path_moves = [e for e in path_events if e["op"] == "move"]
+    check("multi-waypoint path passes through each waypoint and ends at target",
+          len(path_moves) == 4
+          and (100, 0) in [(e["x"], e["y"]) for e in path_moves]
+          and (path_moves[-1]["x"], path_moves[-1]["y"]) == (100, 50)
+          and sum(e["delay_ms"] for e in path_events) == 400,
+          path_events)
+    min_path_events = mod.build_path_events([(0, 0), (50, 0), (50, 50)], 100, 1, 0, 0)
+    check("path with fewer requested steps than segments still reaches waypoints",
+          len([e for e in min_path_events if e["op"] == "move"]) == 2
+          and (min_path_events[-1]["x"], min_path_events[-1]["y"]) == (50, 50))
+    drag_events = mod.build_path_events([(10, 10), (110, 10)], 200, 4, 700, 150)
+    drag_moves = [e for e in drag_events if e["op"] == "move"]
+    check("drag/long-press-move preserves start hold, movement, end hold",
+          len(drag_events) == 6
+          and drag_events[0]["delay_ms"] == 700
+          and drag_moves[-1]["delay_ms"] == 50 + 150
+          and sum(e["delay_ms"] for e in drag_events) == 700 + 200 + 150
+          and drag_events[-1] == {"op": "up", "id": 0, "x": 110, "y": 10, "delay_ms": 0},
+          drag_events)
+
+    # Validate builder limits and rejection paths (no weakening of bounds).
+    for bad_events in ([], [{"op": "bogus", "id": 0, "x": 0, "y": 0, "delay_ms": 0}],
+                       [{"op": "down", "id": 8, "x": 0, "y": 0, "delay_ms": 0}],
+                       [{"op": "down", "id": 0, "x": 4096, "y": 0, "delay_ms": 0}],
+                       [{"op": "down", "id": 0, "x": 0, "y": 0, "delay_ms": 6000}]):
+        rejected = False
+        try:
+            mod.build_touch_events_script(bad_events)
+        except ValueError:
+            rejected = True
+        check("touch event script rejects invalid event list %r" % (bad_events[:1],), rejected)
+    overlong = [{"op": "down", "id": 0, "x": 0, "y": 0, "delay_ms": 5000},
+                {"op": "move", "id": 0, "x": 1, "y": 1, "delay_ms": 5000},
+                {"op": "move", "id": 0, "x": 2, "y": 2, "delay_ms": 5000},
+                {"op": "up", "id": 0, "x": 2, "y": 2, "delay_ms": 1}]
+    rejected = False
+    try:
+        mod.build_touch_events_script(overlong)
+    except ValueError:
+        rejected = True
+    check("touch event script rejects total duration over safety cap", rejected)
+
+    multi_events = mod.build_multitouch_events(
+        [(0, 100, 100), (1, 500, 100)], {0: (300, 100), 1: (300, 400)},
+        400, 4, 120, 50)
+    check("multitouch updates all pointers down before moves and up after moves",
+          [e["op"] for e in multi_events[:2]] == ["down", "down"]
+          and [e["id"] for e in multi_events[:2]] == [0, 1]
+          and multi_events[0]["delay_ms"] == 0 and multi_events[1]["delay_ms"] == 120
+          and [e["op"] for e in multi_events[-2:]] == ["up", "up"]
+          and [e["id"] for e in multi_events[-2:]] == [0, 1]
+          and (multi_events[-2]["x"], multi_events[-2]["y"]) == (300, 100)
+          and (multi_events[-1]["x"], multi_events[-1]["y"]) == (300, 400)
+          and len(multi_events) == 2 + 4 * 2 + 2
+          and sum(e["delay_ms"] for e in multi_events) == 120 + 400 + 50
+          and any(e["id"] == 0 and e["x"] == 150 and e["y"] == 100
+                  for e in multi_events)
+          and any(e["id"] == 1 and e["x"] == 450 and e["y"] == 175
+                  for e in multi_events),
+          multi_events)
+    static_multi = mod.build_multitouch_events(
+        [(2, 10, 20), (5, 30, 40)], {}, 0, 4, 100, 50)
+    check("static multitouch preserves explicit ids/order and coordinated release",
+          [(e["op"], e["id"]) for e in static_multi] ==
+          [("down", 2), ("down", 5), ("up", 2), ("up", 5)]
+          and sum(e["delay_ms"] for e in static_multi) == 150
+          and (static_multi[-2]["x"], static_multi[-2]["y"]) == (10, 20)
+          and (static_multi[-1]["x"], static_multi[-1]["y"]) == (30, 40),
+          static_multi)
+    for bad_multi, bad_targets, label in [
+        ([(0, 10, 10), (0, 20, 20)], {}, "duplicate pointer id"),
+        ([(0, 10, 10)], {1: (20, 20)}, "unknown target pointer id"),
+        ([(i, 10, 10) for i in range(mod.TOUCH_MAX_POINTERS + 1)], {}, "too many pointers"),
+    ]:
+        rejected = False
+        try:
+            mod.build_multitouch_events(bad_multi, bad_targets, 100, 2, 0, 0)
+        except ValueError:
+            rejected = True
+        check("multitouch rejects %s" % label, rejected)
+    for bad_kwargs, label in [
+        (([(0, 0), (10, 10)], -1, 2, 0, 0), "negative duration"),
+        (([(0, 0), (10, 10)], 5001, 2, 0, 0), "duration over max"),
+        (([(0, 0), (10, 10)], 100, 0, 0, 0), "steps below min"),
+        (([(0, 0), (10, 10)], 100, 33, 0, 0), "steps over max"),
+        (([(0, 0), (10, 10)], 100, 2, -1, 0), "negative hold"),
+    ]:
+        rejected = False
+        try:
+            mod.build_path_events(*bad_kwargs)
+        except ValueError:
+            rejected = True
+        check("path builder rejects %s" % label, rejected)
+
+    # Command argument validation and mocked device command paths.
     called = {"connect": 0}
     old_connect = mod.connect
     mod.connect = lambda: (called.__setitem__("connect", 1) or ({"host": "x"}, True))
     try:
         rc_badclick = mod.cmd_click(types.SimpleNamespace(
             x=5000, y=0, hold_ms=80, label="bad-click", json=True))
+        bad_swipe_ns = types.SimpleNamespace(
+            from_point=None, to_point=None, path=None, duration_ms=300, steps=12,
+            hold_ms=0, end_hold_ms=0, label="bad", json=True)
+        rc_badswipe = mod.cmd_swipe(bad_swipe_ns)
+        bad_swipe_both = types.SimpleNamespace(
+            from_point="1,1", to_point="2,2", path="1,1;2,2", duration_ms=300,
+            steps=12, hold_ms=0, end_hold_ms=0, label="bad", json=True)
+        rc_badboth = mod.cmd_swipe(bad_swipe_both)
+        bad_multi_ns = types.SimpleNamespace(
+            pointer=[], move=[], duration_ms=300, steps=12, hold_ms=0,
+            end_hold_ms=0, label="bad", json=True)
+        rc_badmulti = mod.cmd_multitouch(bad_multi_ns)
+        bad_multi_dup = types.SimpleNamespace(
+            pointer=["0:1,1", "0:2,2"], move=[], duration_ms=300, steps=12,
+            hold_ms=0, end_hold_ms=0, label="bad", json=True)
+        rc_badmulti_dup = mod.cmd_multitouch(bad_multi_dup)
     finally:
         mod.connect = old_connect
     check("cmd_click invalid coordinates exit 2 without device connect",
           rc_badclick == 2 and called["connect"] == 0, (rc_badclick, called))
-    with tempfile.TemporaryDirectory() as td:
+    check("invalid swipe/multitouch arguments exit 2 without device connect",
+          rc_badswipe == 2 and rc_badboth == 2 and rc_badmulti == 2
+          and rc_badmulti_dup == 2 and called["connect"] == 0,
+          (rc_badswipe, rc_badboth, rc_badmulti, rc_badmulti_dup, called))
+
+    def run_touch_cmd_with_fake(command, fn, ns, meta_override=None):
         old_connect = mod.connect
         old_raw = mod.run_plink_raw
         old_audit = mod.INPUT_EVENTS_PATH
         old_stdout = sys.stdout
+        with tempfile.TemporaryDirectory() as td:
+            mod.INPUT_EVENTS_PATH = Path(td) / "input-events.jsonl"
+            mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+            seen = {}
+            def fake(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
+                seen["remote_cmd"] = cmd
+                seen["script"] = stdin_bytes.decode("utf-8")
+                script_events = []
+                for line in seen["script"].splitlines():
+                    if line.startswith("EVENTS = "):
+                        script_events = json.loads(line[len("EVENTS = "):])
+                        break
+                seen["events"] = script_events
+                meta = meta_override or {
+                    "ok": True, "context_flags": 2, "context_name": "input_provider",
+                    "display_count": 2,
+                    "events": [{"type": e["op"], "event_type": 100, "touch_id": e["id"],
+                                "x": e["x"], "y": e["y"], "rc": 0,
+                                "seq": 1000 + i} for i, e in enumerate(script_events)]}
+                return 0, json.dumps(meta) + "\n", ""
+            mod.run_plink_raw = fake
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc = command(ns)
+            finally:
+                mod.connect = old_connect
+                mod.run_plink_raw = old_raw
+                mod.INPUT_EVENTS_PATH = old_audit
+                sys.stdout = old_stdout
+            raw = buf.getvalue()
+            audit_path = Path(td) / "input-events.jsonl"
+            audit = [json.loads(x) for x in audit_path.read_text().splitlines()] \
+                if audit_path.exists() else []
+            return rc, raw, seen, audit
+
+    click_ns = types.SimpleNamespace(x=580, y=695, hold_ms=80, label="unit-click", json=True)
+    rc_click, raw_click, seen_click, click_audit = run_touch_cmd_with_fake(
+        mod.cmd_click, None, click_ns)
+    click_res = json.loads(raw_click)
+    check("cmd_click injects touch/release via root bootstrap and audits result",
+          rc_click == 0 and click_res.get("ok") is True
+          and click_res.get("kind") == "click-event"
+          and click_res.get("x") == 580 and click_res.get("y") == 695
+          and len(click_res.get("events", [])) == 2
+          and click_res.get("planned_events") == 2
+          and seen_click.get("remote_cmd") == mod.ROOT_PYTHON_REMOTE
+          and [e["op"] for e in seen_click.get("events", [])] == ["down", "up"]
+          and seen_click["events"][0]["delay_ms"] == 80
+          and len(click_audit) == 1
+          and click_audit[0].get("schema") == "q10ctl/click-event/1"
+          and click_audit[0].get("label") == "unit-click",
+          (rc_click, click_res, seen_click, click_audit))
+
+    swipe_ns = types.SimpleNamespace(
+        from_point="10,10", to_point="110,50", path=None, duration_ms=200, steps=4,
+        hold_ms=50, end_hold_ms=60, label="unit-swipe", json=True)
+    rc_swipe, raw_swipe, seen_swipe, swipe_audit = run_touch_cmd_with_fake(
+        mod.cmd_swipe, None, swipe_ns)
+    swipe_res = json.loads(raw_swipe)
+    swipe_script = seen_swipe.get("script", "")
+    check("cmd_swipe sends path down/move/up events and writes touch-event audit",
+          rc_swipe == 0 and swipe_res.get("ok") is True
+          and swipe_res.get("kind") == "touch-event"
+          and swipe_res.get("gesture") == "swipe"
+          and swipe_res.get("points") == [[10, 10], [110, 50]]
+          and swipe_res.get("planned_events") == 6
+          and len(swipe_res.get("events", [])) == 6
+          and seen_swipe.get("remote_cmd") == mod.ROOT_PYTHON_REMOTE
+          and [e["op"] for e in seen_swipe.get("events", [])] ==
+              ["down", "move", "move", "move", "move", "up"]
+          and seen_swipe["events"][0]["delay_ms"] == 50
+          and sum(e["delay_ms"] for e in seen_swipe["events"]) == 310
+          and "KIND_BY_OP" in swipe_script
+          and len(swipe_audit) == 1
+          and swipe_audit[0].get("schema") == "q10ctl/touch-event/1"
+          and swipe_audit[0].get("gesture") == "swipe"
+          and swipe_audit[0].get("label") == "unit-swipe",
+          (rc_swipe, swipe_res, seen_swipe, swipe_audit))
+
+    drag_ns = types.SimpleNamespace(
+        from_point="10,10", to_point="110,10", path=None, duration_ms=200, steps=4,
+        hold_ms=700, end_hold_ms=100, label="unit-drag", json=True)
+    rc_drag, raw_drag, seen_drag, drag_audit = run_touch_cmd_with_fake(
+        mod.cmd_drag, None, drag_ns)
+    drag_res = json.loads(raw_drag)
+    check("cmd_drag supports long-press movement and audits gesture",
+          rc_drag == 0 and drag_res.get("gesture") == "drag"
+          and drag_res.get("hold_ms") == 700 and drag_res.get("end_hold_ms") == 100
+          and seen_drag["events"][0]["delay_ms"] == 700
+          and sum(e["delay_ms"] for e in seen_drag["events"]) == 1000
+          and len(drag_audit) == 1
+          and drag_audit[0].get("schema") == "q10ctl/touch-event/1"
+          and drag_audit[0].get("gesture") == "drag",
+          (rc_drag, drag_res, seen_drag, drag_audit))
+
+    multi_ns = types.SimpleNamespace(
+        pointer=["0:100,100", "1:500,100"], move=["0:300,100", "1:300,400"],
+        duration_ms=200, steps=2, hold_ms=100, end_hold_ms=50,
+        label="unit-multi", json=True)
+    rc_multi, raw_multi, seen_multi, multi_audit = run_touch_cmd_with_fake(
+        mod.cmd_multitouch, None, multi_ns)
+    multi_res = json.loads(raw_multi)
+    multi_ev = seen_multi.get("events", [])
+    check("cmd_multitouch sends independent pointer down/move/up lifecycle and audits",
+          rc_multi == 0 and multi_res.get("ok") is True
+          and multi_res.get("kind") == "touch-event"
+          and multi_res.get("gesture") == "multitouch"
+          and multi_res.get("pointers") == [[0, 100, 100], [1, 500, 100]]
+          and multi_res.get("targets") == {"0": [300, 100], "1": [300, 400]}
+          and multi_res.get("planned_events") == 8
+          and len(multi_res.get("events", [])) == 8
+          and [e["op"] for e in multi_ev] ==
+              ["down", "down", "move", "move", "move", "move", "up", "up"]
+          and [e["id"] for e in multi_ev] == [0, 1, 0, 1, 0, 1, 0, 1]
+          and sum(e["delay_ms"] for e in multi_ev) == 100 + 200 + 50
+          and (multi_ev[-2]["x"], multi_ev[-2]["y"]) == (300, 100)
+          and (multi_ev[-1]["x"], multi_ev[-1]["y"]) == (300, 400)
+          and len(multi_audit) == 1
+          and multi_audit[0].get("schema") == "q10ctl/touch-event/1"
+          and multi_audit[0].get("gesture") == "multitouch"
+          and multi_audit[0].get("label") == "unit-multi",
+          (rc_multi, multi_res, seen_multi, multi_audit))
+
+    # Helper failure must surface as non-OK and fail closed on audit write error.
+    rc_fail, raw_fail, _, fail_audit = run_touch_cmd_with_fake(
+        mod.cmd_click, None, click_ns,
+        meta_override={"ok": False, "context_flags": 2, "context_name": "input_provider",
+                       "display_count": 2,
+                       "events": [{"type": "down", "event_type": 100, "touch_id": 0,
+                                   "x": 580, "y": 695, "rc": -1, "seq": 1000},
+                                  {"type": "up", "event_type": 102, "touch_id": 0,
+                                   "x": 580, "y": 695, "rc": 0, "seq": 1001}],
+                       "error": "inject down failed for touch 0"})
+    fail_res = json.loads(raw_fail)
+    check("touch helper failure returns non-OK with error and preserves audit",
+          rc_fail == 1 and fail_res.get("ok") is False
+          and "inject down failed" in (fail_res.get("error") or "")
+          and len(fail_res.get("events", [])) == 2
+          and len(fail_audit) == 1 and fail_audit[0].get("ok") is False,
+          (rc_fail, fail_res, fail_audit))
+
+    old_connect = mod.connect
+    old_raw = mod.run_plink_raw
+    old_audit = mod.INPUT_EVENTS_PATH
+    old_append = mod.append_input_event
+    old_stdout = sys.stdout
+    with tempfile.TemporaryDirectory() as td:
         mod.INPUT_EVENTS_PATH = Path(td) / "input-events.jsonl"
         mod.connect = lambda: ({"host": "192.168.123.108"}, True)
-        seen_click = {}
-        def fake_click_plink(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
-            seen_click["remote_cmd"] = cmd
-            seen_click["script"] = stdin_bytes.decode("utf-8")
+        def fake_ok(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
             meta = {"ok": True, "context_flags": 2, "context_name": "input_provider",
-                    "display_count": 2, "events": [
-                        {"type": "touch", "event_type": 100, "x": 580, "y": 695,
-                         "rc": 0, "seq": 1000},
-                        {"type": "release", "event_type": 102, "x": 580, "y": 695,
-                         "rc": 0, "seq": 1001}]}
+                    "display_count": 2, "events": []}
             return 0, json.dumps(meta) + "\n", ""
-        mod.run_plink_raw = fake_click_plink
+        mod.run_plink_raw = fake_ok
+        mod.append_input_event = lambda _record: "disk full"
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
-                rc_click = mod.cmd_click(types.SimpleNamespace(
-                    x=580, y=695, hold_ms=80, label="unit-click", json=True))
+                rc_audit_fail = mod.cmd_multitouch(types.SimpleNamespace(
+                    pointer=["0:100,100"], move=[], duration_ms=200, steps=2,
+                    hold_ms=50, end_hold_ms=0, label="audit-fail", json=True))
         finally:
             mod.connect = old_connect
             mod.run_plink_raw = old_raw
             mod.INPUT_EVENTS_PATH = old_audit
+            mod.append_input_event = old_append
             sys.stdout = old_stdout
-        click_res = json.loads(buf.getvalue())
-        click_audit = (Path(td) / "input-events.jsonl").read_text().splitlines()
-        check("cmd_click injects touch/release via root bootstrap and audits result",
-              rc_click == 0 and click_res.get("ok") is True
-              and click_res.get("kind") == "click-event"
-              and click_res.get("x") == 580 and click_res.get("y") == 695
-              and len(click_res.get("events", [])) == 2
-              and seen_click.get("remote_cmd") == mod.ROOT_PYTHON_REMOTE
-              and "X = 580" in seen_click.get("script", "")
-              and "Y = 695" in seen_click.get("script", "")
-              and len(click_audit) == 1
-              and json.loads(click_audit[0]).get("schema") == "q10ctl/click-event/1"
-              and json.loads(click_audit[0]).get("label") == "unit-click",
-              (rc_click, click_res, seen_click, click_audit))
+        audit_fail_res = json.loads(buf.getvalue())
+    check("touch gesture fails closed when audit write fails",
+          rc_audit_fail == 1 and audit_fail_res.get("ok") is False
+          and audit_fail_res.get("audit_error") == "disk full",
+          (rc_audit_fail, audit_fail_res))
+
+    # Transport errors return structured non-OK results.
+    old_raw = mod.run_plink_raw
+    def fake_transport_fail(*_a, **_kw):
+        raise RuntimeError("plink timeout")
+    mod.run_plink_raw = fake_transport_fail
+    try:
+        transport_res = mod.run_root_touch("192.168.123.108", click_events)
+    finally:
+        mod.run_plink_raw = old_raw
+    check("touch transport error returns non-OK structured result",
+          transport_res.get("ok") is False
+          and "transport error" in (transport_res.get("error") or "")
+          and transport_res.get("events") == [],
+          transport_res)
 
     # launch request validation/build helpers.
     launch_content = "/accounts/1000/removable/sdcard/ROMS/Mrp/角色扮演/神兽传说.mrp"

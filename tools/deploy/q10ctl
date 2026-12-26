@@ -10,6 +10,15 @@ Commands:
     q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
                [--hold-ms <ms>] [--label <label>] [--json]
     q10ctl click --x <px> --y <px> [--hold-ms <ms>] [--label <label>] [--json]
+    q10ctl swipe (--from X,Y --to X,Y | --path "X,Y;X,Y;...")
+                [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+                [--end-hold-ms <ms>] [--label <label>] [--json]
+    q10ctl drag (--from X,Y --to X,Y | --path "X,Y;X,Y;...")
+               [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+               [--end-hold-ms <ms>] [--label <label>] [--json]
+    q10ctl multitouch --pointer <id:x,y> [--pointer ...] [--move <id:x,y> ...]
+                [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
+                [--end-hold-ms <ms>] [--label <label>] [--json]
     q10ctl launch --content <device-path> [--core <core-name-or-path>]
                [--label <label>] [--json]
     q10ctl capture --label <label> [--no-screenshot] [--json]
@@ -33,15 +42,18 @@ Safety boundaries enforced by this tool:
     data (archives/screenshots are written on the Host); `key`/`click` inject
     explicit input events and write local audit; `launch` writes only the
     application-private one-shot launch request and invokes BarDeploy once
-    (requires Q10_PASSWORD, redacted from logs). Tool stays generic: no
+    (requires Q10_PASSWORD, redacted from logs). Covered touch gestures
+    (`click`/`swipe`/`drag`/`multitouch`) share one bounded pointer-event
+    engine with release cleanup and local audit. Tool stays generic: no
     per-game paths/coordinates/scripts are embedded.
   * The original logs, core, config, saved data and game files are never moved,
     modified or deleted; `launch` never edits config/playlists/history.
   * Operation is scoped by the current task's Q10 authorization and the tiered
     permission model in docs/operations/Q10-DEVICE-OPERATIONS.md: routine
-    read-only checks and bounded test automation (screenshot/launch/key/click)
-    are allowed within an authorized task without per-command developer/root
-    gates; sensitive writes/installs still need explicit task authorization.
+    read-only checks and bounded test automation (screenshot/launch/key/
+    click/swipe/drag/multitouch) are allowed within an authorized task without
+    per-command developer/root gates; sensitive writes/installs still need
+    explicit task authorization.
   * No kill/reboot, no core dump collection, no unbounded GUI automation or
     retry loop. Automated sequences and known-dialog confirmation are bounded,
     audited and require current-task authorization; lock screen/credentials/
@@ -49,8 +61,9 @@ Safety boundaries enforced by this tool:
   * Root screenshot uses the existing QNX libscreen display-manager context
     (`screen_read_display`) through the system Python; it does not call
     `screencapture`, does not write PPS, and does not trigger or require the
-    system Allow dialog. `key`/`click` use a root QNX input-provider context
-    (`screen_inject_event`) and are audited locally on every invocation.
+    system Allow dialog. `key`/touch gestures use a root QNX input-provider
+    context (`screen_inject_event`) and are audited locally on every
+    invocation.
 
 Exit codes:
     0  success
@@ -82,7 +95,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.6"
+TOOL_VERSION = "1.7"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -121,6 +134,18 @@ CLICK_HOLD_DEFAULT_MS = 80
 CLICK_HOLD_MAX_MS = 5000
 CLICK_MAX_COORD = 4095
 CLICK_TIMEOUT = 15
+# Shared bounded touch-gesture engine (click/swipe/drag/multitouch).
+TOUCH_MAX_COORD = 4095
+TOUCH_HOLD_MAX_MS = 5000
+TOUCH_DURATION_DEFAULT_MS = 300
+TOUCH_DURATION_MAX_MS = 5000
+TOUCH_STEPS_DEFAULT = 12
+TOUCH_STEPS_MAX = 32
+TOUCH_WAYPOINTS_MAX = 16
+TOUCH_MAX_POINTERS = 8
+TOUCH_MAX_EVENTS = 512
+TOUCH_MAX_TOTAL_MS = 15000
+TOUCH_TIMEOUT = 30
 LAUNCH_REQUEST_NAME = "q10-launch-request"
 LAUNCH_REQUEST_MAX_BYTES = 2048
 LAUNCH_PATH_MAX = 1024
@@ -262,6 +287,8 @@ Q10_KEY_ALIASES = {
     "left-ctrl": 0xF0E3, "ctrl": 0xF0E3, "right-ctrl": 0xF0E4,
     "left-alt": 0xF0E9, "alt": 0xF0E9, "right-alt": 0xF0EA,
     "caps-lock": 0xF0E5,
+    "minus": 0x2D, "hyphen": 0x2D,
+    "equals": 0x3D, "equal": 0x3D,
 }
 for _ch in "abcdefghijklmnopqrstuvwxyz0123456789":
     Q10_KEY_ALIASES[_ch] = ord(_ch)
@@ -543,10 +570,9 @@ TOUCH_SCRIPT = r'''
 import os, sys, json, time, ctypes
 from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
 
-X = __X__
-Y = __Y__
-HOLD_MS = __HOLD_MS__
-META = {"ok": False, "euid": os.geteuid(), "x": X, "y": Y, "hold_ms": HOLD_MS, "events": []}
+EVENTS = __EVENTS__
+KIND_BY_OP = {"down": 100, "move": 101, "up": 102}
+META = {"ok": False, "euid": os.geteuid(), "planned_events": len(EVENTS), "events": []}
 
 def main():
     if os.geteuid() != 0:
@@ -590,16 +616,17 @@ def main():
             raise RuntimeError("displays rc=%d" % r)
         disp = disps[0]
         seq = [__SEQ_START__]
-        def inject(kind, x, y, label):
+        def inject(op, x, y, touch_id, delay_ms):
+            kind = KIND_BY_OP[op]
             ev = c_void_p()
             rc = -1
             err = None
             try:
                 rc = create_event(byref(ev))
                 if rc == 0:
-                    for prop, val in ((47, kind),  # TYPE = MTOUCH_TOUCH/RELEASE
+                    for prop, val in ((47, kind),  # TYPE
                                       (10, 10),  # DEVICE_INDEX
-                                      (73, 0),  # TOUCH_ID
+                                      (73, touch_id),  # TOUCH_ID
                                       (76, 1),  # TOUCH_ORIENTATION
                                       (77, 1),  # TOUCH_PRESSURE
                                       (112, 0),  # TOUCH_TYPE = FINGER
@@ -629,26 +656,42 @@ def main():
                         destroy_event(ev)
                     except Exception:
                         pass
-            rec = {"type": label, "event_type": kind, "x": x, "y": y,
-                   "rc": rc, "seq": seq[0]}
+            rec = {"type": op, "event_type": kind, "touch_id": touch_id,
+                   "x": x, "y": y, "rc": rc, "seq": seq[0], "delay_ms": delay_ms}
             if err:
                 rec["error"] = err
             META["events"].append(rec)
             seq[0] += 1
+            if rc == 0 and delay_ms > 0:
+                time.sleep(delay_ms / 1000.0)
             return rc
-        down_rc = -1
-        up_rc = -1
+
+        active = {}
         err = None
         try:
-            down_rc = inject(100, X, Y, "touch")
-            if down_rc != 0:
-                err = "inject touch down failed"
-            else:
-                time.sleep(max(0, HOLD_MS) / 1000.0)
+            for item in EVENTS:
+                op = item["op"]
+                touch_id = item["id"]
+                x = item["x"]
+                y = item["y"]
+                delay_ms = item.get("delay_ms", 0)
+                if op == "down":
+                    # Register before injection: a failed down call cannot
+                    # prove the touch was not queued, so cleanup must still
+                    # attempt to release this id.
+                    active[touch_id] = (x, y)
+                rc = inject(op, x, y, touch_id, delay_ms)
+                if rc != 0:
+                    err = "inject %s failed for touch %d" % (op, touch_id)
+                    break
+                if op == "move":
+                    active[touch_id] = (x, y)
+                elif op == "up":
+                    active.pop(touch_id, None)
         finally:
-            up_rc = inject(102, X, Y, "release")
-        if err is None and up_rc != 0:
-            err = "inject touch release failed"
+            for touch_id in sorted(active.keys()):
+                x, y = active[touch_id]
+                inject("up", x, y, touch_id, 0)
         if err:
             raise RuntimeError(err)
         if any(e["rc"] != 0 for e in META["events"]):
@@ -1608,20 +1651,246 @@ def build_key_script(syms, action, hold_ms):
     )
 
 
-def build_touch_script(x, y, hold_ms):
-    if not isinstance(x, int) or not isinstance(y, int):
-        raise ValueError("invalid touch coordinates")
-    if x < 0 or y < 0 or x > CLICK_MAX_COORD or y > CLICK_MAX_COORD:
-        raise ValueError("touch coordinates out of range")
-    if not isinstance(hold_ms, int) or hold_ms < 0 or hold_ms > CLICK_HOLD_MAX_MS:
-        raise ValueError("invalid click hold-ms")
+def _touch_coord_ok(value):
+    return isinstance(value, int) and not isinstance(value, bool) \
+        and 0 <= value <= TOUCH_MAX_COORD
+
+
+def _validate_touch_point(x, y):
+    if not (_touch_coord_ok(x) and _touch_coord_ok(y)):
+        raise ValueError("touch coordinates must be integers 0..%d" % TOUCH_MAX_COORD)
+    return x, y
+
+
+def _validate_touch_hold(value, name):
+    if not isinstance(value, int) or isinstance(value, bool) \
+            or value < 0 or value > TOUCH_HOLD_MAX_MS:
+        raise ValueError("%s must be 0..%d" % (name, TOUCH_HOLD_MAX_MS))
+    return value
+
+
+def _validate_touch_duration(value):
+    if not isinstance(value, int) or isinstance(value, bool) \
+            or value < 0 or value > TOUCH_DURATION_MAX_MS:
+        raise ValueError("--duration-ms must be 0..%d" % TOUCH_DURATION_MAX_MS)
+    return value
+
+
+def _validate_touch_steps(value):
+    if not isinstance(value, int) or isinstance(value, bool) \
+            or value < 1 or value > TOUCH_STEPS_MAX:
+        raise ValueError("--steps must be 1..%d" % TOUCH_STEPS_MAX)
+    return value
+
+
+def parse_touch_point(text):
+    if not isinstance(text, str):
+        raise ValueError("point must be X,Y")
+    parts = text.strip().split(",")
+    if len(parts) != 2:
+        raise ValueError("point must be X,Y: %s" % text)
+    try:
+        x = int(parts[0].strip(), 10)
+        y = int(parts[1].strip(), 10)
+    except ValueError:
+        raise ValueError("point must be integer X,Y: %s" % text)
+    return _validate_touch_point(x, y)
+
+
+def parse_touch_path(text):
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("empty touch path")
+    raw_points = [p.strip() for p in text.split(";")]
+    if any(not p for p in raw_points):
+        raise ValueError("empty point in touch path")
+    points = [parse_touch_point(p) for p in raw_points]
+    if len(points) < 2:
+        raise ValueError("touch path requires at least two points")
+    if len(points) > TOUCH_WAYPOINTS_MAX:
+        raise ValueError("touch path accepts at most %d points" % TOUCH_WAYPOINTS_MAX)
+    return points
+
+
+def parse_pointer_spec(text):
+    if not isinstance(text, str) or ":" not in text:
+        raise ValueError("pointer must be ID:X,Y")
+    raw_id, raw_point = text.split(":", 1)
+    try:
+        pid = int(raw_id.strip(), 10)
+    except ValueError:
+        raise ValueError("pointer id must be an integer: %s" % text)
+    if pid < 0 or pid >= TOUCH_MAX_POINTERS:
+        raise ValueError("pointer id must be 0..%d" % (TOUCH_MAX_POINTERS - 1))
+    x, y = parse_touch_point(raw_point)
+    return pid, x, y
+
+
+def _interp(a, b, step, total):
+    # Integer linear interpolation with rounding to nearest.
+    return (a * (total - step) + b * step + total // 2) // total
+
+
+def _touch_event(op, pid, x, y, delay_ms):
+    return {"op": op, "id": pid, "x": x, "y": y, "delay_ms": delay_ms}
+
+
+def build_click_events(x, y, hold_ms):
+    _validate_touch_point(x, y)
+    _validate_touch_hold(hold_ms, "--hold-ms")
+    return [
+        _touch_event("down", 0, x, y, hold_ms),
+        _touch_event("up", 0, x, y, 0),
+    ]
+
+
+def build_path_events(points, duration_ms, steps, hold_start_ms, hold_end_ms):
+    if not isinstance(points, list) or len(points) < 2:
+        raise ValueError("touch path requires at least two points")
+    if len(points) > TOUCH_WAYPOINTS_MAX:
+        raise ValueError("touch path accepts at most %d points" % TOUCH_WAYPOINTS_MAX)
+    for i, pt in enumerate(points):
+        if not isinstance(pt, (tuple, list)) or len(pt) != 2:
+            raise ValueError("invalid touch point %d" % i)
+        _validate_touch_point(pt[0], pt[1])
+    _validate_touch_duration(duration_ms)
+    _validate_touch_steps(steps)
+    _validate_touch_hold(hold_start_ms, "--hold-ms")
+    _validate_touch_hold(hold_end_ms, "--end-hold-ms")
+    segments = len(points) - 1
+    total_steps = max(steps, segments)
+    if total_steps > TOUCH_STEPS_MAX:
+        raise ValueError("touch path needs too many steps (%d > %d)" % (
+            total_steps, TOUCH_STEPS_MAX))
+    if hold_start_ms + hold_end_ms + duration_ms > TOUCH_MAX_TOTAL_MS:
+        raise ValueError("touch gesture total duration exceeds %d ms" % TOUCH_MAX_TOTAL_MS)
+
+    moves = []
+    step_global = 0
+    for seg in range(segments):
+        x0, y0 = points[seg]
+        x1, y1 = points[seg + 1]
+        seg_steps = total_steps // segments + (1 if seg < total_steps % segments else 0)
+        for j in range(1, seg_steps + 1):
+            step_global += 1
+            x = _interp(x0, x1, j, seg_steps)
+            y = _interp(y0, y1, j, seg_steps)
+            base = duration_ms // total_steps
+            extra = duration_ms % total_steps
+            delay = base + (1 if step_global <= extra else 0)
+            moves.append(_touch_event("move", 0, x, y, delay))
+
+    if moves:
+        moves[-1]["delay_ms"] += hold_end_ms
+    events = [_touch_event("down", 0, points[0][0], points[0][1], hold_start_ms)]
+    events.extend(moves)
+    events.append(_touch_event("up", 0, points[-1][0], points[-1][1], 0))
+    if len(events) > TOUCH_MAX_EVENTS:
+        raise ValueError("touch gesture exceeds %d events" % TOUCH_MAX_EVENTS)
+    return events
+
+
+def build_multitouch_events(pointers, targets, duration_ms, steps,
+                            hold_start_ms, hold_end_ms):
+    if not isinstance(pointers, list) or not pointers:
+        raise ValueError("multitouch requires at least one --pointer")
+    if len(pointers) > TOUCH_MAX_POINTERS:
+        raise ValueError("multitouch accepts at most %d pointers" % TOUCH_MAX_POINTERS)
+    seen = {}
+    for item in pointers:
+        if not isinstance(item, (tuple, list)) or len(item) != 3:
+            raise ValueError("invalid pointer specification")
+        pid, x, y = item
+        if not isinstance(pid, int) or isinstance(pid, bool) \
+                or pid < 0 or pid >= TOUCH_MAX_POINTERS:
+            raise ValueError("pointer id must be 0..%d" % (TOUCH_MAX_POINTERS - 1))
+        _validate_touch_point(x, y)
+        if pid in seen:
+            raise ValueError("duplicate pointer id %d" % pid)
+        seen[pid] = (x, y)
+    if targets is None:
+        targets = {}
+    if not isinstance(targets, dict):
+        raise ValueError("invalid multitouch targets")
+    for pid, pt in targets.items():
+        if pid not in seen:
+            raise ValueError("--move refers to unknown pointer id %d" % pid)
+        if not isinstance(pt, (tuple, list)) or len(pt) != 2:
+            raise ValueError("invalid --move point")
+        _validate_touch_point(pt[0], pt[1])
+    _validate_touch_duration(duration_ms)
+    _validate_touch_steps(steps)
+    _validate_touch_hold(hold_start_ms, "--hold-ms")
+    _validate_touch_hold(hold_end_ms, "--end-hold-ms")
+    if hold_start_ms + hold_end_ms + duration_ms > TOUCH_MAX_TOTAL_MS:
+        raise ValueError("touch gesture total duration exceeds %d ms" % TOUCH_MAX_TOTAL_MS)
+
+    events = []
+    ordered = [(pid, seen[pid]) for pid in [p[0] for p in pointers]]
+    for idx, (pid, (x, y)) in enumerate(ordered):
+        delay = 0
+        if idx == len(ordered) - 1:
+            delay = hold_start_ms + (hold_end_ms if not targets else 0)
+        events.append(_touch_event("down", pid, x, y, delay))
+    if targets:
+        total_steps = steps
+        for step in range(1, total_steps + 1):
+            base = duration_ms // total_steps
+            extra = duration_ms % total_steps
+            step_delay = base + (1 if step <= extra else 0)
+            moving = [pid for pid, _ in ordered if pid in targets]
+            for midx, pid in enumerate(moving):
+                sx, sy = seen[pid]
+                tx, ty = targets[pid]
+                x = _interp(sx, tx, step, total_steps)
+                y = _interp(sy, ty, step, total_steps)
+                delay = step_delay if midx == len(moving) - 1 else 0
+                if step == total_steps and midx == len(moving) - 1:
+                    delay += hold_end_ms
+                events.append(_touch_event("move", pid, x, y, delay))
+    for pid, (sx, sy) in ordered:
+        if pid in targets:
+            tx, ty = targets[pid]
+            events.append(_touch_event("up", pid, tx, ty, 0))
+        else:
+            events.append(_touch_event("up", pid, sx, sy, 0))
+    if len(events) > TOUCH_MAX_EVENTS:
+        raise ValueError("touch gesture exceeds %d events" % TOUCH_MAX_EVENTS)
+    return events
+
+
+def build_touch_events_script(events):
+    if not isinstance(events, list) or not events:
+        raise ValueError("touch event list must not be empty")
+    if len(events) > TOUCH_MAX_EVENTS:
+        raise ValueError("touch event list exceeds %d events" % TOUCH_MAX_EVENTS)
+    total_ms = 0
+    for i, ev in enumerate(events):
+        if not isinstance(ev, dict):
+            raise ValueError("invalid touch event %d" % i)
+        if ev.get("op") not in ("down", "move", "up"):
+            raise ValueError("invalid touch event op %d" % i)
+        pid = ev.get("id")
+        if not isinstance(pid, int) or isinstance(pid, bool) \
+                or pid < 0 or pid >= TOUCH_MAX_POINTERS:
+            raise ValueError("invalid touch pointer id %d" % i)
+        _validate_touch_point(ev.get("x"), ev.get("y"))
+        delay = ev.get("delay_ms", 0)
+        if not isinstance(delay, int) or isinstance(delay, bool) \
+                or delay < 0 or delay > TOUCH_HOLD_MAX_MS:
+            raise ValueError("invalid touch delay %d" % i)
+        total_ms += delay
+    if total_ms > TOUCH_MAX_TOTAL_MS:
+        raise ValueError("touch gesture total duration exceeds %d ms" % TOUCH_MAX_TOTAL_MS)
     return (
         TOUCH_SCRIPT
-        .replace("__X__", str(x))
-        .replace("__Y__", str(y))
-        .replace("__HOLD_MS__", str(hold_ms))
+        .replace("__EVENTS__", json.dumps(events, sort_keys=True))
         .replace("__SEQ_START__", str(1000 + (os.getpid() % 8000000)))
     )
+
+
+def build_touch_script(x, y, hold_ms):
+    # Backward-compatible single-tap wrapper over the shared touch engine.
+    return build_touch_events_script(build_click_events(x, y, hold_ms))
 
 
 def _as_text(value):
@@ -1971,19 +2240,27 @@ def run_root_key(host, syms, action, hold_ms):
     return result
 
 
-def run_root_click(host, x, y, hold_ms):
+def run_root_touch(host, events):
     started = time.monotonic()
-    script = build_touch_script(x, y, hold_ms)
+    try:
+        script = build_touch_events_script(events)
+    except ValueError as exc:
+        return {
+            "ok": False,
+            "method": "root_libscreen_screen_inject_event_touch",
+            "host": host,
+            "events": [],
+            "error": str(exc),
+        }
     try:
         rc, out, err = run_plink_raw(
             host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
-            timeout=CLICK_TIMEOUT)
+            timeout=TOUCH_TIMEOUT)
     except Exception as exc:
         return {
             "ok": False,
             "method": "root_libscreen_screen_inject_event_touch",
             "host": host,
-            "x": x, "y": y, "hold_ms": hold_ms,
             "events": [],
             "duration_ms": round((time.monotonic() - started) * 1000.0, 1),
             "error": "transport error: %s" % exc,
@@ -2000,11 +2277,11 @@ def run_root_click(host, x, y, hold_ms):
                 (meta or {}).get("context_name") or "unknown",
                 (meta or {}).get("context_flags"))),
         "host": host,
-        "x": x, "y": y, "hold_ms": hold_ms,
         "context_flags": (meta or {}).get("context_flags"),
         "context_name": (meta or {}).get("context_name"),
         "display_count": (meta or {}).get("display_count"),
         "events": (meta or {}).get("events") or [],
+        "planned_events": len(events),
         "raw_rc": rc,
         "duration_ms": duration_ms,
     }
@@ -2019,6 +2296,13 @@ def run_root_click(host, x, y, hold_ms):
         result["error"] = error
         result["stderr_tail"] = _as_text(err)[-1000:]
     return result
+
+
+def run_root_click(host, x, y, hold_ms):
+    events = build_click_events(x, y, hold_ms)
+    res = run_root_touch(host, events)
+    res.update({"x": x, "y": y, "hold_ms": hold_ms})
+    return res
 
 
 def _validate_runtime_log_dir(profile):
@@ -2762,6 +3046,19 @@ def print_human(result):
         if result.get("audit_error"):
             print("audit:   %s" % result["audit_error"])
         return
+    if kind == "touch-event":
+        print("%s: %s gesture=%s host=%s" % (
+            result.get("gesture") or "touch",
+            "ok" if result.get("ok") else "failed",
+            result.get("gesture"), result.get("host")))
+        print("context: %s flags=%s events=%d duration_ms=%s" % (
+            result.get("context_name"), result.get("context_flags"),
+            len(result.get("events") or []), result.get("duration_ms")))
+        if result.get("error"):
+            print("error:   %s" % result["error"])
+        if result.get("audit_error"):
+            print("audit:   %s" % result["audit_error"])
+        return
     if kind == "launch":
         print("launch:  %s" % ("ok" if result.get("ok") else "failed"))
         print("run_id:  %s" % result.get("run_id"))
@@ -3081,6 +3378,125 @@ def cmd_click(args):
             result["error"] = msg
     emit(result, args.json)
     return 0 if result.get("ok") else 1
+
+
+def _touch_cmd_validate_path(args):
+    if args.path is not None:
+        if args.from_point is not None or args.to_point is not None:
+            raise ValueError("use either --path or --from/--to, not both")
+        return parse_touch_path(args.path)
+    if args.from_point is None or args.to_point is None:
+        raise ValueError("provide --from X,Y --to X,Y or --path \"X,Y;X,Y;...\"")
+    return [parse_touch_point(args.from_point), parse_touch_point(args.to_point)]
+
+
+def _run_touch_gesture(args, gesture, events, audit_schema, kind, extra):
+    label = args.label or gesture
+    conn, reachable = connect()
+    created = utc_now()
+    if not reachable:
+        result = {
+            "ok": False,
+            "kind": kind,
+            "gesture": gesture,
+            "host": None,
+            "connection": conn,
+            "label": label,
+            "events": [],
+            "created_utc": created,
+            "error": "device unreachable on all addresses",
+        }
+    else:
+        res = run_root_touch(conn["host"], events)
+        res.update({
+            "kind": kind,
+            "gesture": gesture,
+            "label": label,
+            "connection": conn,
+            "created_utc": created,
+        })
+        result = res
+    result.update(extra)
+    audit = dict(result)
+    audit["schema"] = audit_schema
+    audit["tool"] = {"name": "q10ctl", "version": TOOL_VERSION}
+    audit["audit_path"] = str(INPUT_EVENTS_PATH)
+    audit_err = append_input_event(audit)
+    if audit_err:
+        result["ok"] = False
+        result["audit_error"] = audit_err
+        msg = "audit write failed: %s" % audit_err
+        if result.get("error"):
+            result["error"] = "%s; %s" % (result["error"], msg)
+        else:
+            result["error"] = msg
+    emit(result, args.json)
+    return 0 if result.get("ok") else 1
+
+
+def cmd_swipe(args):
+    try:
+        points = _touch_cmd_validate_path(args)
+        _validate_touch_duration(args.duration_ms)
+        _validate_touch_steps(args.steps)
+        _validate_touch_hold(args.hold_ms, "--hold-ms")
+        _validate_touch_hold(args.end_hold_ms, "--end-hold-ms")
+        events = build_path_events(points, args.duration_ms, args.steps,
+                                   args.hold_ms, args.end_hold_ms)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    return _run_touch_gesture(
+        args, "swipe", events, "q10ctl/touch-event/1", "touch-event",
+        {"points": [list(p) for p in points],
+         "duration_ms": args.duration_ms, "steps": args.steps,
+         "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
+
+
+def cmd_drag(args):
+    try:
+        points = _touch_cmd_validate_path(args)
+        _validate_touch_duration(args.duration_ms)
+        _validate_touch_steps(args.steps)
+        _validate_touch_hold(args.hold_ms, "--hold-ms")
+        _validate_touch_hold(args.end_hold_ms, "--end-hold-ms")
+        events = build_path_events(points, args.duration_ms, args.steps,
+                                   args.hold_ms, args.end_hold_ms)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    return _run_touch_gesture(
+        args, "drag", events, "q10ctl/touch-event/1", "touch-event",
+        {"points": [list(p) for p in points],
+         "duration_ms": args.duration_ms, "steps": args.steps,
+         "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
+
+
+def cmd_multitouch(args):
+    try:
+        pointers = [parse_pointer_spec(spec) for spec in (args.pointer or [])]
+        targets = {}
+        for spec in (args.move or []):
+            pid, x, y = parse_pointer_spec(spec)
+            if pid in targets:
+                raise ValueError("duplicate --move for pointer id %d" % pid)
+            targets[pid] = (x, y)
+        _validate_touch_duration(args.duration_ms)
+        _validate_touch_steps(args.steps)
+        _validate_touch_hold(args.hold_ms, "--hold-ms")
+        _validate_touch_hold(args.end_hold_ms, "--end-hold-ms")
+        events = build_multitouch_events(
+            pointers, targets, args.duration_ms, args.steps,
+            args.hold_ms, args.end_hold_ms)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    return _run_touch_gesture(
+        args, "multitouch", events, "q10ctl/touch-event/1", "touch-event",
+        {"pointers": [list(p) for p in pointers],
+         "targets": {str(k): list(v) for k, v in sorted(targets.items())},
+         "duration_ms": args.duration_ms, "steps": args.steps,
+         "hold_ms": args.hold_ms, "end_hold_ms": args.end_hold_ms})
 
 
 def _launch_path_ok(path):
@@ -3846,6 +4262,55 @@ def main(argv=None):
     p_click.add_argument("--label", default="click", help="audit label (default click)")
     p_click.add_argument("--json", action="store_true", help="emit JSON")
     p_click.set_defaults(func=cmd_click)
+
+    def add_path_gesture_parser(name, help_text, func):
+        p = sub.add_parser(name, help=help_text)
+        p.add_argument("--from", dest="from_point", default=None,
+                       help="start point X,Y (0..%d)" % TOUCH_MAX_COORD)
+        p.add_argument("--to", dest="to_point", default=None,
+                       help="end point X,Y (0..%d)" % TOUCH_MAX_COORD)
+        p.add_argument("--path", default=None,
+                       help="semicolon-separated waypoints X,Y;X,Y;... (max %d points)" % TOUCH_WAYPOINTS_MAX)
+        p.add_argument("--duration-ms", type=int, default=TOUCH_DURATION_DEFAULT_MS,
+                       help="movement duration milliseconds (default %d, max %d)" % (
+                           TOUCH_DURATION_DEFAULT_MS, TOUCH_DURATION_MAX_MS))
+        p.add_argument("--steps", type=int, default=TOUCH_STEPS_DEFAULT,
+                       help="movement steps (default %d, max %d)" % (
+                           TOUCH_STEPS_DEFAULT, TOUCH_STEPS_MAX))
+        p.add_argument("--hold-ms", type=int, default=0,
+                       help="hold after touch-down before movement (0..%d)" % TOUCH_HOLD_MAX_MS)
+        p.add_argument("--end-hold-ms", type=int, default=0,
+                       help="hold after final movement before release (0..%d)" % TOUCH_HOLD_MAX_MS)
+        p.add_argument("--label", default=name, help="audit label (default %s)" % name)
+        p.add_argument("--json", action="store_true", help="emit JSON")
+        p.set_defaults(func=func)
+        return p
+
+    add_path_gesture_parser(
+        "swipe", "inject a single-finger path swipe via root libscreen", cmd_swipe)
+    add_path_gesture_parser(
+        "drag", "inject a single-finger press/hold/drag gesture via root libscreen", cmd_drag)
+
+    p_multi = sub.add_parser(
+        "multitouch", help="inject simultaneous multi-pointer touch gestures via root libscreen")
+    p_multi.add_argument("--pointer", action="append", default=[],
+                         help="start pointer ID:X,Y (repeatable, 1..%d pointers)" % TOUCH_MAX_POINTERS)
+    p_multi.add_argument("--move", action="append", default=[],
+                         help="target ID:X,Y for a declared pointer (repeatable)")
+    p_multi.add_argument("--duration-ms", type=int, default=TOUCH_DURATION_DEFAULT_MS,
+                         help="movement duration milliseconds (default %d, max %d)" % (
+                             TOUCH_DURATION_DEFAULT_MS, TOUCH_DURATION_MAX_MS))
+    p_multi.add_argument("--steps", type=int, default=TOUCH_STEPS_DEFAULT,
+                         help="movement steps (default %d, max %d)" % (
+                             TOUCH_STEPS_DEFAULT, TOUCH_STEPS_MAX))
+    p_multi.add_argument("--hold-ms", type=int, default=0,
+                         help="hold after all pointers touch down (0..%d)" % TOUCH_HOLD_MAX_MS)
+    p_multi.add_argument("--end-hold-ms", type=int, default=0,
+                         help="hold after final movement before release (0..%d)" % TOUCH_HOLD_MAX_MS)
+    p_multi.add_argument("--label", default="multitouch",
+                         help="audit label (default multitouch)")
+    p_multi.add_argument("--json", action="store_true", help="emit JSON")
+    p_multi.set_defaults(func=cmd_multitouch)
 
     p_launch = sub.add_parser(
         "launch", help="write one-shot content request and launch the app once via BarDeploy")
