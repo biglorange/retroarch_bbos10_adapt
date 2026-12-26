@@ -9,6 +9,9 @@ Commands:
     q10ctl screenshot --label <label> [--json]
     q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
                [--hold-ms <ms>] [--label <label>] [--json]
+    q10ctl click --x <px> --y <px> [--hold-ms <ms>] [--label <label>] [--json]
+    q10ctl launch --content <device-path> [--core <core-name-or-path>]
+               [--label <label>] [--json]
     q10ctl capture --label <label> [--no-screenshot] [--json]
     q10ctl collect-logs [--label <label>] [--json]
 
@@ -26,24 +29,29 @@ occurs during `live`.
 Safety boundaries enforced by this tool:
   * SSH uses plink/pscp with -batch and a pinned host key. Host key checking is
     never disabled and unknown keys are never auto-accepted.
-  * Only read operations run on the device for status/log/screenshot; key
-    injection is the sole UI-affecting operation and only via the explicit
-    `key` command. There are no device writes or temporary device directories;
-    live/finalize only read status/log bytes.
-  * The original logs, core, config, appdata and game files are never moved,
-    modified or deleted.
-  * No launch, no kill/reboot, no core dump collection, no automatic game open
-    or GUI automation loop.
+  * `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot` read device
+    data (archives/screenshots are written on the Host); `key`/`click` inject
+    explicit input events and write local audit; `launch` writes only the
+    application-private one-shot launch request and invokes BarDeploy once
+    (requires Q10_PASSWORD, redacted from logs). Tool stays generic: no
+    per-game paths/coordinates/scripts are embedded.
+  * The original logs, core, config, saved data and game files are never moved,
+    modified or deleted; `launch` never edits config/playlists/history.
+  * No kill/reboot, no core dump collection, no unbounded GUI automation or
+    retry loop. Automated sequences and known-dialog confirmation require
+    explicit current-task authorization, bounded attempts and evidence.
   * Root screenshot uses the existing QNX libscreen display-manager context
     (`screen_read_display`) through the system Python and does not click or
-    bypass a pending system dialog; `screencapture`/PPS Allow dialogs remain
-    manual-only. Key probe uses a root QNX input-provider context
-    (`screen_inject_event`); every invocation is explicit and audited locally.
+    bypass a pending system dialog; system Allow dialogs remain manual by
+    default (explicit task-authorized, screenshot-confirmed bounded exception).
+    `key`/`click` use a root QNX input-provider context (`screen_inject_event`)
+    and are audited locally on every invocation.
 
 Exit codes:
     0  success
-    1  device unreachable / transport failure (or key injection failure)
-    2  usage error (including finalize without --user-confirmed)
+    1  unreachable / transport / validation / injection / launch failure
+    2  usage error (including finalize without --user-confirmed, launch
+       without Q10_PASSWORD, invalid paths/coordinates)
     3  screenshot capture failed / not safely usable
     4  final archive created but evidence incomplete (not PASS)
 """
@@ -58,6 +66,7 @@ import os
 import posixpath
 import re
 import secrets
+import shlex
 import signal
 import struct
 import subprocess
@@ -68,7 +77,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.4"
+TOOL_VERSION = "1.5"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -103,6 +112,23 @@ KEY_TIMEOUT = 15
 KEY_HOLD_DEFAULT_MS = 50
 KEY_HOLD_MAX_MS = 5000
 KEY_MAX_COMBO = 8
+CLICK_HOLD_DEFAULT_MS = 80
+CLICK_HOLD_MAX_MS = 5000
+CLICK_MAX_COORD = 4095
+CLICK_TIMEOUT = 15
+LAUNCH_REQUEST_NAME = "q10-launch-request"
+LAUNCH_REQUEST_MAX_BYTES = 2048
+LAUNCH_PATH_MAX = 1024
+LAUNCH_TIMEOUT = 60
+LAUNCH_SETTLE_WAIT = 4.0
+LAUNCH_CONTENT_ROOTS = (
+    "/accounts/1000/removable/sdcard/ROMS/",
+    "/accounts/1000/shared/misc/retroarch/content/",
+)
+JAVA8_BIN = "/usr/lib/jvm/java-8-openjdk/jre/bin/java"
+BAR_DEPLOY_HOST = "host_10_3_1_12/linux/x86"
+BAR_DEPLOY_JAR_REL = "usr/lib/BarDeploy.jar"
+JAVA8_SECURITY_REL = "tools/deploy/java8-legacy.security"
 ROOT_PYTHON_REMOTE = (
     "export PATH=/proc/boot:/base/bin:/base/usr/bin:/bin:/usr/bin; "
     "PYTHONHOME=/usr /base/bin/on -A allow,setuid,all,inherit "
@@ -493,6 +519,134 @@ def main():
                 raise RuntimeError(err)
         if any(e["rc"] != 0 for e in META["events"]):
             raise RuntimeError("one or more screen_inject_event calls failed")
+        META["ok"] = True
+    finally:
+        if ctx.value:
+            destroy_context(ctx)
+
+try:
+    main()
+except Exception as exc:
+    META["error"] = "%s: %s" % (type(exc).__name__, exc)
+print(json.dumps(META, sort_keys=True))
+sys.stdout.flush()
+sys.exit(0 if META.get("ok") else 1)
+'''
+
+TOUCH_SCRIPT = r'''
+import os, sys, json, time, ctypes
+from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
+
+X = __X__
+Y = __Y__
+HOLD_MS = __HOLD_MS__
+META = {"ok": False, "euid": os.geteuid(), "x": X, "y": Y, "hold_ms": HOLD_MS, "events": []}
+
+def main():
+    if os.geteuid() != 0:
+        raise RuntimeError("root euid required (euid=%d)" % os.geteuid())
+    lib = CDLL("libscreen.so.1")
+    def bind(name, args, rest=c_int):
+        fn = getattr(lib, name)
+        fn.argtypes = args
+        fn.restype = rest
+        return fn
+    create_context = bind("screen_create_context", [POINTER(c_void_p), c_int])
+    destroy_context = bind("screen_destroy_context", [c_void_p])
+    ctx_iv = bind("screen_get_context_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    ctx_pv = bind("screen_get_context_property_pv", [c_void_p, c_int, POINTER(c_void_p)])
+    create_event = bind("screen_create_event", [POINTER(c_void_p)])
+    destroy_event = bind("screen_destroy_event", [c_void_p])
+    set_event_iv = bind("screen_set_event_property_iv", [c_void_p, c_int, POINTER(c_int)])
+    inject_event = bind("screen_inject_event", [c_void_p, c_void_p])
+    ctx = c_void_p()
+    try:
+        r = create_context(byref(ctx), 2)  # SCREEN_INPUT_PROVIDER_CONTEXT
+        flags = 2
+        name = "input_provider"
+        if r != 0:
+            ctx = c_void_p()
+            r = create_context(byref(ctx), 1)  # SCREEN_WINDOW_MANAGER_CONTEXT fallback
+            flags = 1
+            name = "window_manager"
+        META["context_flags"] = flags
+        META["context_name"] = name
+        if r != 0:
+            raise RuntimeError("screen_create_context rc=%d" % r)
+        nd = c_int(-1)
+        r = ctx_iv(ctx, 59, byref(nd))
+        if r != 0 or nd.value < 1:
+            raise RuntimeError("display_count rc=%d n=%d" % (r, nd.value))
+        META["display_count"] = nd.value
+        disps = (c_void_p * nd.value)()
+        r = ctx_pv(ctx, 60, cast(disps, POINTER(c_void_p)))
+        if r != 0:
+            raise RuntimeError("displays rc=%d" % r)
+        disp = disps[0]
+        seq = [__SEQ_START__]
+        def inject(kind, x, y, label):
+            ev = c_void_p()
+            rc = -1
+            err = None
+            try:
+                rc = create_event(byref(ev))
+                if rc == 0:
+                    for prop, val in ((47, kind),  # TYPE = MTOUCH_TOUCH/RELEASE
+                                      (10, 10),  # DEVICE_INDEX
+                                      (73, 0),  # TOUCH_ID
+                                      (76, 1),  # TOUCH_ORIENTATION
+                                      (77, 1),  # TOUCH_PRESSURE
+                                      (112, 0),  # TOUCH_TYPE = FINGER
+                                      (79, seq[0])):  # SEQUENCE_ID
+                        v = c_int(val)
+                        rc = set_event_iv(ev, prop, byref(v))
+                        if rc != 0:
+                            break
+                if rc == 0:
+                    pos = (c_int * 2)(x, y)
+                    size = (c_int * 2)(5, 5)
+                    for prop, arr in ((35, pos),  # POSITION
+                                      (40, size),  # SIZE
+                                      (41, pos),  # SOURCE_POSITION
+                                      (42, size)):  # SOURCE_SIZE
+                        rc = set_event_iv(ev, prop, arr)
+                        if rc != 0:
+                            break
+                if rc == 0:
+                    rc = inject_event(disp, ev)
+            except Exception as exc:
+                rc = -1
+                err = "%s: %s" % (type(exc).__name__, exc)
+            finally:
+                if ev.value:
+                    try:
+                        destroy_event(ev)
+                    except Exception:
+                        pass
+            rec = {"type": label, "event_type": kind, "x": x, "y": y,
+                   "rc": rc, "seq": seq[0]}
+            if err:
+                rec["error"] = err
+            META["events"].append(rec)
+            seq[0] += 1
+            return rc
+        down_rc = -1
+        up_rc = -1
+        err = None
+        try:
+            down_rc = inject(100, X, Y, "touch")
+            if down_rc != 0:
+                err = "inject touch down failed"
+            else:
+                time.sleep(max(0, HOLD_MS) / 1000.0)
+        finally:
+            up_rc = inject(102, X, Y, "release")
+        if err is None and up_rc != 0:
+            err = "inject touch release failed"
+        if err:
+            raise RuntimeError(err)
+        if any(e["rc"] != 0 for e in META["events"]):
+            raise RuntimeError("one or more touch screen_inject_event calls failed")
         META["ok"] = True
     finally:
         if ctx.value:
@@ -1448,6 +1602,22 @@ def build_key_script(syms, action, hold_ms):
     )
 
 
+def build_touch_script(x, y, hold_ms):
+    if not isinstance(x, int) or not isinstance(y, int):
+        raise ValueError("invalid touch coordinates")
+    if x < 0 or y < 0 or x > CLICK_MAX_COORD or y > CLICK_MAX_COORD:
+        raise ValueError("touch coordinates out of range")
+    if not isinstance(hold_ms, int) or hold_ms < 0 or hold_ms > CLICK_HOLD_MAX_MS:
+        raise ValueError("invalid click hold-ms")
+    return (
+        TOUCH_SCRIPT
+        .replace("__X__", str(x))
+        .replace("__Y__", str(y))
+        .replace("__HOLD_MS__", str(hold_ms))
+        .replace("__SEQ_START__", str(1000 + (os.getpid() % 8000000)))
+    )
+
+
 def _as_text(value):
     if value is None:
         return ""
@@ -1790,6 +1960,56 @@ def run_root_key(host, syms, action, hold_ms):
             error = (_as_text(err).strip()[-500:]
                      or _as_text(out).strip()[-500:]
                      or "key helper failed (rc=%s)" % rc)
+        result["error"] = error
+        result["stderr_tail"] = _as_text(err)[-1000:]
+    return result
+
+
+def run_root_click(host, x, y, hold_ms):
+    started = time.monotonic()
+    script = build_touch_script(x, y, hold_ms)
+    try:
+        rc, out, err = run_plink_raw(
+            host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
+            timeout=CLICK_TIMEOUT)
+    except Exception as exc:
+        return {
+            "ok": False,
+            "method": "root_libscreen_screen_inject_event_touch",
+            "host": host,
+            "x": x, "y": y, "hold_ms": hold_ms,
+            "events": [],
+            "duration_ms": round((time.monotonic() - started) * 1000.0, 1),
+            "error": "transport error: %s" % exc,
+        }
+    duration_ms = round((time.monotonic() - started) * 1000.0, 1)
+    meta = parse_key_helper_output(out)
+    ok = bool(rc == 0 and isinstance(meta, dict) and meta.get("ok"))
+    result = {
+        "ok": ok,
+        "method": "root_libscreen_screen_inject_event_touch",
+        "permission": (
+            "root + libscreen %s context (flags=%s; provider context preferred, "
+            "window_manager fallback available)" % (
+                (meta or {}).get("context_name") or "unknown",
+                (meta or {}).get("context_flags"))),
+        "host": host,
+        "x": x, "y": y, "hold_ms": hold_ms,
+        "context_flags": (meta or {}).get("context_flags"),
+        "context_name": (meta or {}).get("context_name"),
+        "display_count": (meta or {}).get("display_count"),
+        "events": (meta or {}).get("events") or [],
+        "raw_rc": rc,
+        "duration_ms": duration_ms,
+    }
+    if not ok:
+        error = None
+        if isinstance(meta, dict):
+            error = meta.get("error")
+        if not error:
+            error = (_as_text(err).strip()[-500:]
+                     or _as_text(out).strip()[-500:]
+                     or "touch helper failed (rc=%s)" % rc)
         result["error"] = error
         result["stderr_tail"] = _as_text(err)[-1000:]
     return result
@@ -2524,6 +2744,36 @@ def print_human(result):
         if result.get("audit_error"):
             print("audit:   %s" % result["audit_error"])
         return
+    if kind == "click-event":
+        print("click:   %s x=%s y=%s hold_ms=%s host=%s" % (
+            "ok" if result.get("ok") else "failed", result.get("x"),
+            result.get("y"), result.get("hold_ms"), result.get("host")))
+        print("context: %s flags=%s events=%d duration_ms=%s" % (
+            result.get("context_name"), result.get("context_flags"),
+            len(result.get("events") or []), result.get("duration_ms")))
+        if result.get("error"):
+            print("error:   %s" % result["error"])
+        if result.get("audit_error"):
+            print("audit:   %s" % result["audit_error"])
+        return
+    if kind == "launch":
+        print("launch:  %s" % ("ok" if result.get("ok") else "failed"))
+        print("run_id:  %s" % result.get("run_id"))
+        print("label:   %s" % result.get("label"))
+        print("run dir: %s" % result.get("run_dir"))
+        print("core:    %s" % result.get("core_path"))
+        print("content: %s" % result.get("content_path"))
+        print("request: consumed=%s sha256=%s" % (
+            result.get("request_consumed"), result.get("request_sha256")))
+        bd = result.get("bardeploy") or {}
+        if bd:
+            print("bardeploy: ok=%s result=%s" % (bd.get("ok"), bd.get("result")))
+        ra = result.get("post_retroarch") or {}
+        if ra:
+            print("retroarch: running=%s pid=%s" % (ra.get("running"), ra.get("pid")))
+        if result.get("error"):
+            print("error:   %s" % result["error"])
+        return
     if kind:
         print("run_id:  %s" % result.get("run_id"))
         print("label:   %s" % result.get("label"))
@@ -2774,6 +3024,362 @@ def cmd_key(args):
             result["error"] = msg
     emit(result, args.json)
     return 0 if result.get("ok") else 1
+
+
+def cmd_click(args):
+    if args.x < 0 or args.y < 0 or args.x > CLICK_MAX_COORD or args.y > CLICK_MAX_COORD:
+        print("q10ctl: error: --x/--y must be 0..%d" % CLICK_MAX_COORD, file=sys.stderr)
+        return 2
+    if args.hold_ms < 0 or args.hold_ms > CLICK_HOLD_MAX_MS:
+        print("q10ctl: error: --hold-ms must be 0..%d" % CLICK_HOLD_MAX_MS,
+              file=sys.stderr)
+        return 2
+    label = args.label or "click"
+    conn, reachable = connect()
+    created = utc_now()
+    if not reachable:
+        result = {
+            "ok": False,
+            "kind": "click-event",
+            "host": None,
+            "connection": conn,
+            "label": label,
+            "x": args.x,
+            "y": args.y,
+            "hold_ms": args.hold_ms,
+            "events": [],
+            "created_utc": created,
+            "error": "device unreachable on all addresses",
+        }
+    else:
+        res = run_root_click(conn["host"], args.x, args.y, args.hold_ms)
+        res.update({
+            "kind": "click-event",
+            "label": label,
+            "connection": conn,
+            "created_utc": created,
+        })
+        result = res
+    audit = dict(result)
+    audit["schema"] = "q10ctl/click-event/1"
+    audit["tool"] = {"name": "q10ctl", "version": TOOL_VERSION}
+    audit["audit_path"] = str(INPUT_EVENTS_PATH)
+    audit_err = append_input_event(audit)
+    if audit_err:
+        result["ok"] = False
+        result["audit_error"] = audit_err
+        msg = "audit write failed: %s" % audit_err
+        if result.get("error"):
+            result["error"] = "%s; %s" % (result["error"], msg)
+        else:
+            result["error"] = msg
+    emit(result, args.json)
+    return 0 if result.get("ok") else 1
+
+
+def _launch_path_ok(path):
+    if not isinstance(path, str) or not path.startswith("/") \
+            or len(path) > LAUNCH_PATH_MAX or path == "/" or path.endswith("/"):
+        return False
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7f for ch in path):
+        return False
+    parts = path[1:].split("/")
+    return all(part not in ("", ".", "..") for part in parts)
+
+
+def validate_launch_core(value, profile=None):
+    profile = profile or PROFILE
+    raw = profile["core_path"] if value is None else value
+    if not isinstance(raw, str) or not raw:
+        raise ValueError("--core must be a core filename or absolute path")
+    if "/" not in raw:
+        raw = profile["data_dir"] + "/cores/" + raw
+    if not _launch_path_ok(raw):
+        raise ValueError("invalid --core path")
+    prefix = profile["data_dir"] + "/cores/"
+    if not raw.startswith(prefix):
+        raise ValueError("--core must be under %s" % prefix)
+    name = raw[len(prefix):]
+    if not name or "/" in name or not name.endswith(".so") or name == ".so":
+        raise ValueError("--core must be a direct .so file under data/cores")
+    return raw
+
+
+def validate_launch_content(value):
+    if not _launch_path_ok(value):
+        raise ValueError("invalid --content path")
+    if not any(value.startswith(root) and len(value) > len(root)
+               for root in LAUNCH_CONTENT_ROOTS):
+        raise ValueError(
+            "--content must be an absolute file under one of: " +
+            ", ".join(LAUNCH_CONTENT_ROOTS))
+    return value
+
+
+def build_launch_request(content_path, core_path):
+    text = "version=1\ncore=%s\ncontent=%s\n" % (core_path, content_path)
+    data = text.encode("utf-8")
+    if len(data) > LAUNCH_REQUEST_MAX_BYTES:
+        raise ValueError("launch request exceeds %d bytes" % LAUNCH_REQUEST_MAX_BYTES)
+    return data
+
+
+def write_launch_request(host, data_dir, request_bytes):
+    """Atomically install a one-shot launch request in appdata/data."""
+    request_text = request_bytes.decode("utf-8")
+    request_path = data_dir + "/" + LAUNCH_REQUEST_NAME
+    tmp_path = data_dir + "/." + LAUNCH_REQUEST_NAME + ".tmp"
+    qd = shlex.quote(data_dir)
+    qr = shlex.quote(request_path)
+    qt = shlex.quote(tmp_path)
+    script = (
+        "export PATH=/proc/boot:/base/bin:/base/usr/bin:/bin:/usr/bin:$PATH\n"
+        "if [ -e %s ] || [ -L %s ] || [ -e %s ] || [ -L %s ]; then "
+        "echo Q10CTL_LAUNCH_STATE_EXISTS; exit 4; fi\n"
+        "if [ ! -d %s ]; then echo Q10CTL_LAUNCH_NO_DATA_DIR; exit 5; fi\n"
+        "umask 022\n"
+        "cat > %s || exit 6\n"
+        "chmod 0644 %s || { rm -f %s; exit 7; }\n"
+        "mv %s %s || { rm -f %s; exit 8; }\n"
+        "echo Q10CTL_LAUNCH_WRITE_OK\n"
+        "cat %s\n"
+    ) % (qr, qr, qt, qt, qd, qt, qt, qt, qt, qr, qt, qr)
+    try:
+        rc, out, err = run_plink(
+            host, script, stdin_data=request_text, timeout=TRANSPORT_TIMEOUT)
+    except Exception as exc:
+        return {"ok": False, "request_path": request_path,
+                "error": "request transport error: %s" % exc}
+    expected = "Q10CTL_LAUNCH_WRITE_OK\n" + request_text
+    clean = _as_text(out).replace("\r\n", "\n")
+    ok = rc == 0 and clean == expected
+    result = {"ok": ok, "request_path": request_path, "tmp_path": tmp_path,
+              "write_rc": rc, "write_verified": ok}
+    if not ok:
+        detail = (_as_text(err).strip() or _as_text(out).strip())[-500:]
+        result["error"] = ("failed to write/verify launch request (rc=%s): %s"
+                           % (rc, detail))
+    return result
+
+
+def check_launch_request_present(host, data_dir):
+    request_path = data_dir + "/" + LAUNCH_REQUEST_NAME
+    qr = shlex.quote(request_path)
+    script = (
+        "export PATH=/proc/boot:/base/bin:/base/usr/bin:/bin:/usr/bin:$PATH\n"
+        "if [ -e %s ] || [ -L %s ]; then echo PRESENT; else echo ABSENT; fi\n"
+    ) % (qr, qr)
+    try:
+        rc, out, err = run_plink(host, script, timeout=TRANSPORT_TIMEOUT)
+    except Exception as exc:
+        return None, str(exc)
+    if rc != 0:
+        return None, (_as_text(err).strip() or _as_text(out).strip())[-300:]
+    clean = _as_text(out).replace("\r", "").strip()
+    if clean == "PRESENT":
+        return True, None
+    if clean == "ABSENT":
+        return False, None
+    return None, "unexpected request check output: %r" % clean[-200:]
+
+
+def run_bardeploy_launch(host, profile=None):
+    """Launch the installed BB10 app once via host BarDeploy -launchApp."""
+    profile = profile or PROFILE
+    password = os.environ.get("Q10_PASSWORD")
+    if not password:
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "Q10_PASSWORD environment variable is required"}
+    java = Path(JAVA8_BIN)
+    bb_host = BB10_DIR / "toolchain" / "bbndk" / BAR_DEPLOY_HOST
+    bar_jar = bb_host / BAR_DEPLOY_JAR_REL
+    security = BB10_DIR / JAVA8_SECURITY_REL
+    if not java.is_file():
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "Java 8 runtime not found: %s" % java}
+    if not bar_jar.is_file():
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "BarDeploy.jar not found: %s" % bar_jar}
+    if not security.is_file():
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "legacy Java 8 security properties not found: %s" % security}
+    env = os.environ.copy()
+    env["JAVA_TOOL_OPTIONS"] = (
+        "-Djava.security.properties=%s -Djdk.tls.client.protocols=TLSv1 "
+        "-Dhttps.protocols=TLSv1" % security)
+    cmd = [str(java), "-Djava.awt.headless=true", "-Xmx512M", "-jar",
+           str(bar_jar), "-launchApp", "-device", host,
+           "-password", password, "-package-fullname", profile["app_id"]]
+
+    def redact(text):
+        return _as_text(text).replace(password, "[REDACTED]")
+    try:
+        proc = subprocess.run(
+            cmd, cwd=str(bar_jar.parent), env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            text=True, errors="replace", timeout=LAUNCH_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "BarDeploy launch timed out after %ss" % LAUNCH_TIMEOUT}
+    except Exception as exc:
+        return {"ok": False, "method": "bar-deploy-launch",
+                "error": "BarDeploy execution failed: %s" % redact(str(exc))}
+    out = redact(proc.stdout or "")
+    err = redact(proc.stderr or "")
+    result_value = None
+    for line in out.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("result::"):
+            value = stripped[len("result::"):].strip()
+            if value:
+                result_value = value
+    ok = bool(proc.returncode == 0 and result_value)
+    res = {
+        "ok": ok,
+        "method": "bar-deploy-launch",
+        "rc": proc.returncode,
+        "result": result_value,
+        "launch_command": "BarDeploy -launchApp -package-fullname %s -device %s" % (
+            profile["app_id"], host),
+        "stdout_tail": out[-1000:],
+        "stderr_tail": err[-1000:],
+        "password_in_output": password in (proc.stdout or "") or password in (proc.stderr or ""),
+    }
+    if not ok:
+        last = (err.strip() or out.strip())[-500:]
+        res["error"] = "BarDeploy launch failed (rc=%s): %s" % (
+            proc.returncode, last or "missing result:: line")
+    return res
+
+
+def _launch_status_subset(status):
+    if not isinstance(status, dict):
+        return None
+    return {
+        "retroarch": status.get("retroarch"),
+        "logs": status.get("logs"),
+        "connection": status.get("connection"),
+    }
+
+
+def cmd_launch(args):
+    if not os.environ.get("Q10_PASSWORD"):
+        print("q10ctl: error: Q10_PASSWORD environment variable is required for launch",
+              file=sys.stderr)
+        return 2
+    label = args.label or "launch"
+    try:
+        content_path = validate_launch_content(args.content)
+        core_path = validate_launch_core(args.core, PROFILE)
+        request = build_launch_request(content_path, core_path)
+    except ValueError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 2
+    try:
+        with collection_lock("launch"):
+            status, reachable, conn = full_status()
+            if not reachable:
+                result = {
+                    "ok": False, "kind": "launch", "label": label,
+                    "core_path": core_path, "content_path": content_path,
+                    "error": "device unreachable on all addresses",
+                    "connection": conn,
+                }
+                emit(result, args.json)
+                return 1
+            run_id = make_run_id(label)
+            run_dir = TEST_RUNS_DIR / run_id
+            run_dir.mkdir(parents=True, exist_ok=False)
+            (run_dir / "launch-request.txt").write_bytes(request)
+            pre_status = _launch_status_subset(status)
+            write_result = None
+            bardeploy = None
+            post_status = None
+            request_present = None
+            request_present_error = None
+            request_consumed = None
+            error = None
+            ok = False
+            if (status.get("retroarch") or {}).get("running"):
+                error = "RetroArch is already running; refusing to write launch request"
+            else:
+                write_result = write_launch_request(
+                    conn["host"], PROFILE["data_dir"], request)
+                if not write_result.get("ok"):
+                    error = write_result.get("error") or "launch request write failed"
+                else:
+                    bardeploy = run_bardeploy_launch(conn["host"], PROFILE)
+                    if bardeploy.get("ok"):
+                        if LAUNCH_SETTLE_WAIT > 0:
+                            time.sleep(LAUNCH_SETTLE_WAIT)
+                    post_status, reachable2, _ = full_status()
+                    request_present, request_present_error = \
+                        check_launch_request_present(
+                            conn["host"], PROFILE["data_dir"])
+                    if request_present is not None:
+                        request_consumed = not request_present
+                    if bardeploy.get("ok"):
+                        if not reachable2:
+                            error = "device unreachable after launch"
+                        elif not (post_status.get("retroarch") or {}).get("running"):
+                            error = "RetroArch process is not running after launch"
+                        elif request_consumed is not True:
+                            error = ("launch request was not consumed"
+                                     + (": %s" % request_present_error
+                                        if request_present_error else ""))
+                        else:
+                            ok = True
+                    else:
+                        error = bardeploy.get("error") or "BarDeploy launch failed"
+            meta = {
+                "schema": SCHEMA,
+                "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
+                "run_id": run_id,
+                "label": label,
+                "kind": "launch",
+                "created_utc": utc_now(),
+                "run_dir": str(run_dir),
+                "connection": conn,
+                "profile": profile_identity(PROFILE),
+                "core_path": core_path,
+                "content_path": content_path,
+                "request_path": PROFILE["data_dir"] + "/" + LAUNCH_REQUEST_NAME,
+                "request_bytes": len(request),
+                "request_sha256": hashlib.sha256(request).hexdigest(),
+                "pre_status": pre_status,
+                "write_request": write_result,
+                "bardeploy": bardeploy,
+                "settle_wait_s": LAUNCH_SETTLE_WAIT,
+                "post_status": _launch_status_subset(post_status),
+                "request_present_after_launch": request_present,
+                "request_present_error": request_present_error,
+                "request_consumed": request_consumed,
+                "ok": ok,
+                "error": error,
+            }
+            _finish_run(run_dir, meta)
+            result = {
+                "ok": ok,
+                "kind": "launch",
+                "run_id": run_id,
+                "label": label,
+                "run_dir": str(run_dir),
+                "core_path": core_path,
+                "content_path": content_path,
+                "request_path": meta["request_path"],
+                "request_sha256": meta["request_sha256"],
+                "bardeploy": bardeploy,
+                "request_consumed": request_consumed,
+                "post_retroarch": ((post_status or {}).get("retroarch")),
+                "post_logs": ((post_status or {}).get("logs")),
+                "connection": conn,
+                "error": error,
+            }
+            emit(result, args.json)
+            return 0 if ok else 1
+    except RuntimeError as exc:
+        print("q10ctl: error: %s" % exc, file=sys.stderr)
+        return 1
 
 
 def cmd_capture(args):
@@ -3223,6 +3829,30 @@ def main(argv=None):
     p_key.add_argument("--label", default="key", help="audit label (default key)")
     p_key.add_argument("--json", action="store_true", help="emit JSON")
     p_key.set_defaults(func=cmd_key)
+
+    p_click = sub.add_parser(
+        "click", help="inject a single touch tap at screen coordinates via root libscreen")
+    p_click.add_argument("--x", type=int, required=True, help="screen x coordinate (0..4095)")
+    p_click.add_argument("--y", type=int, required=True, help="screen y coordinate (0..4095)")
+    p_click.add_argument("--hold-ms", type=int, default=CLICK_HOLD_DEFAULT_MS,
+                         help="touch hold milliseconds (default %d, max %d)" % (
+                             CLICK_HOLD_DEFAULT_MS, CLICK_HOLD_MAX_MS))
+    p_click.add_argument("--label", default="click", help="audit label (default click)")
+    p_click.add_argument("--json", action="store_true", help="emit JSON")
+    p_click.set_defaults(func=cmd_click)
+
+    p_launch = sub.add_parser(
+        "launch", help="write one-shot content request and launch the app once via BarDeploy")
+    p_launch.add_argument(
+        "--content", required=True,
+        help="absolute device content path under SD ROMs or shared retroarch content")
+    p_launch.add_argument(
+        "--core", default=None,
+        help="core filename under data/cores or absolute core path (default %s)" %
+             CURRENT_PROFILE["core_path"])
+    p_launch.add_argument("--label", default="launch", help="run label (default launch)")
+    p_launch.add_argument("--json", action="store_true", help="emit JSON")
+    p_launch.set_defaults(func=cmd_launch)
 
     p_logs = sub.add_parser("collect-logs", help="archive the current device log into a new run")
     p_logs.add_argument("--label", default=None, help="run label")

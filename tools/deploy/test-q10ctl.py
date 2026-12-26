@@ -119,7 +119,10 @@ def main():
     # DEVICE_TMP is gone and docs/script claim no device writes.
     check("DEVICE_TMP removed", not hasattr(mod, "DEVICE_TMP"))
     check("probe script has no temporary device path", "/tmp/q10_capture" not in mod.PROBE_SCRIPT)
-    check("script docstring has no device-write claim", "no device writes" in (mod.__doc__ or ""))
+    doc_norm = re.sub(r"\s+", " ", (mod.__doc__ or ""))
+    check("script docstring documents launch write boundary and generic tool rule",
+          "application-private one-shot launch request" in doc_norm
+          and "no per-game paths/coordinates/scripts are embedded" in doc_norm)
     check("status log missing is explicit when no candidate", mod.select_log_entry([]) is None)
 
     # Only allowed environment overrides have effect; sensitive/path/profile settings stay fixed.
@@ -1337,6 +1340,322 @@ def main():
                 mod.connect = old_connect
             check("cmd_key invalid key exits 2 without device connect",
                   rc_badkey == 2 and called["connect"] == 0)
+
+    # touch click script/command: single tap down+release with audit.
+    touch_script = mod.build_touch_script(580, 695, 80)
+    check("build_touch_script sets coordinates, touch/release event types and hold",
+          "X = 580" in touch_script and "Y = 695" in touch_script
+          and "HOLD_MS = 80" in touch_script
+          and "inject(100, X, Y, \"touch\")" in touch_script
+          and "inject(102, X, Y, \"release\")" in touch_script
+          and "(73, 0)" in touch_script and "(112, 0)" in touch_script
+          and "(35, pos)" in touch_script and "(41, pos)" in touch_script
+          and "(40, size)" in touch_script and "(42, size)" in touch_script
+          and touch_script.index("(47, kind)") < touch_script.index("(35, pos)"))
+    bad_click = False
+    try:
+        mod.build_touch_script(-1, 0, 80)
+    except ValueError:
+        bad_click = True
+    check("build_touch_script rejects out-of-range coordinates", bad_click)
+    called = {"connect": 0}
+    old_connect = mod.connect
+    mod.connect = lambda: (called.__setitem__("connect", 1) or ({"host": "x"}, True))
+    try:
+        rc_badclick = mod.cmd_click(types.SimpleNamespace(
+            x=5000, y=0, hold_ms=80, label="bad-click", json=True))
+    finally:
+        mod.connect = old_connect
+    check("cmd_click invalid coordinates exit 2 without device connect",
+          rc_badclick == 2 and called["connect"] == 0, (rc_badclick, called))
+    with tempfile.TemporaryDirectory() as td:
+        old_connect = mod.connect
+        old_raw = mod.run_plink_raw
+        old_audit = mod.INPUT_EVENTS_PATH
+        old_stdout = sys.stdout
+        mod.INPUT_EVENTS_PATH = Path(td) / "input-events.jsonl"
+        mod.connect = lambda: ({"host": "192.168.123.108"}, True)
+        seen_click = {}
+        def fake_click_plink(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
+            seen_click["remote_cmd"] = cmd
+            seen_click["script"] = stdin_bytes.decode("utf-8")
+            meta = {"ok": True, "context_flags": 2, "context_name": "input_provider",
+                    "display_count": 2, "events": [
+                        {"type": "touch", "event_type": 100, "x": 580, "y": 695,
+                         "rc": 0, "seq": 1000},
+                        {"type": "release", "event_type": 102, "x": 580, "y": 695,
+                         "rc": 0, "seq": 1001}]}
+            return 0, json.dumps(meta) + "\n", ""
+        mod.run_plink_raw = fake_click_plink
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_click = mod.cmd_click(types.SimpleNamespace(
+                    x=580, y=695, hold_ms=80, label="unit-click", json=True))
+        finally:
+            mod.connect = old_connect
+            mod.run_plink_raw = old_raw
+            mod.INPUT_EVENTS_PATH = old_audit
+            sys.stdout = old_stdout
+        click_res = json.loads(buf.getvalue())
+        click_audit = (Path(td) / "input-events.jsonl").read_text().splitlines()
+        check("cmd_click injects touch/release via root bootstrap and audits result",
+              rc_click == 0 and click_res.get("ok") is True
+              and click_res.get("kind") == "click-event"
+              and click_res.get("x") == 580 and click_res.get("y") == 695
+              and len(click_res.get("events", [])) == 2
+              and seen_click.get("remote_cmd") == mod.ROOT_PYTHON_REMOTE
+              and "X = 580" in seen_click.get("script", "")
+              and "Y = 695" in seen_click.get("script", "")
+              and len(click_audit) == 1
+              and json.loads(click_audit[0]).get("schema") == "q10ctl/click-event/1"
+              and json.loads(click_audit[0]).get("label") == "unit-click",
+              (rc_click, click_res, seen_click, click_audit))
+
+    # launch request validation/build helpers.
+    launch_content = "/accounts/1000/removable/sdcard/ROMS/Mrp/角色扮演/神兽传说.mrp"
+    launch_core = cur["core_path"]
+    check("launch validates allowed content roots and core basename/path",
+          mod.validate_launch_content(launch_content) == launch_content
+          and mod.validate_launch_core(None, cur) == cur["core_path"]
+          and mod.validate_launch_core("vmrp_libretro_qnx.so", cur) == cur["core_path"]
+          and mod.validate_launch_content(
+              "/accounts/1000/shared/misc/retroarch/content/game.mrp").endswith("game.mrp"))
+    for bad in ("/tmp/game.mrp", "relative/game.mrp",
+                "/accounts/1000/removable/sdcard/ROMS/../evil.mrp",
+                "/accounts/1000/removable/sdcard/ROMS//evil.mrp",
+                "/accounts/1000/removable/sdcard/ROMS/evil\n.mrp",
+                "/accounts/1000/removable/sdcard/ROMS/"):
+        rejected = False
+        try:
+            mod.validate_launch_content(bad)
+        except ValueError:
+            rejected = True
+        check("launch rejects invalid content path %r" % bad, rejected)
+    for bad_core in ("../evil.so", "/accounts/1000/shared/evil.so",
+                     cur["data_dir"] + "/cores/sub/evil.so",
+                     cur["data_dir"] + "/cores/evil.txt",
+                     cur["data_dir"] + "/cores/.so"):
+        rejected = False
+        try:
+            mod.validate_launch_core(bad_core, cur)
+        except ValueError:
+            rejected = True
+        check("launch rejects invalid core path %r" % bad_core, rejected)
+    req_bytes = mod.build_launch_request(
+        "/accounts/1000/removable/sdcard/ROMS/game.mrp", launch_core)
+    check("launch request format is versioned and deterministic",
+          req_bytes == ("version=1\ncore=%s\ncontent="
+                        "/accounts/1000/removable/sdcard/ROMS/game.mrp\n" % launch_core).encode("utf-8"))
+    # missing Q10_PASSWORD / invalid paths exit 2 before device connection.
+    old_pw = os.environ.pop("Q10_PASSWORD", None)
+    called = {"connect": 0}
+    old_connect = mod.connect
+    mod.connect = lambda: (called.__setitem__("connect", 1) or ({"host": "x"}, True))
+    try:
+        rc_nopw = mod.cmd_launch(types.SimpleNamespace(
+            content=launch_content, core=None, label="unit-launch", json=True))
+        os.environ["Q10_PASSWORD"] = "unit-secret-launch"
+        rc_badcontent = mod.cmd_launch(types.SimpleNamespace(
+            content="/tmp/evil.mrp", core=None, label="unit-launch", json=True))
+    finally:
+        mod.connect = old_connect
+        if old_pw is None:
+            os.environ.pop("Q10_PASSWORD", None)
+        else:
+            os.environ["Q10_PASSWORD"] = old_pw
+    check("cmd_launch requires Q10_PASSWORD and validates paths before connecting",
+          rc_nopw == 2 and rc_badcontent == 2 and called["connect"] == 0,
+          (rc_nopw, rc_badcontent, called))
+
+    # cmd_launch end-to-end: write request, launch once via BarDeploy, verify
+    # consumed/running, archive metadata without password.
+    with tempfile.TemporaryDirectory() as td:
+        old_runs = mod.TEST_RUNS_DIR
+        old_full = mod.full_status
+        old_plink = mod.run_plink
+        old_subproc = mod.subprocess.run
+        old_emit = mod.emit
+        old_wait = mod.LAUNCH_SETTLE_WAIT
+        old_pw = os.environ.get("Q10_PASSWORD")
+        old_stdout = sys.stdout
+        mod.TEST_RUNS_DIR = Path(td) / "test-runs"
+        mod.LAUNCH_SETTLE_WAIT = 0
+        os.environ["Q10_PASSWORD"] = "unit-secret-launch"
+        base_status = {
+            "retroarch": {"running": False, "pid": None, "name": None, "processes": []},
+            "logs": {"path": cur["log_dir"] + "/old.log", "size": 100},
+            "connection": {"success": True, "host": "192.168.123.108"},
+        }
+        post_status = {
+            "retroarch": {"running": True, "pid": 4242,
+                          "name": cur["app_id"],
+                          "processes": [{"pid": 4242, "name": cur["app_id"]}]},
+            "logs": {"path": cur["log_dir"] + "/new.log", "size": 200},
+            "connection": {"success": True, "host": "192.168.123.108"},
+        }
+        calls = {"full": 0, "write": 0, "check": 0, "launch": 0,
+                 "scripts": [], "cmds": []}
+        def fake_full():
+            calls["full"] += 1
+            return (base_status if calls["full"] == 1 else post_status,
+                    True, {"host": "192.168.123.108"})
+        def fake_plink(host, remote_cmd, stdin_data=None, timeout=None):
+            calls["scripts"].append(remote_cmd)
+            if "Q10CTL_LAUNCH_WRITE_OK" in remote_cmd:
+                calls["write"] += 1
+                assert stdin_data == mod.build_launch_request(launch_content, launch_core).decode("utf-8")
+                return 0, "Q10CTL_LAUNCH_WRITE_OK\n" + stdin_data, ""
+            calls["check"] += 1
+            return 0, "ABSENT\n", ""
+        def fake_subproc(cmd, **kwargs):
+            calls["launch"] += 1
+            calls["cmds"].append(list(cmd))
+            return types.SimpleNamespace(
+                returncode=0,
+                stdout="Info: Sending request: LAUNCH\nresult::4242\nInfo: done\n",
+                stderr="")
+        mod.full_status = fake_full
+        mod.run_plink = fake_plink
+        mod.subprocess.run = fake_subproc
+        mod.emit = lambda result, as_json: print(json.dumps(result))
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_launch = mod.cmd_launch(types.SimpleNamespace(
+                    content=launch_content, core=None, label="unit-launch", json=True))
+        finally:
+            mod.TEST_RUNS_DIR = old_runs
+            mod.full_status = old_full
+            mod.run_plink = old_plink
+            mod.subprocess.run = old_subproc
+            mod.emit = old_emit
+            mod.LAUNCH_SETTLE_WAIT = old_wait
+            if old_pw is None:
+                os.environ.pop("Q10_PASSWORD", None)
+            else:
+                os.environ["Q10_PASSWORD"] = old_pw
+            sys.stdout = old_stdout
+        launch_res = json.loads(buf.getvalue())
+        run_dir = Path(launch_res.get("run_dir", ""))
+        meta_text = (run_dir / "meta.json").read_text() if (run_dir / "meta.json").is_file() else ""
+        check("cmd_launch writes request, launches once, verifies consumed and archives without secret",
+              rc_launch == 0 and launch_res.get("ok") is True
+              and launch_res.get("request_consumed") is True
+              and calls["write"] == 1 and calls["launch"] == 1 and calls["full"] == 2
+              and "q10-launch-request" in calls["scripts"][0]
+              and "chmod 0644" in calls["scripts"][0]
+              and calls["cmds"] and "-launchApp" in calls["cmds"][0]
+              and cur["app_id"] in calls["cmds"][0]
+              and (run_dir / "launch-request.txt").is_file()
+              and (run_dir / "SHA256SUMS").is_file()
+              and "unit-secret-launch" not in json.dumps(launch_res)
+              and "unit-secret-launch" not in meta_text
+              and "unit-secret-launch" not in "\n".join(calls["scripts"]),
+              (rc_launch, launch_res, calls, meta_text[:500]))
+
+    # Running RetroArch rejects launch before writing request or invoking BarDeploy.
+    with tempfile.TemporaryDirectory() as td:
+        old_runs = mod.TEST_RUNS_DIR
+        old_full = mod.full_status
+        old_plink = mod.run_plink
+        old_subproc = mod.subprocess.run
+        old_emit = mod.emit
+        old_pw = os.environ.get("Q10_PASSWORD")
+        old_stdout = sys.stdout
+        mod.TEST_RUNS_DIR = Path(td) / "test-runs"
+        os.environ["Q10_PASSWORD"] = "unit-secret"
+        mod.full_status = lambda: ({
+            "retroarch": {"running": True, "pid": 99, "name": "x", "processes": []},
+            "logs": {"path": "x", "size": 1},
+            "connection": {"success": True},
+        }, True, {"host": "192.168.123.108"})
+        called = {"plink": 0, "subproc": 0}
+        mod.run_plink = lambda *a, **k: called.__setitem__("plink", called["plink"] + 1) or (0, "", "")
+        mod.subprocess.run = lambda *a, **k: called.__setitem__("subproc", called["subproc"] + 1) or types.SimpleNamespace(returncode=0, stdout="", stderr="")
+        mod.emit = lambda result, as_json: print(json.dumps(result))
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_running = mod.cmd_launch(types.SimpleNamespace(
+                    content=launch_content, core=None, label="unit-running", json=True))
+        finally:
+            mod.TEST_RUNS_DIR = old_runs
+            mod.full_status = old_full
+            mod.run_plink = old_plink
+            mod.subprocess.run = old_subproc
+            mod.emit = old_emit
+            if old_pw is None:
+                os.environ.pop("Q10_PASSWORD", None)
+            else:
+                os.environ["Q10_PASSWORD"] = old_pw
+            sys.stdout = old_stdout
+        running_res = json.loads(buf.getvalue())
+        check("cmd_launch refuses when RetroArch already running (no device write/launch)",
+              rc_running == 1 and running_res.get("ok") is False
+              and called["plink"] == 0 and called["subproc"] == 0
+              and "already running" in (running_res.get("error") or ""),
+              (rc_running, running_res, called))
+
+    # BarDeploy failure is not retried, secret is redacted, and request check recorded.
+    with tempfile.TemporaryDirectory() as td:
+        old_runs = mod.TEST_RUNS_DIR
+        old_full = mod.full_status
+        old_plink = mod.run_plink
+        old_subproc = mod.subprocess.run
+        old_emit = mod.emit
+        old_wait = mod.LAUNCH_SETTLE_WAIT
+        old_pw = os.environ.get("Q10_PASSWORD")
+        old_stdout = sys.stdout
+        mod.TEST_RUNS_DIR = Path(td) / "test-runs"
+        mod.LAUNCH_SETTLE_WAIT = 0
+        os.environ["Q10_PASSWORD"] = "unit-secret-leak-check"
+        mod.full_status = lambda: ({
+            "retroarch": {"running": False, "pid": None, "name": None, "processes": []},
+            "logs": {"path": "old", "size": 1},
+            "connection": {"success": True},
+        }, True, {"host": "192.168.123.108"})
+        def fake_plink_fail(host, remote_cmd, stdin_data=None, timeout=None):
+            if "Q10CTL_LAUNCH_WRITE_OK" in remote_cmd:
+                return 0, "Q10CTL_LAUNCH_WRITE_OK\n" + stdin_data, ""
+            return 0, "PRESENT\n", ""
+        mod.run_plink = fake_plink_fail
+        launches = {"n": 0}
+        def fake_subproc_fail(cmd, **kwargs):
+            launches["n"] += 1
+            return types.SimpleNamespace(
+                returncode=1,
+                stdout="Info: Launch failed for password unit-secret-leak-check\n",
+                stderr="Error: peer not authenticated unit-secret-leak-check\n")
+        mod.subprocess.run = fake_subproc_fail
+        mod.emit = lambda result, as_json: print(json.dumps(result))
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc_fail = mod.cmd_launch(types.SimpleNamespace(
+                    content=launch_content, core=None, label="unit-launch-fail", json=True))
+        finally:
+            mod.TEST_RUNS_DIR = old_runs
+            mod.full_status = old_full
+            mod.run_plink = old_plink
+            mod.subprocess.run = old_subproc
+            mod.emit = old_emit
+            mod.LAUNCH_SETTLE_WAIT = old_wait
+            if old_pw is None:
+                os.environ.pop("Q10_PASSWORD", None)
+            else:
+                os.environ["Q10_PASSWORD"] = old_pw
+            sys.stdout = old_stdout
+        fail_res = json.loads(buf.getvalue())
+        fail_dir = Path(fail_res.get("run_dir", ""))
+        fail_meta = (fail_dir / "meta.json").read_text() if (fail_dir / "meta.json").is_file() else ""
+        check("cmd_launch BarDeploy failure not retried and password redacted",
+              rc_fail == 1 and fail_res.get("ok") is False and launches["n"] == 1
+              and fail_res.get("bardeploy", {}).get("ok") is False
+              and "unit-secret-leak-check" not in json.dumps(fail_res)
+              and "unit-secret-leak-check" not in fail_meta
+              and fail_res.get("request_consumed") is False,
+              (rc_fail, fail_res, launches))
 
     print("Q10CTL_TESTS: %d passed, %d failed" % (PASS, FAIL))
     return 0 if FAIL == 0 else 1
