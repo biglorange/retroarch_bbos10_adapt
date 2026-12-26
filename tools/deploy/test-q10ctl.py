@@ -409,6 +409,233 @@ def run_keep_awake_script_fake(script, cleanup_mode="ok", cleanup_query_fails=Fa
     return code, ready, done, state
 
 
+def run_keep_awake_query_script_fake(script, keep_awakes=0, create_rc=0,
+                                     destroy_rc=0, prop_rc=0):
+    """Execute the read-only KEEP_AWAKES query helper with fake libscreen."""
+    state = {"destroyed": 0, "props": []}
+
+    class _Meta(type):
+        def __mul__(cls, count):
+            def make(*vals):
+                out = []
+                for i in range(count):
+                    v = vals[i] if i < len(vals) else 0
+                    out.append(v.value if hasattr(v, "value") else int(v))
+                return out
+            return make
+
+    class FakeCInt(metaclass=_Meta):
+        def __init__(self, value=0):
+            self.value = int(value)
+
+    class FakeCVoid(metaclass=_Meta):
+        def __init__(self):
+            self.value = 0
+
+    class Byref:
+        def __init__(self, obj):
+            self.obj = obj
+
+    class FakeFunction:
+        def __init__(self, name):
+            self.name = name
+
+        def __call__(self, *args):
+            name = self.name
+            if name == "screen_create_context":
+                if create_rc != 0:
+                    return create_rc
+                args[0].obj.value = 55
+                return 0
+            if name == "screen_destroy_context":
+                state["destroyed"] += 1
+                return destroy_rc
+            if name == "screen_get_context_property_iv":
+                if args[1] == 59:
+                    args[2].obj.value = 1
+                return 0
+            if name == "screen_get_context_property_pv":
+                if args[1] == 60:
+                    args[2][0] = "disp"
+                return 0
+            if name == "screen_get_display_property_iv":
+                state["props"].append(args[1])
+                if prop_rc != 0:
+                    return prop_rc
+                args[2].obj.value = keep_awakes
+                return 0
+            raise AssertionError("unexpected libscreen call %s" % name)
+
+    class FakeLib:
+        def __getattr__(self, name):
+            return FakeFunction(name)
+
+    fake_ctypes = types.ModuleType("ctypes")
+    fake_ctypes.c_int = FakeCInt
+    fake_ctypes.c_void_p = FakeCVoid
+    fake_ctypes.POINTER = lambda _x: _x
+    fake_ctypes.byref = lambda obj: Byref(obj)
+    fake_ctypes.cast = lambda obj, _typ: obj
+    fake_ctypes.CDLL = lambda _name: FakeLib()
+    old_ctypes = sys.modules.get("ctypes")
+    sys.modules["ctypes"] = fake_ctypes
+    buf = io.StringIO()
+    code = 0
+    try:
+        with contextlib.redirect_stdout(buf):
+            try:
+                exec(compile(script, "<keep-awake-query>", "exec"),
+                     {"__name__": "__main__"})
+            except SystemExit as exc:
+                code = exc.code if isinstance(exc.code, int) else 1
+    finally:
+        if old_ctypes is None:
+            sys.modules.pop("ctypes", None)
+        else:
+            sys.modules["ctypes"] = old_ctypes
+    meta = None
+    for line in buf.getvalue().splitlines():
+        if line.startswith("Q10CTL_KEEP_AWAKE_QUERY="):
+            meta = json.loads(line.split("=", 1)[1])
+    return code, meta, state
+
+
+FAKE_Q10_PLINK_SCRIPT = r'''#!/usr/bin/env python3
+import json, os, re, signal, sys, time
+
+args = sys.argv[1:]
+last = args[-1] if args else ""
+env = os.environ
+
+
+def log(msg):
+    path = env.get("Q10CTL_FAKE_PLINK_LOG")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(msg + "\n")
+
+
+if "Q10CTL_PROBE_OK" in last:
+    print("Q10CTL_PROBE_OK")
+    print("UNIT-HOST")
+    sys.exit(0)
+stdin_text = ""
+try:
+    stdin_text = sys.stdin.buffer.read().decode("utf-8", "replace")
+except Exception:
+    stdin_text = ""
+log("CALL remote=%r stdin_len=%d" % (last[:40], len(stdin_text)))
+
+if "DURATION_S = " in stdin_text and "Q10CTL_KEEP_AWAKE_READY=" in stdin_text:
+    pid = os.getpid()
+    pidfile = env.get("Q10CTL_FAKE_HELPER_PIDFILE")
+    if pidfile:
+        with open(pidfile, "w", encoding="utf-8") as fh:
+            fh.write(str(pid))
+    ready = {
+        "ok": True, "pid": pid, "ppid": os.getppid(), "duration_s": 60,
+        "keep_awakes_before": 0, "keep_awakes_after": 1,
+        "context_created": True, "window_created": True,
+        "context_rc": 0, "window_rc": 0,
+    }
+    print("Q10CTL_KEEP_AWAKE_READY=" + json.dumps(ready, sort_keys=True), flush=True)
+    if env.get("Q10CTL_FAKE_HELPER_EXIT") == "1":
+        sys.exit(0)
+    stop = {"flag": False}
+    def on_term(signum, frame):
+        stop["flag"] = True
+    signal.signal(signal.SIGTERM, on_term)
+    signal.signal(signal.SIGINT, on_term)
+    while not stop["flag"]:
+        try:
+            sys.stdout.write("\n")
+            sys.stdout.flush()
+        except Exception:
+            break
+        time.sleep(0.05)
+    done = {
+        "ok": True, "pid": pid, "ppid": os.getppid(), "duration_s": 60,
+        "keep_awakes_before": 0, "keep_awakes_after": 1,
+        "window_created": True, "context_created": True,
+        "window_destroyed": True, "context_destroyed": True,
+        "cleanup_baseline_confirmed": True, "keep_awakes_after_cleanup": 0,
+        "stop_reason": "signal",
+    }
+    if env.get("Q10CTL_FAKE_CLEANUP_BAD") == "1":
+        done.update({
+            "ok": False, "cleanup_baseline_confirmed": False,
+            "keep_awakes_after_cleanup": 1,
+            "error": "keep_awakes did not return to baseline (1 != 0)",
+        })
+    print("Q10CTL_KEEP_AWAKE_DONE=" + json.dumps(done, sort_keys=True), flush=True)
+    sys.exit(0 if done["ok"] else 1)
+
+m = re.search(r"kill -TERM (\d+)", stdin_text)
+if m:
+    try:
+        os.kill(int(m.group(1)), signal.SIGTERM)
+        print("Q10CTL_TERM_RC=0")
+    except Exception:
+        print("Q10CTL_TERM_RC=1")
+    sys.exit(0)
+
+if "Q10CTL_KEEP_AWAKE_QUERY=" in stdin_text:
+    ka = 1 if env.get("Q10CTL_FAKE_QUERY_STALE") == "1" else 0
+    obj = {"ok": True, "keep_awakes": ka, "context_created": True,
+           "context_destroyed": True, "context_rc": 0, "context_destroy_rc": 0}
+    print("Q10CTL_KEEP_AWAKE_QUERY=" + json.dumps(obj, sort_keys=True))
+    sys.exit(0)
+
+if "Q10CTL_HELPER_PRESENT" in stdin_text:
+    present = "1" if env.get("Q10CTL_FAKE_HELPER_PRESENT") == "1" else "0"
+    print("Q10CTL_HELPER_PRESENT=" + present)
+    sys.exit(0)
+
+if "Q10CTL_DEVSTATE_BEGIN" in stdin_text:
+    print("Q10CTL_DEVSTATE_BEGIN")
+    print("DEVICE_UTC=2026-12-26T14:00:00Z")
+    print("NAV_LOCKED=notLocked")
+    print("NAV_PAGE=Main")
+    print("NAV_IDLE=idle")
+    print("MEM_TOTAL_KB=2097152")
+    print("MEM_FREE_KB=1000000")
+    print("Q10CTL_DEVSTATE_END")
+    sys.exit(0)
+
+if "Q10CTL_BEGIN" in stdin_text:
+    print("Q10CTL_BEGIN")
+    print("HOSTNAME=UNIT-HOST")
+    print("CORE_EXISTS=0")
+    print("CFG_EXISTS=0")
+    print("LOG_DIR_EXISTS=0")
+    print("TOOL_GZIP=0")
+    print("TOOL_TAR=1")
+    print("Q10CTL_END")
+    sys.exit(0)
+
+if "Q10CTL_LIVE_BEGIN" in stdin_text:
+    m = re.search(r'NONCE="([0-9a-f]+)"', stdin_text)
+    nonce = m.group(1) if m else "deadbeef"
+    data = b"RetroArch [INFO] :: [nano_j2me] prof t=2000ms phase=RUN dt=2000ms insns 500.0M/s\n"
+    lines = [
+        "Q10CTL_LIVE_BEGIN", "HOSTNAME=UNIT-HOST", "LOG_PATH=", "LOG_NAME=",
+        "LOG_SIZE=0", "LOG_MTIME=", "LOG_FIRST_CKSUM=", "LOG_CHANGED=0",
+        "DATA_OFFSET=0", "DATA_LEN=%d" % len(data), "DATA_SKIPPED=0",
+        "NAV_LOCKED=notLocked", "NAV_PAGE=Main", "NAV_IDLE=idle",
+        "MEM_TOTAL_KB=2097152", "MEM_FREE_KB=1000000",
+        "RA_PID=1234", "RA_CPU=1.500|0.250",
+        "RA_map_size=0x100", "RA_map_phys=0x80", "RA_rss_wired=0x20",
+        "TOOL_GZIP=0", "TOOL_TAR=1", "RA_PROC=1234 RetroArch",
+    ]
+    out = ("\n".join(lines) + "\nQ10CTL_DATA_BEGIN_%s\n" % nonce).encode() + data
+    out += ("\nQ10CTL_DATA_END_%s\nQ10CTL_LIVE_END\n" % nonce).encode()
+    sys.stdout.buffer.write(out)
+    sys.stdout.buffer.flush()
+    sys.exit(0)
+sys.exit(0)
+'''
+
+
 def main():
     mod = load_module("q10ctl_test_main")
     cur = mod.CURRENT_PROFILE
@@ -2711,6 +2938,552 @@ def main():
                   and sig_res.get("local_ssh_terminated") is True
                   and sig_res.get("remote_cleanup_confirmed") is False,
                   (host_proc.returncode, child_alive, out_sig, err_sig))
+
+    # ------------------------------------------------------------------
+    # q10ctl 1.9: session, background keep-awake, device state and live metrics
+    # ------------------------------------------------------------------
+    check("q10ctl version is 1.9", mod.TOOL_VERSION == "1.9", mod.TOOL_VERSION)
+    check("QNX CPU time parser handles seconds/m/s/hms forms",
+          mod._parse_qnx_cpu_seconds("5.868") == 5.868
+          and abs(mod._parse_qnx_cpu_seconds("2m07s") - 127.0) < 1e-6
+          and abs(mod._parse_qnx_cpu_seconds("1h02m03s") - 3723.0) < 1e-6
+          and mod._parse_qnx_cpu_seconds("bad") is None
+          and mod._parse_qnx_cpu_seconds(None) is None)
+    check("QNX vmstat size parser handles hex pages",
+          mod._parse_qnx_size_bytes("0x27a0") == 0x27a0 * 4096
+          and mod._parse_qnx_size_bytes("0x100") == 0x100 * 4096
+          and mod._parse_qnx_size_bytes("x") is None)
+
+    # Read-only device state query parse + failure.
+    old_raw = mod.run_plink_raw
+    def fake_devstate(host, cmd, stdin_bytes=None, timeout=None, stdout_path=None):
+        return 0, (b"Q10CTL_DEVSTATE_BEGIN\nDEVICE_UTC=2026-12-26T14:00:00Z\n"
+                   b"NAV_LOCKED=notLocked\nNAV_PAGE=Main\nNAV_IDLE=idle\n"
+                   b"MEM_TOTAL_KB=2097152\nMEM_FREE_KB=1000000\n"
+                   b"Q10CTL_DEVSTATE_END\n"), ""
+    try:
+        mod.run_plink_raw = fake_devstate
+        ds = mod.read_device_state("192.168.123.108")
+    finally:
+        mod.run_plink_raw = old_raw
+    check("read_device_state parses navigator/memory fields",
+          ds.get("ok") is True and ds.get("is_device_locked") == "notLocked"
+          and ds.get("e_page") == "Main" and ds.get("idle_mode") == "idle"
+          and ds.get("mem_total_kb") == 2097152
+          and ds.get("mem_free_kb") == 1000000, ds)
+    mod.run_plink_raw = lambda *a, **k: (1, b"", "fail")
+    try:
+        ds_bad = mod.read_device_state("192.168.123.108")
+    finally:
+        mod.run_plink_raw = old_raw
+    check("read_device_state fails closed on SSH error",
+          ds_bad.get("ok") is False and bool(ds_bad.get("error")), ds_bad)
+
+    # Query script itself executes against fake libscreen and reports value.
+    qcode, qmeta, qstate = run_keep_awake_query_script_fake(
+        mod.KEEP_AWAKE_QUERY_SCRIPT, keep_awakes=1)
+    check("keep-awake query helper reads display 82 and destroys context",
+          qcode == 0 and qmeta.get("ok") is True
+          and qmeta.get("keep_awakes") == 1
+          and qmeta.get("context_created") is True
+          and qmeta.get("context_destroyed") is True
+          and qstate["props"] == [82] and qstate["destroyed"] == 1,
+          (qcode, qmeta, qstate))
+    qcode_bad, qmeta_bad, _ = run_keep_awake_query_script_fake(
+        mod.KEEP_AWAKE_QUERY_SCRIPT, keep_awakes=1, prop_rc=-1)
+    check("keep-awake query helper fails closed on property read failure",
+          qcode_bad == 1 and qmeta_bad.get("ok") is False
+          and "KEEP_AWAKES" in (qmeta_bad.get("error") or ""),
+          (qcode_bad, qmeta_bad))
+    qcode_d, qmeta_d, _ = run_keep_awake_query_script_fake(
+        mod.KEEP_AWAKE_QUERY_SCRIPT, keep_awakes=0, destroy_rc=-1)
+    check("keep-awake query helper fails closed on context destroy failure",
+          qcode_d == 1 and qmeta_d.get("ok") is False
+          and qmeta_d.get("context_destroyed") is False,
+          (qcode_d, qmeta_d))
+
+    # Query host paths / cleanup verification cases.
+    def fake_query_resp(obj_text):
+        return lambda host, cmd, stdin_bytes=None, timeout=None, stdout_path=None: (
+            0, b"Q10CTL_KEEP_AWAKE_QUERY=" + obj_text.encode() + b"\n", "")
+    mod.run_plink_raw = fake_query_resp(json.dumps({
+        "ok": True, "keep_awakes": 0, "context_created": True,
+        "context_destroyed": True}))
+    try:
+        q = mod.query_keep_awakes("192.168.123.108")
+    finally:
+        mod.run_plink_raw = old_raw
+    check("query_keep_awakes parses independent query response",
+          q.get("ok") is True and q.get("keep_awakes") == 0, q)
+    mod.run_plink_raw = fake_query_resp(json.dumps({"ok": False, "error": "x"}))
+    try:
+        q_bad = mod.query_keep_awakes("192.168.123.108")
+    finally:
+        mod.run_plink_raw = old_raw
+    check("query_keep_awakes fails closed on helper failure",
+          q_bad.get("ok") is False, q_bad)
+
+    ready_v = {"ok": True, "pid": 4321, "keep_awakes_before": 0,
+               "keep_awakes_after": 1, "window_created": True,
+               "context_created": True}
+    done_v = {"ok": True, "pid": 4321, "keep_awakes_before": 0,
+              "keep_awakes_after": 1, "window_destroyed": True,
+              "context_destroyed": True, "cleanup_baseline_confirmed": True,
+              "keep_awakes_after_cleanup": 0, "stop_reason": "signal"}
+    def with_cleanup_mocks(query_obj, proc_obj, fn):
+        old_q, old_p = mod.query_keep_awakes, mod.query_helper_process
+        mod.query_keep_awakes = lambda host: dict(query_obj)
+        mod.query_helper_process = lambda host, pid: dict(proc_obj)
+        try:
+            return fn()
+        finally:
+            mod.query_keep_awakes, mod.query_helper_process = old_q, old_p
+    v_ok = with_cleanup_mocks(
+        {"ok": True, "keep_awakes": 0},
+        {"ok": True, "pid": 4321, "present": False},
+        lambda: mod.verify_keep_awake_cleanup("192.168.123.108", ready_v, done_v))
+    check("cleanup verification passes strict baseline + process gone",
+          v_ok.get("ok") is True and v_ok.get("baseline") == 0, v_ok)
+    v_stale = with_cleanup_mocks(
+        {"ok": True, "keep_awakes": 1},
+        {"ok": True, "pid": 4321, "present": False},
+        lambda: mod.verify_keep_awake_cleanup("192.168.123.108", ready_v, done_v))
+    check("cleanup verification fails when independent KEEP_AWAKES stale",
+          v_stale.get("ok") is False
+          and v_stale["checks"]["independent_baseline_match"] is False, v_stale)
+    v_proc = with_cleanup_mocks(
+        {"ok": True, "keep_awakes": 0},
+        {"ok": True, "pid": 4321, "present": True},
+        lambda: mod.verify_keep_awake_cleanup("192.168.123.108", ready_v, done_v))
+    check("cleanup verification fails when helper process remains",
+          v_proc.get("ok") is False
+          and v_proc["checks"]["helper_process_gone"] is False, v_proc)
+    v_done_bad = with_cleanup_mocks(
+        {"ok": True, "keep_awakes": 0},
+        {"ok": True, "pid": 4321, "present": False},
+        lambda: mod.verify_keep_awake_cleanup(
+            "192.168.123.108", ready_v,
+            dict(done_v, cleanup_baseline_confirmed=False)))
+    check("cleanup verification fails when helper DONE unconfirmed",
+          v_done_bad.get("ok") is False
+          and v_done_bad["checks"]["cleanup_baseline_confirmed"] is False,
+          v_done_bad)
+
+    # Live probe additions: script includes device/process fields and parser
+    # extracts them into poll records.
+    live_script = mod.build_live_probe_script(mod.PROFILE, 0, "", "abcdef0123456789")
+    check("live probe script includes navigator and RetroArch metric queries",
+          "NAV_LOCKED" in live_script and "NAV_PAGE" in live_script
+          and "MEM_TOTAL_KB" in live_script and "RA_CPU" in live_script
+          and "map_phys" in live_script and "RA_$_key" in live_script)
+    live_fields = base_fields(cur["log_dir"] + "/retroarch-20261226-140000-1234.log",
+                              10, 0, b"", changed=1)
+    live_fields.update({
+        "NAV_LOCKED": "notLocked", "NAV_PAGE": "Main", "NAV_IDLE": "idle",
+        "MEM_TOTAL_KB": "2097152", "MEM_FREE_KB": "1000000",
+        "RA_PID": "1234", "RA_CPU": "2m07s|5.868",
+        "RA_map_size": "0x606c", "RA_map_phys": "0x27a0",
+        "RA_rss_wired": "0x29a",
+    })
+    parsed_live = mod.parse_live_output(
+        make_live_bytes(nonce, live_fields, b""), nonce)
+    check("live parser extracts device state and process CPU/memory metrics",
+          parsed_live["device_state"].get("is_device_locked") == "notLocked"
+          and parsed_live["device_state"].get("mem_free_kb") == 1000000
+          and parsed_live["process_metrics"].get("pid") == 1234
+          and abs(parsed_live["process_metrics"].get("cpu_user_s") - 127.0) < 1e-6
+          and abs(parsed_live["process_metrics"].get("cpu_sys_s") - 5.868) < 1e-6
+          and parsed_live["process_metrics"].get("map_phys_bytes") == 0x27a0 * 4096,
+          (parsed_live.get("device_state"), parsed_live.get("process_metrics")))
+    live_st = mod.new_live_state("run-metrics")
+    rec_m, ev_m = mod.update_live_state(live_st, {
+        "procs": [{"pid": 1234, "name": "RetroArch"}],
+        "log_path": live_fields["LOG_PATH"],
+        "log_name": os.path.basename(live_fields["LOG_PATH"]),
+        "log_size": 10, "log_mtime": "1", "log_first_cksum": "a 256",
+        "log_changed": 1, "data_offset": 0, "data_len": 0, "data_skipped": 0,
+        "data": b"", "bytes_received": 100,
+        "device_state": parsed_live["device_state"],
+        "process_metrics": parsed_live["process_metrics"],
+    }, "run-metrics", 0, "2026-12-26T14:00:00Z")
+    check("live poll record carries device/process metrics and epoch",
+          rec_m.get("device_state", {}).get("e_page") == "Main"
+          and rec_m.get("process_metrics", {}).get("pid") == 1234
+          and isinstance(rec_m.get("collected_epoch"), float), rec_m)
+    check("live filter recognizes nano_j2me prof lines as performance",
+          mod.classify_live_line(
+              "RetroArch [INFO] :: [nano_j2me] prof t=2000ms phase=RUN dt=2000ms") == "performance")
+
+    # Process-level fake plink used by session/background tests.
+    with tempfile.TemporaryDirectory(prefix="q10ctl-v19-") as td:
+        td = Path(td)
+        fake_plink = td / "fake_plink.py"
+        fake_plink.write_text(FAKE_Q10_PLINK_SCRIPT, encoding="utf-8")
+        fake_plink.chmod(0o755)
+        base_env = dict(os.environ)
+        base_env["PLINK"] = str(fake_plink)
+
+        # Background keep-awake: start -> status -> stop -> cleanup verified.
+        env_bg = dict(base_env)
+        env_bg["Q10CTL_FAKE_PLINK_LOG"] = str(td / "bg-plink.log")
+        env_bg["Q10CTL_FAKE_HELPER_PIDFILE"] = str(td / "bg-helper.pid")
+        old_runs = mod.__dict__.get("TEST_RUNS_DIR")
+        bg_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "keep-awake", "--background",
+             "--duration", "10", "--label", "bg-unit", "--json"],
+            capture_output=True, text=True, env=env_bg, timeout=30)
+        try:
+            bg_res = json.loads(bg_proc.stdout)
+        except Exception:
+            bg_res = {}
+        check("keep-awake --background starts detached supervisor and returns active",
+              bg_proc.returncode == 0 and bg_res.get("ok") is True
+              and bg_res.get("kind") == "keep-awake-background"
+              and bg_res.get("state") == "active"
+              and bg_res.get("ready", {}).get("keep_awakes_after") == 1
+              and Path(bg_res.get("state_file", "/nonexistent")).is_file(),
+              (bg_proc.returncode, bg_res, bg_proc.stderr[-500:]))
+        bg_run_id = bg_res.get("run_id")
+        bg_run_dir = Path(bg_res.get("run_dir", "/nonexistent"))
+        st_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "keep-awake", "--status",
+             "--run-id", str(bg_run_id), "--json"],
+            capture_output=True, text=True, env=env_bg, timeout=15)
+        try:
+            st_res = json.loads(st_proc.stdout)
+        except Exception:
+            st_res = {}
+        check("keep-awake --status reports active background supervisor",
+              st_proc.returncode == 0 and st_res.get("ok") is True
+              and st_res.get("state") == "active"
+              and st_res.get("supervisor_alive") is True, (st_proc.returncode, st_res))
+        stop_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "keep-awake", "--stop",
+             "--run-id", str(bg_run_id), "--json"],
+            capture_output=True, text=True, env=env_bg, timeout=35)
+        try:
+            stop_res = json.loads(stop_proc.stdout)
+        except Exception:
+            stop_res = {}
+        check("keep-awake --stop gracefully terminates helper and confirms cleanup",
+              stop_proc.returncode == 0 and stop_res.get("ok") is True
+              and stop_res.get("state") == "stopped"
+              and stop_res.get("cleanup_confirmed") is True
+              and stop_res.get("done", {}).get("cleanup_baseline_confirmed") is True
+              and (bg_run_dir / "keep-awake-done.json").is_file()
+              and (bg_run_dir / "SHA256SUMS").is_file(),
+              (stop_proc.returncode, stop_res, stop_proc.stderr[-500:]))
+        status_after = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "keep-awake", "--status", "--json"],
+            capture_output=True, text=True, env=env_bg, timeout=15)
+        try:
+            sa_res = json.loads(status_after.stdout)
+        except Exception:
+            sa_res = {}
+        check("keep-awake --status lists no active runs after stop",
+              status_after.returncode == 0 and sa_res.get("ok") is True
+              and sa_res.get("active_count") == 0
+              and any(r.get("run_id") == bg_run_id
+                      and r.get("state") == "stopped"
+                      for r in sa_res.get("runs") or []), sa_res)
+
+        # Background cleanup failure must fail closed and report state failed.
+        env_bg_bad = dict(base_env)
+        env_bg_bad["Q10CTL_FAKE_CLEANUP_BAD"] = "1"
+        bad_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "keep-awake", "--background",
+             "--duration", "10", "--label", "bg-bad", "--json"],
+            capture_output=True, text=True, env=env_bg_bad, timeout=30)
+        try:
+            bad_res = json.loads(bad_proc.stdout)
+        except Exception:
+            bad_res = {}
+        # helper still becomes active; stop should fail closed on bad cleanup.
+        bad_stop = None
+        if bad_res.get("ok") and bad_res.get("run_id"):
+            bad_stop_proc = subprocess.run(
+                [sys.executable, str(Q10CTL_PATH), "keep-awake", "--stop",
+                 "--run-id", bad_res["run_id"], "--json"],
+                capture_output=True, text=True, env=env_bg_bad, timeout=35)
+            try:
+                bad_stop = json.loads(bad_stop_proc.stdout)
+            except Exception:
+                bad_stop = {}
+            bad_rc = bad_stop_proc.returncode
+        else:
+            bad_rc = bad_proc.returncode
+        check("keep-awake background bad cleanup fails closed",
+              bad_res.get("ok") is True and bad_rc != 0
+              and isinstance(bad_stop, dict) and bad_stop.get("ok") is False
+              and bad_stop.get("cleanup_confirmed") is False,
+              (bad_res, bad_rc, bad_stop))
+
+        # Session: success archives command output, pre/post state, keep-awake
+        # lifecycle and cleanup verification; command failure still cleans up.
+        env_s = dict(base_env)
+        env_s["Q10CTL_FAKE_PLINK_LOG"] = str(td / "session-plink.log")
+        env_s["Q10CTL_FAKE_HELPER_PIDFILE"] = str(td / "session-helper.pid")
+        child_lock_script = (
+            "import importlib.machinery, importlib.util; "
+            "loader=importlib.machinery.SourceFileLoader('q10ctl', %r); "
+            "spec=importlib.util.spec_from_loader('q10ctl', loader); "
+            "mod=importlib.util.module_from_spec(spec); loader.exec_module(mod); "
+            "cm=mod.collection_lock('child-command'); cm.__enter__(); "
+            "cm.__exit__(None, None, None); print('session-command-ok')"
+            % str(Q10CTL_PATH))
+        s_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-unit",
+             "--duration", "10", "--json", "--",
+             sys.executable, "-c", child_lock_script],
+            capture_output=True, text=True, env=env_s, timeout=40)
+        try:
+            s_res = json.loads(s_proc.stdout)
+        except Exception:
+            s_res = {}
+        s_run_dir = Path(s_res.get("run_dir", "/nonexistent"))
+        s_meta = (json.loads((s_run_dir / "meta.json").read_text(encoding="utf-8"))
+                  if (s_run_dir / "meta.json").is_file() else {})
+        check("session wraps host command with keep-awake and archives results",
+              s_proc.returncode == 0 and s_res.get("ok") is True
+              and s_res.get("kind") == "session"
+              and s_res.get("test_rc") == 0
+              and s_res.get("keep_awake", {}).get("cleanup_confirmed") is True
+              and s_res.get("keep_awake", {}).get("done", {}).get(
+                  "cleanup_baseline_confirmed") is True
+              and (s_run_dir / "session" / "test.log").read_text(
+                  encoding="utf-8").strip() == "session-command-ok"
+              and (s_run_dir / "session" / "device-pre.json").is_file()
+              and (s_run_dir / "session" / "device-post.json").is_file()
+              and (s_run_dir / "session" / "keep-awake-cleanup.json").is_file()
+              and (s_run_dir / "SHA256SUMS").is_file()
+              and s_meta.get("kind") == "automation-session"
+              and s_meta.get("ok") is True
+              and s_meta.get("session", {}).get("test_rc") == 0,
+              (s_proc.returncode, s_res, s_proc.stderr[-800:]))
+
+        fail_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-fail",
+             "--duration", "10", "--json", "--",
+             sys.executable, "-c", "import sys; print('will-fail'); sys.exit(3)"],
+            capture_output=True, text=True, env=env_s, timeout=40)
+        try:
+            fail_res = json.loads(fail_proc.stdout)
+        except Exception:
+            fail_res = {}
+        fail_dir = Path(fail_res.get("run_dir", "/nonexistent"))
+        fail_meta = (json.loads((fail_dir / "meta.json").read_text(encoding="utf-8"))
+                     if (fail_dir / "meta.json").is_file() else {})
+        check("session command failure archives failure and still cleans keep-awake",
+              fail_proc.returncode == 1 and fail_res.get("ok") is False
+              and fail_res.get("test_rc") == 3
+              and fail_res.get("keep_awake", {}).get("cleanup_confirmed") is True
+              and fail_meta.get("ok") is False
+              and (fail_dir / "session" / "test.log").read_text(
+                  encoding="utf-8").strip() == "will-fail",
+              (fail_proc.returncode, fail_res, fail_proc.stderr[-500:]))
+
+        # Session: keep-awake helper lost early -> command terminated, fail closed.
+        env_lost = dict(base_env)
+        env_lost["Q10CTL_FAKE_HELPER_EXIT"] = "1"
+        lost_pid = td / "lost-child.pid"
+        lost_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-lost",
+             "--duration", "10", "--json", "--",
+             sys.executable, "-c",
+             "import os,time; open(%r,'w').write(str(os.getpid())); time.sleep(30)"
+             % str(lost_pid)],
+            capture_output=True, text=True, env=env_lost, timeout=40)
+        try:
+            lost_res = json.loads(lost_proc.stdout)
+        except Exception:
+            lost_res = {}
+        lost_alive = False
+        if lost_pid.is_file():
+            try:
+                os.kill(int(lost_pid.read_text()), 0)
+                lost_alive = True
+            except Exception:
+                pass
+        check("session fails closed and terminates command if keep-awake exits early",
+              lost_proc.returncode == 1 and lost_res.get("ok") is False
+              and "keep-awake" in (lost_res.get("error") or "")
+              and not lost_alive,
+              (lost_proc.returncode, lost_res, lost_proc.stderr[-500:]))
+
+        # Session timeout: kills command, cleans keep-awake, exit 124.
+        to_pid = td / "timeout-child.pid"
+        to_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-timeout",
+             "--duration", "1", "--json", "--",
+             sys.executable, "-c",
+             "import os,time; open(%r,'w').write(str(os.getpid())); time.sleep(30)"
+             % str(to_pid)],
+            capture_output=True, text=True, env=env_s, timeout=40)
+        try:
+            to_res = json.loads(to_proc.stdout)
+        except Exception:
+            to_res = {}
+        to_alive = False
+        if to_pid.is_file():
+            try:
+                os.kill(int(to_pid.read_text()), 0)
+                to_alive = True
+            except Exception:
+                pass
+        check("session timeout exits 124, stops command and cleans keep-awake",
+              to_proc.returncode == 124 and to_res.get("ok") is False
+              and to_res.get("timeout") is True
+              and to_res.get("test_rc") is not None
+              and to_res.get("keep_awake", {}).get("cleanup_confirmed") is True
+              and not to_alive,
+              (to_proc.returncode, to_res, to_proc.stderr[-500:]))
+
+        # Session SIGINT: kills command, cleans keep-awake, exits 130.
+        int_pid = td / "int-child.pid"
+        int_proc = subprocess.Popen(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-int",
+             "--duration", "20", "--json", "--",
+             sys.executable, "-c",
+             "import os,time; open(%r,'w').write(str(os.getpid())); time.sleep(30)"
+             % str(int_pid)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env_s)
+        deadline = time.monotonic() + 12.0
+        while time.monotonic() < deadline and not int_pid.is_file():
+            if int_proc.poll() is not None:
+                break
+            time.sleep(0.05)
+        time.sleep(0.2)
+        int_proc.send_signal(signal.SIGINT)
+        int_out, int_err = int_proc.communicate(timeout=40)
+        try:
+            int_res = json.loads(int_out)
+        except Exception:
+            int_res = {}
+        int_alive = False
+        if int_pid.is_file():
+            try:
+                os.kill(int(int_pid.read_text()), 0)
+                int_alive = True
+            except Exception:
+                pass
+        check("session SIGINT exits 130, stops command and cleans keep-awake",
+              int_proc.returncode == 130 and int_res.get("ok") is False
+              and int_res.get("interrupted") is True
+              and int_res.get("interrupted_signal") == int(signal.SIGINT)
+              and int_res.get("keep_awake", {}).get("cleanup_confirmed") is True
+              and not int_alive,
+              (int_proc.returncode, int_res, int_err[-500:]))
+
+        # Session SIGTERM follows the same interrupt cleanup path.
+        term_pid = td / "term-child.pid"
+        term_proc = subprocess.Popen(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-term",
+             "--duration", "20", "--json", "--",
+             sys.executable, "-c",
+             "import os,time; open(%r,'w').write(str(os.getpid())); time.sleep(30)"
+             % str(term_pid)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env_s)
+        deadline = time.monotonic() + 12.0
+        while time.monotonic() < deadline and not term_pid.is_file():
+            if term_proc.poll() is not None:
+                break
+            time.sleep(0.05)
+        time.sleep(0.2)
+        term_proc.send_signal(signal.SIGTERM)
+        term_out, term_err = term_proc.communicate(timeout=40)
+        try:
+            term_res = json.loads(term_out)
+        except Exception:
+            term_res = {}
+        term_alive = False
+        if term_pid.is_file():
+            try:
+                os.kill(int(term_pid.read_text()), 0)
+                term_alive = True
+            except Exception:
+                pass
+        check("session SIGTERM exits 130, stops command and cleans keep-awake",
+              term_proc.returncode == 130 and term_res.get("ok") is False
+              and term_res.get("interrupted") is True
+              and term_res.get("interrupted_signal") == int(signal.SIGTERM)
+              and term_res.get("keep_awake", {}).get("cleanup_confirmed") is True
+              and not term_alive,
+              (term_proc.returncode, term_res, term_err[-500:]))
+
+        # Session with live polling archives poll records with new metrics.
+        env_p = dict(base_env)
+        env_p["Q10CTL_FAKE_PLINK_LOG"] = str(td / "session-poll-plink.log")
+        poll_proc = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-poll",
+             "--duration", "10", "--poll-interval", "2", "--json", "--",
+             sys.executable, "-c", "import time; time.sleep(2.4)"],
+            capture_output=True, text=True, env=env_p, timeout=40)
+        try:
+            poll_res = json.loads(poll_proc.stdout)
+        except Exception:
+            poll_res = {}
+        poll_dir = Path(poll_res.get("run_dir", "/nonexistent"))
+        poll_recs = []
+        polls_file = poll_dir / "live" / "live-polls.jsonl"
+        if polls_file.is_file():
+            poll_recs = [json.loads(line) for line in
+                         polls_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+        check("session --poll-interval archives live metrics alongside command",
+              poll_proc.returncode == 0 and poll_res.get("ok") is True
+              and poll_res.get("live", {}).get("polls", 0) >= 1
+              and any(r.get("process_metrics", {}) and
+                      r.get("process_metrics", {}).get("pid") == 1234
+                      for r in poll_recs),
+              (poll_proc.returncode, poll_res, poll_proc.stderr[-500:]))
+
+        # Session cleanup verification failure fails closed.
+        env_q = dict(base_env)
+        env_q["Q10CTL_FAKE_QUERY_STALE"] = "1"
+        bad_sess = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "sess-stale",
+             "--duration", "10", "--json", "--", sys.executable, "-c", "pass"],
+            capture_output=True, text=True, env=env_q, timeout=40)
+        try:
+            bad_sess_res = json.loads(bad_sess.stdout)
+        except Exception:
+            bad_sess_res = {}
+        check("session fails closed when independent cleanup baseline is stale",
+              bad_sess.returncode == 1 and bad_sess_res.get("ok") is False
+              and bad_sess_res.get("keep_awake", {}).get("cleanup_confirmed") is False,
+              (bad_sess.returncode, bad_sess_res, bad_sess.stderr[-500:]))
+
+        # Invalid args rejected before device operations.
+        bad_args = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--duration", "0", "--",
+             sys.executable, "-c", "pass"], capture_output=True, text=True,
+            env=base_env, timeout=15)
+        no_cmd = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--label", "x"],
+            capture_output=True, text=True, env=base_env, timeout=15)
+        bad_poll = subprocess.run(
+            [sys.executable, str(Q10CTL_PATH), "session", "--poll-interval", "1",
+             "--", sys.executable, "-c", "pass"], capture_output=True, text=True,
+            env=base_env, timeout=15)
+        check("session invalid args exit 2 without device work",
+              bad_args.returncode == 2 and no_cmd.returncode == 2
+              and bad_poll.returncode == 2,
+              (bad_args.returncode, no_cmd.returncode, bad_poll.returncode))
+
+        # cleanup lock stays released after session runs
+        try:
+            # background run dirs were archived under the temp? They used the
+            # real TEST_RUNS_DIR (ignored out/logs/test-runs); verify lock file
+            # only via an in-process lock check with an isolated test-runs root.
+            old_test_runs = mod.TEST_RUNS_DIR
+            with tempfile.TemporaryDirectory(prefix="q10ctl-lock-") as lock_td:
+                mod.TEST_RUNS_DIR = Path(lock_td) / "runs"
+                with mod.collection_lock("unit-after-session"):
+                    pass
+            mod.TEST_RUNS_DIR = old_test_runs
+            lock_ok = True
+        except Exception:
+            lock_ok = False
+        check("collection lock usable after session tests", lock_ok)
 
     print("Q10CTL_TESTS: %d passed, %d failed" % (PASS, FAIL))
     return 0 if FAIL == 0 else 1

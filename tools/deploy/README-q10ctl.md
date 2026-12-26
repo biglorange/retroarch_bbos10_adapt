@@ -1,6 +1,6 @@
 # q10ctl — Q10 capture, root libscreen screenshot/key/touch and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`/`swipe`/`drag`/`multitouch`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）以及需要密码/凭据的锁屏、系统凭据、未知界面仍按规范人工处理；无凭据屏幕锁定允许按 Q10 规范 §5 有限上滑解锁（每锁屏事件最多 2 次；仅限无凭据上滑锁屏，密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`）。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key` 与 `click`/`swipe`/`drag`/`multitouch` 为已审计的通用输入注入（触摸手势共享同一有界 pointer 事件引擎）；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`/`swipe`/`drag`/`multitouch`、有界 `keep-awake` 及 Host 侧 `session`/后台保持唤醒）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）以及需要密码/凭据的锁屏、系统凭据、未知界面仍按规范人工处理；无凭据屏幕锁定允许按 Q10 规范 §5 有限上滑解锁（每锁屏事件最多 2 次；仅限无凭据上滑锁屏，密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`）。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key` 与 `click`/`swipe`/`drag`/`multitouch` 为已审计的通用输入注入（触摸手势共享同一有界 pointer 事件引擎）；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
 Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
 Commands:
@@ -24,6 +24,11 @@ q10ctl multitouch --pointer <id:x,y> [--pointer ...] [--move <id:x,y> ...]
             [--duration-ms <ms>] [--steps <n>] [--hold-ms <ms>]
             [--end-hold-ms <ms>] [--label <label>] [--json]
 q10ctl keep-awake [--duration <seconds>] [--label <label>] [--json]
+q10ctl keep-awake --background [--duration <seconds>] [--label <label>] [--json]
+q10ctl keep-awake --stop [--run-id <id>] [--json]
+q10ctl keep-awake --status [--run-id <id>] [--json]
+q10ctl session --label <label> [--duration <seconds>] [--poll-interval <seconds>]
+               [--json] -- <host-command...>
 q10ctl launch --content <device-path> [--core <name-or-path>]
            [--label <label>] [--json]
 q10ctl capture --label <label> [--no-screenshot] [--json]
@@ -39,6 +44,11 @@ authorized action. Touch gestures share one bounded pointer-event engine.
 `keep-awake` creates one bounded transparent root libscreen window with
 `KEEP_AWAKE` idle mode while active; it writes no device files and changes no
 persistent config, and stops on duration expiry or signal/connection close.
+`keep-awake --background` runs a detached bounded Host supervisor for active
+continuous wake during remote debugging/continuous tests (`--status`/`--stop`
+manage it and verify cleanup); `session` wraps one bounded Host test command
+with automatic keep-awake start/stop, device-state capture, interrupt cleanup,
+optional live polling and a local run archive.
 `launch` writes one application-private one-shot request file (validated
 content/core paths) and invokes BarDeploy `-launchApp` once. `live` + `finalize` implement the two-phase runtime
 performance collection policy:
@@ -284,7 +294,7 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation (`q10ctl` 1.8): root SSH launches existing system Python 3.2
+- Implementation (`q10ctl` 1.9): root SSH launches existing system Python 3.2
   via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
   /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
   script main paths to trusted paths). `on` grants only the process-scoped
@@ -484,8 +494,11 @@ python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
   `BLOCKED — MANUAL INPUT REQUIRED`, and passwordless swipe success is not
   extrapolated to password lock screens. Current device configuration (user
   confirmed; no device operations in closure): picture unlock restored,
-  auto-lock timeout 1 hour; future anti-lock optimization requires separate
-  explicit authorization and does not exist today. Data/saves restored and
+  auto-lock timeout 1 hour at that Phase 3 snapshot (current device config is
+  auto-lock 2 minutes per `PROJECT-STATE.md`/`Q10-DEVICE-OPERATIONS.md`; the
+  historical Phase 3 value is retained as dated evidence); future anti-lock
+  optimization requires separate explicit authorization and does not exist
+  today. Data/saves restored and
   375-entry inventory (372 saves + 3 config/history files) verified identical;
   tests: q10ctl 208/0, selfcheck 59/0/1 skipped, RetroArch host regressions +
   keymap PASS, build check/test PASS. Full report:
@@ -545,6 +558,79 @@ python3 tools/deploy/q10ctl keep-awake --duration 600 --label long-test --json
   `remote_cleanup_confirmed=false` (remote cleanup is expected via closed
   stdout/heartbeat or PPID change but must be verified separately, e.g. by a
   follow-up query).
+
+### Host background keep-awake and session automation (q10ctl 1.9)
+
+```sh
+# Active continuous Host-side wake for remote debugging/continuous tests
+# (detached bounded supervisor; default 1800 s, max 14400 s)
+python3 tools/deploy/q10ctl keep-awake --background --duration 3600 \
+  --label remote-debug --json
+python3 tools/deploy/q10ctl keep-awake --status --json
+python3 tools/deploy/q10ctl keep-awake --stop --run-id <run_id> --json
+
+# Bounded test command with automatic keep-awake lifecycle and archive
+python3 tools/deploy/q10ctl session --label smoke --duration 120 \
+  --poll-interval 10 --json -- <host-command...>
+```
+
+- **Background keep-awake (`keep-awake --background`)**: the parent process
+  verifies reachability, creates `out/logs/test-runs/<run_id>/` with
+  `meta.json`/`state.json`, starts a detached local supervisor (own session,
+  single-owner lock `.q10ctl.keep-awake.lock`), waits for the helper READY and
+  returns only when state is `active`. The supervisor hosts the same bounded
+  remote `KEEP_AWAKE` helper (one 16x16 transparent window), continuously
+  monitors it, stops on duration expiry or supervisor SIGINT/SIGTERM, sends a
+  targeted remote `kill -TERM <helper pid>` for graceful DONE cleanup, then
+  independently queries display `KEEP_AWAKES` through a fresh root libscreen
+  context and confirms the recorded helper pid is gone from `/proc`. Archive
+  contains `state.json`, `meta.json`, `supervisor.log`, `keep-awake-helper.log`,
+  ready/done JSON, `cleanup-verification.json`, `SHA256SUMS`. `--status` is
+  host-side read-only state inspection (active list + recent runs); `--stop`
+  signals the supervisor and waits for the archived result, failing closed if
+  DONE, independent baseline, or helper-process verification fails (a forced
+  kill path is recorded as failed, with independent evidence). It writes no
+  device files/PPS/config and needs no `Q10_PASSWORD`; duration remains bounded
+  `1..14400 s` (default `1800 s`); only one background supervisor may be active.
+- **Session (`session`)**: validates command/duration/poll interval before any
+  device access, creates an `automation-session` run archive, records read-only
+  device status + navigator/memory state (`session/device-pre.json`,
+  `device-state-pre.json`), starts one automatic keep-awake helper, runs the
+  Host command with stdout/stderr captured in `session/test.log` (new process
+  session; stdin `/dev/null`), and always stops/verifies keep-awake cleanup on
+  normal completion, command failure, helper loss, duration limit, SIGINT or
+  SIGTERM. Command process group is terminated (SIGTERM then bounded SIGKILL)
+  on interrupt/timeout/helper loss. After cleanup it records post device
+  status/state and writes `meta.json` + `SHA256SUMS`. Exit codes: `0` only when
+  command rc=0, session keep-awake READY/DONE verified, independent cleanup
+  baseline matches, and post device state succeeds; `1` other failure or
+  test rc non-zero, `2` usage, `124` session duration limit reached, `130`
+  interrupted by SIGINT/SIGTERM. Session intentionally does not
+  hold the collection lock so the wrapped Host command can itself call
+  `q10ctl launch`/`key`/`screenshot`/`live` etc. and is not blocked by a parent
+  collector; run `finalize --run-id <id> --user-confirmed` after the session
+  ends when a complete log archive is required. `--poll-interval` enables
+  existing low-frequency `live_poll_once` polling into `live/` (2..60 s,
+  default off); it is auxiliary evidence, not a replacement for final complete
+  log capture. **Output caveat**: the wrapped command's stdout/stderr is
+  archived verbatim to `session/test.log` without credential redaction and
+  without a size cap (Host-local, git-ignored). Operators must not run
+  commands that echo `Q10_PASSWORD` or other credentials inside `session`;
+  `q10ctl launch` itself redacts secrets from its own output. SIGKILL (`kill
+  -9`) cannot be caught: if a `session`/`keep-awake` Host process or its
+  supervisor is SIGKILLed, an orphaned SSH helper may hold the transparent
+  `KEEP_AWAKE` window until its bounded duration expires (max 14400 s), and
+  cleanup should be verified/recovered explicitly.
+- **Live device/process metrics**: each live poll record now also carries
+  `collected_epoch`, `device_state` (`is_device_locked`/`e_page`/`idle_mode`/
+  `mem_total_kb`/`mem_free_kb` from navigator state and `/proc/meminfo`) and,
+  when a RetroArch process exists, `process_metrics` (`pid`, cumulative QNX
+  `cpu_user_s`/`cpu_sys_s` parsed from `pidin -p <pid> -F "%u|%v"`,
+  `map_size_bytes`/`map_phys_bytes`/`rss_wired_bytes` from `/proc/<pid>/vmstat`
+  hex pages). All reads are low-frequency, bounded and read-only; `prof` lines
+  from a diagnostic core are classified as `performance` events. No new
+  device files, daemons, PPS writes, persistent settings, or higher poll limits
+  were added.
 
 ## Direct content launch (`launch`)
 
@@ -715,7 +801,7 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result (q10ctl 1.8): `test-q10ctl.py` 234 passed, 0 failed
+  Current result (q10ctl 1.9): `test-q10ctl.py` 267 passed, 0 failed
   (covering raw BGRA channel-order/stride/padding conversion, CAP/SYM key
   event properties, shared touch engine/click/swipe/drag/multitouch
   events/order/bounds/audit/fail-closed paths, launch
@@ -724,6 +810,24 @@ choosing root libscreen.
   and audit-failure tests);
   `selfcheck.sh` 59 passed, 0 failed, 1 skipped (known concurrent-prune
   limitation).
+- Q10 remote automation control validation (2026-12-26, q10ctl 1.9): offline
+  tests cover fake-libscreen KEEP_AWAKES query helper, device-state parsing,
+  strict cleanup verification (DONE/independent KEEP_AWAKES/helper pid),
+  live metric parsing/classification, process-level background
+  start/status/stop/fail-closed paths, and session success/failure/helper-loss/
+  timeout/SIGINT/SIGTERM/live-poll/cleanup-failure/invalid-arg paths (`267/0`).
+  Real Q10 smoke: `keep-awake --background` active (`KEEP_AWAKES` 0→1),
+  `--status` active supervisor, `--stop` rc=0 with helper DONE
+  (`cleanup_baseline_confirmed=true`), independent query `keep_awakes=0`,
+  helper pid gone; `session --poll-interval 4` ran a Host command that launched
+  Java Pac-Man (`nano_j2me`) and exited via `key escape`, archived pre/post
+  device state, keep-awake READY/DONE/cleanup verification, live poll records
+  with real RetroArch `process_metrics` (`pid`, CPU seconds, ~19.7 MB
+  `map_phys_bytes`, ~132.8 MB `map_size_bytes`) and `finalize --user-confirmed`
+  completed the full log archive (`status=complete`, checks true). Test-created
+  saves/content history were restored to the pre-test 375-item baseline
+  (`1424324192/8330`, cfg `671725410/51449`, options `2923845768/2959`).
+  Detailed report: `docs/archive/management/Q10-REMOTE-AUTOMATION-KEEP-AWAKE-20261226.md`.
 - Real Q10 validation (2026-12-25) is recorded in
   `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
   Q10: new-BAR unified file logs, `status`/`live` polling, real log growth and
