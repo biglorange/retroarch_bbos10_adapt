@@ -9,9 +9,9 @@
 - [`../README.md`](../README.md) — 项目介绍、组件、快速开始与导航。
 - [`../PROJECT-STATE.md`](../PROJECT-STATE.md) — **唯一权威当前状态**（当前维护源码基线、2026-12-24/25/26 维护事实、正式 BAR、遗留分类、授权边界、历史入口）。
 - [`../AGENTS.md`](../AGENTS.md) — Agent 必读入口与操作规则摘要。
-- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — Agent 详细策略（任务生命周期、文档治理、版本引用、运行时参数、缺失软件与工具处理、临时文件与工作产物存放、设备运行时性能采集通用规则 §14、Agent 协作与独立审查、上下文/检查点、Compaction/Token 成本、证据式调试、验证、报告、授权）。
-- [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作规范（涉及 Q10 前强制阅读）**：人机边界、默认手工打开/系统与截图授权及任务明确授权且限次审计的 `q10ctl launch`/`key`/`click` 自动化例外、直接启动白名单请求、人工交接、工具真实能力与游戏无关约束、Q10 运行时性能采集规范 §10（测试期本地完整日志 + 低频过滤实时信息、测试结束后一次性校验归档）。
-- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` CLI 说明与限制（`status`/`live`/`finalize`/`screenshot`/`key`/`click`/`launch`/`capture`/`collect-logs`；`status`/归档/截图设备只读，`key`/`click` 通过 root libscreen 注入并审计，`launch` 写应用私有一次性启动请求并经 BarDeploy 启动一次且不修改配置/列表；默认不自动控制/不处理系统 Allow，任务明确授权且确认界面时允许有界自动化；测试期实时增量过滤与测试后完整日志校验归档）。
+- [`operations/AGENT-POLICY.md`](operations/AGENT-POLICY.md) — 跨任务治理与工作流细则（任务生命周期、文档治理/权威分工、版本引用、运行时参数、缺失软件与工具处理、临时文件、设备性能采集通用规则 §14、Agent 协作与独立审查、上下文/检查点、Token 成本、证据式调试、验证与报告）。Q10 操作/权限规则只链接 `Q10-DEVICE-OPERATIONS.md`。
+- [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) — **Q10 真机操作/权限/能力唯一权威（涉及 Q10 前强制阅读）**：任务授权与权限分级（任务授权内常规只读/有界测试自动化不再逐条要求开发者/root 权限；敏感写操作需任务明确点名；锁屏/凭据/真实系统确认人工交接）、已验证的 root libscreen 截图（标准路径、不触发系统 Allow）、直接启动、键盘/触摸注入、工具矩阵与真实限制、数据备份恢复、限次/异常停止、Q10 运行时性能采集规范 §10。
+- [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) — `q10ctl` 1.6 CLI/实现/验证细节（九命令：`status`/`live`/`finalize`/`screenshot`/`key`/`click`/`launch`/`capture`/`collect-logs`；root libscreen 截图/按键/触摸实现，白名单一次性启动请求与父目录符号链接拒绝，审计/归档/退出码，实时增量过滤与测试后完整日志校验归档，历史真机验证记录）。权限与安全规则以 `Q10-DEVICE-OPERATIONS.md` 为准。
 
 ## 当前项目文档（结构与构建）
 

@@ -8,7 +8,7 @@ BlackBerry 10 / Q10 RetroArch 1.3.6.3-ES2 适配与维护根仓库，包含项�
 
 **项目状态：`PROJECT-CLOSED / MAINTENANCE-ONLY`**（M11 最终验证基线冻结，不创建 M13；仅在明确授权的新维护任务中继续）。
 
-当前基线、2026-12-24 维护事实、正式 BAR 身份、遗留分类与授权边界统一维护在唯一权威状态文件：
+当前基线、近期维护事实、正式 BAR 身份、遗留分类与授权边界统一维护在唯一权威状态文件：
 
 - [`PROJECT-STATE.md`](PROJECT-STATE.md)
 

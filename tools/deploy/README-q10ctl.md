@@ -1,6 +1,6 @@
 # q10ctl — Q10 capture, root libscreen screenshot/key/touch and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。设备操作仍需当前任务明确授权。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发系统 Allow 弹窗）；`key`/`click` 仅在明确授权下作显式按键/触摸验证、已知界面确认或有界自动化测试（每次写本地审计）；`launch` 仅在明确授权自动化时按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）和锁屏/凭据/未知界面仍按规范处理。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key`/`click` 为已审计的通用输入注入；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
 Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
 Commands:
@@ -52,10 +52,11 @@ performance collection policy:
 
 No device daemon, no device temporary directory, no arbitrary device writes
 (`launch` writes only the app-private one-shot request), no arbitrary
-RetroArch start/stop/kill/reboot, no playlist/config modification. Automated
-sequences/known-dialog confirmation require explicit current-task
-authorization, bounded attempts and audit; lock screen/password/unknown
-permission prompts still require manual handoff. `q10ctl` is intentionally
+RetroArch start/stop/kill/reboot, no playlist/config modification. Within a
+Q10-authorized task, bounded automated sequences and known-dialog confirmation
+are allowed with audit/evidence per Q10-DEVICE-OPERATIONS.md; lock
+screen/password/unknown permission prompts and real system security
+confirmations still require manual handoff. `q10ctl` is intentionally
 game-agnostic: no per-game paths/coordinates/automation scripts are embedded.
 
 ## Requirements and connection policy
@@ -264,7 +265,7 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation (`q10ctl` 1.5): root SSH launches existing system Python 3.2
+- Implementation (`q10ctl` 1.6): root SSH launches existing system Python 3.2
   via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
   /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
   script main paths to trusted paths). `on` grants only the process-scoped
@@ -305,11 +306,11 @@ python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 - `--json` emits the result JSON; failure returns exit code `3` and records
   `screenshot.status = "failed"` with reason. Do not loop retries.
 - This path does **not** call `/base/bin/screencapture`, does not write PPS
-  dialog state, and does not trigger/click the system `Allow` dialog. System
-  v1.5 authorization is explicit; default manual `Allow` boundary remains per
-  `Q10-DEVICE-OPERATIONS.md` §6.1 (explicit task-authorized observed dialog
-  confirmation exception). Root capture is not a substitute for system
-  authorization and never auto-confirms dialogs.
+  dialog state, and does not trigger or require the system `Allow` dialog.
+  Root libscreen capture is the standard q10ctl screenshot path within an
+  authorized task; the system `screencapture` path is not used by q10ctl and
+  its own confirmation dialog is outside this mechanism (never auto-confirmed
+  by q10ctl).
 
 ## Root key injection (`key`)
 
@@ -401,9 +402,9 @@ python3 tools/deploy/q10ctl click --x 360 --y 360 --label tap-center --json
   screen to the game title screen (SHA256 `f474df89...`). Earlier attempts with
   only touch id/type/source-position returned rc=0 but produced no UI change;
   a property order error (arrays before TYPE) returned rc=-1 before injection.
-  These failures remain in `.work/q10-phase0-followup/`. System
-  `screencapture` `Allow` flow and credential/lock-screen automation remain out
-  of scope.
+  These failures remain in `.work/q10-phase0-followup/`. The system
+  `screencapture` path is not used by q10ctl; credential/lock-screen automation
+  remains out of scope and requires manual handoff.
 
 ## Direct content launch (`launch`)
 
@@ -495,9 +496,8 @@ failed/not usable, `4` final archive created but evidence incomplete.
   stdin to the trusted system interpreter; no file is written on Q10.
 - `libscreen` display-manager screenshot (`screen_read_display`) and input
   provider (`screen_inject_event`) both returned 0 under root; system
-  `Allow` dialogs remain manual by default and are not touched by `q10ctl`
-  unless an explicit task-authorized, screenshot-observed confirmation is
-  invoked through `key`/`click` (Phase 1 did not exercise that chain).
+  `screencapture`/PPS Allow dialog is never invoked by root libscreen capture;
+  q10ctl does not call `/base/bin/screencapture` or touch the system dialog.
 
 ### Root libscreen screenshot vs simulated-key system screenshot
 
@@ -575,11 +575,12 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result: `test-q10ctl.py` 165 passed, 0 failed (including raw BGRA
-  channel-order/stride/padding conversion, CAP/SYM key event properties,
-  touch click touch/release properties/order/audit, launch path/request/
-  BarDeploy/redaction/refusal tests, metadata pixel-order/length/format
-  fail-closed checks, partial key failure release and audit-failure tests);
+  Current result (q10ctl 1.6): `test-q10ctl.py` 165 passed, 0 failed
+  (covering raw BGRA channel-order/stride/padding conversion, CAP/SYM key
+  event properties, touch click touch/release properties/order/audit, launch
+  path/request/BarDeploy/redaction/refusal tests, metadata
+  pixel-order/length/format fail-closed checks, partial key failure release
+  and audit-failure tests);
   `selfcheck.sh` 59 passed, 0 failed, 1 skipped (known concurrent-prune
   limitation).
 - Real Q10 validation (2026-12-25) is recorded in
@@ -644,14 +645,15 @@ choosing root libscreen.
   directory/daemon, no kill/reboot, no config/playlist modification, no
   arbitrary UI automation.
 - Never moved/deleted/modified: original logs, core dumps, configs, core
-  `.so`, game files, system security policy; test artifacts/content_history
-  restored from backup and `gsscs` save tree verified unchanged.
-- Default game open remains manual; direct launch requires explicit task
-  authorization and whitelisted content/core, one-shot request and bounded
-  attempts. Unknown dialogs/lock screen/credentials still require manual
-  handoff; automated confirmation only for observed known dialogs under
-  explicit authorization. No game-specific logic/coordinates are embedded in
-  the tool.
+  `.so`, game files, system security policy, historical backups; test-affected
+  config/history/saves are restored from backup and verified.
+- Authorization follows Q10-DEVICE-OPERATIONS.md §1: within an explicitly
+  Q10-authorized task, routine read-only checks and bounded test automation
+  run without per-command developer/root gates; sensitive writes/installs
+  require task-level explicit authorization; lock screen/credentials/unknown
+  dialogs/real system security confirmations require manual handoff. Direct
+  launch uses whitelisted content/core, one-shot request and bounded attempts;
+  no game-specific logic/coordinates are embedded in the tool.
 - Host-side lock prevents overlapping collectors; failed polls/finalization
   preserve prior valid data and append error attempts; failed screenshots stay
   in local archive metadata and are not retried in a loop.

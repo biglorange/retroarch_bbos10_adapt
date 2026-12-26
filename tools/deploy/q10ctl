@@ -37,15 +37,20 @@ Safety boundaries enforced by this tool:
     per-game paths/coordinates/scripts are embedded.
   * The original logs, core, config, saved data and game files are never moved,
     modified or deleted; `launch` never edits config/playlists/history.
+  * Operation is scoped by the current task's Q10 authorization and the tiered
+    permission model in docs/operations/Q10-DEVICE-OPERATIONS.md: routine
+    read-only checks and bounded test automation (screenshot/launch/key/click)
+    are allowed within an authorized task without per-command developer/root
+    gates; sensitive writes/installs still need explicit task authorization.
   * No kill/reboot, no core dump collection, no unbounded GUI automation or
-    retry loop. Automated sequences and known-dialog confirmation require
-    explicit current-task authorization, bounded attempts and evidence.
+    retry loop. Automated sequences and known-dialog confirmation are bounded,
+    audited and require current-task authorization; lock screen/credentials/
+    unknown dialogs still stop for manual handoff.
   * Root screenshot uses the existing QNX libscreen display-manager context
-    (`screen_read_display`) through the system Python and does not click or
-    bypass a pending system dialog; system Allow dialogs remain manual by
-    default (explicit task-authorized, screenshot-confirmed bounded exception).
-    `key`/`click` use a root QNX input-provider context (`screen_inject_event`)
-    and are audited locally on every invocation.
+    (`screen_read_display`) through the system Python; it does not call
+    `screencapture`, does not write PPS, and does not trigger or require the
+    system Allow dialog. `key`/`click` use a root QNX input-provider context
+    (`screen_inject_event`) and are audited locally on every invocation.
 
 Exit codes:
     0  success
@@ -77,7 +82,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.5"
+TOOL_VERSION = "1.6"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -231,8 +236,9 @@ SCREENSHOT_TOOL = {
     ],
     "system_dialog": "none; does not call screencapture or touch PPS dialog",
     "limitations": (
-        "explicit task authorization only; one capture per authorized invocation; "
-        "never automatic/looped; no snapshot demo or screencapture app"
+        "task-authorized bounded test use; each capture writes a new Host run "
+        "archive; no unbounded polling/loop; does not call the system screencapture "
+        "or snapshot demo"
     ),
 }
 
