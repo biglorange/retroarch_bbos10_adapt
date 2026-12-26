@@ -84,7 +84,8 @@
 - `q10ctl key` / `q10ctl click` 已真机验证（RetroArch 菜单切换、游戏自身声音提示确认、通用按键注入）。在已授权测试计划内可执行有界自动化验证序列，每个按键/点击都写本地审计；坐标/键值必须由命令参数显式传入，工具实现保持游戏无关。
 - 执行前检查当前界面截图或已有证据，只对确认的已知界面操作；涉及未知界面/弹窗/锁屏/凭据/破坏性按钮必须停止交接；按键/点击后记录截图/日志结果并评估状态变化。
 - 同一动作/序列无界面效果时最多按限次分析（第 2 次须有新证据/修复），不得连续盲试；输入注入退出码 0 不等于 UI 行为符合预期。
-- 输入映射/核心实现事实（当前源与真机验证结果）见本任务 Phase 2 报告及 `projects/retroarch`/`projects/java`/`projects/mrp` 源码；不同核心/游戏结果不得互相推断。
+- **已验证输入兼容性（2026-12-26 Phase 2）**：MRP《神兽传说》经 `q10ctl launch` + `key`/`click` 验证四向/确认/取消/软键/RetroArch 热键/触摸；Java core 通过《植物大战僵尸》《贪吃蛇3》《Pac-Man》验证键盘/游戏按键，并经 `multitouchdemo.jar` fixture 验证修复后的指针计数/坐标（单指；修复见 `projects/retroarch` `bad00947c`）。不同游戏支持差异、QNX keymap LUT 限制（Tab/Escape 等）与未测项见 [`../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md)；不得把单一核心/游戏结果推断到其他内容。
+- 输入映射/核心实现事实以 `projects/retroarch`/`projects/java`/`projects/mrp` 源码与实测日志为准；不同核心/游戏结果不得互相推断。
 
 ### 4.3 截图检查点
 

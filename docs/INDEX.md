@@ -25,6 +25,7 @@
 
 ## 近期维护与历史归档
 
+- [`archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md) — 2026-12-26 Q10 规范/权限整合与 Phase 2 游戏输入兼容性验证：权限分级（任务授权内常规只读/有界自动化无需逐条开发者/root 门槛；敏感写操作需任务点名；锁屏/凭据/真实系统确认人工交接）、root 截图无需 Allow、直接启动标准路径；MRP《神兽传说》与 Java（植物大战僵尸/贪吃蛇3/Pac-Man）方向/确认/取消/功能键真机映射；QNX pointer count/touch_map/MOVE 修复 `bad00947c` 与 `multitouchdemo` 真机验证；新 dev BAR `build-20261226-134618` 安装与运行时验证、Java live logger 真机确认；用户数据恢复与最终状态；测试 165/0、selfcheck 59/0/1 skipped、build check/test PASS 与独立审查记录（Java 游戏级触摸受限/未测项）。
 - [`archive/management/PROJECT-STATE-HISTORY-20261224.md`](archive/management/PROJECT-STATE-HISTORY-20261224.md) — 原根 `PROJECT-STATE.md` 完整历史原文归档（2026-12-24 前全部维护/阶段记录；非当前权威状态）。
 - [`archive/management/TASK_STATE-HISTORY-20261224.md`](archive/management/TASK_STATE-HISTORY-20261224.md) — 原根 `TASK_STATE.md` 完整历史交接记录归档（根目录已不再保留独立 TASK_STATE）。
 - [`archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md`](archive/management/FINAL-MAINTENANCE-CLOSEOUT-20261223.md) — 2026-12-23 最终维护收尾报告：四仓库发布基线、JIT 实验审计、灾备入口、变更/安全审计。

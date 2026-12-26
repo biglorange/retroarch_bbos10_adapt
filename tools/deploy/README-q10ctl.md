@@ -622,6 +622,20 @@ choosing root libscreen.
   (marked `NOT TESTED`). No game was opened, no system `Allow` dialog was
   triggered/answered, no device temp files remain (scan 0), and runtime
   PathTrust state was cleared by the authorized normal reboot and verified.
+- Q10 Phase 2 policy consolidation and input compatibility validation
+  (2026-12-26): `q10ctl` 1.6 metadata/docs consolidated with task-level
+  permission tiers (root libscreen capture/key/touch, one-shot whitelisted
+  direct launch and bounded tests inside an authorized task; sensitive writes still
+  require explicit task authorization). Host/device verification: new dev BAR
+  `build-20261226-134618` (includes the one-shot launch request hardening and
+  QNX pointer-count/touch-map fix `bad00947c`) installed and launched MRP
+  《神兽传说》 and Java games; `q10ctl key` verified direction/confirm/cancel/
+  soft keys and `shift`/F1 menu; `q10ctl click` verified MRP touch and, via
+  `projects/java/tests/fixtures/multitouchdemo.jar`, Java pointer events
+  (`MPT events=2`, crosshair at click coordinate). Data/saves restored and
+  verified; tests: q10ctl 165/0, selfcheck 59/0/1 skipped, RetroArch host
+  regressions PASS, `./build.sh test` PASS (`BASIC_TESTS 19/0`). Full report:
+  `docs/archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`.
 - Q10 Phase 0 game-automation prerequisite validation (2026-12-26): backed up
   the device state and installed the latest dev BAR `dev-g6435714` plus synced
   cores (MRP `1760131243/311782`, Java `220144093/2961669`); verified in-game
