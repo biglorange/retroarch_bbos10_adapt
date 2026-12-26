@@ -1,6 +1,6 @@
 # q10ctl — Q10 capture, root libscreen screenshot/key/touch and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`/`swipe`/`drag`/`multitouch`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）以及需要密码/凭据的锁屏、系统凭据、未知界面仍按规范人工处理；无凭据屏幕锁定允许按 Q10 规范 §5 有限上滑自动解锁（每锁屏事件最多 2 次）。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key` 与 `click`/`swipe`/`drag`/`multitouch` 为已审计的通用输入注入（触摸手势共享同一有界 pointer 事件引擎）；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)（权限分级/授权/安全边界的唯一权威）。当前任务必须明确授权 Q10 真机工作；在该授权范围内，常规只读检查与有界测试自动化（`status`/`live`/`finalize`、root libscreen `screenshot`/`capture`、`launch`、带审计的 `key`/`click`/`swipe`/`drag`/`multitouch`）无需逐条再请求开发者/root 权限，敏感写操作（BAR 安装等）以及需要密码/凭据的锁屏、系统凭据、未知界面仍按规范人工处理；无凭据屏幕锁定允许按 Q10 规范 §5 有限上滑解锁（每锁屏事件最多 2 次；仅限无凭据上滑锁屏，密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`）。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发/不需要系统 Allow 弹窗）；`key` 与 `click`/`swipe`/`drag`/`multitouch` 为已审计的通用输入注入（触摸手势共享同一有界 pointer 事件引擎）；`launch` 按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
 Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
 Commands:
@@ -441,10 +441,14 @@ python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
   `1` injection/transport/partial-release/audit failure; `2` usage.
 - Safety: same current-task authorization, bounded sequences and observed-UI
   rules as `key`; touch gestures must not target credentials/unknown dialogs
-  or destructive controls. Screen-lock unlock without password/credential may
-  use one explicit upward swipe attempt (max 2 attempts per lock episode; see
-  Q10-DEVICE-OPERATIONS.md §5); password/credential/unknown lock UI requires
-  manual handoff. Every gesture is bounded and audited; no unbounded drag loop.
+  or destructive controls. Passwordless screen-lock unlock may use one explicit
+  upward swipe attempt (max 2 attempts per lock episode; see
+  Q10-DEVICE-OPERATIONS.md §5) and does not apply to password-protected lock
+  screens. Password-lock auto-input is `BLOCKED — MANUAL INPUT REQUIRED`
+  (Phase 3 user-authorized attempt: libscreen keyboard injection did not reach
+  the navigator password input path); password/credential/unknown lock UI
+  requires manual handoff. Every gesture is bounded and audited; no unbounded
+  drag loop.
 - Device validation (2026-12-26): prior single-tap validation in a directly
   launched game screen (test sound prompt “是否开启声音?/开启/关闭”, 720×720
   screenshot SHA256 `8d50b7e5...`) changed the screen to the game title screen
@@ -452,10 +456,11 @@ python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
   source-position returned rc=0 but produced no UI change; a property order
   error (arrays before TYPE) returned rc=-1 before injection. These failures
   remain in `.work/q10-phase0-followup/`. The system `screencapture` path is
-  not used by q10ctl; credential/password lock-screen automation remains out
-  of scope and requires manual handoff. Passwordless screen-lock unlock is
-  allowed only by a bounded explicit `q10ctl swipe` attempt (max 2 attempts
-  per lock episode; see Q10-DEVICE-OPERATIONS.md §5).
+  not used by q10ctl; password/credential lock-screen auto-input is
+  `BLOCKED — MANUAL INPUT REQUIRED` and requires manual handoff. Passwordless
+  screen-lock unlock is allowed only by a bounded explicit `q10ctl swipe`
+  attempt (max 2 attempts per lock episode; see Q10-DEVICE-OPERATIONS.md §5)
+  and does not imply password-lock auto-unlock.
 - Q10 Phase 3 input automation & runtime state validation (2026-12-26):
   `q10ctl` 1.7 shared touch engine/`swipe`/`drag`/`multitouch` verified on Q10
   with `multitouchdemo.jar` (click, path swipe, long-press drag, two-finger
@@ -466,12 +471,20 @@ python3 tools/deploy/q10ctl multitouch --pointer 0:240,360 --pointer 1:480,360 \
   (`minus`/`equals` injection accepted; Java has no key mapping; current
   config binds Escape to RetroArch `input_exit_emulator`). `q10ctl` touch
   result/audit now exposes movement `gesture_duration_ms` and measured
-  `duration_ms`; `PROJECT-STATE.md`/Q10 spec updated with screen-lock upward
-  swipe auto-unlock (feasible; 1 attempt verified; max 2 attempts per lock
-  episode, password/credential unlock still manual). Data/saves restored and
-  375-entry inventory (372 saves + 3 config/history files) verified identical; tests: q10ctl 208/0, selfcheck
-  59/0/1 skipped, RetroArch host regressions + keymap PASS, build check/test
-  PASS. Full report:
+  `duration_ms`; `PROJECT-STATE.md`/Q10 spec updated with passwordless
+  screen-lock upward swipe unlock (feasible for passwordless swipe lock
+  screens only; 2 lock events, 1 attempt each; max 2 attempts per lock
+  episode). A user-authorized Phase 3 closure attempt to auto-enter the
+  lock-screen password failed to reach the navigator password input path
+  (1 complete password submission, no retry); conclusion is
+  `BLOCKED — MANUAL INPUT REQUIRED`, and passwordless swipe success is not
+  extrapolated to password lock screens. Current device configuration (user
+  confirmed; no device operations in closure): picture unlock restored,
+  auto-lock timeout 1 hour; future anti-lock optimization requires separate
+  explicit authorization and does not exist today. Data/saves restored and
+  375-entry inventory (372 saves + 3 config/history files) verified identical;
+  tests: q10ctl 208/0, selfcheck 59/0/1 skipped, RetroArch host regressions +
+  keymap PASS, build check/test PASS. Full report:
   `docs/archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`.
 
 ## Direct content launch (`launch`)

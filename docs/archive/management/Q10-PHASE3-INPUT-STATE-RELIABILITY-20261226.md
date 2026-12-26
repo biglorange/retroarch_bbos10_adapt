@@ -1,15 +1,16 @@
 # Q10 Phase 3 — 输入自动化与运行时状态可靠性报告（2026-12-26）
 
-> 独立维护任务报告；项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13，不修改 M11 正式基线/历史证据，不 push。当前权威状态见 [`../../../PROJECT-STATE.md`](../../../PROJECT-STATE.md)。本任务一次性完成三个工作包：**A 输入自动化能力**、**B MRP 退出状态归一化**、**C 代表性游戏兼容性验证**；另按本次研究授权验证了无凭据屏幕锁定的上滑自动解锁可行性并固化规范（每锁屏事件最多 2 次尝试）。
+> 独立维护任务报告；项目保持 `PROJECT-CLOSED / MAINTENANCE-ONLY`，不创建 M13，不修改 M11 正式基线/历史证据，不 push。当前权威状态见 [`../../../PROJECT-STATE.md`](../../../PROJECT-STATE.md)。本任务一次性完成三个工作包：**A 输入自动化能力**、**B MRP 退出状态归一化**、**C 代表性游戏兼容性验证**；另验证并固化无凭据锁屏上滑解锁（每锁屏事件最多 2 次尝试）。报告收尾追加用户明确授权的密码锁屏自动输入验证：键盘注入未到达锁屏密码输入路径，结论 **BLOCKED — MANUAL INPUT REQUIRED**；不将无凭据上滑解锁成功外推到密码锁屏。设备当前配置（用户确认；本次固化未执行 Q10 操作）：已改回图片解锁方式，自动锁定超时 1 小时。
 
 ## 1. 最终状态
 
-**`PASS WITH ISSUES — INPUT AUTOMATION + EXIT NORMALIZATION + REPRESENTATIVE GAME COMPATIBILITY VERIFIED`**
+**`PASS WITH ISSUES — INPUT AUTOMATION + EXIT NORMALIZATION + REPRESENTATIVE GAME COMPATIBILITY VERIFIED; PASSWORDLESS SWIPE UNLOCK VERIFIED; PASSWORD LOCK AUTO-UNLOCK BLOCKED — MANUAL INPUT REQUIRED`**
 
 - **工作包 A：PASS（含已修复观察项与未独立实测项）**。`q10ctl` 1.7 共享有界触摸引擎 + `swipe`/`drag`/`multitouch` 命令、`click` 兼容；QNX keymap 补齐 `Tab`/`Escape`/`Minus`/`Equals`；Java 按钮默认文档/描述与代码/运行时一致；离线测试与 Q10 真机 fixture/按键回调验证完成。
 - **工作包 B：PASS**。新增 pending main menu 归一化，MRP 退出、Java MIDlet 退出、其他核心（FCEUmm）关闭内容均由空 Quick Menu 旧行为改为直接落到主菜单；跨核心未发现回归。
 - **工作包 C：PASS WITH ISSUES**。MRP《神兽传说》退出/键盘、MRP《愤怒的小鸟》菜单/教学点击、Java《Pac-Man》键盘/软键退出、Java《贪吃蛇3》点击/菜单/`Tab` 软左退出已验证；《愤怒的小鸟》游戏内拖拽尝试伴随 VMRP native ARM memory fault（游戏/内容级故障，未重试），Java 游戏级触摸仅证明点击响应而非精确坐标命中映射。核心指针/多点通路由 `multitouchdemo.jar` fixture 验证，**不将 fixture 结果当作游戏兼容性结论**。
-- **自动解锁研究：FEASIBLE / ADOPTED**。Q10 锁屏初始为无密码上滑锁屏；两个锁屏事件各用 1 次 `q10ctl swipe` 上滑均成功解锁（`isDeviceLocked` 由 `passwordLocked`/`screenLocked` 变为 `notLocked`；任务授权最多 5 次，实际共 **2 次**、0 失败）。规范已记录无凭据屏幕锁定自动解锁及 **每锁屏事件最多 2 次尝试**（与既有启动/恢复限次一致），需要密码/凭据的解锁仍必须人工交接。
+- **无凭据锁屏上滑解锁：VERIFIED / ADOPTED（仅限无凭据上滑锁屏）**。Q10 锁屏初始为无密码上滑锁屏；两个锁屏事件各用 1 次 `q10ctl swipe` 上滑均成功解锁（`isDeviceLocked` 由 `passwordLocked`/`screenLocked` 变为 `notLocked`；研究授权最多 5 次，实际共 **2 次**、0 失败）。规范固化无凭据上滑解锁及 **每锁屏事件最多 2 次尝试**；需要密码/凭据、未知界面或真实系统安全确认仍需人工交接。
+- **密码锁屏自动解锁：BLOCKED — MANUAL INPUT REQUIRED**。报告收尾阶段用户明确授权读取 `/tmp/opencode/q10-password` 并尝试自动输入密码；1 次完整密码提交（8 位数字 + Return）全部注入 rc=0，但界面无变化、状态保持 `passwordLocked`，证明当前 `screen_inject_event` 键盘注入路径未到达导航器锁屏密码输入路径。该尝试为用户授权、非越权；密码未写入仓库、日志、审计或报告。按用户要求停止，不再尝试密码注入、虚拟键盘或其他密码提交方式；无凭据上滑解锁结论不适用于密码锁屏。
 
 ## 2. 任务授权、基线、提交与构建
 
@@ -19,7 +20,8 @@
   - `projects/retroarch` `510de80ed` `fix(input): map QNX Tab Escape Minus and Equals keys`（keymap + 新 host 回归）。
   - `projects/retroarch` `c18ac95df` `fix(menu): normalize dummy-core content exit to main menu`（`menu_driver` pending main menu + `task_content` dummy core 路径）。
   - `projects/java` `53e4e95f` `docs(libretro): align Java button defaults with runtime mapping`。
-  - 根仓库收尾提交：`fix(q10ctl): keep measured duration alongside gesture duration`（设备期间发现 `duration_ms` 被 gesture movement duration 覆盖，新增 `gesture_duration_ms`，保留命令实测 `duration_ms`）及最终文档/状态/报告提交（本报告所在提交）。
+  - 根仓库收尾提交：`dfe828e` `fix(q10ctl): keep measured duration alongside gesture duration`（设备期间发现 `duration_ms` 被 gesture movement duration 覆盖，新增 `gesture_duration_ms`，保留命令实测 `duration_ms`）、`9841fae` `docs: record Q10 Phase 3 input automation and state reliability`，以及最终文档/状态/报告固化提交（本报告最终版所在提交）。
+- 收尾追加授权（用户明确授权）：在 Phase 3 收尾阶段读取 `/tmp/opencode/q10-password` 用于一次受控密码锁屏自动输入验证。密码仅经本地环境变量传给临时实验 helper，未写入仓库/日志/审计/报告；临时实验改动未提交并在收尾时回退，Phase 3 交付工具保持 `q10ctl` 1.7（208 项测试）。该用户授权尝试不作为越权操作记录，结论见 §6.2。
 - 构建：初次 `./build.sh build` 因构建期间分阶段提交导致 `write-manifest` 检测版本变化失败（`build-20261226-161030`；二进制已生成但 manifest 未写）；在提交完成后重跑干净构建成功：`out/releases/build-20261226-161156/RetroArch-BB10-1.3.6.3-ES2-dev-g4869d53-20261226-161156.bar`（84,053,763 B，SHA256 `0ed0b031bfe23063779a9dd7846f0eb559543858d5639ee9e00416c4e7e4f860`）。
 - `out/cores`：`RetroArch` cksum `3888707383/1857176` / SHA256 `8da32298...`；`vmrp_libretro_qnx.so` `430869504/311782` / SHA256 `0eb1d4e3...`；`nano_j2me_libretro_qnx.so` `1377884008/2961669` / SHA256 `c3f4d68a...`。
 - 设备安装：`install-bar-136.sh` 返回 `result::success`；设备 `native/RetroArch` 与 appdata/native assets cores 均与 `out/cores` cksum/size 一致；同步 appdata `data/cores` 并保持 `apps:10192` 755。
@@ -94,21 +96,36 @@
 
 - **能力边界区分**：VMRP/nano_j2me 核心键盘与经典/多指 pointer 通路已有 Q10 证据；具体游戏是否用触摸、是否按坐标命中/拖动取决于游戏自身（《贪吃蛇3》点击响应但命中语义不同；《愤怒的小鸟》菜单点击支持但游戏内拖拽遇游戏级 fault；《Pac-Man》仅验证键盘/软键）。未把 fixture 结果外推到游戏。
 
-## 6. 无凭据屏幕锁定自动解锁研究（本次新增授权）
+## 6. 锁屏解锁研究与结论
 
-- 起始设备锁屏（navigator `isDeviceLocked::passwordLocked`；锁屏时钟/相机画面；§initial screenshot `eaacf8d0...`）。在本次任务明确授权下尝试 1 次：`q10ctl swipe --from 360,620 --to 360,180 --duration-ms 350 --steps 12 --label p3-unlock1-swipe`（rc=0，14 事件，审计正常）；1 s 后截图 `2da69ac8...` 显示应用网格；navigator 状态转为 `isDeviceLocked::notLocked`。未输入任何密码/凭据；任务授权最多 5 次，实际使用 1 次。
-- 研究结论：**无凭据屏幕锁定可自动上滑解锁，可行**；该操作不涉及密码/凭据，不触发系统安全确认。若锁屏要求密码/凭据输入或出现未知界面，仍必须停止并人工交接。
-- 规范固化（`Q10-DEVICE-OPERATIONS.md` §1.1/§1.2/§3.1/§4.1/§5/§7、`AGENTS.md` §6）：无凭据锁屏允许以显式参数的 `q10ctl swipe` 上滑尝试，**每锁屏事件最多 2 次尝试**（与其他行为限次一致）；第 2 次前必须有新证据/分析；2 次失败、密码/凭据界面、未知界面或真实系统安全确认 → 人工交接；禁止自动输入/猜测密码；工具保持游戏无关、坐标由调用者显式提供。
-- 第二次（任务收尾时再次自动锁屏，`isDeviceLocked::screenLocked`）：按新规范再次单次上滑 `q10ctl swipe --from 360,620 --to 360,180 --duration-ms 350 --steps 12 --label p3-final-autounlock-swipe`（rc=0，14 事件，`gesture_duration_ms=350`，实测 `duration_ms=1913.3`）→ 截图 `abbeb3c4...` 显示解锁后的任务界面，navigator 转 `notLocked`；该锁屏事件 1 次成功，无失败重试；整个任务总计 2 次成功尝试（2 个锁屏事件，各 1 次，均 ≤2 上限；任务授权 5 次未用尽）。随后 home 点击（`f20fbd0c...`）保持 `notLocked`。
-- 自动锁屏观察：Q10 空闲约 10 s 自动锁屏；app 前台测试期间保持 `notLocked`；最终设备状态 `notLocked`。
+### 6.1 无凭据上滑解锁（VERIFIED / ADOPTED；仅限无凭据上滑锁屏）
+
+- 起始设备锁屏（navigator `isDeviceLocked::passwordLocked`；锁屏时钟/相机画面；初始截图 `eaacf8d0...`）。在本次任务明确授权下尝试 1 次：`q10ctl swipe --from 360,620 --to 360,180 --duration-ms 350 --steps 12 --label p3-unlock1-swipe`（rc=0，14 事件，审计正常）；1 s 后截图 `2da69ac8...` 显示应用网格；navigator 状态转为 `isDeviceLocked::notLocked`。未输入任何密码/凭据；研究授权最多 5 次，实际使用 1 次。
+- 研究结论：**仅就无凭据上滑锁屏而言，自动上滑解锁可行（VERIFIED / ADOPTED）**；该操作不涉及密码/凭据，不触发系统安全确认。若锁屏要求密码/凭据输入或出现未知界面，仍必须停止并人工交接；不得将该结论外推到密码锁屏。
+- 规范固化（`Q10-DEVICE-OPERATIONS.md` §1.1/§1.2/§3.1/§4.1/§5/§7、`AGENTS.md` §6）：无凭据锁屏允许以显式参数的 `q10ctl swipe` 上滑尝试，**每锁屏事件最多 2 次尝试**（与其他行为限次一致）；第 2 次前必须有新证据/分析；2 次失败、密码/凭据界面、未知界面或真实系统安全确认 → 人工交接。该结论**不适用于密码锁屏**，不得外推为密码锁屏可自动解锁。
+- 第二次（任务收尾时再次自动锁屏，`isDeviceLocked::screenLocked`）：按新规范再次单次上滑 `q10ctl swipe --from 360,620 --to 360,180 --duration-ms 350 --steps 12 --label p3-final-autounlock-swipe`（rc=0，14 事件，`gesture_duration_ms=350`，实测 `duration_ms=1913.3`）→ 截图 `abbeb3c4...` 显示解锁后的任务界面，navigator 转 `notLocked`；该锁屏事件 1 次成功，无失败重试；整个无凭据上滑研究总计 2 个锁屏事件、共 2 次成功尝试（0 失败，各 ≤2 上限；研究授权 5 次未用尽）。随后 home 点击（`f20fbd0c...`）保持 `notLocked`。
+- 自动锁屏观察（Phase 3 测试期间）：Q10 空闲约 10 s 自动锁屏；app 前台测试期间保持 `notLocked`。
+
+### 6.2 密码锁屏自动输入验证（BLOCKED — MANUAL INPUT REQUIRED）
+
+- **授权与凭据边界**：用户后续明确授权从 `/tmp/opencode/q10-password` 获取锁屏密码，用于验证自动化解锁闭环。尝试属于用户明确授权，**不是越权操作**；密码仅通过本地环境变量传给临时实验 helper，不写入仓库、临时文件、日志、审计、报告或命令行明文输出。经本地扫描，密码未出现在 `out/logs/input-events.jsonl`、相关 JSON 或本报告；收尾时实验 helper 改动已回退，未纳入提交。
+- **测试过程（按时间顺序；证据在 `.work/q10-phase3/p4-*.json` 与 `out/logs/test-runs/`）**：
+  1. 用户关闭图片锁屏并确认需要密码后，只读状态为 `isDeviceLocked::passwordLocked`，截图 `out/logs/test-runs/20261226T092751Z-p4-password-lock-e0c670/screenshot.png`（SHA256 `944646ec...`，时钟锁屏）。
+  2. 触摸导航（非密码提交）：`p4-pw1-swipe`（09:28:07Z，360,620→360,180，350 ms/12 steps）后进入暗色锁孔画面，截图 `9c6e978a...`，状态仍 `passwordLocked`；随后 `p4-pw2-swipe`（360,620→360,80）、`p4-pw3-edge-swipe`（360,710→360,10）、`p4-pw-click-padlock`（360,510）与 `p4-pw4-offscreen-swipe`（360,760→360,40）均未显示密码输入框或数字键盘，界面无变化（截图 `d757ecd8...`、`c2a0b1d5...`、`4a3c29b5...`）；状态保持 `passwordLocked`。
+  3. 临时 `unlock` 实验（未提交）：`p4-auto-unlock1`（09:31:58Z）未设置 `Q10_PASSWORD`，仅完成 1 次 swipe 后因缺少密码环境变量失败（`password_used:false`，未输入任何密码；审计 `out/logs/input-events.jsonl` 第 162 行）；`p4-auto-unlock2`（09:32:15Z）在 `Q10_PASSWORD` 环境变量提供密码后执行 1 次 swipe + 顺序输入 8 位数字密码 + Return（helper 报告 9 次 down、9 次 up，共 18/18 事件 rc=0），但界面无变化、状态仍 `passwordLocked`（截图 `c2a0b1d5...`；审计 `out/logs/input-events.jsonl` 第 163 行，已抽取到 `.work/q10-phase3/p4-password-audit-excerpt.jsonl`）：schema `q10ctl/unlock-event/1`、`label=p4-auto-unlock2`、`ok=false`、`state_before/state_after_swipe/state_after=passwordLocked`、`password_used=true`、`password_input={ok:true,event_count:18,down_ok:9,up_ok:9}`；仅记录汇总计数，不记录密码字符/键符号。此为 **1 次完整密码提交**，失败后未重试。
+  4. `p4-lock-key-probe`（09:34:08Z）单次按键 `a` 探针（未提交、不是密码）后截图 `1a77f3a6...` 无界面变化；确认键盘注入未产生可见输入。
+  5. 诊断观察：曾向运行时 `/pps/services/automation/navigator/control` 写入一次只读意图查询 `msg::isPasswordScreenUp`，`output` 返回 `error=1`，未产生状态变化、未用于解锁，也未纳入工具。之后未再做任何密码提交尝试。
+- **结论**：当前 root libscreen `screen_inject_event` 的 `SCREEN_EVENT_KEYBOARD` 路径只到达聚焦应用/窗口层，未到达导航器锁屏密码输入路径（无密码输入框/无输入变化，状态保持 `passwordLocked`）；**密码锁屏自动解锁暂不可行，标记为 `BLOCKED — MANUAL INPUT REQUIRED`**。按用户指示不再继续尝试密码注入、虚拟键盘或其他密码提交方式；后续需要密码时人工输入。仅发生 1 次完整密码提交（非多次猜测；BB10 默认 10 次错误密码清除风险未接近），未将无凭据上滑解锁的成功扩大解释为密码锁屏能力。
+- **设备当前锁屏配置（用户确认；本次固化未执行 Q10 真机操作、未修改设备设置）**：已改回**图片解锁**方式；自动锁定超时设置为 **1 小时**。
+- **后续优化方向（未授权、未实现）**：未来在获得明确任务授权后，可研究是否能通过合规的系统设置、测试流程或其他可靠方式减少自动锁定对长时间自动化测试的干扰。这只是后续优化方向，不代表已具备保持不锁定的能力，也不构成修改设备安全设置的授权。
 
 ## 7. 用户数据恢复与最终设备状态
 
-- 测试后恢复并校验（`.work/q10-phase3/final-inventory.txt`、`final-device-state.txt`）：
+- 测试后恢复并校验（`.work/q10-phase3/final-inventory.txt`、`final-device-state.txt`；以下为 Phase 3 数据恢复核验记录，后续锁屏测试未安装 BAR 或修改应用数据，本次固化未重新核验设备）：
   - 从备份恢复 `content_history.lpl` → `1424324192/8330`（测试期间变为 `3167119202/9245`）；`retroarch.cfg` 保持 `671725410/51449`（虽有正常退出保存但 cksum 不变）；`retroarch-core-options.cfg` 保持 `2923845768/2959`。
   - 删除本次测试产生的存档/目录：`saves/nano_j2me/pac-man/`、`saves/nano_j2me/贪吃蛇3/`、`saves/vmrp/game_cc02eccd.mrp`、`saves/vmrp/mythroad/game_cc02eccd.mrp`、`saves/vmrp/mythroad/gfkxn2/`、`saves/vmrp/mythroad/time.py.sys`；删除临时 fixture `content/J2ME/p3-multitouchdemo.jar`、`p3-devicedemo.jar`。
   - 最终 `saves` 372 个文件 cksum 与测试前 pre-cksums **100% 一致**（加 3 个配置/历史文件共 375 项；含 `gsscs` 146 文件、既有 Java/vmrp 存档；无新增/改动）。
-  - 无 RetroArch 进程；无 `q10-launch-request`/临时请求；`camera` 12；PPS `state:c:none`；navigator `notLocked`；已安装 app/cores cksum 与 `out/cores` 一致。
+  - 无 RetroArch 进程；无 `q10-launch-request`/临时请求；`camera` 12；PPS `state:c:none`；navigator `notLocked`（以上为后续锁屏密码测试前的核验值）；已安装 app/cores cksum 与 `out/cores` 一致。后续锁屏测试后用户已恢复设备锁屏配置为图片解锁 + 自动锁定 1 小时；本次收尾未重新执行设备状态/锁定状态核验。
 
 ## 8. 测试与构建证据
 
@@ -120,10 +137,12 @@
 | `./build.sh check` / `./build.sh test`（最终） | **PASS**：`HOST_GATES_PASS`、`QNX_HOST_REGRESSIONS_PASS`、`BASIC_TESTS 19 passed, 0 failed` | `.work/q10-phase3/build-test-final.log` |
 | `./build.sh build`（最终） | **PASS**：`build-20261226-161156`；BAR SHA256 `0ed0b031...` | `.work/q10-phase3/build-phase3-clean.log`、`build-identity.txt` |
 | Q10 安装 BAR + core 同步 | **PASS**：`result::success`；app/core cksum 与 `out/cores` 一致 | `.work/q10-phase3/install-bar-phase3.log`、`post-install-synced.txt` |
-| Q10 真机 A/B/C + 自动解锁研究 | **PASS（含《愤怒的小鸟》游戏级 fault 与 Java 触摸边界，见 §5/§9）** | `.work/q10-phase3/*.json`、`device-logs/`、`out/logs/test-runs/`、`out/logs/input-events.jsonl` |
+| Q10 真机 A/B/C + 无凭据上滑解锁研究 | **PASS（含《愤怒的小鸟》游戏级 fault 与 Java 触摸边界，见 §5/§9）；无凭据上滑解锁仅限无凭据锁屏** | `.work/q10-phase3/*.json`、`device-logs/`、`out/logs/test-runs/`、`out/logs/input-events.jsonl` |
+| Q10 密码锁屏自动输入验证（用户授权） | **BLOCKED — MANUAL INPUT REQUIRED**：1 次完整密码提交无效；未到达锁屏密码输入路径；已停止且未重试 | `.work/q10-phase3/p4-*`、`out/logs/test-runs/*p4-*`、`out/logs/input-events.jsonl:162-163` / `.work/q10-phase3/p4-password-audit-excerpt.jsonl`（审计无密码） |
 | 数据恢复校验 | **PASS**：375 项（372 saves + 3 配置/历史）完全一致；最终设备状态核验 | `.work/q10-phase3/final-inventory.txt`、`final-device-state.txt` |
 | Java 文档选项 gate | **PASS**：30 options documented | `python3 projects/java/tools/check_libretro_option_docs.py` |
-| 独立审查 | 待回填（见 §11） | Reviewer 会话 |
+| 收尾文档/状态固化检查（不操作 Q10） | **PASS**：链接/状态一致性/敏感信息本地扫描通过；q10ctl 208/0、selfcheck 59/0/1 skipped、`./build.sh test` PASS | `.work/q10-phase3/closure-*.log` |
+| 独立审查（Phase 3 初版 + 收尾追加） | 见 §11 | Reviewer 会话 |
 
 ## 9. 失败尝试、限次与未测/遗留项
 
@@ -138,15 +157,18 @@
   - MRP《愤怒的小鸟》游戏内拖拽/触摸因游戏级 ARM fault 未完成验证；其他 MRP/Java 游戏样本有限。
   - `minus`/`equals` 的 MRP 游戏级 `*`/`#` 行为未独立验证（Host LUT + 真机注入审计已过；Java 无此键映射）。
   - `Escape` 在当前设备配置绑定 `input_exit_emulator`，会触发 RetroArch 正常退出热键（已记录，不改配置）；`Tab` 已通过 QNX keymap 进入 Java 核心回调并触发游戏软左动作。
-  - 自动解锁仅覆盖无凭据上滑锁屏；密码/凭据/真实系统安全确认仍需人工；本次 2 个锁屏事件各 1 次成功（共 2 次尝试、0 失败），每锁屏事件 2 次上限/第二次失败分析分支为规范约束，未在真机实演失败重试。
-  - 未测：新 BAR 下其他 core/game 全矩阵、系统 `screencapture` Allow、性能/FPS 专项、M11 正式基线相关变更（明确保持不动）。
+  - 无凭据上滑解锁仅覆盖无凭据上滑锁屏；本次 2 个锁屏事件各 1 次成功（共 2 次尝试、0 失败），每锁屏事件 2 次上限/第二次失败分析分支为规范约束，未在真机实演失败重试。
+  - **密码锁屏自动解锁：BLOCKED — MANUAL INPUT REQUIRED**（§6.2；用户授权尝试 1 次完整密码提交失败；键盘注入未到达锁屏密码输入路径）；密码/凭据/真实系统安全确认仍需人工。按用户指示不再尝试密码注入、虚拟键盘或其他提交方式。
+  - 设备当前锁屏配置（用户确认，非本次真机核验）：图片解锁 + 自动锁定超时 1 小时；长时间自动化测试的防锁定优化仅为后续可研究方向，当前无保持不锁定的能力，也不授权修改设备安全设置。
+  - 未测：新 BAR 下其他 core/game 全矩阵、系统 `screencapture` Allow、性能/FPS 专项、M11 正式基线相关变更（明确保持不动）；后续未再做 Q10 现时锁定/进程状态核验（按任务边界不重复设备操作）。
 
 ## 10. 结论
 
-工作包 A/B/C 的代码、工具、文档与真机验证闭环完成；输入自动化能力与退出状态归一化已验证并本地提交；用户数据恢复校验一致；自动解锁研究可行并已按 2 次上限纳入唯一 Q10 规范。遗留项均为游戏级支持/内容级故障/未测边界，已明确区分核心能力与游戏支持，不阻塞本阶段验收。
+工作包 A/B/C 的代码、工具、文档与真机验证闭环完成；输入自动化能力与退出状态归一化已验证并本地提交；用户数据恢复校验一致。锁屏解锁结论明确限定为：**无凭据上滑解锁已验证/已固化（每锁屏事件最多 2 次尝试），仅适用于无凭据上滑锁屏；密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`（用户授权的 1 次完整密码提交未到达密码输入路径，未再重试，密码未泄露）**。设备当前配置由用户确认为图片解锁 + 自动锁定超时 1 小时；防锁定优化仅为需未来明确授权的后续方向。遗留项均为游戏级支持/内容级故障/未测边界，已明确区分核心能力与游戏支持，不阻塞本阶段验收。
 
 ## 11. 独立审查记录（最终整合）
 
+- **Phase 3 收尾追加审查（密码锁屏结论与文档/状态固化；独立只读 Reviewer 会话 `ses_d4e3fdc93ffesvkvJqviXkfjhi`）**：首轮结论 **`NEEDS FIXES`**（1 项 MUST_FIX）：报告 §6.2/§8 的密码提交审计证据引用缺少可读审计定位；随后已补充 `out/logs/input-events.jsonl` 第 162–163 行（`p4-auto-unlock1/2`）及安全摘录 `.work/q10-phase3/p4-password-audit-excerpt.jsonl`（SHA256 `0451b9590d9bf106a15ad3a5a4f2f9b610536516ddd0698b7157ce5b3085b235`，仅汇总元数据、无密码/键符号），并在报告 §6.2/§8 明确引用。定向复审结论：**`ACCEPTED WITH NOTES`**，此前 MUST_FIX 已解决；确认无凭据上滑解锁与密码锁屏 `BLOCKED — MANUAL INPUT REQUIRED` 区分清晰、用户授权尝试非越权且仅 1 次完整提交未重试、设备当前配置（图片解锁 + 自动锁定 1 小时）与未授权防锁定优化边界一致、工作包状态/提交/BAR 身份/375 项计数一致。Reviewer `NOT_VERIFIED`：未读取授权密码文件做内容比对、未独立重算摘录 SHA256、未检查完整 Git diff/全部截图与 JSON/未重跑测试或设备操作；本次固化未执行任何 Q10 真机操作。
 - 独立只读 Reviewer（会话 `ses_d4e667ff8ffeWnfYAGvARRwsAU`）审查最终批次（`q10ctl` duration 字段修复、README、Q10 规范/AGENTS/AGENT-POLICY 自动解锁条款、本报告、PROJECT-STATE/INDEX、设备/构建/恢复证据文本），结论：**`ACCEPTED WITH NOTES`**（无 MUST_FIX；3 项 SHOULD_FIX）。
   - SHOULD_FIX 1（已修复）：`AGENTS.md` 摘要"无凭据上滑解锁失败"可能被读成首次失败即交接；已改为"连续失败 2 次"并保留 Q10 §5 先分析再第 2 次尝试的完整规则。
   - SHOULD_FIX 2（已修复）：报告/`PROJECT-STATE.md` 将 375 项清单称为"375 saves 文件"；已区分 **372 saves 文件 + 3 配置/历史文件 = 375 项**（备份/校验清单）；README/INDEX 同步。

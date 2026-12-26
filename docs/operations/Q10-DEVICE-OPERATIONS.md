@@ -12,9 +12,9 @@
 
 | 层级 | 范围（示例） | 执行要求 |
 |---|---|---|
-| **A. 常规只读与已授权测试自动化** | `q10ctl status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`；`deploy-136.sh --check`、`migrate-content-136.sh --check`；SSH 只读文件/日志/进程检查；已授权测试计划内的 `q10ctl launch`、`q10ctl key`、`q10ctl click`/`swipe`/`drag`/`multitouch`、root libscreen 截图检查点、测试期启动/停止 RetroArch、测试数据的备份/恢复/校验、无凭据屏幕锁定的有限上滑自动解锁尝试（每锁屏事件最多 2 次，§5） | 属于当前任务明确授权的 Q10 测试范围即可直接执行，**不需要逐条再请求开发者/root 权限或人工确认**。`q10ctl` 内部使用既有固定 root SSH 密钥与单次 libscreen helper；`launch` 与 BAR 安装所需 `Q10_PASSWORD` 由环境变量提供。每次输入/启动/截图仍按各自规则写本地审计/归档。 |
+| **A. 常规只读与已授权测试自动化** | `q10ctl status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`；`deploy-136.sh --check`、`migrate-content-136.sh --check`；SSH 只读文件/日志/进程检查；已授权测试计划内的 `q10ctl launch`、`q10ctl key`、`q10ctl click`/`swipe`/`drag`/`multitouch`、root libscreen 截图检查点、测试期启动/停止 RetroArch、测试数据的备份/恢复/校验、无凭据屏幕锁定的有限上滑解锁尝试（每锁屏事件最多 2 次，§5；仅限无凭据上滑锁屏，密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`） | 属于当前任务明确授权的 Q10 测试范围即可直接执行，**不需要逐条再请求开发者/root 权限或人工确认**。`q10ctl` 内部使用既有固定 root SSH 密钥与单次 libscreen helper；`launch` 与 BAR 安装所需 `Q10_PASSWORD` 由环境变量提供。每次输入/启动/截图仍按各自规则写本地审计/归档。 |
 | **B. 敏感写操作（需当前任务明确点名）** | `install-bar-136.sh` 安装 BAR（该脚本只提供安装，不提供卸载；卸载属于另行确认的敏感操作）；`deploy-136.sh --apply/--restore`；`migrate-content-136.sh --apply`；设备配置文件或用户数据的永久修改（超出测试备份恢复）；系统/安全/权限设置、PathTrust、host key 或密钥变更；重启设备；测试范围外的删除/清理 | 必须属于当前任务明确授权且最好点名的写操作；按工具实际权限需求执行（如 BarDeploy 需 `Q10_PASSWORD`）；执行前后只读核验身份/数据并记录结果；不得用参数绕过运行状态保护。 |
-| **C. 禁止或必须人工交接** | 锁屏密码/凭据/需要密码或未知验证的解锁、系统凭据、真实系统安全确认弹窗、未知界面、可能破坏用户数据且无法确认的操作、跳过 host key 校验、无界循环/重试、把测试范围扩大到未授权内容/设备 | 停止自动操作、保留现场、只读记录证据并交接（§7）。禁止绕过安全机制或无限重试。 |
+| **C. 禁止或必须人工交接** | 需要密码/凭据或未知验证的解锁（默认人工交接；如获当前任务明确授权开展受控密码输入研究，按 §5 记录，当前自动输入结论为 `BLOCKED — MANUAL INPUT REQUIRED`）、系统凭据、真实系统安全确认弹窗、未知界面、可能破坏用户数据且无法确认的操作、跳过 host key 校验、无界循环/重试、把测试范围扩大到未授权内容/设备 | 停止自动操作、保留现场、只读记录证据并交接（§7）。禁止绕过安全机制或无限重试。 |
 
 说明：普通自动化（状态/日志/截图/启动/按键/触摸）不需要“开启开发者模式”或逐命令 root 许可；这些操作实际使用的权限已经封装在既有 `q10ctl` 传输与 helper 中，不修改持久安全配置。BAR 侧载仍按现有 BarDeploy 与设备开发状态要求执行（本次任务未授权安装新 BAR 时不得安装）。
 
@@ -22,7 +22,7 @@
 
 - **用户数据保护**：测试前备份受影响配置/列表/存档（§6）；测试后恢复并校验；禁止在未确认归属时删除数据或备份。
 - **操作审计**：`q10ctl key` 与触摸手势命令（`click`/`swipe`/`drag`/`multitouch`）每次调用追加 `out/logs/input-events.jsonl`；`launch`、`screenshot`、`capture`、`live`/`finalize` 写 Host run 归档与校验清单；报告记录命令参数、结果、截图/日志证据。
-- **限次与异常停止**：同一启动方法每个失败场景最多 2 次（第二次须有新证据或修复）；不同启动方法须先分析前次证据；自动异常恢复最多 2 轮；无凭据屏幕锁定自动解锁每锁屏事件最多 2 次（失败先分析再做第二次，仍失败停止交接，§5）；同一输入动作/相同失败无新证据不得重复；截图失败（exit 3）不是重试信号；禁止无界循环/重试（§7）。
+- **限次与异常停止**：同一启动方法每个失败场景最多 2 次（第二次须有新证据或修复）；不同启动方法须先分析前次证据；自动异常恢复最多 2 轮；无凭据屏幕锁定上滑解锁每锁屏事件最多 2 次（失败先分析再做第二次，仍失败停止交接，§5）；同一输入动作/相同失败无新证据不得重复；截图失败（exit 3）不是重试信号；禁止无界循环/重试（§7）。
 - **凭据与传输**：SSH 始终 `-batch` + 固定 host key 校验；密码/密钥不入仓库、日志、报告或 Git；legacy BarDeploy 的 JVM argv `-password` 限制仅限明确授权的安装/启动命令，不得包入循环脚本或扩大到其他命令。
 - **工具通用性**：`q10ctl` 不得为单个游戏/核心硬编码内容名、坐标、按键序列或遍历查找逻辑；测试内容/坐标由显式命令参数提供；游戏专用流程只存在于任务调用与报告中。
 - **不隐藏失败**：失败尝试保留证据；不吞错误、不伪造 PASS、不弱化验证。
@@ -50,10 +50,10 @@
 | `q10ctl capture --label <label> [--no-screenshot]` | 只读设备 + Host run 归档；默认 root libscreen 截图，`--no-screenshot` 跳过；截图失败 exit 3，不重试 | A；写 Host 归档 |
 | `q10ctl collect-logs [--label <label>]` | 只读拉取当前日志到新 run 目录；无日志 fail closed；旧式一次性命令，不得测试期间循环调用 | A；写 Host 归档 |
 | `q10ctl screenshot --label <label>` | root libscreen `screen_read_display` 读取主显示并写 Host PNG/meta/`SHA256SUMS`；设备只读、不触发系统 Allow 弹窗；失败 exit 3 | A；有界检查点/归档 |
-| `q10ctl key (--key <name> \| --combo <k1+k2>) [--action tap\|down\|up] [--hold-ms <ms>]` | root libscreen `screen_inject_event` 注入键盘事件；命名键/显式 `0xHEX`；down/up/tap/combo（≤8 键，hold ≤5000 ms）；每次写 `out/logs/input-events.jsonl` 审计；不写设备文件 | A；每次审计；禁止凭据/需密码锁屏/盲点未知界面（无凭据上滑解锁见 §5） |
-| `q10ctl click --x <px> --y <px> [--hold-ms <ms>]` | 共享触摸引擎单指点击（type 100 down → 102 release；有界 hold；`finally` 释放）；坐标显式提供；每次写审计 | A；每次审计；禁止凭据/需密码锁屏/盲点未知界面（无凭据上滑解锁见 §5） |
-| `q10ctl swipe`/`drag` | 共享触摸引擎单指路径移动（`--from/--to` 或 `--path` 多路点；type 100/101/102；可选 start/end hold 覆盖长按移动/拖拽）；固定边界坐标 0..4095、路点≤16、steps≤32、duration/hold≤5000 ms、总事件≤512、总延迟≤15000 ms；每次写审计 | A；每次审计；禁止凭据/需密码锁屏/盲点未知界面（无凭据上滑解锁见 §5） |
-| `q10ctl multitouch` | 共享触摸引擎多点同时触摸（显式 `--pointer id:x,y` 与可选 `--move id:x,y`；最多 8 个并发 id；同上有界事件/时长；`finally` 释放仍按下指针）；每次写审计 | A；每次审计；禁止凭据/需密码锁屏/盲点未知界面（无凭据上滑解锁见 §5） |
+| `q10ctl key (--key <name> \| --combo <k1+k2>) [--action tap\|down\|up] [--hold-ms <ms>]` | root libscreen `screen_inject_event` 注入键盘事件；命名键/显式 `0xHEX`；down/up/tap/combo（≤8 键，hold ≤5000 ms）；每次写 `out/logs/input-events.jsonl` 审计；不写设备文件 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
+| `q10ctl click --x <px> --y <px> [--hold-ms <ms>]` | 共享触摸引擎单指点击（type 100 down → 102 release；有界 hold；`finally` 释放）；坐标显式提供；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
+| `q10ctl swipe`/`drag` | 共享触摸引擎单指路径移动（`--from/--to` 或 `--path` 多路点；type 100/101/102；可选 start/end hold 覆盖长按移动/拖拽）；固定边界坐标 0..4095、路点≤16、steps≤32、duration/hold≤5000 ms、总事件≤512、总延迟≤15000 ms；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
+| `q10ctl multitouch` | 共享触摸引擎多点同时触摸（显式 `--pointer id:x,y` 与可选 `--move id:x,y`；最多 8 个并发 id；同上有界事件/时长；`finally` 释放仍按下指针）；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
 | `q10ctl launch --content <device-path> [--core <name-or-path>]` | 校验白名单内容/核心路径；要求 RetroArch 未运行且无陈旧请求；原子写应用私有一次性 `<appdata>/data/q10-launch-request` 并回读；调用 BarDeploy `-launchApp` 一次（需 `Q10_PASSWORD`，输出脱敏）；等待 4 s 后核对进程运行与请求消费；写 Host run 归档（request/meta/SHA256SUMS）；不修改配置/列表，不重试 | A；每次显式启动记录；限次见 §4/§7 |
 | `q10ctl live [--label ...] [--run-id ...] [--interval ...] [--duration ...]` | 测试期低频（默认 10 s，2–60 s；duration 默认 1800 s 最大 7200 s）有界只读轮询：进程、日志元数据/大小、过滤后的关键事件；不传完整日志/不压缩；单采集锁 | A；只读；不得自动启动/输入/截图 |
 | `q10ctl finalize --run-id <id> --user-confirmed [--compression auto\|host\|device]` | 仅在用户确认测试结束后：稳定性检查、设备 size/cksum、一次性完整传输、Host 压缩/解压与校验归档；证据不完整 exit 4（不是 PASS） | A；只读设备 + Host 归档 |
@@ -68,7 +68,7 @@
 - **root libscreen 截图**：设备系统 Python 3.2 + `ctypes`/`libscreen.so.1`，由 root SSH 通过 `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps /usr/bin/python3.2` 只对单次 helper 进程树授予 `PROCMGR_AID_SETUID`，stdin 注入固定脚本并 `os.setuid(0)`；`SCREEN_DISPLAY_MANAGER_CONTEXT`（flags 8）+ RGBA8888 pixmap + `screen_read_display`，实测 720×720、2 displays、index 0、stride 2944、raw 2,119,680 B；Q10/armle 上 RGBA8888 回读字节序为小端 **BGRA**，helper 64 KiB 分块流式输出，Host 校验/裁 padding/转 RGB/编码 PNG。设备端无文件写入、无自定义 ELF、不调用 `screencapture`、不写 PPS、不触发/点击系统 `Allow`；helper 不修改持久安全设置。`key`/`click`/`swipe`/`drag`/`multitouch` 复用同一 helper bootstrap 与 `SCREEN_INPUT_PROVIDER_CONTEXT`（flags 2，fallback `SCREEN_WINDOW_MANAGER_CONTEXT` flags 1）。
 - **键盘注入（`key`）**：`SCREEN_EVENT_KEYBOARD` 事件同时设置 `KEY_CAP`、`KEY_SYM`、`KEY_FLAGS=SYM_VALID|CAP_VALID|(KEY_DOWN for down)`、`KEY_MODIFIERS=0`、`SEQUENCE_ID`；Phase 0 修复了仅设 SYM 未设 CAP 的缺陷（RetroArch `qnx_input` 读取 CAP）。命名键包含字母/数字/return/backspace/arrows/home/menu/send/end/back/volume/mute/power/shift/ctrl/alt/caps-lock 等及 `0xHEX`；`tap`/`combo` 在 finally 尝试 up，显式 `down` 需另行 `up`。`out/logs/input-events.jsonl` 写入每次调用结果；exit `0` 仅表示注入调用返回成功且审计写入，不保证 UI 行为；`1` 注入/传输/部分释放/审计失败；`2` 参数错误。
 - **触摸注入（`click`/`swipe`/`drag`/`multitouch`）**：共享有界 pointer 事件引擎，属性顺序 `TYPE` → `DEVICE_INDEX`/`TOUCH_ID`/`TOUCH_ORIENTATION`/`TOUCH_PRESSURE`/`TOUCH_TYPE`/`SEQUENCE_ID` → `POSITION`/`SIZE`/`SOURCE_POSITION`/`SOURCE_SIZE` 数组（数组先于 TYPE 会失败）；事件 type 100 down/101 move/102 release；`click` down 后 hold（默认 80 ms，最大 5000 ms）；`swipe`/`drag` 沿显式路径插值移动，`drag --hold-ms` 可做长按移动；`multitouch` 按显式 pointer id 同时按下/移动/释放（最多 8 个）；固定边界：坐标 `0..4095`、路点≤16、steps 1..32、duration/hold 0..5000 ms、事件≤512、总延迟≤15000 ms；`finally` 尝试释放仍按下指针；坐标/路径/键值由调用者显式提供；exit 同 `key`，`swipe`/`drag`/`multitouch` 审计 schema 为 `q10ctl/touch-event/1`。
-- **屏幕锁定自动解锁（2026-12-26 Phase 3 真机验证）**：设备锁屏仅需上滑且无密码/凭据输入时，单次自下而上的上滑手势（`q10ctl swipe`，坐标由操作者按当前 720×720 屏幕显式提供）可将 `passwordLocked`/`screenLocked` 转为 `notLocked` 并显示应用网格；Phase 3 真机 2 个锁屏事件各 1 次尝试成功（共 2 次尝试，0 失败）。每锁屏事件最多 2 次尝试；若出现密码/凭据输入、未知界面或 2 次失败则停止并按 §7 人工交接；禁止自动输入/猜测锁屏密码或凭据。
+- **无凭据屏幕锁定上滑解锁（2026-12-26 Phase 3 真机验证）**：仅当锁屏为无凭据上滑锁屏（时钟/相机/锁孔画面，无密码或凭据输入）时，单次自下而上的上滑手势（`q10ctl swipe`，坐标由操作者按当前 720×720 屏幕显式提供）可将 `passwordLocked`/`screenLocked` 转为 `notLocked` 并显示应用网格；Phase 3 真机 2 个锁屏事件各 1 次尝试成功（共 2 次尝试，0 失败）。每锁屏事件最多 2 次尝试；若出现密码/凭据输入、未知界面或 2 次失败则停止并按 §7 人工交接。**该能力仅适用于无凭据上滑锁屏；密码锁屏自动输入已验证为 `BLOCKED — MANUAL INPUT REQUIRED`（§5），不得将无凭据上滑成功外推到密码锁屏。**
 - **直接启动（`launch`）**：内容白名单根 `/accounts/1000/removable/sdcard/ROMS/`、`/accounts/1000/shared/misc/retroarch/content/`（或 user_path/content，设备端实现）与 `<appdata>/data/cores/*.so`；Host `q10ctl` 做词法校验，设备端 `platform_qnx.c` 做权威文件系统校验；请求文件 `O_NOFOLLOW` 常规文件 ≤2048 B、读取后 unlink 消费、严格三行 `version=1`/`core=/content=`、逐级 `lstat` 拒绝符号链接父目录；无效/缺失请求被消费/忽略并记录警告，不影响普通菜单启动。`launch` 拒绝 RetroArch 已运行/陈旧请求，工具内不重试，不修改配置/列表；RetroArch 自身可能在启动/退出时更新 `content_history.lpl`（§6 备份恢复）。
 - **限制**：`q10ctl` 实现十二个命令（上表）；不支持直接 kill/reboot/通用无界 UI 自动化/任意权限或系统配置修改；不读取 `content_history.lpl`；设备无 `gzip`（设备端压缩路径离线验证，真机不可用，`finalize` 实际使用 Host 压缩）；`screenshot`/`capture` 失败 exit 3 不是重试信号；`key`/`click` 可能改变焦点/锁屏状态；`launch` 不单独证明画面/功能，需结合日志/截图；运行时性能采集见 §10。
 - **外部覆盖**：仅 `PLINK`、`PSCP`、`Q10_MAX_LOG_BYTES`；SSH 用户 `root`、密钥路径、pinned host key、固定地址顺序、profile 身份/路径不可由环境变量覆盖；`Q10_MAX_LOG_BYTES` 非负整数（默认 33554432，0 禁用裁剪；仅 legacy `capture`/`collect-logs` 裁剪，`finalize` 始终完整归档）。
@@ -80,12 +80,12 @@
 - 直接启动已通过真机验证（MRP《神兽传说》加载、异常停止后恢复），是已授权 Q10 测试的**标准启动方式**；手工通过界面启动仍可作为人工步骤或回退。
 - 使用 `q10ctl launch --content <白名单路径> [--core <核心名或路径>]`：每次启动前确认 RetroArch 未运行；启动后通过日志/进程/截图确认加载结果；不得通过修改 `content_history.lpl`/播放列表/配置间接启动；不得为单游戏在工具内硬编码路径。
 - 同一启动方法每个失败场景最多尝试 2 次，第二次必须基于前次证据/修复；不同方法须先分析前次证据；自动异常恢复最多 2 轮；达到上限后停止并报告，不盲目重试。正常测试会话内按计划启动不同内容不视为异常重试，但每次必须记录。
-- 未知界面、需要密码/凭据的锁屏、真实系统安全弹窗按 §5/§7 处理；无凭据屏幕锁定按 §5 最多 2 次上滑尝试。
+- 未知界面、需要密码/凭据的锁屏、真实系统安全弹窗按 §5/§7 处理；无凭据上滑锁屏按 §5 最多 2 次上滑尝试（密码锁屏自动输入为 `BLOCKED — MANUAL INPUT REQUIRED`）。
 
 ### 4.2 键盘与触摸输入自动化
 
 - `q10ctl key` / `q10ctl click` 已真机验证（RetroArch 菜单切换、游戏自身声音提示确认、通用按键注入）；`swipe`/`drag`/`multitouch` 共享同一有界触摸引擎（Phase 3 真机验证记录见对应报告）。在已授权测试计划内可执行有界自动化验证序列，每个按键/触摸手势都写本地审计；坐标/路径/键值必须由命令参数显式传入，工具实现保持游戏无关。
-- 执行前检查当前界面截图或已有证据，只对确认的已知界面操作；涉及未知界面/弹窗/需要密码或凭据的锁屏/破坏性按钮必须停止交接；按键/点击后记录截图/日志结果并评估状态变化。
+- 执行前检查当前界面截图或已有证据，只对确认的已知界面操作；涉及未知界面/弹窗/需要密码或凭据的锁屏/破坏性按钮默认必须停止交接（经当前任务明确授权的受控密码输入研究按 §5 记录，当前密码锁屏自动输入结论 `BLOCKED — MANUAL INPUT REQUIRED`）；按键/点击后记录截图/日志结果并评估状态变化。
 - 同一动作/序列无界面效果时最多按限次分析（第 2 次须有新证据/修复），不得连续盲试；输入注入退出码 0 不等于 UI 行为符合预期。
 - **已验证输入兼容性（2026-12-26 Phase 2）**：MRP《神兽传说》经 `q10ctl launch` + `key`/`click` 验证四向/确认/取消/软键/RetroArch 热键/触摸；Java core 通过《植物大战僵尸》《贪吃蛇3》《Pac-Man》验证键盘/游戏按键，并经 `multitouchdemo.jar` fixture 验证修复后的指针计数/坐标（单指；修复见 `projects/retroarch` `bad00947c`）。不同游戏支持差异与未测项见 [`../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md)；不得把单一核心/游戏结果推断到其他内容。
 - **已验证输入兼容性（2026-12-26 Phase 3）**：`q10ctl` 1.7 触摸引擎在 `multitouchdemo.jar` 上验证了 click、路径 swipe、长按 drag、双指静态与移动（`MPT events=2→15→23→25→41`；核心 pointer/multitouch 通路，不代表游戏支持）；`devicedemo.jar` 验证 QNX keymap `Tab`→SOFT_LEFT（-6）、`Backspace`→SOFT_RIGHT（-7）、`Escape`→CLEAR（-8）核心回调，`minus`/`equals` 经 Host LUT 回归与真机注入审计验证（Java 无对应 key 映射）；注意当前设备配置 `input_exit_emulator="escape"`，注入 `Escape` 同时触发 RetroArch 正常退出热键。MRP 退出/Java 退出/其他核心关闭内容均归一化到主菜单（见 Phase 3 报告）；Java 游戏级点击响应（Snake3 打开 Player name）不等同坐标命中映射，MRP《愤怒的小鸟》拖拽尝试伴随 VMRP native ARM fault（游戏/内容级故障记录，未重试）。详见 [`../archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`](../archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md)。
@@ -99,7 +99,9 @@
 
 ## 5. 系统授权、弹窗与锁屏边界
 
-- **无凭据屏幕锁定自动解锁**：若锁屏仅为时钟/相机画面且没有密码/凭据输入框，可用 `q10ctl swipe` 执行一次自下而上的有界上滑手势尝试解锁（坐标由操作者按当前屏幕显式传入，工具不硬编码）；每锁屏事件最多 2 次尝试，第 2 次前必须先检查截图/导航状态分析前次原因，无新证据不得重复；解锁后以截图与 `isDeviceLocked::notLocked` 核验。若出现密码/凭据输入框、密码拒绝、真实系统安全确认或未知界面，立即停止并按 §7 人工交接；禁止自动输入/猜测锁屏密码或凭据。
+- **无凭据屏幕锁定上滑解锁（仅限无凭据上滑锁屏）**：若锁屏仅为时钟/相机/锁孔画面且没有密码/凭据输入要求，可用 `q10ctl swipe` 执行一次自下而上的有界上滑手势尝试解锁（坐标由操作者按当前屏幕显式传入，工具不硬编码）；每锁屏事件最多 2 次尝试，第 2 次前必须先检查截图/导航状态分析前次原因，无新证据不得重复；解锁后以截图与 `isDeviceLocked::notLocked` 核验。若出现密码/凭据输入、密码拒绝、真实系统安全确认或未知界面，立即停止并按 §7 人工交接。**该能力不代表密码锁屏可自动解锁。**
+- **密码锁屏自动解锁（`BLOCKED — MANUAL INPUT REQUIRED`）**：2026-12-26 Phase 3 收尾阶段在用户明确授权下进行了一次受控密码输入验证（密码仅从用户授权文件经环境变量读取，不写入仓库/日志/审计/报告）。设备处于 `isDeviceLocked::passwordLocked` 时，root libscreen `screen_inject_event` 的键盘事件未到达导航器锁屏密码输入路径：1 次完整密码提交（8 位数字 + Return，注入事件全部 rc=0）后界面无变化、状态保持 `passwordLocked`（证据见 Phase 3 报告 §6.2）。该尝试为用户授权、非越权。**结论：自动输入密码解锁暂不可行，`BLOCKED — MANUAL INPUT REQUIRED`；不得将无凭据上滑解锁的成功扩大解释为密码锁屏也能自动解锁。**按用户指示不再继续尝试密码注入、虚拟键盘或其他密码提交方式；未获新的明确任务授权前不得重复。默认禁止自动输入/猜测锁屏密码或凭据。
+- **设备当前锁屏配置（2026-12-26 用户确认；本次固化未执行 Q10 操作，也不授权修改设备设置）**：已改回**图片解锁**方式；自动锁定超时设置为 **1 小时**。未来在获得明确任务授权后，可研究是否能通过合规的系统设置、测试流程或其他可靠方式减少自动锁定对长时间自动化测试的干扰；这只是后续优化方向，不代表已经具备保持不锁定的能力，也不授权修改设备安全设置。
 - **真实系统安全确认/权限请求**：一律停止自动操作并人工交接（§7），不得用 `q10ctl click`/触摸手势/`key` 自动点击确认、绕过或规避；需要密码/凭据的解锁、系统凭据、未知权限请求、可能破坏用户数据的界面同样停止并交接。
 - **系统 `screencapture`/截图手势**：`q10ctl` 不调用该系统路径（root libscreen 截图已满足自动化需求，不触发 Allow）。如任务明确要求使用系统 `screencapture`，该路径会产生设备照片/系统弹窗等副作用，其系统 Allow 确认默认人工；不得作为常规自动化截图机制，也不得自动点击/绕过 Allow。完整系统链路当前未作为自动化支持项验证。
 - **应用/游戏自身对话框**（例如游戏声音选择）：在任务授权且已确认界面的前提下可由 `q10ctl key`/触摸手势处理，保留点击前后截图/审计。
@@ -117,7 +119,7 @@
 需要人类完成的 Q10 操作必须暂停在明确交接点，说明：
 
 1. **具体动作**（例如：输入锁屏密码 / 确认真实系统权限弹窗 / 手工打开游戏作为回退）。
-2. **为什么需要人工**（例如：需要密码/凭据的解锁禁止自动输入；真实系统安全确认需要用户判断；未知界面无法确认内容；无凭据上滑解锁尝试已达 2 次上限）。
+2. **为什么需要人工**（例如：密码锁屏自动输入当前 `BLOCKED — MANUAL INPUT REQUIRED`，需人工输入；真实系统安全确认需要用户判断；未知界面无法确认内容；无凭据上滑解锁尝试已达 2 次上限）。
 3. **完成后如何告知 Agent**（例如：回复“已解锁，当前在主屏”）。
 
 等待用户不是设备失败，不得用重复启动/截图/模拟输入绕过。
@@ -125,7 +127,7 @@
 - **必须立即停止并交接**：需要密码/凭据或未知验证的锁屏、凭据、真实系统安全确认/未知权限弹窗、未知界面、可能破坏用户数据的操作、传输/状态连续异常且无新证据、达到启动/恢复/无凭据上滑解锁限次。
 - **自动异常恢复**：仅在当前任务授权且符合限次规则时执行；异常停止（如 `kill`）测试必须明确属于任务范围、记录 PID/信号/无新 core dump 与状态，异常后恢复最多 2 轮。
 - **不隐藏失败**：失败尝试、日志、截图、审计保留；报告中区分 `PASS`/`PASS WITH ISSUES`/`FAIL`/`NOT TESTED`/`NOT VERIFIED`。
-- **禁止**：无新证据重复同一失败命令、无限重试/循环、在未知界面盲点、自动输入/处理凭据或需要密码的锁屏、无凭据上滑解锁超过 2 次尝试、修改列表/配置间接启动、绕过 host key/安全机制。
+- **禁止**：无新证据重复同一失败命令、无限重试/循环、在未知界面盲点、未获当前任务明确授权时自动输入/处理凭据或需要密码的锁屏、猜测/试错锁屏密码、未经新授权继续密码注入/虚拟键盘或其他密码提交方式、无凭据上滑解锁超过 2 次尝试、修改列表/配置间接启动、绕过 host key/安全机制。
 
 ## 9. 验证、报告与相关文档
 
