@@ -832,6 +832,7 @@ def main():
           "setuidgid apps" in mod.ROOT_PYTHON_REMOTE
           and "/usr/bin/python3.2" in mod.ROOT_PYTHON_REMOTE
           and "os.setuid(0)" in mod.ROOT_PYTHON_REMOTE
+          and "/base/bin/on -A allow,setuid,all,inherit" in mod.ROOT_PYTHON_REMOTE
           and "PYTHONHOME=/usr" in mod.ROOT_PYTHON_REMOTE)
     check("screenshot tool metadata is explicit and read-only on device",
           mod.SCREENSHOT_TOOL.get("status") == "available"
@@ -881,11 +882,17 @@ def main():
         check("invalid key helper args rejected: %r" % (bad_args,), rejected)
     shot_script = (mod.SCREENSHOT_SCRIPT
                    .replace("__MAX_DIM__", str(mod.SCREENSHOT_MAX_DIM))
-                   .replace("__MAX_PIXELS__", str(mod.SCREENSHOT_MAX_PIXELS)))
-    check("screenshot helper script is valid Python and read-only device side",
+                   .replace("__MAX_PIXELS__", str(mod.SCREENSHOT_MAX_PIXELS))
+                   .replace("__MAX_BYTES__", str(mod.SCREENSHOT_MAX_BYTES)))
+    check("screenshot helper script is valid Python, raw-streaming and read-only device side",
           compile(shot_script, "<screenshot>", "exec")
           and "screen_read_display" in shot_script
           and "create_context(byref(ctx), 8)" in shot_script
+          and "ctypes.string_at" in shot_script
+          and "raw_bytes > MAX_BYTES" in shot_script
+          and "os.write(1" in shot_script
+          and "P6" not in shot_script
+          and "for x in range(w)" not in shot_script
           and "screen_inject_event" not in shot_script
           and "screencapture" not in shot_script
           and "screen_photo" not in shot_script.lower()
@@ -1018,15 +1025,16 @@ def main():
           and events_ku == [(1, False, 0), (2, False, -1), (3, False, 0)]
           and len(calls_ku) == 3, (rc_ku, meta_ku, events_ku))
 
-    # PPM parser / PNG encoder.
+    # Raw RGBA stride parser/convert + PNG encoder.
     import struct as _struct
     import zlib as _zlib
+    raw_small = (bytes([255, 0, 0, 255, 0, 255, 0, 255]) + b"\xaa" * 4 +
+                 bytes([0, 0, 255, 255, 255, 255, 255, 255]) + b"\x55" * 4)
     rgb_small = bytes([255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255])
-    ppm_small = b"P6\n2 2\n255\n" + rgb_small
-    sw, sh, srgb = mod.parse_ppm_rgb(ppm_small)
+    sw, sh, srgb = 2, 2, mod.rgba_raw_to_rgb(raw_small, 2, 2, 12)
     png_small = mod.encode_png_rgb(sw, sh, srgb)
-    check("PPM parser returns RGB and PNG encoder writes valid PNG signature/IHDR",
-          (sw, sh, srgb) == (2, 2, rgb_small)
+    check("raw RGBA stride converter yields RGB and PNG encoder writes PNG signature/IHDR",
+          srgb == rgb_small
           and png_small.startswith(b"\x89PNG\r\n\x1a\n")
           and b"IHDR" in png_small and b"IDAT" in png_small
           and _struct.unpack(">II", png_small[16:24]) == (2, 2))
@@ -1042,27 +1050,42 @@ def main():
         pos += 12 + ln
     check("PNG payload round-trips raw RGB scanlines",
           _zlib.decompress(idat) == b"\x00" + rgb_small[:6] + b"\x00" + rgb_small[6:])
-    for bad_ppm in (b"", b"P5\n1 1\n255\nx", b"P6\n0 1\n255\nx", b"P6\n2 2\n255\nxx"):
+    for bad_raw, bw, bh, bst in [
+            (b"", 2, 2, 12), (b"1234567890", 2, 2, 12), (b"x" * 8, 2, 2, 7),
+            (b"x" * 12, 0, 1, 12), (b"x" * 12, 4, 1, 12), (b"x" * 16, 2, 2, 12)]:
         rejected = False
         try:
-            mod.parse_ppm_rgb(bad_ppm)
+            mod.rgba_raw_to_rgb(bad_raw, bw, bh, bst)
         except ValueError:
             rejected = True
-        check("invalid PPM rejected", rejected)
+        check("invalid raw RGBA rejected: %r/%d/%d/%d" % (len(bad_raw), bw, bh, bst), rejected)
 
     # Mocked screenshot helper and archive.
-    fake_ppm = b"P6\n2 1\n255\n" + bytes([1, 2, 3, 4, 5, 6])
+    fake_raw = bytes([1, 2, 3, 255, 4, 5, 6, 255]) + b"\xaa" * 4
     fake_meta = {"ok": True, "width": 2, "height": 1, "display_index": 0,
-                 "display_count": 2, "context_flags": 8, "stride": 2944,
-                 "format": "RGBA8888", "rgb_bytes": 6}
+                 "display_count": 2, "context_flags": 8, "stride": 12,
+                 "format": "RGBA8888", "raw_bytes": len(fake_raw),
+                 "setup_ms": 1.0, "read_ms": 2.0, "copy_ms": 0.5,
+                 "write_ms": 3.0, "total_ms": 6.5}
     old_raw = mod.run_plink_raw
     try:
         mod.run_plink_raw = lambda host, cmd, stdin_bytes=None, timeout=None, stdout_path=None: (
-            0, fake_ppm, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
         shot = mod.capture_root_screenshot("192.168.123.108")
-        check("capture_root_screenshot parses helper metadata and PPM",
-              shot.get("ok") and shot.get("ppm") == fake_ppm
+        check("capture_root_screenshot parses helper metadata and raw RGBA",
+              shot.get("ok") and shot.get("raw") == fake_raw
               and shot.get("device_meta", {}).get("width") == 2)
+        mod.run_plink_raw = lambda *a, **k: (
+            0, fake_raw[:-1], "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
+        shot_trunc = mod.capture_root_screenshot("192.168.123.108")
+        check("capture_root_screenshot rejects raw length mismatch",
+              not shot_trunc.get("ok") and "length mismatch" in (shot_trunc.get("reason") or ""))
+        bad_fmt_meta = dict(fake_meta, format="BGRA8888")
+        mod.run_plink_raw = lambda *a, **k: (
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(bad_fmt_meta) + "\n")
+        shot_fmt = mod.capture_root_screenshot("192.168.123.108")
+        check("capture_root_screenshot rejects unexpected pixel format",
+              not shot_fmt.get("ok") and "pixel format" in (shot_fmt.get("reason") or ""))
         mod.run_plink_raw = lambda *a, **k: (
             1, b"", "Q10CTL_SCREEN_META=" + json.dumps({"ok": False, "error": "denied"}) + "\n")
         shot_bad = mod.capture_root_screenshot("192.168.123.108")
@@ -1074,13 +1097,17 @@ def main():
         rd = Path(td) / "run"
         rd.mkdir()
         meta_ok = mod.save_screenshot_artifact(rd, {
-            "ok": True, "ppm": fake_ppm, "device_meta": fake_meta, "duration_ms": 1.0})
+            "ok": True, "raw": fake_raw, "device_meta": fake_meta, "duration_ms": 7.5})
         meta_bad = mod.save_screenshot_artifact(rd, {"ok": False, "reason": "denied"})
-        check("save_screenshot_artifact writes PNG and checksums",
+        check("save_screenshot_artifact writes PNG, raw checksum and stage timings",
               meta_ok.get("status") == "ok" and (rd / "screenshot.png").is_file()
               and meta_ok.get("sha256") == hashlib.sha256((rd / "screenshot.png").read_bytes()).hexdigest()
               and meta_ok.get("width") == 2 and meta_ok.get("height") == 1
               and meta_ok.get("device_write") is False
+              and meta_ok.get("source", {}).get("sha256") == hashlib.sha256(fake_raw).hexdigest()
+              and meta_ok.get("source", {}).get("stride") == 12
+              and meta_ok.get("timings", {}).get("device", {}).get("total_ms") == 6.5
+              and meta_ok.get("timings", {}).get("host", {}).get("png_ms") is not None
               and meta_bad.get("status") == "failed" and meta_bad.get("reason") == "denied")
 
     # cmd_screenshot end-to-end (mocked SSH).
@@ -1092,7 +1119,7 @@ def main():
         mod.TEST_RUNS_DIR = Path(td) / "test-runs"
         mod.connect = lambda: ({"host": "192.168.123.108"}, True)
         mod.run_plink_raw = lambda *a, **k: (
-            0, fake_ppm, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
@@ -1133,7 +1160,7 @@ def main():
         mod.pull_log = fake_pull2
         mod.emit = lambda result, as_json: print(json.dumps(result))
         mod.run_plink_raw = lambda *a, **k: (
-            0, fake_ppm, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(fake_meta) + "\n")
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):

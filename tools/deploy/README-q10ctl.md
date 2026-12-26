@@ -245,22 +245,35 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation: root SSH launches existing system Python 3.2 via
-  `setuidgid apps` (BB10 Python disables `-c` for euid 0 and restricts script
-  main paths to trusted paths), feeds a fixed helper script over SSH stdin,
-  calls `os.setuid(0)` to restore root euid, then `ctypes` loads
-  `libscreen.so.1`. It creates a `SCREEN_DISPLAY_MANAGER_CONTEXT` (flags `8`),
-  which requires euid 0 and read/write access to `/dev/screen/.dpymgr`, creates
-  an RGBA8888 native/read/write pixmap sized to the first display with positive
-  size, and calls `screen_read_display(disp, buf, 0, NULL, 0)`. The PPM RGB
-  stream is returned over SSH stdout and converted on the host to PNG with
-  stdlib `zlib`/`struct`.
+- Implementation (`q10ctl` 1.4): root SSH launches existing system Python 3.2
+  via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
+  /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
+  script main paths to trusted paths). `on` grants only the process-scoped
+  `PROCMGR_AID_SETUID` ability to the single helper process tree so
+  `os.setuid(0)` can restore root euid after `setuidgid apps` (this was observed
+  to be required after a Q10 reboot); it does not change persistent device
+  security configuration. The Host feeds a fixed helper script over SSH stdin.
+  The helper `ctypes`-loads `libscreen.so.1`, creates a
+  `SCREEN_DISPLAY_MANAGER_CONTEXT` (flags `8`, requiring euid 0 and
+  read/write access to `/dev/screen/.dpymgr`), creates an RGBA8888
+  native/read/write pixmap sized to the first display with positive size,
+  calls `screen_read_display(disp, buf, 0, NULL, 0)`, reads the raw stride
+  buffer once with `ctypes.string_at`, and streams those raw RGBA bytes to SSH
+  stdout in 64 KiB `os.write` chunks (no per-pixel Python conversion on the
+  device). The Host validates metadata/length/stride/pixel-format/byte limit,
+  crops row padding, converts RGBA to tightly packed RGB with byte slicing, and
+  encodes PNG using stdlib `zlib`/`struct`. No device file is written and no
+  PathTrust state is changed by the production path.
 - Confirmed device result: 720×720 primary display (2 displays, index 0,
-  stride 2944), screenshot bytes match the visible Q10 UI and are non-empty.
+  RGBA8888, stride 2944, 2,119,680 raw bytes); alpha observed 255; new raw+Host
+  pipeline output is pixel-identical to the previous PPM implementation except
+  dynamic status-bar pixels (clock/battery) between captures.
 - Archive output for `screenshot` (and `capture`):
   - `out/logs/test-runs/<run_id>/meta.json`
   - `out/logs/test-runs/<run_id>/screenshot.png` (`width`, `height`, `bytes`,
-    `sha256`, source PPM sha256, capture method/permission metadata)
+    `sha256`, raw source sha256/bytes/stride, capture method/permission metadata,
+    stage `timings` for device setup/read/copy/write/total, SSH helper session
+    overhead, and Host convert/PNG/write/total)
   - `out/logs/test-runs/<run_id>/SHA256SUMS`
   - `capture` additionally stores `logs/log` (or failure status) and `status`.
 - `--json` emits the result JSON; failure returns exit code `3` and records
@@ -373,7 +386,7 @@ screenshot testing):
 
 | Method | Measured result | Conclusion |
 |---|---|---|
-| Root libscreen `q10ctl screenshot` | One command; wall 13.996 s for first timed capture and 12.777 s after hotkey test (device helper 11.772 s / 11.413 s; most time is QNX Python pixel conversion). Produced valid 720×720 PNG directly in Host archive; no device files/dialog/Allow. | More convenient/reliable: single explicit command, headless PNG+metadata+SHA256SUMS, fewer steps and no device write/UI side effect. Full system-shortcut + retrieval chain timing was not measured, so no measured end-to-end speed superiority is claimed. |
+| Root libscreen `q10ctl screenshot` | One command; at the time of that comparison (old 1.3 PPM implementation, later superseded by 1.4 raw streaming) wall was 13.996 s for first timed capture and 12.777 s after hotkey test (device helper 11.772 s / 11.413 s; most time was QNX Python pixel conversion). Produced valid 720×720 PNG directly in Host archive; no device files/dialog/Allow. | More convenient/reliable: single explicit command, headless PNG+metadata+SHA256SUMS, fewer steps and no device write/UI side effect. Full system-shortcut + retrieval chain timing was not measured, so no measured end-to-end speed superiority is claimed. |
 | Simulated key combo `q10ctl key --combo volume-up+volume-down --hold-ms 2000` | Wall 5.127 s; all four `screen_inject_event` calls rc=0; but no new `/accounts/1000/shared/camera` file, no new `nowplaying`/`screencapture` slog entries, `/pps/services/multimedia/screencapture/status` unchanged (`state:c:saved`), no dialog/UI change. | Not usable as a screenshot trigger through libscreen keyboard injection: `screen_inject_event` targets focused window/screen layer, while the system volume/screenshot hotkey is handled at the input/nowplaying layer (`button_screencapture` → `msg::screenPhotoSave` to `/pps/services/multimedia/screencapture/control`). |
 
 System screenshot path observed in existing logs would save a PNG under
@@ -384,8 +397,53 @@ authorized non-destructive input verification, not for screenshot capture.
 The complete system-shortcut + retrieval timing is `NOT TESTED`; convenience
 and side-effect comparison, not unmeasured speed claims, is the basis for
 choosing root libscreen.
-Potential future optimization: stream raw RGBA and convert on Host instead of
-the device-side per-pixel Python loop, which should cut the ~11 s helper time.
+
+### Native helper feasibility and final raw-stream optimization (2026-12-26)
+
+- **Previous ELF failure cause**: QNX PathTrust blocks execution of files on
+  untrusted writable filesystems (`/accounts/...`, `/dev/shmem`, `/tmp`,
+  `/apps/.../native...` all return `Operation not permitted` for copied/custom
+  ELFs). Root UID does not bypass this. `/proc/boot/pathtrust -t <file>` reports
+  the original `/base` binaries trusted and copied/helper files untrusted.
+  `/proc/boot/pathtrust !<file>` returns 0 and `-t` then reports the file
+  trusted, but direct ELF execution still returns `Operation not permitted`;
+  bundled `on -A allow,all` / `on -A allow,able=...` did not change that.
+  `PROCMGR_AID_UNTRUSTED_EXEC` is not available as a static ability through the
+  bundled BB10 `on` utility (dynamic lookup returned sequential synthetic IDs
+  and did not grant execution).
+- **What file-level trust does allow**: after `/proc/boot/pathtrust !<path>`,
+  the existing trusted system Python can `dlopen`/`ctypes.CDLL()` a marked
+  shared library (`libq10test.so` returned 4242). A minimal native C library
+  (`q10shot.so`, ~12.8 KiB, linked to `libscreen.so.1`) using
+  `screen_read_display` and raw `write()` produced raw pixels byte-identical to
+  the optimized Python raw helper. However it required uploading a temporary
+  `.so` into the device task directory plus a runtime PathTrust mark; these
+  marks persist in kernel/inode trust state until reboot and are broader than
+  the no-device-write Python path. Native `.so` outer wall was 3.085–4.433 s
+  (device total 0.685–2.334 s; device read ~12 ms; write 0.659–2.300 s) versus
+  optimized Python raw helper sessions 2.99–8.13 s / device total
+  0.73–3.30 s; no stable device-side advantage (network/session dominated), so
+  **it was not adopted for production**.
+  Temporary native test files were deleted; the runtime PathTrust entries
+  persisted until an authorized normal Q10 reboot, after which the device was
+  rechecked: the task directory and probe files were gone, a fresh copy to the
+  old temp path reported `untrusted` and direct execution was rejected, and
+  the task temporary-file scan was `0`. No persistent `/base/etc/rootfs.trusted`
+  or device security setting was modified.
+- **Final implementation**: optimized Python `q10ctl` 1.4 streams raw RGBA via
+  `os.write` chunks and moves stride crop/RGBA->RGB/PNG to the Host. Measured
+  on Q10 across seven trials (three pre-reboot, four post-reboot; final
+  hardened build included): old per-pixel PPM implementation 12.8–14.0 s wall
+  / 11.4–11.8 s helper; new raw implementation 4.42–10.42 s end-to-end wall
+  (7 trials; median 5.73 s; includes pinned-host probe/connect and host writes),
+  2.99–8.13 s helper session; device setup 10–14 ms, `screen_read_display`
+  12–13 ms, copy 8–9 ms, write 0.70–3.27 s (includes stdout/SSH backpressure),
+  device total 0.73–3.30 s; Host conversion 3.2–7.3 ms, PNG encode 70–102 ms,
+  Host total 74–109 ms. SSH/transport/session overhead varied from 2.2–4.8 s
+  across trials, so CPU work is no longer the bottleneck and remaining time
+  is dominated by connection/transport/device stdout backpressure. The old
+  ~11 s per-pixel Python loop on the device is eliminated. Full stage timings
+  are stored in screenshot `meta.json` `timings`.
 
 ## Validation status
 
@@ -394,11 +452,12 @@ the device-side per-pixel Python loop, which should cut the ~11 s helper time.
   transitions (growth/dedupe/partial line/truncation/rotation/replacement/
   backlog/SSH failure), single-collector lock, host/device finalize paths,
   still-changing/cksum mismatch handling, no-overwrite rules, compression
-  unavailable failure, root screenshot metadata/PPM/PNG/archive paths, key
+  unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result: `test-q10ctl.py` 138 passed, 0 failed (including partial key
-  failure release and audit-failure fail-closed tests); see the maintenance
-  report and final task report for exact counts/evidence.
+  Current result: `test-q10ctl.py` 142 passed, 0 failed (including raw RGBA
+  stride/padding conversion, length/format fail-closed checks, partial key
+  failure release and audit-failure tests); see the maintenance report and
+  final task report for exact counts/evidence.
 - Real Q10 validation (2026-12-25) is recorded in
   `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
   Q10: new-BAR unified file logs, `status`/`live` polling, real log growth and
@@ -411,19 +470,33 @@ the device-side per-pixel Python loop, which should cut the ~11 s helper time.
   device log even though the user reported a normal RetroArch exit on the
   second attempt (the cause remains unresolved); this and other untested
   scenarios are marked `NOT TESTED`/`PARTIAL`, never assumed PASS.
-- Real Q10 root screenshot/key validation (2026-12-26): `q10ctl screenshot`
-  captured a 720×720 PNG and verified SHA256SUMS; `q10ctl key --key a` changed
-  the Q10 from home/instant-actions to search UI, `q10ctl screenshot` captured
-  the changed UI, and `q10ctl key --key back` restored the byte-identical home
-  screenshot; `q10ctl key --key shift --action down` then `--action up`
-  returned 0 for both single-half actions. Later authorized comparison test:
-  root screenshot timed 13.996 s/12.777 s wall (helper 11.772 s/11.413 s) and
-  produced host PNG; simulated volume-up+volume-down combo returned rc=0 in
-  5.127 s but triggered no screen capture (camera unchanged, PPS/logs/UI
+- Real Q10 root screenshot/key validation (2026-12-26): prior to the
+  screenshot optimization reboot, `q10ctl screenshot` captured a 720×720 PNG
+  and verified SHA256SUMS; `q10ctl key --key a` changed the Q10 from
+  home/instant-actions to search UI, `q10ctl screenshot` captured the changed
+  UI, and `q10ctl key --key back` restored the byte-identical home screenshot;
+  `q10ctl key --key shift --action down` then `--action up` returned 0 for both
+  single-half actions. Authorized comparison: root screenshot old PPM
+  implementation timed 13.996 s/12.777 s wall (helper 11.772 s/11.413 s) and
+  baseline rerun 13.035 s wall (helper 11.577 s); new raw-stream implementation
+  pre-reboot 3 trials measured 4.669/5.725/6.680 s command wall
+  (3.233/4.326/5.193 s helper); after the authorized reboot (which also cleared
+  native PathTrust test state), the `q10ctl` 1.4 bootstrap was adjusted to use
+  `/base/bin/on -A allow,setuid,all,inherit` and 3 post-reboot trials measured
+  4.981/9.670/10.421 s command wall (3.457/5.124/8.128 s helper), and the
+  final hardened run measured 4.419 s end-to-end wall (4.327 s internal
+  command timing, 2.991 s helper), Host total 74–109 ms, all producing valid
+  720×720 PNG and SHA256SUMS. Pre-reboot
+  raw output matched the old PPM output pixel-for-pixel outside 504 dynamic
+  status-bar pixels in the top-right (y=7–32), and post-reboot/final
+  screenshots visually matched the Q10 home and lock screens. Native `.so` feasibility and PathTrust
+  findings are summarized above. Simulated volume-up+volume-down combo returned
+  rc=0 in 5.127 s but triggered no screen capture (camera unchanged, PPS/logs/UI
   unchanged, no new dialog). Full system-shortcut + retrieval timing is
-  `NOT TESTED`. No game was opened, no system `Allow` dialog was
-  triggered/answered, no device file was written, and all temporary probe
-  files were cleaned up.
+  `NOT TESTED`; post-bootstrap-update `key` injection was not re-executed
+  (marked `NOT TESTED`). No game was opened, no system `Allow` dialog was
+  triggered/answered, no device temp files remain (scan 0), and runtime
+  PathTrust state was cleared by the authorized normal reboot and verified.
 
 ## Safety constraints
 

@@ -68,7 +68,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.3"
+TOOL_VERSION = "1.4"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -98,13 +98,15 @@ AUTO_DEVICE_GZIP_MIN_BYTES = 262144
 SCREENSHOT_TIMEOUT = 30
 SCREENSHOT_MAX_DIM = 4096
 SCREENSHOT_MAX_PIXELS = 16 * 1024 * 1024
+SCREENSHOT_MAX_BYTES = 64 * 1024 * 1024
 KEY_TIMEOUT = 15
 KEY_HOLD_DEFAULT_MS = 50
 KEY_HOLD_MAX_MS = 5000
 KEY_MAX_COMBO = 8
 ROOT_PYTHON_REMOTE = (
     "export PATH=/proc/boot:/base/bin:/base/usr/bin:/bin:/usr/bin; "
-    "PYTHONHOME=/usr /usr/bin/setuidgid apps /usr/bin/python3.2 -c "
+    "PYTHONHOME=/usr /base/bin/on -A allow,setuid,all,inherit "
+    "/usr/bin/setuidgid apps /usr/bin/python3.2 -c "
     "\"import os,sys; os.setuid(0); exec(sys.stdin.read())\""
 )
 
@@ -190,7 +192,8 @@ SCREENSHOT_TOOL = {
     "method": (
         "root system Python 3.2 + ctypes libscreen: "
         "screen_create_context(SCREEN_DISPLAY_MANAGER_CONTEXT, 8) + "
-        "screen_read_display into RGBA8888 pixmap, streamed as P6 PPM over SSH"
+        "screen_read_display into RGBA8888 pixmap, streams raw stride RGBA over SSH; "
+        "Host crops padding, converts RGBA->RGB and encodes PNG"
     ),
     "device_write": False,
     "requires": [
@@ -232,11 +235,12 @@ for _ch in "abcdefghijklmnopqrstuvwxyz0123456789":
 
 # Device-side root Python helpers are fed over SSH stdin (no device files).
 SCREENSHOT_SCRIPT = r'''
-import os, sys, json, ctypes
+import os, sys, json, time, ctypes
 from ctypes import c_int, c_void_p, POINTER, byref, CDLL, cast
 
 MAX_DIM = __MAX_DIM__
 MAX_PIXELS = __MAX_PIXELS__
+MAX_BYTES = __MAX_BYTES__
 META = {"ok": False, "euid": os.geteuid(), "max_dim": MAX_DIM}
 
 def emit_meta():
@@ -244,6 +248,7 @@ def emit_meta():
     sys.stderr.flush()
 
 def main():
+    t_start = time.time()
     if os.geteuid() != 0:
         raise RuntimeError("root euid required (euid=%d)" % os.geteuid())
     lib = CDLL("libscreen.so.1")
@@ -318,23 +323,34 @@ def main():
         r2 = get_buf_iv(bufs[0], 44, byref(stride))  # STRIDE
         if r1 != 0 or r2 != 0 or not ptr.value or stride.value < w * 4:
             raise RuntimeError("buffer pointer/stride r=%d,%d stride=%d" % (r1, r2, stride.value))
+        setup_ms = (time.time() - t_start) * 1000.0
+        t_read = time.time()
         r = read_display(disp, bufs[0], 0, None, 0)
         if r != 0:
             raise RuntimeError("screen_read_display rc=%d" % r)
-        META.update({"stride": stride.value, "format": "RGBA8888", "ppm_format": "P6 RGB888"})
-        raw = ctypes.string_at(ptr.value, stride.value * h)
-        out = bytearray(w * h * 3)
-        pos = 0
-        for y in range(h):
-            row = raw[y * stride.value:y * stride.value + w * 4]
-            for x in range(w):
-                out[pos:pos + 3] = row[x * 4:x * 4 + 3]
-                pos += 3
-        META["rgb_bytes"] = len(out)
-        sink = sys.stdout.buffer if hasattr(sys.stdout, "buffer") else sys.stdout
-        sink.write(("P6\n%d %d\n255\n" % (w, h)).encode("ascii"))
-        sink.write(bytes(out))
-        sink.flush()
+        read_ms = (time.time() - t_read) * 1000.0
+        t_copy = time.time()
+        raw_bytes = stride.value * h
+        if raw_bytes <= 0 or raw_bytes > MAX_BYTES:
+            raise RuntimeError("raw buffer size out of range: %d" % raw_bytes)
+        raw = ctypes.string_at(ptr.value, raw_bytes)
+        copy_ms = (time.time() - t_copy) * 1000.0
+        META.update({
+            "stride": stride.value, "format": "RGBA8888", "raw_bytes": len(raw),
+            "setup_ms": round(setup_ms, 2), "read_ms": round(read_ms, 2),
+            "copy_ms": round(copy_ms, 2),
+        })
+        t_write = time.time()
+        mv = memoryview(raw)
+        off = 0
+        while off < len(mv):
+            n = os.write(1, mv[off:off + 65536])
+            if n <= 0:
+                raise RuntimeError("stdout write failed")
+            off += n
+        write_ms = (time.time() - t_write) * 1000.0
+        META["write_ms"] = round(write_ms, 2)
+        META["total_ms"] = round((time.time() - t_start) * 1000.0, 2)
         META["ok"] = True
     finally:
         if pix.value:
@@ -1448,11 +1464,12 @@ def _screen_meta_from_stderr(stderr):
 
 
 def capture_root_screenshot(host):
-    """Capture the primary display via root libscreen and return PPM bytes."""
+    """Capture primary display via root libscreen; return raw stride RGBA bytes."""
     started = time.monotonic()
     script = (SCREENSHOT_SCRIPT
               .replace("__MAX_DIM__", str(SCREENSHOT_MAX_DIM))
-              .replace("__MAX_PIXELS__", str(SCREENSHOT_MAX_PIXELS)))
+              .replace("__MAX_PIXELS__", str(SCREENSHOT_MAX_PIXELS))
+              .replace("__MAX_BYTES__", str(SCREENSHOT_MAX_BYTES)))
     try:
         rc, out, err = run_plink_raw(
             host, ROOT_PYTHON_REMOTE, script.encode("utf-8"),
@@ -1493,11 +1510,34 @@ def capture_root_screenshot(host):
             "device_meta": meta,
             "duration_ms": duration_ms,
         }
+    if meta.get("format") != "RGBA8888":
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": "unexpected raw pixel format: %r" % (meta.get("format"),),
+            "raw_rc": rc,
+            "device_meta": meta,
+            "duration_ms": duration_ms,
+        }
+    expected = meta.get("raw_bytes")
+    if (not isinstance(expected, int) or expected <= 0
+            or expected > SCREENSHOT_MAX_BYTES or expected != len(out)):
+        return {
+            "ok": False,
+            "status": "failed",
+            "method": "root_libscreen_screen_read_display",
+            "reason": "raw screenshot length mismatch: got %d expected %r" % (
+                len(out), expected),
+            "raw_rc": rc,
+            "device_meta": meta,
+            "duration_ms": duration_ms,
+        }
     return {
         "ok": True,
         "status": "ok",
         "method": "root_libscreen_screen_read_display",
-        "ppm": out,
+        "raw": out,
         "device_meta": meta,
         "raw_rc": rc,
         "duration_ms": duration_ms,
@@ -1505,23 +1545,34 @@ def capture_root_screenshot(host):
     }
 
 
-def parse_ppm_rgb(data):
-    if not isinstance(data, (bytes, bytearray)) or len(data) < 16:
-        raise ValueError("invalid PPM: too short")
-    m = re.match(br"^P6\s+(\d+)\s+(\d+)\s+255\s", bytes(data[:128]))
-    if not m:
-        raise ValueError("invalid PPM header (expected P6 w h 255)")
-    width, height = int(m.group(1)), int(m.group(2))
+def rgba_raw_to_rgb(data, width, height, stride):
+    """Validate RGBA8888 stride buffer and convert to tightly packed RGB888."""
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError("invalid raw RGBA payload type")
+    if not all(isinstance(v, int) for v in (width, height, stride)):
+        raise ValueError("invalid raw RGBA dimensions/stride")
     if width < 1 or height < 1 or width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM:
-        raise ValueError("PPM dimensions out of range: %dx%d" % (width, height))
+        raise ValueError("raw RGBA dimensions out of range: %dx%d" % (width, height))
     if width * height > SCREENSHOT_MAX_PIXELS:
-        raise ValueError("PPM pixel count exceeds limit")
-    payload = bytes(data[m.end():])
-    expected = width * height * 3
-    if len(payload) != expected:
-        raise ValueError("PPM payload size mismatch: got %d expected %d" %
-                         (len(payload), expected))
-    return width, height, payload
+        raise ValueError("raw RGBA pixel count exceeds limit")
+    if stride < width * 4 or stride > SCREENSHOT_MAX_BYTES:
+        raise ValueError("invalid raw RGBA stride: %d" % stride)
+    expected = stride * height
+    if expected > SCREENSHOT_MAX_BYTES:
+        raise ValueError("raw RGBA payload exceeds byte limit")
+    if len(data) != expected:
+        raise ValueError("raw RGBA payload size mismatch: got %d expected %d" %
+                         (len(data), expected))
+    rgb = bytearray(width * height * 3)
+    rowbytes = width * 4
+    rowlen = width * 3
+    for y in range(height):
+        row = data[y * stride:y * stride + rowbytes]
+        base = y * rowlen
+        rgb[base:base + rowlen:3] = row[0::4]
+        rgb[base + 1:base + rowlen:3] = row[1::4]
+        rgb[base + 2:base + rowlen:3] = row[2::4]
+    return bytes(rgb)
 
 
 def _png_chunk(tag, payload):
@@ -1561,15 +1612,36 @@ def save_screenshot_artifact(run_dir, shot):
         if shot.get("stderr_tail"):
             meta["stderr_tail"] = shot["stderr_tail"]
         return meta
+    host_started = time.monotonic()
     try:
-        width, height, rgb = parse_ppm_rgb(shot["ppm"])
+        dm = shot.get("device_meta") or {}
+        if dm.get("format") != "RGBA8888":
+            raise ValueError("unexpected device pixel format: %r" % (dm.get("format"),))
+        width = dm.get("width")
+        height = dm.get("height")
+        stride = dm.get("stride")
+        raw = shot.get("raw")
+        t_convert = time.monotonic()
+        rgb = rgba_raw_to_rgb(raw, width, height, stride)
+        convert_ms = round((time.monotonic() - t_convert) * 1000.0, 2)
+        t_png = time.monotonic()
         png = encode_png_rgb(width, height, rgb)
+        png_ms = round((time.monotonic() - t_png) * 1000.0, 2)
         dest = run_dir / "screenshot.png"
         if dest.exists():
             raise RuntimeError("screenshot.png already exists")
+        t_write = time.monotonic()
         dest.write_bytes(png)
-        source_ppm = shot["ppm"]
-        dm = shot.get("device_meta") or {}
+        write_ms = round((time.monotonic() - t_write) * 1000.0, 2)
+        host_total_ms = round((time.monotonic() - host_started) * 1000.0, 2)
+        device_timings = {
+            k: dm.get(k) for k in
+            ("setup_ms", "read_ms", "copy_ms", "write_ms", "total_ms")
+        }
+        helper_ms = shot.get("duration_ms")
+        transport_overhead = None
+        if isinstance(helper_ms, (int, float)) and isinstance(dm.get("total_ms"), (int, float)):
+            transport_overhead = round(max(0.0, helper_ms - dm["total_ms"]), 2)
         return {
             "status": "ok",
             "file": "screenshot.png",
@@ -1579,12 +1651,14 @@ def save_screenshot_artifact(run_dir, shot):
             "bytes": len(png),
             "sha256": hashlib.sha256(png).hexdigest(),
             "source": {
-                "format": "P6 PPM RGB888 (from libscreen RGBA8888)",
-                "bytes": len(source_ppm),
-                "sha256": hashlib.sha256(source_ppm).hexdigest(),
-                "device_rgb_bytes": dm.get("rgb_bytes"),
-                "device_stride": dm.get("stride"),
+                "format": "raw RGBA8888 stride streamed over SSH; Host crop+RGBA->RGB+PNG",
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "width": width,
+                "height": height,
+                "stride": stride,
                 "device_format": dm.get("format"),
+                "device_stride": dm.get("stride"),
             },
             "display_index": dm.get("display_index"),
             "display_count": dm.get("display_count"),
@@ -1593,7 +1667,21 @@ def save_screenshot_artifact(run_dir, shot):
             "permission": "root + SCREEN_DISPLAY_MANAGER_CONTEXT (/dev/screen/.dpymgr rw)",
             "device_write": False,
             "captured_utc": captured_utc,
-            "duration_ms": shot.get("duration_ms"),
+            "duration_ms": helper_ms,
+            "timings": {
+                "device": device_timings,
+                "transport": {
+                    "helper_ssh_session_ms": helper_ms,
+                    "helper_non_device_ms": transport_overhead,
+                    "raw_bytes": len(raw),
+                },
+                "host": {
+                    "convert_ms": convert_ms,
+                    "png_ms": png_ms,
+                    "write_ms": write_ms,
+                    "total_ms": host_total_ms,
+                },
+            },
         }
     except Exception as exc:
         return {
@@ -2555,6 +2643,7 @@ def _archive(args, kind, take_screenshot):
 
 
 def cmd_screenshot(args):
+    command_started = time.monotonic()
     try:
         with collection_lock("screenshot"):
             conn, reachable = connect()
@@ -2573,6 +2662,7 @@ def cmd_screenshot(args):
             run_dir.mkdir(parents=True, exist_ok=False)
             shot = capture_root_screenshot(conn["host"])
             screenshot = save_screenshot_artifact(run_dir, shot)
+            command_total_ms = round((time.monotonic() - command_started) * 1000.0, 1)
             meta = {
                 "schema": SCHEMA,
                 "tool": {"name": "q10ctl", "version": TOOL_VERSION, "phase": 1},
@@ -2584,6 +2674,7 @@ def cmd_screenshot(args):
                 "connection": conn,
                 "screenshot_tool": SCREENSHOT_TOOL,
                 "screenshot": screenshot,
+                "command_total_ms": command_total_ms,
             }
             _finish_run(run_dir, meta)
             result = {
@@ -2594,6 +2685,7 @@ def cmd_screenshot(args):
                 "run_dir": str(run_dir),
                 "screenshot": screenshot,
                 "connection": conn,
+                "command_total_ms": command_total_ms,
             }
             emit(result, args.json)
             return 0 if screenshot.get("status") == "ok" else 3
