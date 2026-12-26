@@ -64,15 +64,15 @@
 
 > 本规范只定义边界，**不构成任何一次 Q10 真机任务的授权**。每次 SSH 操作、停止/启动 RetroArch、读取/写入配置或列表、安装/部署仍需当前任务明确授权。默认只读。
 
-- **允许（在任务明确授权下）**：通过现有 Tailscale SSH 读取状态/文件/日志；命令停止/启动 RetroArch；按测试计划修改允许的配置；更新最近游戏列表（仅记录/准备入口）；通过 SSH 观察进程与日志。
-- **禁止自动打开游戏**：Q10 游戏选择与打开只能由用户手工完成；不得通过命令、脚本、宏、模拟按键、UI 自动化，或通过修改 `content_history.lpl`/播放列表/配置间接自动触发加载。游戏未自动打开不得反复改列表、重拉 RetroArch 或尝试其他自动化。
-- **系统授权**：更新 RetroArch 后首次启动可能出现系统授权请求；在任务明确授权下 Agent 最多执行一次计划内启动。出现授权请求立即停止自动操作，告知用户手工确认 `Allow`；不得自动点击/模拟/绕过，不得因进程未出现无限重复启动；必须等待用户确认 `Allow` 后才能继续，等待期间仅可只读检查日志/进程，不得继续启动或执行后续设备操作。
-- **系统截图授权**：通过系统 `screencapture`/截图手势触发系统授权时，每次截图都需用户单独手工确认 `Allow`，一次授权只对应那一次截图；不得自动点击、批量请求、在未获当前授权前请求下一张、或循环/绕过。优先用 SSH、日志和文件检查完成验证；截图不是必需步骤。
-- **root 截图与按键注入授权**：`q10ctl screenshot`/`capture` 的 root libscreen 显示读取与 `q10ctl key` 的 root libscreen 输入注入，仅限当前任务明确授权下的显式单次命令；不得自动/循环/批量执行，不得用 `key` 自动打开游戏、处理系统授权或截图 `Allow` 弹窗、输入凭据或通用 UI 自动化；按键验证仅限非破坏性场景，状态改变需记录并按授权恢复。该路径使用既有 root 权限与 libscreen 接口，不修改设备安全设置/系统文件，也不替代对系统弹窗的人工交接。
+- **允许（在任务明确授权下）**：通过现有 Tailscale SSH 读取状态/文件/日志；命令停止/启动 RetroArch；按测试计划修改允许的配置；更新最近游戏列表（仅记录/准备入口）；通过 `q10ctl launch` 按白名单内容/核心写入应用私有一次性启动请求并经 BarDeploy 启动应用一次；通过 `q10ctl key`/`click` 进行显式按键/触摸验证或在限次内组成有界自动化测试序列（每个输入都写本地审计）；通过 SSH 观察进程与日志。
+- **游戏打开与自动化边界**：默认仍由用户手工选择/打开游戏；只有当前任务明确授权自动化验证时，才可用 `q10ctl launch` 直接启动指定白名单内容，不得通过修改 `content_history.lpl`/播放列表/配置间接启动或反复重试。同一启动方法最多 2 次且第二次须基于明确原因/修复；不同方法先分析前次证据；自动异常恢复最多 2 轮；相同失败无新证据/修复/环境变化不得重复。
+- **系统授权/弹窗与锁屏**：默认由用户手工确认；只有当前任务明确授权自动化且已通过只读截图确认弹窗内容属于已知可确认界面时，才可用 `q10ctl click`/`key` 做有界显式确认并记录证据。锁屏密码、凭据、未知权限请求或可能破坏用户数据的界面必须停止自动操作、保留现场并人工交接；不得绕过安全机制、无限重试或循环。
+- **系统截图授权**：通过系统 `screencapture`/截图手势触发系统授权时，每次截图默认仍由用户单独手工确认 `Allow`；只有当前任务明确授权自动化且已确认弹窗内容时才可按上述有界规则处理。优先用 SSH、日志和 root libscreen 截图完成验证。
+- **root 截图与输入注入授权**：`q10ctl screenshot`/`capture` 的 root libscreen 显示读取与 `q10ctl key`/`click` 的 root libscreen 输入注入，仅限当前任务明确授权；`key`/`click` 每次写本地 `out/logs/input-events.jsonl` 审计；允许有界自动化测试/已知界面确认，但禁止盲点未知界面、凭据/锁屏、破坏性操作与无界循环。该路径使用既有 root 权限与 libscreen 接口，不修改设备安全设置/系统文件。
 - **人机交接**：需要人类完成的 Q10 操作时，必须暂停在明确交接点，说明：具体动作、为什么需要用户执行、完成后如何告知 Agent。等待授权不是设备失败，不得用重复启动/截图/模拟输入绕过。
-- **工具真实能力**：`q10ctl` 支持 `status`、`capture`、`collect-logs`、`live`、`finalize`、`screenshot`、`key` 七个命令；除显式 `key` 输入注入外，设备侧均为只读且不创建设备临时目录（`finalize` 需 `--user-confirmed`，仅写 Host 归档）；root `screenshot`/`capture` 使用 libscreen `screen_read_display`，失败 exit 3，不触发/不自动处理 `Allow` 弹窗；`key` 仅显式提交 down/up/tap/combo 并写本地 `out/logs/input-events.jsonl` 审计，不支持 launch、kill/reboot、权限处理、游戏/弹窗自动化或 core dump 收集。当前默认 profile 为 `retroarch-1.3.6.3`，core 期望由本地 `artifacts/cores/vmrp_libretro_qnx.so` 动态计算（缺失时 `unverified`），日志从 `<appdata>/logs` 只读发现；不得据单次 `status` 去“修复设备”或循环启动，当前状态用 `deploy-136.sh --check` 等只读方式核对。
+- **工具真实能力**：`q10ctl` 支持 `status`、`capture`、`collect-logs`、`live`、`finalize`、`screenshot`、`key`、`click`、`launch` 九个命令；`status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot` 设备侧只读（归档写 Host）；`key`/`click` 通过 root libscreen 输入上下文注入键盘/触摸事件并写本地审计；`launch` 校验白名单内容/核心、写应用私有一次性 `q10-launch-request`、调用 BarDeploy `-launchApp` 并核对请求消费/进程运行（需 `Q10_PASSWORD`，输出脱敏，不修改配置/列表，不在工具内重试）；不支持 kill/reboot、任意权限修改、core dump 收集或通用无界 UI 自动化。`q10ctl` 工具实现必须保持通用（不得硬编码特定游戏坐标/名称特化）；`launch` 默认 profile `retroarch-1.3.6.3`，内容根/核心路径白名单固定，日志从 `<appdata>/logs` 只读发现；不得据单次 `status` 去“修复设备”或循环启动，当前状态用 `deploy-136.sh --check` 等只读方式核对。
 - **写操作授权**：`deploy-136.sh --check` 默认只读；`--apply`、`--restore`、`install-bar-136.sh`、`migrate-content-136.sh --apply`、任何设备写入/安装均须显式用户授权；不使用 `Q10_SKIP_RUNNING_CHECK=1` 绕过保护。
-- **密码/密钥**：设备密码由用户按需提供，仅用于当前授权命令；不写入仓库/临时文件/日志/Git，不主动在命令行明文回显；注意 `install-bar-136.sh` 的 legacy BarDeploy 存在 JVM argv 传参已知限制（见 Q10 规范第 2 节）；不关闭 host key 校验。
+- **密码/密钥**：设备密码由用户按需提供，仅用于当前授权命令；不写入仓库/临时文件/日志/Git，不主动在命令行明文回显；注意 `install-bar-136.sh` 与 `q10ctl launch` 的 legacy BarDeploy 存在 JVM argv `-password` 传参已知限制（见 Q10 规范第 2 节），不得记录密码/循环脚本；不关闭 host key 校验。
 
 完整命令分类、工具矩阵、授权边界与交接模板见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
 

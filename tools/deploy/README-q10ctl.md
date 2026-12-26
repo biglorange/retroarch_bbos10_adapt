@@ -1,6 +1,6 @@
-# q10ctl — Q10 capture, root libscreen screenshot/key probe and runtime performance controller
+# q10ctl — Q10 capture, root libscreen screenshot/key/touch and runtime performance controller
 
-> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。设备操作仍需当前任务明确授权；`q10ctl` 不自动启动/停止 RetroArch 或游戏，不做自动 GUI/弹窗处理。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发系统 Allow 弹窗）；`key` 仅作显式、非破坏性按键验证/明确操作，不得用于自动化、打开游戏或确认弹窗。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
+> **Q10 真机操作前强制阅读**：[`docs/operations/Q10-DEVICE-OPERATIONS.md`](../../docs/operations/Q10-DEVICE-OPERATIONS.md)。设备操作仍需当前任务明确授权。`screenshot`/`capture` 使用 root libscreen 只读显示捕获（失败 exit 3，不触发系统 Allow 弹窗）；`key`/`click` 仅在明确授权下作显式按键/触摸验证、已知界面确认或有界自动化测试（每次写本地审计）；`launch` 仅在明确授权自动化时按白名单内容/核心写应用私有一次性请求并经 BarDeploy 启动应用一次。工具保持通用，不包含特定游戏的路径映射、坐标或点击流程；坐标/内容由调用者显式提供并记录。当前默认 profile 为 `retroarch-1.3.6.3`（`com.RetroArch.gYABgCVlRf6IPt9rEjoC.3ISxas`）；旧 1.0.2 仅保留为明确命名的非默认 legacy reference，不是当前默认，也不能通过环境变量选择。
 
 Host-side controller for the BlackBerry Q10 RetroArch + MRP setup.
 Commands:
@@ -13,15 +13,21 @@ q10ctl finalize --run-id <id> --user-confirmed [--compression auto|host|device]
 q10ctl screenshot --label <label> [--json]
 q10ctl key (--key <name> | --combo <name+name...>) [--action tap|down|up]
            [--hold-ms <ms>] [--label <label>] [--json]
+q10ctl click --x <px> --y <px> [--hold-ms <ms>] [--label <label>] [--json]
+q10ctl launch --content <device-path> [--core <name-or-path>]
+           [--label <label>] [--json]
 q10ctl capture --label <label> [--no-screenshot] [--json]
 q10ctl collect-logs [--label <label>] [--json]
 ```
 
 `status`, `live`, `finalize`, `collect-logs`, `screenshot`, `capture` are
 device read-only (no device files, temporary directories, daemon, or writes).
-`key` is the only UI-affecting command: explicit root libscreen key injection
-with local audit; it never launches apps/games or accepts dialogs. `live` +
-`finalize` implement the two-phase runtime performance collection policy:
+`key` and `click` are UI-affecting root libscreen input injections with local
+audit; they never launch apps/games or accept dialogs unless explicitly invoked
+for an observed, authorized action. `launch` writes one application-private
+one-shot request file (validated content/core paths) and invokes BarDeploy
+`-launchApp` once. `live` + `finalize` implement the two-phase runtime
+performance collection policy:
 
 - **During a test**: RetroArch/core writes the complete log locally on Q10;
   the host performs low-frequency, filtered, incremental live polling only.
@@ -32,15 +38,25 @@ with local audit; it never launches apps/games or accepts dialogs. `live` +
   `screen_read_display` (`SCREEN_DISPLAY_MANAGER_CONTEXT`) to capture the
   primary display to a local `screenshot.png`; the system `screencapture`/PPS
   Allow dialog path is not invoked.
-- **Keys**: `key` uses root libscreen `screen_inject_event`
+- **Keys/touch**: `key` uses root libscreen `screen_inject_event`
   (`SCREEN_INPUT_PROVIDER_CONTEXT`, `.provider` rw) for explicit `tap`/`down`/
-  `up`/combo events and appends a local audit record to
+  `up`/combo events; `click` injects a single touch down/release at explicit
+  screen coordinates. Both append a local audit record to
   `out/logs/input-events.jsonl`.
+- **Direct launch**: `launch` validates absolute content/core paths against
+  fixed whitelist roots, atomically writes `<appdata>/data/q10-launch-request`,
+  invokes host BarDeploy `-launchApp` once (requires `Q10_PASSWORD`, redacted),
+  waits, and verifies process running + request consumed in a new Host run
+  archive. It refuses if RetroArch is already running and never modifies
+  config/playlists/history.
 
-No device daemon, no device temporary directory, no device writes, no game
-launch, no RetroArch start/stop, no content_history modification. System
-`Allow` dialogs still require manual user confirmation; root libscreen
-screenshot/key paths are not a substitute for that workflow.
+No device daemon, no device temporary directory, no arbitrary device writes
+(`launch` writes only the app-private one-shot request), no arbitrary
+RetroArch start/stop/kill/reboot, no playlist/config modification. Automated
+sequences/known-dialog confirmation require explicit current-task
+authorization, bounded attempts and audit; lock screen/password/unknown
+permission prompts still require manual handoff. `q10ctl` is intentionally
+game-agnostic: no per-game paths/coordinates/automation scripts are embedded.
 
 ## Requirements and connection policy
 
@@ -59,11 +75,14 @@ overridden, checking is never disabled, and an unknown/mismatched key fails
 the run. Address probing switches address only; no network configuration is
 touched.
 
-Only three external overrides are supported: `PLINK`, `PSCP`, and
-`Q10_MAX_LOG_BYTES`. SSH user (`root`), key path, host key, fixed address
+Only three external transport/log overrides are supported: `PLINK`, `PSCP`,
+and `Q10_MAX_LOG_BYTES`. SSH user (`root`), key path, host key, fixed address
 order, profile identity and paths are fixed constants and cannot be overridden
-by environment variables. `live`/`finalize` do not add any host/hostkey/key
-override.
+by environment variables. `launch` additionally requires the `Q10_PASSWORD`
+environment variable for device BarDeploy authentication (not logged; passed
+to legacy Java BarDeploy `-password` argv) and fixed toolchain/Java 8 paths;
+it adds no host/key/path override. `live`/`finalize` do not add any
+host/hostkey/key override.
 
 Other existing repo transport paths (`deploy-136.sh` LAN/USB/Tailscale with its
 explicit deployment overrides, `migrate-content-136.sh` explicit host) are not
@@ -245,7 +264,7 @@ python3 tools/deploy/q10ctl capture --label manual-snapshot --json
 python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
 ```
 
-- Implementation (`q10ctl` 1.4): root SSH launches existing system Python 3.2
+- Implementation (`q10ctl` 1.5): root SSH launches existing system Python 3.2
   via `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps
   /usr/bin/python3.2` (BB10 Python disables `-c` for euid 0 and restricts
   script main paths to trusted paths). `on` grants only the process-scoped
@@ -287,8 +306,10 @@ python3 tools/deploy/q10ctl capture --label manual-logs --no-screenshot --json
   `screenshot.status = "failed"` with reason. Do not loop retries.
 - This path does **not** call `/base/bin/screencapture`, does not write PPS
   dialog state, and does not trigger/click the system `Allow` dialog. System
-  `screencapture`/gesture authorization remains manual-only per
-  `Q10-DEVICE-OPERATIONS.md`; root capture is not a substitute for it.
+  v1.5 authorization is explicit; default manual `Allow` boundary remains per
+  `Q10-DEVICE-OPERATIONS.md` §6.1 (explicit task-authorized observed dialog
+  confirmation exception). Root capture is not a substitute for system
+  authorization and never auto-confirms dialogs.
 
 ## Root key injection (`key`)
 
@@ -339,18 +360,101 @@ python3 tools/deploy/q10ctl key --combo shift+a --hold-ms 100 --json
   local audit was written (not a guarantee that UI behavior is desirable);
   `1` transport/injection failure, partial-release failure or audit write
   failure; `2` usage.
-- **Safety**: explicit current-task authorization and explicit one-shot calls
-  only; never automatic/looped/scripted UI sequences, never to open games,
-  approve system/Allow dialogs, enter credentials, or perform destructive UI
-  actions. Key injection can change focus/lock state; record and restore when
-  authorized. A physical/system-level `volume-up+volume-down` hotkey is handled
-  at the input/`nowplaying` layer and invokes PPS `screenPhotoSave`/
-  `screencapture` (device photo + dialog side effects); **`q10ctl key` does not
-  trigger that path** because `screen_inject_event` only reaches the focused
-  screen/window layer (verified 2026-12-26: combo rc=0, no camera/PPS/log/UI
-  change). Do not rely on `q10ctl key` for system screenshots; root libscreen
-  screenshot is the capture path. System hotkey/combo support is retained for
-  explicitly authorized, non-destructive tests only.
+- **Safety**: requires explicit current-task authorization; individual calls
+  are audited, and bounded automated sequences/known-UI confirmation are
+  allowed only under that explicit authorization with attempt limits and
+  screenshot/evidence checks. Never use unbounded loops, blind clicks on
+  unknown UI/lock screen/credentials, destructive UI actions, or unrelated
+  app/game launch. Key injection can change focus/lock state; record and
+  restore when authorized. A physical/system-level `volume-up+volume-down`
+  hotkey is handled at the input/`nowplaying` layer and invokes PPS
+  `screenPhotoSave`/`screencapture` (device photo + dialog side effects);
+  **`q10ctl key` does not trigger that path** because `screen_inject_event`
+  only reaches the focused screen/window layer (verified 2026-12-26: combo
+  rc=0, no camera/PPS/log/UI change). Do not rely on `q10ctl key` for system
+  screenshots; root libscreen screenshot is the capture path. System
+  hotkey/combo support is retained for explicitly authorized, non-destructive
+  tests only.
+
+## Root touch injection (`click`)
+
+```sh
+# Explicit single touch tap at caller-supplied screen coordinates, audited
+python3 tools/deploy/q10ctl click --x 360 --y 360 --label tap-center --json
+```
+
+- Implementation: same root Python/libscreen bootstrap and input-provider
+  context, event type `SCREEN_EVENT_MTOUCH_TOUCH` (100) then
+  `SCREEN_EVENT_MTOUCH_RELEASE` (102). Properties are set in order: `TYPE`,
+  `DEVICE_INDEX=10`, `TOUCH_ID=0`, `TOUCH_ORIENTATION=1`,
+  `TOUCH_PRESSURE=1`, `TOUCH_TYPE=FINGER(0)`, `SEQUENCE_ID`, then
+  `POSITION(35)`, `SIZE(40)` `{5,5}`, `SOURCE_POSITION(41)` `{x,y}`,
+  `SOURCE_SIZE(42)`; arrays before `TYPE` fail. Down is followed by a bounded
+  hold (default 80 ms, max 5000 ms) and release is always attempted in a
+  `finally` block. Every invocation appends a `q10ctl/click-event/1` audit
+  record to `out/logs/input-events.jsonl`. Coordinates are caller-supplied
+  generic screen pixels; no game-specific coordinates/names are embedded.
+- Device validation (2026-12-26): in a directly launched game screen (test
+  sound prompt “是否开启声音?/开启/关闭”, 720×720 screenshot SHA256
+  `8d50b7e5...`), one caller-specified `click` invocation (coordinates/hold
+  supplied at runtime by the operator; not embedded in the tool) changed the
+  screen to the game title screen (SHA256 `f474df89...`). Earlier attempts with
+  only touch id/type/source-position returned rc=0 but produced no UI change;
+  a property order error (arrays before TYPE) returned rc=-1 before injection.
+  These failures remain in `.work/q10-phase0-followup/`. System
+  `screencapture` `Allow` flow and credential/lock-screen automation remain out
+  of scope.
+
+## Direct content launch (`launch`)
+
+```sh
+# Explicit one-shot direct launch of whitelisted content; requires Q10_PASSWORD
+Q10_PASSWORD="$(cat /path/to/password)" \
+  python3 tools/deploy/q10ctl launch \
+  --content "/accounts/1000/removable/sdcard/ROMS/path/to/content.mrp" \
+  --label direct-launch --json
+
+# Optional core basename under <appdata>/data/cores (default profile MRP core)
+python3 tools/deploy/q10ctl launch --content <allowed-path> --core vmrp_libretro_qnx.so --json
+```
+
+- `launch` validates absolute canonical content under
+  `/accounts/1000/removable/sdcard/ROMS/` or
+  `/accounts/1000/shared/misc/retroarch/content/`, and a core under
+  `<appdata>/data/cores/*.so`; rejects `..`, duplicate/trailing slashes and
+  control characters. It refuses if RetroArch is already running or if a stale
+  request/temp file exists. It writes `<appdata>/data/q10-launch-request`
+  atomically (`version=1\ncore=...\ncontent=...\n`, ≤2048 B, mode 0644),
+  verifies readback, then calls BarDeploy `-launchApp` once (legacy Java 8 +
+  TLSv1 flags; password from `Q10_PASSWORD` env, never logged,
+  redacted from captured output; JVM argv `-password` limitation applies).
+  After a fixed settle wait (4 s) it checks process running + request consumed
+  and archives `launch-request.txt`/`meta.json`/`SHA256SUMS` under
+  `out/logs/test-runs/<run_id>/`. It never retries inside the command and
+  never writes config/playlist/history; exit `1` on any failure, `2` on
+  parameter/missing password.
+- RetroArch integration (`projects/retroarch/frontend/drivers/platform_qnx.c`):
+  at startup `frontend_qnx_get_environment_settings` opens the request with
+  `O_NOFOLLOW`, requires a regular file ≤2048 B, unlinks it before parsing,
+  strictly validates three lines/version/paths, requires regular core/content
+  files inside permitted roots with every parent directory verified via
+  `lstat` as a real directory (no symlinked parent traversal), and sets
+  `rarch_main_wrap` content/core paths for the existing CLI-equivalent load
+  path. Invalid/missing requests are consumed/ignored (log warning; normal
+  menu startup unaffected). Host `q10ctl` validation is lexical; the on-device
+  parser is the authoritative filesystem/symlink check. Host
+  `tests/qnx/platform_qnx/test_platform_qnx.c` covers valid consumption,
+  invalid root, missing file, absent request, symlink request and symlinked
+  parent-directory refusal.
+- Real Q10 validation (2026-12-26): build `dev-g46bdaa0-dirty`,
+  BAR `out/releases/build-20261226-121536/...` installed; direct launch loaded
+  MRP core + 《神兽传说》 (`[VMRP] loaded .../神兽传说.mrp`, `startVmrp: guest
+  started`, new log 4377 B), request consumed, root screenshot captured title
+  screen (after manual unlock due auto-lock), `click` confirmed the game's sound
+  prompt, and abnormal stop (`kill -KILL`) + second `launch` recovered the game
+  with new PID/log/screenshot. Logs archived in
+  `.work/q10-phase0-followup/device-logs/`; full report:
+  `docs/archive/management/Q10-PHASE1-DIRECT-LAUNCH-TOUCH-AUTOMATION-20261226.md`.
 
 ## Legacy one-shot commands
 
@@ -391,7 +495,9 @@ failed/not usable, `4` final archive created but evidence incomplete.
   stdin to the trusted system interpreter; no file is written on Q10.
 - `libscreen` display-manager screenshot (`screen_read_display`) and input
   provider (`screen_inject_event`) both returned 0 under root; system
-  `Allow` dialogs remain manual-only and are not touched by `q10ctl`.
+  `Allow` dialogs remain manual by default and are not touched by `q10ctl`
+  unless an explicit task-authorized, screenshot-observed confirmation is
+  invoked through `key`/`click` (Phase 1 did not exercise that chain).
 
 ### Root libscreen screenshot vs simulated-key system screenshot
 
@@ -469,11 +575,13 @@ choosing root libscreen.
   still-changing/cksum mismatch handling, no-overwrite rules, compression
   unavailable failure, root screenshot metadata/raw RGBA/PNG/archive paths, key
   aliases/script validation/combo/down/up/audit paths, and fail-closed errors.
-  Current result: `test-q10ctl.py` 144 passed, 0 failed (including raw BGRA
+  Current result: `test-q10ctl.py` 165 passed, 0 failed (including raw BGRA
   channel-order/stride/padding conversion, CAP/SYM key event properties,
-  metadata pixel-order/length/format fail-closed checks, partial key failure
-  release and audit-failure tests); `selfcheck.sh` 59 passed, 0 failed, 1
-  skipped (known concurrent-prune limitation).
+  touch click touch/release properties/order/audit, launch path/request/
+  BarDeploy/redaction/refusal tests, metadata pixel-order/length/format
+  fail-closed checks, partial key failure release and audit-failure tests);
+  `selfcheck.sh` 59 passed, 0 failed, 1 skipped (known concurrent-prune
+  limitation).
 - Real Q10 validation (2026-12-25) is recorded in
   `docs/archive/management/Q10-RUNTIME-PERF-CAPTURE-20261225.md`. Exercised on
   Q10: new-BAR unified file logs, `status`/`live` polling, real log growth and
@@ -529,13 +637,21 @@ choosing root libscreen.
 
 ## Safety constraints
 
-- Device writes: none. Commands only read process/log/status/display data and
-  (for explicit `key`) inject libscreen key events; no device temp directory,
-  no launch/kill/reboot, no automatic GUI automation.
-- Never moved/deleted/modified: original logs, core dumps, appdata,
-  `retroarch.cfg`, core `.so`, game files, system security policy.
-- No automatic game launch, no playlist/config modification to trigger launch,
-  no automatic permission/screenshot handling.
+- Device writes: `launch` writes only the app-private one-shot
+  `q10-launch-request` (consumed/deleted by RetroArch) and launches the app
+  once via BarDeploy; `key`/`click` inject libscreen events and write local
+  audit. Other commands read process/log/status/display data. No device temp
+  directory/daemon, no kill/reboot, no config/playlist modification, no
+  arbitrary UI automation.
+- Never moved/deleted/modified: original logs, core dumps, configs, core
+  `.so`, game files, system security policy; test artifacts/content_history
+  restored from backup and `gsscs` save tree verified unchanged.
+- Default game open remains manual; direct launch requires explicit task
+  authorization and whitelisted content/core, one-shot request and bounded
+  attempts. Unknown dialogs/lock screen/credentials still require manual
+  handoff; automated confirmation only for observed known dialogs under
+  explicit authorization. No game-specific logic/coordinates are embedded in
+  the tool.
 - Host-side lock prevents overlapping collectors; failed polls/finalization
   preserve prior valid data and append error attempts; failed screenshots stay
   in local archive metadata and are not retried in a loop.
