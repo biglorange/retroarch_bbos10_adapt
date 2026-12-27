@@ -30,7 +30,7 @@
 2. **Plan**：最小可行修改，明确受影响模块/接口/平台兼容性，避免无关重构。
 3. **Implement**：最小改动，复用现有抽象，保持既有行为，避免投机功能和新依赖。
 4. **Verify**：定向测试/构建，检查错误与警告；区分编译/链接/构建/设备验证，未执行标 `NOT TESTED`。
-5. **Review**：审查最终 diff；修改源码、工具、发布/验证基线、权限/安全配置或治理规范时必须由独立只读 Reviewer 审查，不能以主 Agent 自检替代。
+5. **Review**：审查最终 diff。修改源码、构建/部署/设备工具、发布/验证基线、权限/安全配置或治理规范时，必须由独立只读 Reviewer 审查，不能以主 Agent 自检替代；具体审查门槛、材料准备、完整覆盖和复审要求以 `AGENT-POLICY.md` §9.8 为准。
 
 核心硬约束（详见 [`docs/operations/AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md)）：
 
@@ -39,10 +39,17 @@
 - 不隐藏失败、不削弱测试、不静默改变基线；保护历史 BAR、备份、证据与冻结产物。
 - 保留 VMRP 退出修复（`br_exit`/`mr_exit` 回调），不得回退为 `exit(0)`/`exit(1)`。
 - 修改前检查 Git 状态，不覆盖用户已有修改。
+- 独立审查必须有明确的本次变更快照和可访问材料；完整覆盖本次所有变更文件及文本 diff，不能只审查主 Agent 指定的重点片段。审查覆盖不完整时不得标记为通过，具体处理见 `AGENT-POLICY.md` §9.8。
 
 ## 4. 文档治理与职责
 
-- **单一权威**：当前状态只维护在 [`PROJECT-STATE.md`](PROJECT-STATE.md)；跨任务规则只在 `AGENTS.md` + [`AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md)；Q10 操作/权限/能力只维护在 [`Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)；`q10ctl` CLI/实现/验证细节只维护在 [`README-q10ctl.md`](tools/deploy/README-q10ctl.md)。其他文档只链接或摘要，不复制可变规则。
+- **单一权威**：
+  - 当前状态只维护在 [`PROJECT-STATE.md`](PROJECT-STATE.md)；
+  - `AGENTS.md` 是简明入口和硬规则摘要；
+  - 跨任务工作流与详细治理规则只维护在 [`AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md)；
+  - Q10 操作/权限/能力只维护在 [`Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)；
+  - `q10ctl` CLI/实现/验证细节只维护在 [`README-q10ctl.md`](tools/deploy/README-q10ctl.md)。
+  - 其他文档只链接或摘要，不复制可变规则。
 - 根目录只保留 `README.md`、`AGENTS.md`、`PROJECT-STATE.md` 三个 Markdown 入口；不新增临时任务文件或第二份状态/任务文件；临时交接放 `/tmp/opencode`，大体积工作产物按 `AGENT-POLICY.md` §13 存放。
 - 历史报告与交接记录归档在 `docs/archive/`，保持正文与日期，不改写历史结论；新维护报告放入 `docs/archive/management/` 并在 [`docs/INDEX.md`](docs/INDEX.md) 登记。
 - 已完成任务的后续缺陷建立新的关联维护任务，不改写原任务完成结论与历史证据；状态/基线变化时才更新 `PROJECT-STATE.md`。
@@ -77,9 +84,11 @@
 
 ## 8. Agent 协作、上下文与成本（摘要）
 
-- **单 Agent 默认、最小必要委派**：主 Agent 负责目标、授权、状态、整合、最终验证与交付；仅在任务可独立拆分且有明确收益时委派只读 Explore 或独立 Reviewer。
-- **独立审查**：修改源码、工具、发布/验证基线、权限/安全/治理规范或用户明确要求时，必须由独立只读 Reviewer 审查；常规为一次完整综合审查 + 修复后定向复审；Reviewer 结论不替代主 Agent 最终验收。
+- **单 Agent 默认、最小必要委派**：主 Agent 负责目标、授权、状态、整合、最终验证与交付；仅在任务可独立拆分且有明确收益时委派只读 Explore 或独立 Reviewer。子 Agent 使用独立上下文，不得假设其自动看到主 Agent 的历史对话；委派时必须提供必要背景、约束、范围和证据引用。
+- **独立审查门槛**：修改源码、构建/部署/设备工具、发布/验证基线、权限/安全配置或治理规范时，必须由独立只读 Reviewer 审查；普通只读调查、无行为变化的微小文档/格式整理可由主 Agent 自检，除非用户另有要求。具体门槛以 `AGENT-POLICY.md` §9.8 为准。
+- **审查材料与覆盖范围**：主 Agent 负责准备可访问、对应明确仓库基线和变更快照的审查材料包，包含完整变更清单和完整文本 diff。Reviewer 必须覆盖本次所有变更文件及全部相关 diff hunks，并按需读取必要的未修改上下文和验证证据；关键位置索引不能代替完整变更审查，也不要求无目的通读整个仓库。大型日志和二进制产物按材料包提供的摘要、身份信息和验证证据审查，必要时再核对原件。
+- **审查轮次**：常规为一次完整综合审查；只有实质修复改变关键逻辑、接口/状态契约、权限/安全边界或引入新风险时才进行定向复审。首轮审查若覆盖不完整，应补齐并继续审查未覆盖范围，不能将其当作修复后的定向复审，也不能在覆盖不完整时接受。Reviewer 不修改实施内容，不替代构建、测试或主 Agent 最终验收。
+- **Reviewer 结论**：问题分级 `MUST_FIX` / `SHOULD_FIX` / `OPTIONAL` / `NOT_VERIFIED`；审查总体结论为 `ACCEPTED` / `ACCEPTED WITH NOTES` / `NEEDS FIXES`。材料覆盖不完整或无法验证时使用 `INCOMPLETE / NOT_VERIFIED`，不得标记为已通过。任务最终验收由主 Agent 负责，使用 `PASS` / `PASS WITH ISSUES` / `FAIL`。
 - **上下文与压缩**：按阶段、范围切换、重复调查等信号建立检查点或开新会话；压缩/切换后必须重新核对必读文档、Git 状态、授权与关键原始证据。OpenCode Compaction 是有损摘要，配置以根 `opencode.json` 为准。
-- **Reviewer 结论**：问题分级 `MUST_FIX` / `SHOULD_FIX` / `OPTIONAL`；总体 `ACCEPTED` / `ACCEPTED WITH NOTES` / `NEEDS FIXES`；无法验证项标 `NOT_VERIFIED`。任务最终验收使用 `PASS` / `PASS WITH ISSUES` / `FAIL`。
-- **总 Token 成本**：计入主/子 Agent、缓存、报告传递与审查；不编造节省比例、不设无依据的固定阈值。
+- **总 Token 成本**：计入主/子 Agent、缓存、重复读取、报告传递与审查；通过完整索引材料、减少重复上下文传递和按需定向复审控制成本，不编造节省比例、不设无依据的固定阈值。
 - 完整规则见 [`docs/operations/AGENT-POLICY.md`](docs/operations/AGENT-POLICY.md) §3、§9.4、§9.8。
