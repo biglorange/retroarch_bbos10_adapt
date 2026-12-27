@@ -1,10 +1,29 @@
 # Q10 真机操作规范（强制）
 
-> **强制必读**：任何涉及 Q10 真机的任务（包括只读查询、日志采集、部署、安装、启动/停止 RetroArch、配置/列表修改、截图、输入注入、直接启动内容）执行前必须完整阅读本文件，并同时阅读 [`../../tools/deploy/README-q10ctl.md`](../../tools/deploy/README-q10ctl.md) 与 [`../INDEX.md`](../INDEX.md)。
->
-> **唯一权威**：本文件集中定义 Q10 真机的权限分级、授权边界、已验证能力、安全约束与操作流程。`AGENTS.md`/`AGENT-POLICY.md` 只保留摘要并链接本文件；工具细节/历史验证数据在 `README-q10ctl.md`；当前状态/构建身份在 [`../../PROJECT-STATE.md`](../../PROJECT-STATE.md)。
+> **唯一权威**：本文件集中定义 Q10 真机的授权边界、权限分级、连接/凭据、已审计能力与安全限制、操作前置条件、锁屏/弹窗边界、用户数据保护、停止/交接与 Q10 性能采集专项要求。`AGENTS.md`/`AGENT-POLICY.md` 只保留摘要并链接本文件；`q10ctl` 命令/参数/实现细节在 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md)；当前状态/构建身份在 [`PROJECT-STATE.md`](../../PROJECT-STATE.md)。
 >
 > **本规范不是常设授权**：当前任务必须明确包含 Q10 真机工作及范围。获得任务级授权后，按 §1 的权限分级执行；默认未授权时只读也不执行（但已授权任务内常规只读/有界测试自动化不再逐条要求额外“开发者权限”或逐次确认）。
+>
+> **加载方式**：按 §0 条件加载矩阵读取；不要求每个 Q10 任务全文读取本文件，但操作所需的安全章节必须在操作**之前**读取，不得事后补读。
+
+## 0. 条件加载矩阵（Scope: Q10）
+
+| 任务/操作 | 操作前必须读取的本文章节 | README-q10ctl 对应入口 |
+|---|---|---|
+| Q10 源码任务（不操作真机） | 本规范不默认加载；读取 L0 + 对应子项目规范 | 不默认加载 |
+| 任何 Q10 真机操作（通用底线） | §1.1、§1.2、§7 | 对应命令章节 |
+| 设备连接、SSH/SCP、身份/凭据 | §2 | Requirements and connection policy；Current 1.3.6.3 profile |
+| 启动内容（`launch`/直接启动） | §4.1 + §5（锁屏/未知界面/弹窗）+ §6（可能更新 `content_history.lpl`/存档） | Direct content launch |
+| 键盘、触摸、UI 自动化 | §4.2 + §5 + §6（可能写入存档/历史） | Root key injection；Root touch injection |
+| 截图和界面检查 | §4.3；涉及锁屏/未知界面/弹窗处理时加 §5 | Root screenshot |
+| 锁屏、未知界面、系统安全弹窗 | §5 + §7（操作前读取，不得先尝试后补读） | 对应输入/截图章节 |
+| 可能改变用户数据或需要恢复 | §6（操作前读取） | 对应命令章节 |
+| 报告整理、任务关闭 | §9 | — |
+| 运行时性能采集 | §10（操作前读取）+ 通用性能采集规则 `AGENT-POLICY.md` §14 | Two-phase runtime performance collection（`live`/`finalize`） |
+
+- 一个任务同时涉及多类操作时，合并所有对应必读章节，不得只采用其中一类的最小清单。
+- 任何延迟加载都不得遗漏安全前提：权限、风险、数据保护和停止条件必须在操作前已加载。
+- 章节标题定位即可，不依赖固定行号；如文档结构调整须同步检查本节。
 
 ## 1. 权限模型与核心边界
 
@@ -16,7 +35,7 @@
 | **B. 敏感写操作（需当前任务明确点名）** | `install-bar-136.sh` 安装 BAR（该脚本只提供安装，不提供卸载；卸载属于另行确认的敏感操作）；`deploy-136.sh --apply/--restore`；`migrate-content-136.sh --apply`；设备配置文件或用户数据的永久修改（超出测试备份恢复）；系统/安全/权限设置、PathTrust、host key 或密钥变更；重启设备；测试范围外的删除/清理 | 必须属于当前任务明确授权且最好点名的写操作；按工具实际权限需求执行（如 BarDeploy 需 `Q10_PASSWORD`）；执行前后只读核验身份/数据并记录结果；不得用参数绕过运行状态保护。 |
 | **C. 禁止或必须人工交接** | 需要密码/凭据或未知验证的解锁（默认人工交接；如获当前任务明确授权开展受控密码输入研究，按 §5 记录，当前自动输入结论为 `BLOCKED — MANUAL INPUT REQUIRED`）、系统凭据、真实系统安全确认弹窗、未知界面、可能破坏用户数据且无法确认的操作、跳过 host key 校验、无界循环/重试、把测试范围扩大到未授权内容/设备 | 停止自动操作、保留现场、只读记录证据并交接（§7）。禁止绕过安全机制或无限重试。 |
 
-说明：普通自动化（状态/日志/截图/启动/按键/触摸）不需要“开启开发者模式”或逐命令 root 许可；这些操作实际使用的权限已经封装在既有 `q10ctl` 传输与 helper 中，不修改持久安全配置。BAR 侧载仍按现有 BarDeploy 与设备开发状态要求执行（本次任务未授权安装新 BAR 时不得安装）。
+说明：普通自动化（状态/日志/截图/启动/按键/触摸）不需要“开启开发者模式”或逐命令 root 许可；这些操作实际使用的权限已经封装在既有 `q10ctl` 传输与 helper 中，不修改持久安全配置。BAR 侧载仍按现有 BarDeploy 与设备开发状态要求执行（未授权安装新 BAR 时不得安装）。
 
 ### 1.2 始终保留的安全硬边界
 
@@ -40,57 +59,52 @@
 - **日志选择**：只读检查 `<appdata>/logs`，优先最新 `retroarch-YYYYMMDD-HHMMSS-PID.log`，仅在没有时间戳日志时回退历史名 `log`；无候选时 `collect-logs`/`finalize` fail closed。日志内容/存在性以真机实测为准。
 - **传输通道一致性**：`deploy-136.sh`/`migrate-content-136.sh` 等其他通道的运行时性能采集同样遵守 §10 与 `AGENT-POLICY.md` §14；通道可用性分别评估，不因某一通道失败推断其他通道。
 
-## 3. 工具能力与操作矩阵
+## 3. 工具能力与操作边界摘要
 
-所有工具均为主机侧脚本；下表“层级”对应 §1.1（A=任务授权范围内常规操作；B=需任务明确点名的敏感写操作）。完整参数/实现/证据引用见 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md)。
+所有工具均为主机侧脚本；下表“层级”对应 §1.1（A=任务授权范围内常规操作；B=需任务明确点名的敏感写操作）。**命令语法、完整参数、输出字段、返回码、状态机与实现细节以 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md) 对应章节为唯一权威**；本表只定义权限层级与安全边界。
 
-| 工具/命令 | 能力与边界 | 层级/记录 |
+| 工具/命令 | 能力与安全边界摘要 | 层级/记录 |
 |---|---|---|
-| `q10ctl status [--json]` | 只读探测 profile、连接、config 摘要、日志、进程、设备工具、core cksum/size（本地 `artifacts/cores/vmrp_libretro_qnx.so` 可读时动态计算期望值，缺失报 `unverified`） | A；只读 |
-| `q10ctl capture --label <label> [--no-screenshot]` | 只读设备 + Host run 归档；默认 root libscreen 截图，`--no-screenshot` 跳过；截图失败 exit 3，不重试 | A；写 Host 归档 |
-| `q10ctl collect-logs [--label <label>]` | 只读拉取当前日志到新 run 目录；无日志 fail closed；旧式一次性命令，不得测试期间循环调用 | A；写 Host 归档 |
-| `q10ctl screenshot --label <label>` | root libscreen `screen_read_display` 读取主显示并写 Host PNG/meta/`SHA256SUMS`；设备只读、不触发系统 Allow 弹窗；失败 exit 3 | A；有界检查点/归档 |
-| `q10ctl key (--key <name> \| --combo <k1+k2>) [--action tap\|down\|up] [--hold-ms <ms>]` | root libscreen `screen_inject_event` 注入键盘事件；命名键/显式 `0xHEX`；down/up/tap/combo（≤8 键，hold ≤5000 ms）；每次写 `out/logs/input-events.jsonl` 审计；不写设备文件 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
-| `q10ctl click --x <px> --y <px> [--hold-ms <ms>]` | 共享触摸引擎单指点击（type 100 down → 102 release；有界 hold；`finally` 释放）；坐标显式提供；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
-| `q10ctl swipe`/`drag` | 共享触摸引擎单指路径移动（`--from/--to` 或 `--path` 多路点；type 100/101/102；可选 start/end hold 覆盖长按移动/拖拽）；固定边界坐标 0..4095、路点≤16、steps≤32、duration/hold≤5000 ms、总事件≤512、总延迟≤15000 ms；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
-| `q10ctl multitouch` | 共享触摸引擎多点同时触摸（显式 `--pointer id:x,y` 与可选 `--move id:x,y`；最多 8 个并发 id；同上有界事件/时长；`finally` 释放仍按下指针）；每次写审计 | A；每次审计；默认禁止凭据/未获授权的需密码锁屏/盲点未知界面（无凭据上滑解锁及经明确任务授权的受控密码输入研究见 §5） |
-| `q10ctl keep-awake [--duration <seconds>] [--background\|--stop\|--status] [--run-id <id>]` | root libscreen `SCREEN_WINDOW_MANAGER_CONTEXT` 持有 16x16 透明 `SCREEN_PROPERTY_IDLE_MODE=KEEP_AWAKE` 窗口；默认 1800 s、最大 14400 s；仅在授权测试中使用；不写设备文件/PPS/持久配置，停止后销毁窗口并在新 context 验证显示 `KEEP_AWAKE` 计数严格回到基线（查询失败或不等即失败）；本地 SIGINT/SIGTERM 会终止本地 `plink` 进程并报告远端清理未确认；`--background` 启动独立 Host supervisor 持续保持（单一后台锁、归档 state/meta/log，支持 `--status` 读取 Host 状态与 `--stop` 定向 TERM 及独立 KEEP_AWAKES/helper pid 清理校验）；无需 `Q10_PASSWORD` | A（当前任务明确授权的自动化测试期）；结果 JSON/归档记录 |
-| `q10ctl session --label <label> --duration <s> [--poll-interval <s>] -- <host-command...>` | Host 侧有界测试会话：记录测试前后只读设备状态/navigator/内存，自动启动并严格清理 keep-awake，运行 Host 命令并原样归档 `session/test.log`（不脱敏/无大小上限：不得在 session 内运行输出凭据的命令）；SIGINT/SIGTERM（exit 130）或 duration（exit 124）终止命令进程组并验证 keep-awake 清理；可选低频 `live` 轮询（附加 `device_state`/`process_metrics`）；不持有 collection lock（允许子命令 `launch`/`key` 等），不自动启动/停止内容；SIGKILL 无法触发清理，残留 helper 最长持窗至 duration 上限 | A（当前任务授权）；本地归档 |
-| `q10ctl launch --content <device-path> [--core <name-or-path>]` | 校验白名单内容/核心路径；要求 RetroArch 未运行且无陈旧请求；原子写应用私有一次性 `<appdata>/data/q10-launch-request` 并回读；调用 BarDeploy `-launchApp` 一次（需 `Q10_PASSWORD`，输出脱敏）；等待 4 s 后核对进程运行与请求消费；写 Host run 归档（request/meta/SHA256SUMS）；不修改配置/列表，不重试 | A；每次显式启动记录；限次见 §4/§7 |
-| `q10ctl live [--label ...] [--run-id ...] [--interval ...] [--duration ...]` | 测试期低频（默认 10 s，2–60 s；duration 默认 1800 s 最大 7200 s）有界只读轮询：进程、日志元数据/大小、过滤后的关键事件；不传完整日志/不压缩；单采集锁 | A；只读；不得自动启动/输入/截图 |
-| `q10ctl finalize --run-id <id> --user-confirmed [--compression auto\|host\|device]` | 仅在用户确认测试结束后：稳定性检查、设备 size/cksum、一次性完整传输、Host 压缩/解压与校验归档；证据不完整 exit 4（不是 PASS） | A；只读设备 + Host 归档 |
-| `deploy-136.sh --check` | 只读检查（固定摘要；UID/GID 未设置时从已安装 app 探测）；`--apply` 前检查 RetroArch 是否运行 | A（`--check`）/ B（`--apply`） |
-| `deploy-136.sh --apply` / `--restore <backup-dir>` | 写设备：备份/合并配置/部署 cores/info/runtime/font/属主权限 或恢复备份 | B；需显式任务授权 |
-| `install-bar-136.sh <device-ip> <bar-file>` | 校验 BAR manifest（`com.RetroArch`/`gYABgCVlRf6IPt9rEjoC-3ISxas`/`1.3.6.3`），需显式 BAR 路径（无默认 BAR/不回退旧 RC），经 BarDeploy 安装，需 `Q10_PASSWORD`；不自动启动应用 | B；需显式任务授权；密码/JVM argv 限制见 §2 |
+| `q10ctl status` | 只读探测 profile、连接、config 摘要、日志、进程、设备工具、core cksum/size；缺少本地 artifact 时标记 `unverified` | A；只读 |
+| `q10ctl capture` | 只读设备 + Host run 归档；默认 root libscreen 截图，`--no-screenshot` 跳过；截图失败 exit 3，不重试 | A；写 Host 归档 |
+| `q10ctl collect-logs` | 只读拉取当前日志到新 run 目录；无日志 fail closed；旧式一次性命令，不得测试期间循环调用 | A；写 Host 归档 |
+| `q10ctl screenshot` | root libscreen 读取主显示并写 Host PNG/meta/`SHA256SUMS`；设备只读、不触发系统 Allow；失败 exit 3 | A；有界检查点/归档 |
+| `q10ctl key` | root libscreen 键盘事件注入；命名键/显式 `0xHEX`；每次写 `input-events.jsonl` 审计；不写设备文件；禁止凭据/未获授权的需密码锁屏/盲点未知界面（§5 例外除外） | A；每次审计 |
+| `q10ctl click`/`swipe`/`drag`/`multitouch` | 共享有界触摸 pointer 引擎；显式坐标/路径/指针 id；固定边界与 `finally` 释放；每次写审计；目标限制同 `key` | A；每次审计 |
+| `q10ctl keep-awake` | 有界运行期 `SCREEN_PROPERTY_IDLE_MODE=KEEP_AWAKE` 透明窗口；默认 1800 s/最大 14400 s；不写设备文件/PPS/持久配置；停止后校验显示 `KEEP_AWAKE` 计数回到基线；`--background` 为 Host 独立有界 supervisor，`--status`/`--stop` 管理并校验清理；无需 `Q10_PASSWORD` | A（明确授权的自动化测试期）；结果 JSON/归档 |
+| `q10ctl session` | Host 侧有界测试会话：记录测试前后只读设备状态，自动启动并严格清理/校验 keep-awake，运行 Host 命令并原样归档 `session/test.log`（不脱敏/无大小上限，不得运行输出凭据的命令）；中断/超时终止命令进程组；可选低频 live 轮询；不持有 collection lock，不自动启动/停止内容；SIGKILL 无法清理（helper 最长持窗至 duration） | A（当前任务授权）；本地归档 |
+| `q10ctl launch` | 白名单内容/核心；要求 RetroArch 未运行且无陈旧请求；原子写应用私有一次性请求并回读；BarDeploy `-launchApp` 一次（需 `Q10_PASSWORD`，输出脱敏）；等待后核对进程运行与请求消费；写 Host run 归档；不修改配置/列表，不重试 | A；每次显式启动记录；限次见 §4/§7 |
+| `q10ctl live` | 测试期低频（默认 10 s，2–60 s）有界只读轮询：进程、日志元数据/大小、过滤后关键事件；不传完整日志/不压缩；单采集锁；不得自动启动/输入/截图 | A；只读 |
+| `q10ctl finalize` | 仅在用户确认测试结束后：稳定性检查、设备 size/cksum、一次性完整传输、Host 压缩/解压与校验归档；证据不完整 exit 4（不是 PASS） | A；只读设备 + Host 归档 |
+| `deploy-136.sh --check` / `--apply` / `--restore` | `--check` 只读检查；`--apply`/`--restore` 写设备配置/cores/runtime/font 或恢复备份；需显式任务授权 | A（`--check`）/ B |
+| `install-bar-136.sh <device-ip> <bar-file>` | 校验 BAR manifest（`com.RetroArch`/`gYABgCVlRf6IPt9rEjoC-3ISxas`/`1.3.6.3`），需显式 BAR 路径（无默认 BAR/不回退旧 RC），经 BarDeploy 安装，需 `Q10_PASSWORD`；不自动启动应用；仅安装不卸载 | B；需显式任务授权；密码/JVM argv 限制见 §2 |
 | `migrate-content-136.sh --check` / `--apply` | `--check` 只读；`--apply` 复制 SD 内容到内部存储并改权限（需 `Q10_HOST`） | A（`--check`）/ B（`--apply`） |
 | `build-cycle.sh <build\|check\|logs\|all\|deploy>` | 无默认子命令；`build`/`check`/`logs`/`all`（`WITH_DEVICE=1` 才拉日志，用 `q10ctl` 并核对本次 cycle run）；`deploy` 仅 `APPLY=1` 执行 `--apply` | A（非 deploy）/ B（deploy） |
 
-### 3.1 已验证技术能力与真实限制
+### 3.1 已验证能力与真实限制（安全相关摘要）
 
-- **root libscreen 截图**：设备系统 Python 3.2 + `ctypes`/`libscreen.so.1`，由 root SSH 通过 `/base/bin/on -A allow,setuid,all,inherit /usr/bin/setuidgid apps /usr/bin/python3.2` 只对单次 helper 进程树授予 `PROCMGR_AID_SETUID`，stdin 注入固定脚本并 `os.setuid(0)`；`SCREEN_DISPLAY_MANAGER_CONTEXT`（flags 8）+ RGBA8888 pixmap + `screen_read_display`，实测 720×720、2 displays、index 0、stride 2944、raw 2,119,680 B；Q10/armle 上 RGBA8888 回读字节序为小端 **BGRA**，helper 64 KiB 分块流式输出，Host 校验/裁 padding/转 RGB/编码 PNG。设备端无文件写入、无自定义 ELF、不调用 `screencapture`、不写 PPS、不触发/点击系统 `Allow`；helper 不修改持久安全设置。`key`/`click`/`swipe`/`drag`/`multitouch` 复用同一 helper bootstrap 与 `SCREEN_INPUT_PROVIDER_CONTEXT`（flags 2，fallback `SCREEN_WINDOW_MANAGER_CONTEXT` flags 1）。
-- **键盘注入（`key`）**：`SCREEN_EVENT_KEYBOARD` 事件同时设置 `KEY_CAP`、`KEY_SYM`、`KEY_FLAGS=SYM_VALID|CAP_VALID|(KEY_DOWN for down)`、`KEY_MODIFIERS=0`、`SEQUENCE_ID`；Phase 0 修复了仅设 SYM 未设 CAP 的缺陷（RetroArch `qnx_input` 读取 CAP）。命名键包含字母/数字/return/backspace/arrows/home/menu/send/end/back/volume/mute/power/shift/ctrl/alt/caps-lock 等及 `0xHEX`；`tap`/`combo` 在 finally 尝试 up，显式 `down` 需另行 `up`。`out/logs/input-events.jsonl` 写入每次调用结果；exit `0` 仅表示注入调用返回成功且审计写入，不保证 UI 行为；`1` 注入/传输/部分释放/审计失败；`2` 参数错误。
-- **触摸注入（`click`/`swipe`/`drag`/`multitouch`）**：共享有界 pointer 事件引擎，属性顺序 `TYPE` → `DEVICE_INDEX`/`TOUCH_ID`/`TOUCH_ORIENTATION`/`TOUCH_PRESSURE`/`TOUCH_TYPE`/`SEQUENCE_ID` → `POSITION`/`SIZE`/`SOURCE_POSITION`/`SOURCE_SIZE` 数组（数组先于 TYPE 会失败）；事件 type 100 down/101 move/102 release；`click` down 后 hold（默认 80 ms，最大 5000 ms）；`swipe`/`drag` 沿显式路径插值移动，`drag --hold-ms` 可做长按移动；`multitouch` 按显式 pointer id 同时按下/移动/释放（最多 8 个）；固定边界：坐标 `0..4095`、路点≤16、steps 1..32、duration/hold 0..5000 ms、事件≤512、总延迟≤15000 ms；`finally` 尝试释放仍按下指针；坐标/路径/键值由调用者显式提供；exit 同 `key`，`swipe`/`drag`/`multitouch` 审计 schema 为 `q10ctl/touch-event/1`。
-- **无凭据屏幕锁定上滑解锁（2026-12-26 Phase 3 真机验证）**：仅当锁屏为无凭据上滑锁屏（时钟/相机/锁孔画面，无密码或凭据输入）时，单次自下而上的上滑手势（`q10ctl swipe`，坐标由操作者按当前 720×720 屏幕显式提供）可将 `passwordLocked`/`screenLocked` 转为 `notLocked` 并显示应用网格；Phase 3 真机 2 个锁屏事件各 1 次尝试成功（共 2 次尝试，0 失败）。每锁屏事件最多 2 次尝试；若出现密码/凭据输入、未知界面或 2 次失败则停止并按 §7 人工交接。**该能力仅适用于无凭据上滑锁屏；密码锁屏自动输入已验证为 `BLOCKED — MANUAL INPUT REQUIRED`（§5），不得将无凭据上滑成功外推到密码锁屏。**
-- **直接启动（`launch`）**：内容白名单根 `/accounts/1000/removable/sdcard/ROMS/`、`/accounts/1000/shared/misc/retroarch/content/`（或 user_path/content，设备端实现）与 `<appdata>/data/cores/*.so`；Host `q10ctl` 做词法校验，设备端 `platform_qnx.c` 做权威文件系统校验；请求文件 `O_NOFOLLOW` 常规文件 ≤2048 B、读取后 unlink 消费、严格三行 `version=1`/`core=/content=`、逐级 `lstat` 拒绝符号链接父目录；无效/缺失请求被消费/忽略并记录警告，不影响普通菜单启动。`launch` 拒绝 RetroArch 已运行/陈旧请求，工具内不重试，不修改配置/列表；RetroArch 自身可能在启动/退出时更新 `content_history.lpl`（§6 备份恢复）。
-- **限制**：`q10ctl` 实现十四个命令（上表）；不支持直接 kill/reboot/通用无界 UI 自动化/任意权限或系统配置修改；不读取 `content_history.lpl`；设备无 `gzip`（设备端压缩路径离线验证，真机不可用，`finalize` 实际使用 Host 压缩）；`screenshot`/`capture` 失败 exit 3 不是重试信号；`key`/`click` 可能改变焦点/锁屏状态；`launch` 不单独证明画面/功能，需结合日志/截图；`keep-awake --background` 单后台 supervisor、总时长仍 ≤14400 s，`session` 同时长上限与 keep-awake 一致；运行时性能采集见 §10。
+- **root libscreen 截图**：设备系统 Python 3.2 + `ctypes`/`libscreen.so.1`，由 root SSH 通过单次 `on -A allow,setuid,all,inherit` helper 进程树只授予进程级 `PROCMGR_AID_SETUID`，不修改持久安全配置；设备端无文件写入、无自定义 ELF、不调用 `screencapture`、不写 PPS、不触发/点击系统 `Allow`。`key`/触摸复用同一 helper bootstrap。实现详见 README。
+- **键盘/触摸注入**：`key` 同时设置 `KEY_CAP`/`KEY_SYM`/`KEY_FLAGS`；触摸命令共享有界 pointer 事件引擎，固定边界（坐标 `0..4095`、最多 8 指针、路点≤16、steps≤32、duration/hold≤5000 ms、事件≤512、总延迟≤15000 ms），`finally` 释放；每次写审计；`exit 0` 仅表示注入调用与审计成功，不保证 UI 行为；1=传输/注入/部分释放/审计失败，2=参数错误；详细属性/键名见 README。
+- **无凭据屏幕锁定上滑解锁**：仅当锁屏为无凭据上滑锁屏（时钟/相机/锁孔画面，无密码或凭据输入）时，单次自下而上的上滑手势（`q10ctl swipe`，坐标由操作者显式提供）可将 `passwordLocked`/`screenLocked` 转为 `notLocked` 并显示应用网格；Phase 3 真机 2 个锁屏事件各 1 次尝试成功。每锁屏事件最多 2 次尝试；若出现密码/凭据输入、未知界面或 2 次失败则停止并按 §7 人工交接。**仅适用于无凭据上滑锁屏；密码锁屏自动输入已验证为 `BLOCKED — MANUAL INPUT REQUIRED`（§5），不得外推。**
+- **直接启动（`launch`）**：内容白名单根 `/accounts/1000/removable/sdcard/ROMS/`、`/accounts/1000/shared/misc/retroarch/content/`（或 user_path/content）与 `<appdata>/data/cores/*.so`；Host 词法校验，设备端 `platform_qnx.c` 做权威文件系统校验；请求文件 `O_NOFOLLOW` 常规文件 ≤2048 B、读取后 unlink 消费、严格三行 `version=1`/`core=/content=`、逐级 `lstat` 拒绝符号链接父目录；无效/缺失请求被消费/忽略并记录警告，不影响普通菜单启动。`launch` 拒绝 RetroArch 已运行/陈旧请求，工具内不重试，不修改配置/列表；RetroArch 自身可能在启动/退出时更新 `content_history.lpl`（§6 备份恢复）。
+- **限制**：`q10ctl` 1.9 实现十四个命令（上表）；不支持直接 kill/reboot/通用无界 UI 自动化/任意权限或系统配置修改；不读取 `content_history.lpl`；设备无 `gzip`（设备端压缩路径离线验证，真机不可用，`finalize` 实际使用 Host 压缩）；`screenshot`/`capture` 失败 exit 3 不是重试信号；`key`/`click` 可能改变焦点/锁屏状态；`launch` 不单独证明画面/功能，需结合日志/截图；`keep-awake --background` 单后台 supervisor、总时长 ≤14400 s，`session` 同时长上限与 keep-awake 一致；运行时性能采集见 §10。
 - **外部覆盖**：仅 `PLINK`、`PSCP`、`Q10_MAX_LOG_BYTES`；SSH 用户 `root`、密钥路径、pinned host key、固定地址顺序、profile 身份/路径不可由环境变量覆盖；`Q10_MAX_LOG_BYTES` 非负整数（默认 33554432，0 禁用裁剪；仅 legacy `capture`/`collect-logs` 裁剪，`finalize` 始终完整归档）。
 
 ## 4. 直接启动、输入与截图自动化
 
 ### 4.1 直接启动
 
-- 直接启动已通过真机验证（MRP《神兽传说》加载、异常停止后恢复），是已授权 Q10 测试的**标准启动方式**；手工通过界面启动仍可作为人工步骤或回退。
+- 直接启动已通过真机验证，是已授权 Q10 测试的**标准启动方式**；手工通过界面启动仍可作为人工步骤或回退。
 - 使用 `q10ctl launch --content <白名单路径> [--core <核心名或路径>]`：每次启动前确认 RetroArch 未运行；启动后通过日志/进程/截图确认加载结果；不得通过修改 `content_history.lpl`/播放列表/配置间接启动；不得为单游戏在工具内硬编码路径。
 - 同一启动方法每个失败场景最多尝试 2 次，第二次必须基于前次证据/修复；不同方法须先分析前次证据；自动异常恢复最多 2 轮；达到上限后停止并报告，不盲目重试。正常测试会话内按计划启动不同内容不视为异常重试，但每次必须记录。
-- 未知界面、需要密码/凭据的锁屏、真实系统安全弹窗按 §5/§7 处理；无凭据上滑锁屏按 §5 最多 2 次上滑尝试（密码锁屏自动输入为 `BLOCKED — MANUAL INPUT REQUIRED`）。
+- 未知界面、需要密码/凭据的锁屏、真实系统安全弹窗按 §5/§7 处理；无凭据上滑锁屏按 §5 最多 2 次上滑尝试（密码锁屏自动输入为 `BLOCKED — MANUAL INPUT REQUIRED`）。启动/运行/退出可能更新 `content_history.lpl` 或写存档，按 §6 操作前读取并备份恢复。
 
 ### 4.2 键盘与触摸输入自动化
 
-- `q10ctl key` / `q10ctl click` 已真机验证（RetroArch 菜单切换、游戏自身声音提示确认、通用按键注入）；`swipe`/`drag`/`multitouch` 共享同一有界触摸引擎（Phase 3 真机验证记录见对应报告）。在已授权测试计划内可执行有界自动化验证序列，每个按键/触摸手势都写本地审计；坐标/路径/键值必须由命令参数显式传入，工具实现保持游戏无关。
+- `q10ctl key` / `q10ctl click` 及共享有界触摸引擎的 `swipe`/`drag`/`multitouch` 均在已授权测试计划内执行，每个按键/触摸手势都写本地审计；坐标/路径/键值必须由命令参数显式传入，工具实现保持游戏无关。
 - 执行前检查当前界面截图或已有证据，只对确认的已知界面操作；涉及未知界面/弹窗/需要密码或凭据的锁屏/破坏性按钮默认必须停止交接（经当前任务明确授权的受控密码输入研究按 §5 记录，当前密码锁屏自动输入结论 `BLOCKED — MANUAL INPUT REQUIRED`）；按键/点击后记录截图/日志结果并评估状态变化。
 - 同一动作/序列无界面效果时最多按限次分析（第 2 次须有新证据/修复），不得连续盲试；输入注入退出码 0 不等于 UI 行为符合预期。
-- **已验证输入兼容性（2026-12-26 Phase 2）**：MRP《神兽传说》经 `q10ctl launch` + `key`/`click` 验证四向/确认/取消/软键/RetroArch 热键/触摸；Java core 通过《植物大战僵尸》《贪吃蛇3》《Pac-Man》验证键盘/游戏按键，并经 `multitouchdemo.jar` fixture 验证修复后的指针计数/坐标（单指；修复见 `projects/retroarch` `bad00947c`）。不同游戏支持差异与未测项见 [`../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md)；不得把单一核心/游戏结果推断到其他内容。
-- **已验证输入兼容性（2026-12-26 Phase 3）**：`q10ctl` 1.7 触摸引擎在 `multitouchdemo.jar` 上验证了 click、路径 swipe、长按 drag、双指静态与移动（`MPT events=2→15→23→25→41`；核心 pointer/multitouch 通路，不代表游戏支持）；`devicedemo.jar` 验证 QNX keymap `Tab`→SOFT_LEFT（-6）、`Backspace`→SOFT_RIGHT（-7）、`Escape`→CLEAR（-8）核心回调，`minus`/`equals` 经 Host LUT 回归与真机注入审计验证（Java 无对应 key 映射）；注意当前设备配置 `input_exit_emulator="escape"`，注入 `Escape` 同时触发 RetroArch 正常退出热键。MRP 退出/Java 退出/其他核心关闭内容均归一化到主菜单（见 Phase 3 报告）；Java 游戏级点击响应（Snake3 打开 Player name）不等同坐标命中映射，MRP《愤怒的小鸟》拖拽尝试伴随 VMRP native ARM fault（游戏/内容级故障记录，未重试）。详见 [`../archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`](../archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md)。
+- **兼容性结论边界**：Phase 2/3 已验证 MRP/Java 方向、确认、取消、软键、触摸、keymap（`Tab`/`Escape`/`Minus`/`Equals`）等具体游戏/核心与 fixture 结果，完整记录见 [`Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md`](../archive/management/Q10-PHASE2-POLICY-INPUT-COMPATIBILITY-20261226.md) 与 [`Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md`](../archive/management/Q10-PHASE3-INPUT-STATE-RELIABILITY-20261226.md)；代表性游戏/核心结果（含《愤怒的小鸟》游戏级 ARM fault、Java 点击不等于坐标命中、fixture 不代表游戏级支持）只作历史证据，**不得把单一核心/游戏结果推广到其他内容**。当前设备配置 `input_exit_emulator="escape"`，注入 `Escape` 同时触发 RetroArch 正常退出热键。
 - 输入映射/核心实现事实以 `projects/retroarch`/`projects/java`/`projects/mrp` 源码与实测日志为准；不同核心/游戏结果不得互相推断。
 
 ### 4.3 截图检查点
@@ -102,8 +116,8 @@
 ## 5. 系统授权、弹窗与锁屏边界
 
 - **无凭据屏幕锁定上滑解锁（仅限无凭据上滑锁屏）**：若锁屏仅为时钟/相机/锁孔画面且没有密码/凭据输入要求，可用 `q10ctl swipe` 执行一次自下而上的有界上滑手势尝试解锁（坐标由操作者按当前屏幕显式传入，工具不硬编码）；每锁屏事件最多 2 次尝试，第 2 次前必须先检查截图/导航状态分析前次原因，无新证据不得重复；解锁后以截图与 `isDeviceLocked::notLocked` 核验。若出现密码/凭据输入、密码拒绝、真实系统安全确认或未知界面，立即停止并按 §7 人工交接。**该能力不代表密码锁屏可自动解锁。**
-- **密码锁屏自动解锁（`BLOCKED — MANUAL INPUT REQUIRED`）**：2026-12-26 Phase 3 收尾阶段在用户明确授权下进行了一次受控密码输入验证（密码仅从用户授权文件经环境变量读取，不写入仓库/日志/审计/报告）。设备处于 `isDeviceLocked::passwordLocked` 时，root libscreen `screen_inject_event` 的键盘事件未到达导航器锁屏密码输入路径：1 次完整密码提交（8 位数字 + Return，注入事件全部 rc=0）后界面无变化、状态保持 `passwordLocked`（证据见 Phase 3 报告 §6.2）。该尝试为用户授权、非越权。**结论：自动输入密码解锁暂不可行，`BLOCKED — MANUAL INPUT REQUIRED`；不得将无凭据上滑解锁的成功扩大解释为密码锁屏也能自动解锁。**按用户指示不再继续尝试密码注入、虚拟键盘或其他密码提交方式；未获新的明确任务授权前不得重复。默认禁止自动输入/猜测锁屏密码或凭据。
-- **设备当前锁屏配置（2026-12-26 用户确认；本次固化未执行 Q10 操作，也不授权修改设备设置）**：已改回**图片解锁**方式；自动锁定超时临时调整为 **2 分钟**（2026-12-26 Security Timer Reset 研究任务配置）。未来在获得明确任务授权后，可研究是否能通过合规的系统设置、测试流程或其他可靠方式减少自动锁定对长时间自动化测试的干扰；仅允许在明确授权的测试任务中使用有界 `q10ctl keep-awake` 运行期保持唤醒，不修改设备持久锁屏配置，也不授权修改设备安全设置。
+- **密码锁屏自动解锁（`BLOCKED — MANUAL INPUT REQUIRED`）**：2026-12-26 Phase 3 收尾阶段在用户明确授权下进行了一次受控密码输入验证（密码仅从用户授权文件经环境变量读取，不写入仓库/日志/审计/报告）。设备处于 `isDeviceLocked::passwordLocked` 时，root libscreen `screen_inject_event` 的键盘事件未到达导航器锁屏密码输入路径：1 次完整密码提交（8 位数字 + Return，注入事件全部 rc=0）后界面无变化、状态保持 `passwordLocked`（证据见 Phase 3 报告）。该尝试为用户授权、非越权。**结论：自动输入密码解锁暂不可行，`BLOCKED — MANUAL INPUT REQUIRED`；不得将无凭据上滑解锁的成功扩大解释为密码锁屏也能自动解锁。** 按用户指示不再继续尝试密码注入、虚拟键盘或其他密码提交方式；未获新的明确任务授权前不得重复。默认禁止自动输入/猜测锁屏密码或凭据。
+- **设备当前锁屏配置（2026-12-26 用户确认；未授权修改设备设置）**：已改回**图片解锁**方式；自动锁定超时临时调整为 **2 分钟**。未来在获得明确任务授权后，可研究是否能通过合规的系统设置、测试流程或其他可靠方式减少自动锁定对长时间自动化测试的干扰；仅允许在明确授权的测试任务中使用有界 `q10ctl keep-awake` 运行期保持唤醒，不修改设备持久锁屏配置，也不授权修改设备安全设置。
 - **真实系统安全确认/权限请求**：一律停止自动操作并人工交接（§7），不得用 `q10ctl click`/触摸手势/`key` 自动点击确认、绕过或规避；需要密码/凭据的解锁、系统凭据、未知权限请求、可能破坏用户数据的界面同样停止并交接。
 - **系统 `screencapture`/截图手势**：`q10ctl` 不调用该系统路径（root libscreen 截图已满足自动化需求，不触发 Allow）。如任务明确要求使用系统 `screencapture`，该路径会产生设备照片/系统弹窗等副作用，其系统 Allow 确认默认人工；不得作为常规自动化截图机制，也不得自动点击/绕过 Allow。完整系统链路当前未作为自动化支持项验证。
 - **应用/游戏自身对话框**（例如游戏声音选择）：在任务授权且已确认界面的前提下可由 `q10ctl key`/触摸手势处理，保留点击前后截图/审计。
@@ -115,6 +129,7 @@
 - 启动/退出可能使 RetroArch 更新 `content_history.lpl` 或游戏写存档；测试结束后必须按备份恢复被测试改动的配置/列表/存档（除非任务明确要保留新存档），并再次只读校验 cksum/size 与备份一致；确认测试游戏存档目录未产生未授权的永久变化。
 - 清理仅限本次任务创建且确认归属的临时请求/测试文件（如 `q10-launch-request` 已被 RetroArch 消费删除；不得删除系统/用户文件或历史备份）；保留全部日志、截图、审计与校验信息。
 - 正常结束测试会话时停止 RetroArch（优先正常停止/按任务授权方式）；最终只读核验无残留进程、无临时请求、camera/PPS 等未被意外改动，并记录最终设备状态。
+- 数据保护章节必须在任何可能改变用户数据的操作**之前**加载（§0 矩阵）。
 
 ## 7. 人工交接、限次与异常停止
 
@@ -134,20 +149,20 @@
 ## 9. 验证、报告与相关文档
 
 - 真机验证必须实际执行对应操作；未执行/证据不足的能力标 `NOT TESTED`/`NOT VERIFIED`，不得以离线测试/模拟冒充真机结果。
-- 每个维护任务形成报告（放入 `docs/archive/management/` 并在 `docs/INDEX.md` 登记），记录修改、命令参数、截图/日志/归档、数据校验、失败尝试、限次使用、未测项与独立审查结果；当前状态只在 `PROJECT-STATE.md` 更新。
+- 每个维护任务形成报告（放入 `docs/archive/management/` 并在 `docs/INDEX.md` 登记），记录修改、命令参数、截图/日志/归档、数据校验、失败尝试、限次使用、未测项与独立审查结果；当前状态只在 `PROJECT-STATE.md` 更新。报告职责与新增文档审查见 `AGENT-POLICY.md` §15。
 
 ### 相关文档与历史证据
 
 - 工具说明与实现/验证细节：[`../../tools/deploy/README-q10ctl.md`](../../tools/deploy/README-q10ctl.md)
 - 构建与验证（不执行 Q10 操作）：[`../BUILD-AND-VALIDATION.md`](../BUILD-AND-VALIDATION.md)
 - 当前状态/正式 BAR/Q10 当前构建：[`../../PROJECT-STATE.md`](../../PROJECT-STATE.md)
-- 通用治理规则（所有设备/通道）：[`AGENT-POLICY.md`](AGENT-POLICY.md)
+- 通用治理规则（所有设备/通道、文档治理、上下文恢复）：[`AGENT-POLICY.md`](AGENT-POLICY.md)
 - M11 结项报告（历史）：[`../PROJECT-CLOSEOUT.md`](../PROJECT-CLOSEOUT.md)
 - Q10 维护报告与证据：`docs/archive/management/Q10-*.md`、`QNX-*.md`、`MRP-*.md`；M8–M11 历史证据：`artifacts/validation/q10/`。
 
 ## 10. Q10 运行时性能采集规范（强制）
 
-> 本节为 Q10 对 [`AGENT-POLICY.md`](AGENT-POLICY.md) §14 的专项落实；不改变本规范前述授权边界。任何 Q10 真机命令仍需当前任务明确授权。
+> **Scope: Q10 / Performance Capture**。本节为 Q10 对 [`AGENT-POLICY.md`](AGENT-POLICY.md) §14 通用性能采集规则的专项落实（设备专项安全、日志、最终校验与传输机制的唯一权威）；不改变本规范前述授权边界。任何 Q10 真机命令仍需当前任务明确授权。CLI 参数/状态机/归档实现细节见 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md) “Two-phase runtime performance collection”。
 
 ### 10.1 RetroArch 本地日志记录原则
 
@@ -158,9 +173,9 @@
 ### 10.2 测试期间实时采集原则
 
 - 优先使用现有 Host 侧 `q10ctl live`（或等价的只读 Host 轮询实现）通过现有 SSH 低频读取：
-  - 仅读 RetroArch 进程存在/状态、当前日志文件是否存在/大小/修改时间/短指纹、以及从已提交字节偏移之后的**有界增量字节**（硬上限：单次 4096 B、积压超过 131072 B 时只取尾部并标记跳过量、SSH 超时 12 s、默认间隔 10 s、最小 2 s、最大 60 s、durations 有上限）。
+  - 仅读 RetroArch 进程存在/状态、当前日志文件是否存在/大小/修改时间/短指纹、以及从已提交字节偏移之后的**有界增量字节**（硬上限：单次 4096 B、积压超过 131072 B 时只取尾部并标记跳过量、SSH 超时 12 s、默认间隔 10 s、最小 2 s/最大 60 s、durations 有上限）。
   - Host 侧按真实日志格式过滤（错误/崩溃、警告、初始化/核心加载/运行阶段、VMRP 生命周期、真实存在的性能字段）并去重；不得实时传输完整日志、大量普通调试输出或高频重连，不得引入 Q10 常驻守护进程/设备临时文件。
-  - 第一版实时偏移/状态必须能处理日志首次出现、增长、截断、替换、轮转/改名、RetroArch 重启、连接中断、偏移丢失：新日志与旧日志不得拼接；无法确认时标记 resync 并重新同步。
+  - 实时偏移/状态必须能处理日志首次出现、增长、截断、替换、轮转/改名、RetroArch 重启、连接中断、偏移丢失：新日志与旧日志不得拼接；无法确认时标记 resync 并重新同步。
   - 同一时刻最多一个采集任务（Host 单采集锁）；失败记录原因、保留此前有效状态；SSH 失败/超时不得影响 Q10 本地记录，也不得自动中断游戏/RetroArch。实时信息缺失不得伪造测试成功/失败结论。
 - 不得使用 `capture`/`collect-logs` 在测试期间反复拉取完整日志（每次都会创建新的 run archive）；不得在测试期间进行完整日志压缩。
 
@@ -182,7 +197,7 @@
 
 ### 10.5 归档与错误处理
 
-- 运行归档位于 `out/logs/test-runs/<run_id>/`（不进 Git，不覆盖旧 run，不清理旧归档）：`meta.json`、`final.json`、`SHA256SUMS`、`live/live-state.json`、`live/live-polls.jsonl`、`live/live-events.jsonl`、`live/final-attempts.jsonl`、`logs/log`、`logs/log.gz`（见 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md)）。
+- 运行归档位于 `out/logs/test-runs/<run_id>/`（不进 Git，不覆盖旧 run，不清理旧归档）：`meta.json`、`final.json`、`SHA256SUMS`、`live/live-state.json`、`live/live-polls.jsonl`、`live/live-events.jsonl`、`live/final-attempts.jsonl`、`logs/log`、`logs/log.gz`（见 [`README-q10ctl.md`](../../tools/deploy/README-q10ctl.md) Archive layout）。
 - 采集失败保留此前有效快照与错误记录；不得用无限重试或高频循环掩盖失败；同一时间仅一个采集任务（`.q10ctl.lock`，仅当确认旧 owner pid 不存在时才恢复陈旧锁）。
 - 实时/最终归档必须包含 run_id、时间、连接地址尝试记录（不含密钥/密码）、设备 profile、日志元数据与最终校验状态。
 
