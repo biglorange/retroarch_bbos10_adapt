@@ -40,6 +40,7 @@
 
 | 路径 | 用途/主题 | 状态 | 加载 |
 |---|---|---|---|
+| [`archive/management/Q10-DEV-BAR-INSTALL-20261228.md`](archive/management/Q10-DEV-BAR-INSTALL-20261228.md) | 当前源码 dev BAR 构建、Q10 安装前备份、安装与核验 | `PASS` | 条件 |
 | [`archive/management/DOCUMENTATION-GOVERNANCE-20261227.md`](archive/management/DOCUMENTATION-GOVERNANCE-20261227.md) | 2026-12-27 专项文档治理 v2.2：审计矩阵、调整映射、前后度量、L0/L1/L2 与验收 | 本次治理唯一正式报告 | 按需 |
 | [`archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md`](archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md) | Q10 Java 优化后生产核心跨标题兼容性、长 soak、生产核心验收 | `PASS WITH ISSUES` | 条件 |
 | [`archive/management/Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md`](archive/management/Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md) | Q10 Java 核心 HD 转换/直接 Canvas 呈现优化 | `PASS WITH ISSUES` | 条件 |

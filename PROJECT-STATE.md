@@ -7,13 +7,14 @@
 - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**。
 - 最终验证基线：**M11 `FROZEN / COMPLETED`**；M12 最终归档与结项已完成。
 - 当前没有自动执行中的开发任务，不创建 M13；仅在用户明确授权的新维护任务中继续。
-- 最近维护任务：**2026-12-27 Q10 Java 优化后生产核心跨标题兼容性、长时间稳定性与生产核心验收 — `PASS WITH ISSUES`**（无源码修改；Host 174 ctest + 117 场景像素矩阵逐字节一致、Q10 4 标题/16 图片对一致、FlashDemo CPU 92.8%→53.4% 单核、Pac-Man 14.3 分钟 soak、设备/数据恢复；报告见 §1.1）。
-- 最近核验的设备基线记录（2026-12-27，来源对应报告；本文件不替代实时只读查询）：dev 基线 app `3888707383/1857176`，cores `vmrp 430869504/311782`、`nano 1377884008/2961669`，实际 core options `<appdata>/data/core.dat` `2677866620/747`（SHA256 `9cfe1efe...`），`retroarch.cfg` `671725410/51449`，`retroarch-core-options.cfg` `2923845768/2959`，`content_history.lpl` `1424324192/8330`；375 项用户数据（372 saves + 3 配置/历史文件）恢复一致。**锁屏配置（用户确认）**：图片解锁 + 自动锁定 2 分钟；有界 `keep-awake` 仅用于明确授权的自动化测试运行期，不修改持久设置。Q10 权限与安全边界唯一权威见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
+- 最近维护任务：**2026-12-28 当前源码 dev BAR 构建、Q10 备份与安装核验 — `PASS`**（dev BAR `dev-gbecb35a` 安装成功，app/native assets cores 与本次构建逐字节一致，用户数据 376 项安装前后一致；无源码修改；报告见 §1.1）。
+- 最近核验的设备基线记录（2026-12-28 安装后，来源对应报告；本文件不替代实时只读查询）：当前 dev BAR `dev-gbecb35a`（`out/releases/build-20261228-224840/...bar`），app `/apps/.../native/RetroArch` `1922302953/1857176`，native assets cores `vmrp 3772287713/311782`、`nano 1992997825/2961850`；appdata `data/cores` 仍为 2026-12-27 dev 基线 `vmrp 430869504/311782`、`nano 1377884008/2961669`（BAR 安装保留 sandbox 数据）；实际 core options `<appdata>/data/core.dat` `2677866620/747`（SHA256 `9cfe1efe...`），`retroarch.cfg` `671725410/51449`，`retroarch-core-options.cfg` `2923845768/2959`，`content_history.lpl` `2495921414/8330`；376 项用户数据（373 saves + 3 配置/历史文件）安装前后一致。**锁屏配置（用户确认）**：图片解锁 + 自动锁定 2 分钟；有界 `keep-awake` 仅用于明确授权的自动化测试运行期，不修改持久设置。Q10 权限与安全边界唯一权威见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
 
 ### 1.1 权威维护报告索引
 
 | 日期 | 报告 | 结果/主题 |
 |---|---|---|
+| 2026-12-28 | [`Q10-DEV-BAR-INSTALL-20261228.md`](docs/archive/management/Q10-DEV-BAR-INSTALL-20261228.md) | `PASS`：当前源码 dev BAR 构建、Q10 安装前备份、安装与核验，无源码修改 |
 | 2026-12-27 | [`Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md`](docs/archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md) | `PASS WITH ISSUES`：Java 优化后生产核心跨标题兼容性/长 soak/生产核心验收，无源码修改 |
 | 2026-12-27 | [`Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md`](docs/archive/management/Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md) | `PASS WITH ISSUES`：Java HD RGB565 转换/直接 Canvas 呈递优化，Flash CPU 82.4%→40.8% 单核，像素一致 |
 | 2026-12-27 | [`Q10-JAVA-CPU-PROFILE-JIT-20261227.md`](docs/archive/management/Q10-JAVA-CPU-PROFILE-JIT-20261227.md) | `PASS WITH ISSUES`：Java CPU profile 与 ARMv7 JIT 评估，JIT 维持归档/默认关闭 |
