@@ -1679,18 +1679,31 @@ def main():
         shot_trunc = mod.capture_root_screenshot("192.168.123.108")
         check("capture_root_screenshot rejects raw length mismatch",
               not shot_trunc.get("ok") and "length mismatch" in (shot_trunc.get("reason") or ""))
-        bad_fmt_meta = dict(fake_meta, format="BGRA8888")
+        bad_fmt_meta = dict(fake_meta, format="RGB565")
         mod.run_plink_raw = lambda *a, **k: (
             0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(bad_fmt_meta) + "\n")
         shot_fmt = mod.capture_root_screenshot("192.168.123.108")
-        check("capture_root_screenshot rejects unexpected pixel format",
+        check("capture_root_screenshot rejects unsupported pixel format",
               not shot_fmt.get("ok") and "pixel format" in (shot_fmt.get("reason") or ""))
-        bad_order_meta = dict(fake_meta, pixel_order="RGBA")
+        bad_order_meta = dict(fake_meta, pixel_order="RGB")
         mod.run_plink_raw = lambda *a, **k: (
             0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(bad_order_meta) + "\n")
         shot_order = mod.capture_root_screenshot("192.168.123.108")
-        check("capture_root_screenshot rejects unexpected pixel byte order",
+        check("capture_root_screenshot rejects unsupported pixel byte order",
               not shot_order.get("ok") and "pixel order" in (shot_order.get("reason") or ""))
+        rgba_order_meta = dict(fake_meta, pixel_order="RGBA")
+        mod.run_plink_raw = lambda *a, **k: (
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(rgba_order_meta) + "\n")
+        shot_rgba = mod.capture_root_screenshot("192.168.123.108")
+        check("capture_root_screenshot accepts metadata-driven RGBA order",
+              shot_rgba.get("ok") is True)
+        missing_meta = dict(fake_meta)
+        missing_meta.pop("stride")
+        mod.run_plink_raw = lambda *a, **k: (
+            0, fake_raw, "Q10CTL_SCREEN_META=" + json.dumps(missing_meta) + "\n")
+        shot_missing = mod.capture_root_screenshot("192.168.123.108")
+        check("capture_root_screenshot rejects incomplete metadata",
+              not shot_missing.get("ok") and "metadata" in (shot_missing.get("reason") or ""))
         mod.run_plink_raw = lambda *a, **k: (
             1, b"", "Q10CTL_SCREEN_META=" + json.dumps({"ok": False, "error": "denied"}) + "\n")
         shot_bad = mod.capture_root_screenshot("192.168.123.108")
@@ -1713,6 +1726,10 @@ def main():
               and meta_ok.get("source", {}).get("stride") == 12
               and meta_ok.get("timings", {}).get("device", {}).get("total_ms") == 6.5
               and meta_ok.get("timings", {}).get("host", {}).get("png_ms") is not None
+              and meta_ok.get("agent_image", {}).get("file") == "screenshot.optimized.webp"
+              and meta_ok.get("agent_image", {}).get("status") == "optimized"
+              and meta_ok.get("agent_image", {}).get("recommended_tool") == "read"
+              and meta_ok.get("optimization", {}).get("status") == "ok"
               and meta_bad.get("status") == "failed" and meta_bad.get("reason") == "denied")
 
     # cmd_screenshot end-to-end (mocked SSH).
@@ -1739,12 +1756,19 @@ def main():
         except Exception:
             shot_result = {}
         shot_dir = Path(shot_result.get("run_dir", "/nonexistent"))
+        shot_sum = (shot_dir / "SHA256SUMS").read_text(encoding="utf-8") if (shot_dir / "SHA256SUMS").is_file() else ""
+        shot_meta = json.loads((shot_dir / "meta.json").read_text(encoding="utf-8")) if (shot_dir / "meta.json").is_file() else {}
         check("cmd_screenshot archives screenshot/meta/SHA256SUMS",
               rc_shot == 0 and shot_result.get("ok") is True
               and shot_result.get("screenshot", {}).get("status") == "ok"
               and (shot_dir / "screenshot.png").is_file()
               and (shot_dir / "meta.json").is_file()
-              and (shot_dir / "SHA256SUMS").is_file(), (rc_shot, shot_result, buf.getvalue()[:300]))
+              and (shot_dir / "SHA256SUMS").is_file()
+              and shot_result.get("agent_image", {}).get("file") == "screenshot.optimized.webp"
+              and (shot_dir / shot_result.get("agent_image", {}).get("file", "missing")).is_file()
+              and "screenshot.png" in shot_sum and "screenshot.optimized.webp" in shot_sum
+              and shot_meta.get("agent_image", {}).get("path", "").endswith("screenshot.optimized.webp"),
+              (rc_shot, shot_result, buf.getvalue()[:300]))
 
     # capture now takes a real screenshot by default and returns 3 on failure.
     with tempfile.TemporaryDirectory() as td:
@@ -1782,7 +1806,10 @@ def main():
         check("capture archives real screenshot by default",
               rc_cap == 0 and cap_result.get("ok") is True
               and cap_result.get("screenshot", {}).get("status") == "ok"
-              and (Path(cap_result["run_dir"]) / "screenshot.png").is_file(), (rc_cap, cap_result))
+              and (Path(cap_result["run_dir"]) / "screenshot.png").is_file()
+              and cap_result.get("agent_image", {}).get("file", "").startswith("screenshot.optimized.")
+              and (Path(cap_result["run_dir"]) / cap_result["agent_image"]["file"]).is_file(),
+              (rc_cap, cap_result))
     with tempfile.TemporaryDirectory() as td:
         old_runs = mod.TEST_RUNS_DIR
         old_full = mod.full_status
@@ -1813,6 +1840,503 @@ def main():
               rc_cap_fail == 3 and cap_fail.get("screenshot", {}).get("status") == "failed"
               and cap_fail.get("ok") is False
               and (Path(cap_fail["run_dir"]) / "logs" / "log").is_file(), (rc_cap_fail, cap_fail))
+
+    # ------------------------------------------------------------------
+    # Host screenshot post-processing + provider/model-independent Agent image
+    # ------------------------------------------------------------------
+    def _raw_rows(rows, pixel_order, padding):
+        height = len(rows)
+        width = len(rows[0])
+        rowbytes = width * 4
+        stride = rowbytes + padding
+        out = bytearray()
+        for row in rows:
+            for r, g, b in row:
+                px = bytearray(4)
+                px[pixel_order.index("R")] = r
+                px[pixel_order.index("G")] = g
+                px[pixel_order.index("B")] = b
+                px[pixel_order.index("A") if "A" in pixel_order else pixel_order.index("X")] = 0xFF
+                out.extend(px)
+            out.extend(b"\xde" * padding)
+        return bytes(out), stride, rowbytes
+
+    _meta_rows = [
+        [(255, 0, 0), (0, 255, 0), (0, 0, 255), (17, 18, 19)],
+        [(1, 2, 3), (4, 5, 6), (7, 8, 9), (250, 251, 252)],
+        [(200, 10, 20), (30, 40, 50), (60, 70, 80), (90, 100, 110)],
+    ]
+    _meta_expected = bytes(v for row in _meta_rows for px in row for v in px)
+    for _order in ("RGBA", "BGRA", "ARGB", "ABGR", "RGBX", "BGRX", "XRGB", "XBGR"):
+        for _pad in (0, 5, 11):
+            _raw, _stride, _rowbytes = _raw_rows(_meta_rows, _order, _pad)
+            _meta = {
+                "width": 4, "height": 3, "stride": _stride,
+                "format": "RGBA8888", "pixel_order": _order,
+                "raw_bytes": len(_raw),
+            }
+            _converted = mod.raw_screenshot_to_rgb(_raw, _meta)
+            check("metadata-driven %s raw conversion preserves all pixels (padding=%d)" % (
+                      _order, _pad),
+                  _converted == _meta_expected
+                  and mod.validate_screenshot_metadata(_meta, _raw)["row_padding_bytes"] == _pad)
+
+    _valid_meta = {"width": 4, "height": 2, "stride": 17,
+                   "format": "BGRA8888", "pixel_order": "RGBA",
+                   "raw_bytes": 34, "raw_sha256": hashlib.sha256(b"\x00" * 34).hexdigest()}
+    _valid_meta_no_sha = {k: v for k, v in _valid_meta.items() if k != "raw_sha256"}
+    check("metadata validation accepts non-default dimensions/stride/order/checksum",
+          mod.validate_screenshot_metadata(_valid_meta, b"\x00" * 34)["stride"] == 17
+          and mod.validate_screenshot_metadata(_valid_meta_no_sha, b"\x00" * 34)["format"] == "BGRA8888")
+    _bad_meta_cases = [
+        ("missing-width", {k: v for k, v in _valid_meta_no_sha.items() if k != "width"}),
+        ("bool-width", dict(_valid_meta_no_sha, width=True)),
+        ("zero-height", dict(_valid_meta_no_sha, height=0)),
+        ("unknown-format", dict(_valid_meta_no_sha, format="RGB565")),
+        ("missing-order", {k: v for k, v in _valid_meta_no_sha.items() if k != "pixel_order"}),
+        ("bad-order", dict(_valid_meta_no_sha, pixel_order="RGB")),
+        ("short-stride", dict(_valid_meta_no_sha, stride=15, raw_bytes=30)),
+        ("raw-bytes-mismatch", dict(_valid_meta_no_sha, raw_bytes=33)),
+        ("bad-checksum", dict(_valid_meta, raw_sha256="0" * 64)),
+        ("oversize-dim", dict(_valid_meta_no_sha, width=4097, stride=16388, raw_bytes=32776)),
+    ]
+    for _name, _bad_meta in _bad_meta_cases:
+        _rejected = False
+        try:
+            mod.validate_screenshot_metadata(_bad_meta, b"\x00" * 34)
+        except ValueError:
+            _rejected = True
+        check("metadata validation rejects %s" % _name, _rejected)
+    for _case, _payload in (("truncated", b"\x00" * 33), ("extra", b"\x00" * 35),
+                            ("nonbytes", "x" * 34)):
+        _rejected = False
+        try:
+            mod.validate_screenshot_metadata(_valid_meta_no_sha, _payload)
+        except ValueError:
+            _rejected = True
+        check("metadata validation rejects %s payload" % _case, _rejected)
+
+    _host_rows = [[(255, 0, 0), (0, 255, 0), (0, 0, 255)],
+                  [(1, 2, 3), (4, 5, 6), (7, 8, 9)]]
+    _host_expected = bytes(v for row in _host_rows for px in row for v in px)
+    _host_raw, _host_stride, _host_rowbytes = _raw_rows(_host_rows, "RGBA", 6)
+    _host_meta = {"width": 3, "height": 2, "stride": _host_stride,
+                  "format": "RGBA8888", "pixel_order": "RGBA",
+                  "raw_bytes": len(_host_raw), "setup_ms": 1.0,
+                  "read_ms": 2.0, "copy_ms": 0.5, "write_ms": 3.0,
+                  "total_ms": 6.5}
+    with tempfile.TemporaryDirectory() as td:
+        _rd = Path(td) / "run"
+        _rd.mkdir()
+        _host_shot = {"ok": True, "raw": _host_raw, "device_meta": _host_meta,
+                      "duration_ms": 8.5}
+        _host_meta_result = mod.save_screenshot_artifact(
+            _rd, _host_shot, mod.resolve_image_optimization_options(environ={}))
+        _png_bytes = (_rd / "screenshot.png").read_bytes() if (_rd / "screenshot.png").is_file() else b""
+        check("Host RGBA+padding processing writes lossless full-resolution PNG",
+              _host_meta_result.get("status") == "ok"
+              and _host_meta_result.get("width") == 3
+              and _host_meta_result.get("height") == 2
+              and _host_meta_result.get("source", {}).get("byte_order") == "RGBA"
+              and _host_meta_result.get("source", {}).get("row_padding_bytes") == 6
+              and _host_meta_result.get("source", {}).get("bytes_per_pixel") == 4
+              and hashlib.sha256(_png_bytes).hexdigest() == _host_meta_result.get("sha256"),
+              _host_meta_result)
+        _decode_ok = False
+        try:
+            from PIL import Image as _PILImage
+            _decoded = _PILImage.open(io.BytesIO(_png_bytes))
+            _decoded.load()
+            _decode_ok = (_decoded.size == (3, 2)
+                          and _decoded.convert("RGB").tobytes() == _host_expected)
+        except Exception:
+            _decode_ok = False
+        check("Host PNG preserves colors/orientation/edge pixels without stride padding",
+              _decode_ok)
+        _before_files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                         for p in _rd.iterdir() if p.is_file()}
+        _repeat = mod.save_screenshot_artifact(
+            _rd, _host_shot, mod.resolve_image_optimization_options(environ={}))
+        _after_files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in _rd.iterdir() if p.is_file()}
+        check("repeated save_screenshot_artifact fails closed and never overwrites originals",
+              _repeat.get("status") == "failed"
+              and _before_files == _after_files)
+
+    with tempfile.TemporaryDirectory() as td:
+        _rd = Path(td) / "badmeta"
+        _rd.mkdir()
+        _bad_shot_meta = mod.save_screenshot_artifact(
+            _rd, {"ok": True, "raw": _host_raw,
+                  "device_meta": dict(_host_meta, format="RGB565"),
+                  "duration_ms": 1.0})
+        check("invalid metadata fails clearly without writing an image",
+              _bad_shot_meta.get("status") == "failed"
+              and "pixel format" in (_bad_shot_meta.get("reason") or "")
+              and not (_rd / "screenshot.png").exists()
+              and not list(_rd.glob("screenshot.optimized.*")))
+
+    with tempfile.TemporaryDirectory() as td:
+        _rd = Path(td) / "encodefail"
+        _rd.mkdir()
+        _old_encode_png = mod.encode_png_rgb
+        try:
+            mod.encode_png_rgb = lambda *_a, **_k: (_ for _ in ()).throw(
+                RuntimeError("PNG encoder boom"))
+            _enc_fail = mod.save_screenshot_artifact(
+                _rd, _host_shot, mod.resolve_image_optimization_options(environ={}))
+        finally:
+            mod.encode_png_rgb = _old_encode_png
+        check("Host PNG encoding failure returns failed and leaves no partial image",
+              _enc_fail.get("status") == "failed"
+              and "PNG encoder boom" in (_enc_fail.get("reason") or "")
+              and not (_rd / "screenshot.png").exists()
+              and not list(_rd.glob("*.tmp")))
+
+    try:
+        from PIL import Image as _PILImage
+        from PIL import ImageDraw as _PILDraw
+        from PIL import ImageFont as _PILFont
+        _pil_available = True
+    except Exception:
+        _PILImage = _PILDraw = _PILFont = None
+        _pil_available = False
+    check("Pillow available for Agent image optimization tests", _pil_available)
+
+    if _pil_available:
+        _fixture = _PILImage.new("RGB", (160, 96), "white")
+        _draw = _PILDraw.Draw(_fixture)
+        _draw.rectangle([0, 0, 159, 95], outline=(0, 0, 0), width=1)
+        _font = _PILFont.load_default()
+        _draw.text((8, 8), "q10ctl terminal 2026", fill=(0, 0, 0), font=_font)
+        _draw.text((8, 24), "STATUS: OK code=42", fill=(0, 0, 255), font=_font)
+        _draw.text((8, 40), "tiny UI: [OK] x", fill=(0, 128, 0), font=_font)
+        _draw.rectangle([118, 58, 154, 90], fill=(200, 0, 0))
+        _draw.rectangle([128, 68, 140, 80], fill=(255, 255, 255))
+        _draw.rectangle([8, 72, 100, 90], outline=(0, 0, 0), width=1)
+        _fixture_rgb = _fixture.tobytes()
+        _fixture_png = mod.encode_png_rgb(160, 96, _fixture_rgb)
+
+        def _new_fixture_dir(base, name):
+            d = base / name
+            d.mkdir()
+            (d / "screenshot.png").write_bytes(_fixture_png)
+            return d
+
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            _src = _new_fixture_dir(base, "default")
+            _orig_sha = hashlib.sha256((_src / "screenshot.png").read_bytes()).hexdigest()
+            _opt = mod.optimize_screenshot_image(
+                _src, options=mod.resolve_image_optimization_options(environ={}))
+            _out = _opt.get("output") or {}
+            _opt_path = _src / _out.get("file", "missing")
+            _opt_decoded = None
+            if _opt_path.is_file():
+                _opt_decoded = _PILImage.open(_opt_path)
+                _opt_decoded.load()
+            check("default optimization creates independent lossless WebP copy",
+                  _opt.get("status") == "ok" and _opt.get("fallback") is False
+                  and _out.get("file") == "screenshot.optimized.webp"
+                  and _out.get("format") == "webp" and _out.get("mode") == "lossless"
+                  and _out.get("lossless") is True
+                  and _out.get("width") == 160 and _out.get("height") == 96
+                  and _out.get("bytes", 0) > 0
+                  and hashlib.sha256(_opt_path.read_bytes()).hexdigest() == _out.get("sha256")
+                  and hashlib.sha256((_src / "screenshot.png").read_bytes()).hexdigest() == _orig_sha
+                  and _opt.get("crop", {}).get("applied") is False
+                  and _opt.get("params", {}).get("format") == "webp"
+                  and _opt.get("params", {}).get("mode") == "lossless"
+                  and _opt.get("params", {}).get("max_width") == 0
+                  and _opt.get("timings_ms", {}).get("encode_ms") is not None
+                  and _opt.get("timings_ms", {}).get("total_ms") is not None,
+                  _opt)
+            check("default lossless optimized image keeps all text/UI pixels exactly",
+                  _opt_decoded is not None
+                  and _opt_decoded.convert("RGB").tobytes() == _fixture_rgb
+                  and _out.get("bytes", 0) < len(_fixture_png))
+            _first_opt_bytes = _opt_path.read_bytes()
+            _repeat_opt = mod.optimize_screenshot_image(
+                _src, options=mod.resolve_image_optimization_options(environ={}))
+            check("repeated optimization fails closed without overwriting source/output",
+                  _repeat_opt.get("status") == "fallback"
+                  and hashlib.sha256((_src / "screenshot.png").read_bytes()).hexdigest() == _orig_sha
+                  and _opt_path.read_bytes() == _first_opt_bytes)
+
+            _resize = _new_fixture_dir(base, "resize")
+            _resize_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_FORMAT": "png", "Q10CTL_IMAGE_MAX_WIDTH": "80",
+                "Q10CTL_IMAGE_MAX_HEIGHT": "60"})
+            _resize_opt = mod.optimize_screenshot_image(_resize, options=_resize_cfg)
+            _resize_out = _resize_opt.get("output") or {}
+            _resize_image = None
+            if _resize_out:
+                _resize_image = _PILImage.open(_resize / _resize_out["file"])
+                _resize_image.load()
+            check("optimization parameters override format and downscale bound",
+                  _resize_opt.get("status") == "ok"
+                  and _resize_out.get("format") == "png"
+                  and _resize_out.get("file") == "screenshot.optimized.png"
+                  and _resize_out.get("width") == 80 and _resize_out.get("height") == 48
+                  and _resize_image is not None and _resize_image.size == (80, 48)
+                  and _resize_opt.get("resize", {}).get("resampled") is True
+                  and _resize_opt.get("crop", {}).get("applied") is False)
+
+            _crop = _new_fixture_dir(base, "crop")
+            _crop_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_CROP": "10,5,40,30"})
+            _crop_opt = mod.optimize_screenshot_image(_crop, options=_crop_cfg)
+            _crop_out = _crop_opt.get("output") or {}
+            _crop_image = None
+            if _crop_out:
+                _crop_image = _PILImage.open(_crop / _crop_out["file"])
+                _crop_image.load()
+            _expected_crop_rgb = _fixture.crop((10, 5, 50, 35)).tobytes()
+            check("explicit crop applies only to optimized copy and records rectangle",
+                  _crop_opt.get("status") == "ok"
+                  and _crop_opt.get("crop", {}).get("applied") is True
+                  and _crop_opt.get("crop", {}).get("x") == 10
+                  and _crop_opt.get("crop", {}).get("y") == 5
+                  and _crop_opt.get("crop", {}).get("width") == 40
+                  and _crop_opt.get("crop", {}).get("height") == 30
+                  and _crop_out.get("width") == 40 and _crop_out.get("height") == 30
+                  and _crop_image is not None
+                  and _crop_image.convert("RGB").tobytes() == _expected_crop_rgb
+                  and (_crop / "screenshot.png").read_bytes() == _fixture_png)
+
+            _bar = _PILImage.new("RGB", (80, 60), "black")
+            _bar_draw = _PILDraw.Draw(_bar)
+            _bar_draw.rectangle([10, 8, 69, 51], fill=(20, 120, 220))
+            _bar_rgb = _bar.tobytes()
+            _bar_dir = base / "black-bars"
+            _bar_dir.mkdir()
+            (_bar_dir / "screenshot.png").write_bytes(
+                mod.encode_png_rgb(80, 60, _bar_rgb))
+            _bar_opt = mod.optimize_screenshot_image(
+                _bar_dir, options=mod.resolve_image_optimization_options(environ={}))
+            _bar_out = _bar_opt.get("output") or {}
+            _bar_img = None
+            if _bar_out:
+                _bar_img = _PILImage.open(_bar_dir / _bar_out["file"])
+                _bar_img.load()
+            check("black borders are preserved by default (no image-guessing crop)",
+                  _bar_opt.get("status") == "ok"
+                  and _bar_opt.get("crop", {}).get("applied") is False
+                  and _bar_out.get("width") == 80 and _bar_out.get("height") == 60
+                  and _bar_img is not None
+                  and _bar_img.convert("RGB").tobytes() == _bar_rgb)
+
+            _bad_crop = _new_fixture_dir(base, "bad-crop")
+            _bad_crop_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_CROP": "150,80,40,30"})
+            _bad_crop_opt = mod.optimize_screenshot_image(_bad_crop, options=_bad_crop_cfg)
+            _bad_crop_out = _bad_crop_opt.get("output") or {}
+            check("out-of-bounds crop falls back to no crop and records reason",
+                  _bad_crop_opt.get("status") == "ok"
+                  and _bad_crop_opt.get("crop", {}).get("applied") is False
+                  and "fallback to no crop" in (_bad_crop_opt.get("crop", {}).get("reason") or "")
+                  and _bad_crop_out.get("width") == 160 and _bad_crop_out.get("height") == 96)
+
+            _bad_syntax_dir = _new_fixture_dir(base, "bad-crop-syntax")
+            _bad_syntax_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_CROP": "1,2,oops,4"})
+            _bad_syntax_opt = mod.optimize_screenshot_image(
+                _bad_syntax_dir, options=_bad_syntax_cfg)
+            check("malformed crop configuration falls back to no crop",
+                  _bad_syntax_cfg.get("crop") is None
+                  and _bad_syntax_opt.get("status") == "ok"
+                  and _bad_syntax_opt.get("crop", {}).get("applied") is False
+                  and _bad_syntax_opt.get("crop", {}).get("reason"))
+
+            _lossy = _new_fixture_dir(base, "lossy")
+            _lossy_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_MODE": "lossy", "Q10CTL_IMAGE_QUALITY": "90"})
+            _lossy_opt = mod.optimize_screenshot_image(_lossy, options=_lossy_cfg)
+            _lossy_out = _lossy_opt.get("output") or {}
+            _lossy_img = None
+            if _lossy_out:
+                _lossy_img = _PILImage.open(_lossy / _lossy_out["file"])
+                _lossy_img.load()
+            check("lossy WebP mode is configurable and produces decodable output",
+                  _lossy_opt.get("status") == "ok"
+                  and _lossy_out.get("format") == "webp"
+                  and _lossy_out.get("mode") == "lossy"
+                  and _lossy_out.get("lossless") is False
+                  and _lossy_img is not None and _lossy_img.size == (160, 96)
+                  and _lossy_opt.get("params", {}).get("quality") == 90)
+
+            _disabled_dir = _new_fixture_dir(base, "disabled")
+            _disabled_cfg = mod.image_optimization_config(
+                types.SimpleNamespace(image_optimize=False))
+            _disabled_opt = mod.optimize_screenshot_image(
+                _disabled_dir, options=_disabled_cfg)
+            check("optimization can be disabled without touching lossless original",
+                  _disabled_opt.get("status") == "disabled"
+                  and _disabled_opt.get("output") is None
+                  and not list(_disabled_dir.glob("screenshot.optimized.*")))
+
+            _jpeg_dir = _new_fixture_dir(base, "jpeg-lossy")
+            _jpeg_cfg = mod.resolve_image_optimization_options(environ={
+                "Q10CTL_IMAGE_FORMAT": "jpeg", "Q10CTL_IMAGE_MODE": "lossy",
+                "Q10CTL_IMAGE_QUALITY": "85"})
+            _jpeg_opt = mod.optimize_screenshot_image(_jpeg_dir, options=_jpeg_cfg)
+            _jpeg_out = _jpeg_opt.get("output") or {}
+            _jpeg_img = None
+            if _jpeg_out:
+                _jpeg_img = _PILImage.open(_jpeg_dir / _jpeg_out["file"])
+                _jpeg_img.load()
+            check("JPEG lossy output is produced and decodable when configured",
+                  _jpeg_opt.get("status") == "ok"
+                  and _jpeg_out.get("file") == "screenshot.optimized.jpg"
+                  and _jpeg_out.get("format") == "jpeg"
+                  and _jpeg_out.get("mode") == "lossy"
+                  and _jpeg_out.get("media_type") == "image/jpeg"
+                  and _jpeg_out.get("lossless") is False
+                  and _jpeg_img is not None and _jpeg_img.format == "JPEG"
+                  and _jpeg_img.size == (160, 96)
+                  and (_jpeg_dir / "screenshot.png").read_bytes() == _fixture_png)
+
+            _conflict_results = []
+            for _cfmt, _cmode in (("png", "lossy"), ("jpeg", "lossless")):
+                _cdir = _new_fixture_dir(base, "conflict-%s-%s" % (_cfmt, _cmode))
+                _ccfg = mod.resolve_image_optimization_options(environ={
+                    "Q10CTL_IMAGE_FORMAT": _cfmt, "Q10CTL_IMAGE_MODE": _cmode})
+                _cres = mod.optimize_screenshot_image(_cdir, options=_ccfg)
+                _conflict_results.append(
+                    _cres.get("status") == "fallback"
+                    and _cres.get("fallback") is True
+                    and "requires" in (_cres.get("reason") or "")
+                    and _cres.get("output") is None
+                    and not list(_cdir.glob("screenshot.optimized.*"))
+                    and (_cdir / "screenshot.png").read_bytes() == _fixture_png)
+            check("unsupported format/mode combinations fail closed to fallback",
+                  all(_conflict_results))
+
+            _nopil_dir = _new_fixture_dir(base, "no-pillow")
+            _old_load_pillow = mod._load_pillow_image
+            try:
+                mod._load_pillow_image = lambda: (
+                    _ for _ in ()).throw(RuntimeError("Pillow unavailable test"))
+                _nopil_opt = mod.optimize_screenshot_image(
+                    _nopil_dir,
+                    options=mod.resolve_image_optimization_options(environ={}))
+            finally:
+                mod._load_pillow_image = _old_load_pillow
+            check("Pillow unavailable fails closed to lossless original fallback",
+                  _nopil_opt.get("status") == "fallback"
+                  and _nopil_opt.get("fallback") is True
+                  and "Pillow" in (_nopil_opt.get("reason") or "")
+                  and _nopil_opt.get("output") is None
+                  and not list(_nopil_dir.glob("screenshot.optimized.*"))
+                  and (_nopil_dir / "screenshot.png").read_bytes() == _fixture_png)
+
+        with tempfile.TemporaryDirectory() as td:
+            _rd = Path(td) / "fallback"
+            _rd.mkdir()
+            _old_opt_encode = mod._encode_optimized_image_bytes
+            try:
+                mod._encode_optimized_image_bytes = lambda *_a, **_k: (
+                    _ for _ in ()).throw(RuntimeError("optimizer encoder boom"))
+                _fb = mod.save_screenshot_artifact(
+                    _rd, {"ok": True, "raw": _host_raw, "device_meta": _host_meta,
+                          "duration_ms": 1.0},
+                    mod.resolve_image_optimization_options(environ={}))
+            finally:
+                mod._encode_optimized_image_bytes = _old_opt_encode
+            check("optimizer failure falls back to lossless original",
+                  _fb.get("status") == "ok"
+                  and _fb.get("optimization", {}).get("status") == "fallback"
+                  and _fb.get("optimization", {}).get("fallback") is True
+                  and "optimizer encoder boom" in (
+                      _fb.get("optimization", {}).get("reason") or "")
+                  and _fb.get("agent_image", {}).get("source") == "lossless_original"
+                  and _fb.get("agent_image", {}).get("fallback") is True
+                  and _fb.get("agent_image", {}).get("file") == "screenshot.png"
+                  and (_rd / "screenshot.png").is_file()
+                  and not list(_rd.glob("screenshot.optimized.*")))
+
+        with tempfile.TemporaryDirectory() as td:
+            _rd = Path(td) / "badcfg"
+            _rd.mkdir()
+            _bad_cfg = mod.image_optimization_config(
+                environ={"Q10CTL_IMAGE_FORMAT": "bmp"})
+            _bad_cfg_res = mod.save_screenshot_artifact(
+                _rd, {"ok": True, "raw": _host_raw, "device_meta": _host_meta,
+                      "duration_ms": 1.0}, _bad_cfg)
+            check("invalid optimization configuration falls back to lossless original",
+                  _bad_cfg_res.get("status") == "ok"
+                  and _bad_cfg_res.get("optimization", {}).get("status") == "fallback"
+                  and "configuration error" in (
+                      _bad_cfg_res.get("optimization", {}).get("reason") or "")
+                  and _bad_cfg_res.get("agent_image", {}).get("file") == "screenshot.png"
+                  and not list(_rd.glob("screenshot.optimized.*")))
+
+        with tempfile.TemporaryDirectory() as td:
+            _rd = Path(td) / "disabled-artifact"
+            _rd.mkdir()
+            _disabled_cfg = mod.image_optimization_config(
+                types.SimpleNamespace(image_optimize=False))
+            _disabled_res = mod.save_screenshot_artifact(
+                _rd, {"ok": True, "raw": _host_raw, "device_meta": _host_meta,
+                      "duration_ms": 1.0}, _disabled_cfg)
+            check("disabled optimization artifact exposes disabled_original agent image",
+                  _disabled_res.get("status") == "ok"
+                  and _disabled_res.get("optimization", {}).get("status") == "disabled"
+                  and _disabled_res.get("agent_image", {}).get("status") == "disabled_original"
+                  and _disabled_res.get("agent_image", {}).get("source") == "lossless_original"
+                  and _disabled_res.get("agent_image", {}).get("fallback") is False
+                  and _disabled_res.get("agent_image", {}).get("recommended_tool") == "read"
+                  and _disabled_res.get("agent_image", {}).get("file") == "screenshot.png"
+                  and (_rd / "screenshot.png").is_file()
+                  and not list(_rd.glob("screenshot.optimized.*")))
+
+    # Configuration override, provider/model decoupling and CLI validation.
+    _default_img_cfg = mod.resolve_image_optimization_options(environ={})
+    _provider_img_cfg = mod.resolve_image_optimization_options(environ={
+        "OPENCODE_MODEL": "some-model", "OPENCODE_PROVIDER": "some-provider",
+        "ANTHROPIC_API_KEY": "ignored"})
+    _env_img_cfg = mod.resolve_image_optimization_options(environ={
+        "Q10CTL_IMAGE_FORMAT": "jpeg", "Q10CTL_IMAGE_MODE": "lossy",
+        "Q10CTL_IMAGE_QUALITY": "85", "Q10CTL_IMAGE_METHOD": "2",
+        "Q10CTL_IMAGE_MAX_WIDTH": "64", "Q10CTL_IMAGE_MAX_HEIGHT": "48",
+        "Q10CTL_IMAGE_CROP": "1,1,2,2"})
+    _args_img_cfg = mod.resolve_image_optimization_options(
+        types.SimpleNamespace(image_optimize=False, image_format="png",
+                              image_mode="lossless", image_quality=77,
+                              image_method=1, image_max_width=50,
+                              image_max_height=40, image_crop="0,0,10,10"),
+        environ={"Q10CTL_IMAGE_FORMAT": "webp", "Q10CTL_IMAGE_MODE": "lossy"})
+    check("agent image defaults are conservative and provider/model independent",
+          _default_img_cfg.get("enabled") is True
+          and _default_img_cfg.get("format") == "webp"
+          and _default_img_cfg.get("mode") == "lossless"
+          and _default_img_cfg.get("max_width") == 0
+          and _default_img_cfg.get("max_height") == 0
+          and _default_img_cfg.get("crop") is None
+          and _default_img_cfg == _provider_img_cfg
+          and not any("provider" in k.lower() or "model" in k.lower()
+                      for k in _default_img_cfg))
+    check("environment and CLI optimization overrides work and CLI wins",
+          _env_img_cfg.get("format") == "jpeg"
+          and _env_img_cfg.get("mode") == "lossy"
+          and _env_img_cfg.get("quality") == 85
+          and _env_img_cfg.get("method") == 2
+          and _env_img_cfg.get("max_width") == 64
+          and _env_img_cfg.get("max_height") == 48
+          and _env_img_cfg.get("crop") == [1, 1, 2, 2]
+          and _args_img_cfg.get("enabled") is False
+          and _args_img_cfg.get("format") == "png"
+          and _args_img_cfg.get("mode") == "lossless"
+          and _args_img_cfg.get("quality") == 77
+          and _args_img_cfg.get("method") == 1
+          and _args_img_cfg.get("max_width") == 50
+          and _args_img_cfg.get("max_height") == 40
+          and _args_img_cfg.get("crop") == [0, 0, 10, 10])
+    _invalid_cli_img = mod.main([
+        "screenshot", "--label", "unit-invalid-img", "--image-quality", "0",
+        "--json"])
+    check("invalid CLI image option rejected before device access",
+          _invalid_cli_img == 2)
 
     # key command end-to-end + audit file.
     with tempfile.TemporaryDirectory() as td:
@@ -2942,7 +3466,7 @@ def main():
     # ------------------------------------------------------------------
     # q10ctl 1.9: session, background keep-awake, device state and live metrics
     # ------------------------------------------------------------------
-    check("q10ctl version is 1.9", mod.TOOL_VERSION == "1.9", mod.TOOL_VERSION)
+    check("q10ctl version is 1.10", mod.TOOL_VERSION == "1.10", mod.TOOL_VERSION)
     check("QNX CPU time parser handles seconds/m/s/hms forms",
           mod._parse_qnx_cpu_seconds("5.868") == 5.868
           and abs(mod._parse_qnx_cpu_seconds("2m07s") - 127.0) < 1e-6

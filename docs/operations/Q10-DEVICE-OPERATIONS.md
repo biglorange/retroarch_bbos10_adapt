@@ -68,7 +68,7 @@
 | `q10ctl status` | 只读探测 profile、连接、config 摘要、日志、进程、设备工具、core cksum/size；缺少本地 artifact 时标记 `unverified` | A；只读 |
 | `q10ctl capture` | 只读设备 + Host run 归档；默认 root libscreen 截图，`--no-screenshot` 跳过；截图失败 exit 3，不重试 | A；写 Host 归档 |
 | `q10ctl collect-logs` | 只读拉取当前日志到新 run 目录；无日志 fail closed；旧式一次性命令，不得测试期间循环调用 | A；写 Host 归档 |
-| `q10ctl screenshot` | root libscreen 读取主显示并写 Host PNG/meta/`SHA256SUMS`；设备只读、不触发系统 Allow；失败 exit 3 | A；有界检查点/归档 |
+| `q10ctl screenshot` | root libscreen 读取主显示；Host 按传输元数据校验并去除 stride padding、写无损 PNG/meta/`SHA256SUMS`，默认另写独立无损 WebP Agent 副本（失败回退原图）；设备只读、不触发系统 Allow；失败 exit 3 | A；有界检查点/归档 |
 | `q10ctl key` | root libscreen 键盘事件注入；命名键/显式 `0xHEX`；每次写 `input-events.jsonl` 审计；不写设备文件；禁止凭据/未获授权的需密码锁屏/盲点未知界面（§5 例外除外） | A；每次审计 |
 | `q10ctl click`/`swipe`/`drag`/`multitouch` | 共享有界触摸 pointer 引擎；显式坐标/路径/指针 id；固定边界与 `finally` 释放；每次写审计；目标限制同 `key` | A；每次审计 |
 | `q10ctl keep-awake` | 有界运行期 `SCREEN_PROPERTY_IDLE_MODE=KEEP_AWAKE` 透明窗口；默认 1800 s/最大 14400 s；不写设备文件/PPS/持久配置；停止后校验显示 `KEEP_AWAKE` 计数回到基线；`--background` 为 Host 独立有界 supervisor，`--status`/`--stop` 管理并校验清理；无需 `Q10_PASSWORD` | A（明确授权的自动化测试期）；结果 JSON/归档 |
@@ -87,8 +87,8 @@
 - **键盘/触摸注入**：`key` 同时设置 `KEY_CAP`/`KEY_SYM`/`KEY_FLAGS`；触摸命令共享有界 pointer 事件引擎，固定边界（坐标 `0..4095`、最多 8 指针、路点≤16、steps≤32、duration/hold≤5000 ms、事件≤512、总延迟≤15000 ms），`finally` 释放；每次写审计；`exit 0` 仅表示注入调用与审计成功，不保证 UI 行为；1=传输/注入/部分释放/审计失败，2=参数错误；详细属性/键名见 README。
 - **无凭据屏幕锁定上滑解锁**：仅当锁屏为无凭据上滑锁屏（时钟/相机/锁孔画面，无密码或凭据输入）时，单次自下而上的上滑手势（`q10ctl swipe`，坐标由操作者显式提供）可将 `passwordLocked`/`screenLocked` 转为 `notLocked` 并显示应用网格；Phase 3 真机 2 个锁屏事件各 1 次尝试成功。每锁屏事件最多 2 次尝试；若出现密码/凭据输入、未知界面或 2 次失败则停止并按 §7 人工交接。**仅适用于无凭据上滑锁屏；密码锁屏自动输入已验证为 `BLOCKED — MANUAL INPUT REQUIRED`（§5），不得外推。**
 - **直接启动（`launch`）**：内容白名单根 `/accounts/1000/removable/sdcard/ROMS/`、`/accounts/1000/shared/misc/retroarch/content/`（或 user_path/content）与 `<appdata>/data/cores/*.so`；Host 词法校验，设备端 `platform_qnx.c` 做权威文件系统校验；请求文件 `O_NOFOLLOW` 常规文件 ≤2048 B、读取后 unlink 消费、严格三行 `version=1`/`core=/content=`、逐级 `lstat` 拒绝符号链接父目录；无效/缺失请求被消费/忽略并记录警告，不影响普通菜单启动。`launch` 拒绝 RetroArch 已运行/陈旧请求，工具内不重试，不修改配置/列表；RetroArch 自身可能在启动/退出时更新 `content_history.lpl`（§6 备份恢复）。
-- **限制**：`q10ctl` 1.9 实现十四个命令（上表）；不支持直接 kill/reboot/通用无界 UI 自动化/任意权限或系统配置修改；不读取 `content_history.lpl`；设备无 `gzip`（设备端压缩路径离线验证，真机不可用，`finalize` 实际使用 Host 压缩）；`screenshot`/`capture` 失败 exit 3 不是重试信号；`key`/`click` 可能改变焦点/锁屏状态；`launch` 不单独证明画面/功能，需结合日志/截图；`keep-awake --background` 单后台 supervisor、总时长 ≤14400 s，`session` 同时长上限与 keep-awake 一致；运行时性能采集见 §10。
-- **外部覆盖**：仅 `PLINK`、`PSCP`、`Q10_MAX_LOG_BYTES`；SSH 用户 `root`、密钥路径、pinned host key、固定地址顺序、profile 身份/路径不可由环境变量覆盖；`Q10_MAX_LOG_BYTES` 非负整数（默认 33554432，0 禁用裁剪；仅 legacy `capture`/`collect-logs` 裁剪，`finalize` 始终完整归档）。
+- **限制**：`q10ctl` 1.10 实现十四个命令（上表）；不支持直接 kill/reboot/通用无界 UI 自动化/任意权限或系统配置修改；不读取 `content_history.lpl`；设备无 `gzip`（设备端压缩路径离线验证，真机不可用，`finalize` 实际使用 Host 压缩）；`screenshot`/`capture` 失败 exit 3 不是重试信号；`key`/`click` 可能改变焦点/锁屏状态；`launch` 不单独证明画面/功能，需结合日志/截图；`keep-awake --background` 单后台 supervisor、总时长 ≤14400 s，`session` 同时长上限与 keep-awake 一致；运行时性能采集见 §10。Host 截图后处理/Agent 图片优化仅写 Host 归档，不增加设备写入；优化失败回退无损原图。
+- **外部覆盖**：仅 `PLINK`、`PSCP`、`Q10_MAX_LOG_BYTES` 以及 Host 图片优化 `Q10CTL_IMAGE_*`（仅本地处理参数，见 README）；SSH 用户 `root`、密钥路径、pinned host key、固定地址顺序、profile 身份/路径不可由环境变量覆盖；`Q10_MAX_LOG_BYTES` 非负整数（默认 33554432，0 禁用裁剪；仅 legacy `capture`/`collect-logs` 裁剪，`finalize` 始终完整归档）。
 
 ## 4. 直接启动、输入与截图自动化
 
@@ -110,7 +110,7 @@
 ### 4.3 截图检查点
 
 - root libscreen 截图是标准截图路径，**不需要系统 Allow**；无需等待或确认系统截图弹窗。
-- 在测试计划内按检查点进行有界截图（如操作前、关键操作后），每次调用创建新的 `out/logs/test-runs/<run_id>/` 归档（`screenshot.png`、`meta.json`、`SHA256SUMS`），设备只读；不要无目的循环截图或轮询；截图失败 exit 3 记录后停止分析，不循环重试。
+- 在测试计划内按检查点进行有界截图（如操作前、关键操作后），每次调用创建新的 `out/logs/test-runs/<run_id>/` 归档（无损原图 `screenshot.png`、默认独立 lossless WebP `screenshot.optimized.webp`、`meta.json`、`SHA256SUMS`；`meta.json` 记录 `screenshot.agent_image` 路径/尺寸/格式/优化参数/耗时，优化失败回退原图），设备只读；不要无目的循环截图或轮询；截图失败 exit 3 记录后停止分析，不循环重试。Agent/模型/Provider 相关图片读取限制与手动 `read` 集成见 README。
 - `q10ctl capture` 默认附带截图并归档状态/日志；`--no-screenshot` 可跳过；设备端无写入。
 
 ## 5. 系统授权、弹窗与锁屏边界

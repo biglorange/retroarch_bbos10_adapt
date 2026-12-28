@@ -20,7 +20,7 @@
 | 路径 | 用途 | 场景 | 加载 |
 |---|---|---|---|
 | [`operations/Q10-DEVICE-OPERATIONS.md`](operations/Q10-DEVICE-OPERATIONS.md) | **Q10 真机操作/权限/安全/数据保护/停止交接唯一权威**；含 §0 条件加载矩阵与 §10 Q10 运行时性能采集专项 | 任何 Q10 真机操作前按 §0 加载适用章节；Q10 源码任务不默认加载 | 条件（按 §0 章节） |
-| [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) | `q10ctl` 1.9 CLI 技术手册（命令、参数、状态机、实现、退出码、当前验证结论） | 使用/排障 `q10ctl` 时按功能标题读取 | 条件（按功能章节） |
+| [`../tools/deploy/README-q10ctl.md`](../tools/deploy/README-q10ctl.md) | `q10ctl` 1.10 CLI 技术手册（命令、参数、状态机、实现、退出码、当前验证结论） | 使用/排障 `q10ctl` 时按功能标题读取 | 条件（按功能章节） |
 
 ## 当前项目文档（结构与构建）
 
@@ -40,6 +40,7 @@
 
 | 路径 | 用途/主题 | 状态 | 加载 |
 |---|---|---|---|
+| [`archive/management/Q10-HOST-SCREENSHOT-IMAGE-OPTIMIZATION-20261228.md`](archive/management/Q10-HOST-SCREENSHOT-IMAGE-OPTIMIZATION-20261228.md) | q10ctl Host 截图 metadata 校验/转换、无损原图与 Agent lossless WebP 优化、OpenCode `read` 收图 | `PASS WITH ISSUES` | 条件/L2 |
 | [`archive/management/Q10-DEV-BAR-INSTALL-20261228.md`](archive/management/Q10-DEV-BAR-INSTALL-20261228.md) | 当前源码 dev BAR 构建、Q10 安装前备份、安装与核验 | `PASS` | 条件 |
 | [`archive/management/DOCUMENTATION-GOVERNANCE-20261227.md`](archive/management/DOCUMENTATION-GOVERNANCE-20261227.md) | 2026-12-27 专项文档治理 v2.2：审计矩阵、调整映射、前后度量、L0/L1/L2 与验收 | 本次治理唯一正式报告 | 按需 |
 | [`archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md`](archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md) | Q10 Java 优化后生产核心跨标题兼容性、长 soak、生产核心验收 | `PASS WITH ISSUES` | 条件 |

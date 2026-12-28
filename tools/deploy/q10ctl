@@ -89,6 +89,7 @@ import base64
 import contextlib
 import gzip
 import hashlib
+import io
 import json
 import os
 import posixpath
@@ -105,7 +106,7 @@ import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "1.9"
+TOOL_VERSION = "1.10"
 SCHEMA = "q10ctl/phase1/1"
 RUNTIME_SCHEMA = "q10ctl/runtime/1"
 
@@ -136,6 +137,43 @@ SCREENSHOT_TIMEOUT = 30
 SCREENSHOT_MAX_DIM = 4096
 SCREENSHOT_MAX_PIXELS = 16 * 1024 * 1024
 SCREENSHOT_MAX_BYTES = 64 * 1024 * 1024
+# Supported 32-bit 4-channel raw screen formats.  `pixel_order` in the
+# transferred metadata determines the actual byte order (RGBA/BGRA/etc.).
+SCREENSHOT_FORMATS = {
+    "RGBA8888": 4,
+    "BGRA8888": 4,
+    "ARGB8888": 4,
+    "ABGR8888": 4,
+    "RGBX8888": 4,
+    "BGRX8888": 4,
+    "XRGB8888": 4,
+    "XBGR8888": 4,
+}
+# Agent image optimization is provider/model independent.  Defaults are
+# deliberately conservative: lossless WebP at native resolution, no crop.
+IMAGE_OPTIMIZATION_DEFAULTS = {
+    "enabled": True,
+    "format": "webp",
+    "mode": "lossless",
+    "quality": 90,
+    "method": 4,
+    "max_width": 0,
+    "max_height": 0,
+    "crop": None,
+}
+IMAGE_OPTIMIZATION_FORMATS = ("webp", "png", "jpeg")
+IMAGE_OPTIMIZATION_MODES = ("lossless", "lossy")
+IMAGE_OPTIMIZATION_QUALITY_MIN = 1
+IMAGE_OPTIMIZATION_QUALITY_MAX = 100
+IMAGE_OPTIMIZATION_METHOD_MIN = 0
+IMAGE_OPTIMIZATION_METHOD_MAX = 6
+IMAGE_OPTIMIZATION_MAX_DIM = 16384
+IMAGE_OPTIMIZATION_FORMAT_EXT = {"webp": "webp", "png": "png", "jpeg": "jpg"}
+IMAGE_OPTIMIZATION_MEDIA_TYPE = {
+    "webp": "image/webp",
+    "png": "image/png",
+    "jpeg": "image/jpeg",
+}
 KEY_TIMEOUT = 15
 KEY_HOLD_DEFAULT_MS = 50
 KEY_HOLD_MAX_MS = 5000
@@ -269,9 +307,10 @@ SCREENSHOT_TOOL = {
     "method": (
         "root system Python 3.2 + ctypes libscreen: "
         "screen_create_context(SCREEN_DISPLAY_MANAGER_CONTEXT, 8) + "
-        "screen_read_display into RGBA8888 pixmap (little-endian BGRA byte order), "
-        "streams raw stride BGRA over SSH; Host crops padding, converts BGRA->RGB "
-        "and encodes PNG"
+        "screen_read_display into an RGBA8888 pixmap, streams raw stride bytes "
+        "plus format/order metadata over SSH; Host validates metadata, removes "
+        "only row stride padding, converts channels by pixel_order, and writes "
+        "lossless PNG plus independent Agent image optimization"
     ),
     "device_write": False,
     "requires": [
@@ -2777,8 +2816,135 @@ def _screen_meta_from_stderr(stderr):
     return meta
 
 
+def _metadata_int(meta, key):
+    if key not in meta:
+        raise ValueError("missing screenshot metadata field: %s" % key)
+    value = meta.get(key)
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError("invalid screenshot %s: %r" % (key, value))
+    return value
+
+
+def _pixel_order_indices(pixel_order):
+    if not isinstance(pixel_order, str) or len(pixel_order) != 4:
+        raise ValueError("unexpected pixel order: %r" % (pixel_order,))
+    order = pixel_order.upper()
+    if (len(set(order)) != 4
+            or (set(order) != set("RGBA") and set(order) != set("RGBX"))):
+        raise ValueError("unexpected pixel order: %r" % (pixel_order,))
+    return order.index("R"), order.index("G"), order.index("B")
+
+
+def validate_screenshot_metadata(meta, raw=None):
+    """Validate transferred raw screenshot metadata and optional payload.
+
+    Dimensions, stride, format and channel byte order come from metadata;
+    no fixed screen size or channel order is assumed.  Returns normalized
+    metadata or raises ValueError for malformed/unsupported/incomplete data.
+    """
+    if not isinstance(meta, dict):
+        raise ValueError("invalid screenshot metadata")
+    for key in ("width", "height", "stride", "format", "pixel_order", "raw_bytes"):
+        if key not in meta:
+            raise ValueError("missing screenshot metadata field: %s" % key)
+    width = _metadata_int(meta, "width")
+    height = _metadata_int(meta, "height")
+    stride = _metadata_int(meta, "stride")
+    raw_bytes = _metadata_int(meta, "raw_bytes")
+    fmt = meta.get("format")
+    if not isinstance(fmt, str) or fmt.upper() not in SCREENSHOT_FORMATS:
+        raise ValueError("unexpected pixel format: %r" % (fmt,))
+    fmt_norm = fmt.upper()
+    bpp = SCREENSHOT_FORMATS[fmt_norm]
+    order = meta.get("pixel_order")
+    _pixel_order_indices(order)
+    order_norm = order.upper()
+    if width < 1 or height < 1:
+        raise ValueError("invalid screenshot dimensions: %dx%d" % (width, height))
+    if width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM:
+        raise ValueError("screenshot dimensions exceed limit: %dx%d" % (width, height))
+    if width * height > SCREENSHOT_MAX_PIXELS:
+        raise ValueError("screenshot pixel count exceeds limit: %d" % (width * height))
+    row_bytes = width * bpp
+    if stride < row_bytes:
+        raise ValueError("invalid stride: %d < row bytes %d" % (stride, row_bytes))
+    expected = stride * height
+    if expected <= 0 or expected > SCREENSHOT_MAX_BYTES:
+        raise ValueError("raw screenshot payload exceeds byte limit: %d" % expected)
+    if raw_bytes != expected:
+        raise ValueError(
+            "raw screenshot length mismatch: metadata raw_bytes=%d expected stride*height=%d"
+            % (raw_bytes, expected))
+    if raw is not None:
+        if not isinstance(raw, (bytes, bytearray, memoryview)):
+            raise ValueError("invalid raw screenshot payload type")
+        if len(raw) != raw_bytes:
+            raise ValueError("raw screenshot length mismatch: got %d expected %d"
+                             % (len(raw), raw_bytes))
+        checksum = meta.get("raw_sha256")
+        if checksum is not None:
+            if not isinstance(checksum, str):
+                raise ValueError("invalid raw screenshot raw_sha256 metadata")
+            actual = hashlib.sha256(bytes(raw)).hexdigest()
+            if checksum.lower() != actual:
+                raise ValueError("raw screenshot checksum mismatch")
+    return {
+        "width": width,
+        "height": height,
+        "stride": stride,
+        "raw_bytes": raw_bytes,
+        "format": fmt_norm,
+        "format_original": fmt,
+        "pixel_order": order_norm,
+        "bytes_per_pixel": bpp,
+        "row_bytes": row_bytes,
+        "row_padding_bytes": stride - row_bytes,
+        "pixel_count": width * height,
+    }
+
+
+def _raw_to_rgb_with_info(data, info):
+    width = info["width"]
+    height = info["height"]
+    stride = info["stride"]
+    row_bytes = info["row_bytes"]
+    r_idx, g_idx, b_idx = _pixel_order_indices(info["pixel_order"])
+    rowlen = width * 3
+    rgb = bytearray(width * height * 3)
+    raw_view = memoryview(data)
+    for y in range(height):
+        start = y * stride
+        row = bytes(raw_view[start:start + row_bytes])
+        base = y * rowlen
+        rgb[base:base + rowlen:3] = row[r_idx::4]
+        rgb[base + 1:base + rowlen:3] = row[g_idx::4]
+        rgb[base + 2:base + rowlen:3] = row[b_idx::4]
+    return bytes(rgb)
+
+
+def raw_pixels_to_rgb(data, width, height, stride, pixel_order,
+                      format_name="RGBA8888"):
+    if not isinstance(data, (bytes, bytearray)):
+        raise ValueError("invalid raw screenshot payload type")
+    meta = {
+        "width": width,
+        "height": height,
+        "stride": stride,
+        "format": format_name,
+        "pixel_order": pixel_order,
+        "raw_bytes": len(data),
+    }
+    info = validate_screenshot_metadata(meta, data)
+    return _raw_to_rgb_with_info(data, info)
+
+
+def raw_screenshot_to_rgb(data, meta):
+    info = validate_screenshot_metadata(meta, data)
+    return _raw_to_rgb_with_info(data, info)
+
+
 def capture_root_screenshot(host):
-    """Capture primary display via root libscreen; return raw stride BGRA bytes."""
+    """Capture primary display via root libscreen; return raw stride bytes + metadata."""
     started = time.monotonic()
     script = (SCREENSHOT_SCRIPT
               .replace("__MAX_DIM__", str(SCREENSHOT_MAX_DIM))
@@ -2824,35 +2990,14 @@ def capture_root_screenshot(host):
             "device_meta": meta,
             "duration_ms": duration_ms,
         }
-    if meta.get("format") != "RGBA8888":
+    try:
+        validate_screenshot_metadata(meta, out)
+    except ValueError as exc:
         return {
             "ok": False,
             "status": "failed",
             "method": "root_libscreen_screen_read_display",
-            "reason": "unexpected raw pixel format: %r" % (meta.get("format"),),
-            "raw_rc": rc,
-            "device_meta": meta,
-            "duration_ms": duration_ms,
-        }
-    if meta.get("pixel_order") != "BGRA":
-        return {
-            "ok": False,
-            "status": "failed",
-            "method": "root_libscreen_screen_read_display",
-            "reason": "unexpected raw pixel order: %r" % (meta.get("pixel_order"),),
-            "raw_rc": rc,
-            "device_meta": meta,
-            "duration_ms": duration_ms,
-        }
-    expected = meta.get("raw_bytes")
-    if (not isinstance(expected, int) or expected <= 0
-            or expected > SCREENSHOT_MAX_BYTES or expected != len(out)):
-        return {
-            "ok": False,
-            "status": "failed",
-            "method": "root_libscreen_screen_read_display",
-            "reason": "raw screenshot length mismatch: got %d expected %r" % (
-                len(out), expected),
+            "reason": str(exc),
             "raw_rc": rc,
             "device_meta": meta,
             "duration_ms": duration_ms,
@@ -2870,38 +3015,8 @@ def capture_root_screenshot(host):
 
 
 def bgra_raw_to_rgb(data, width, height, stride):
-    """Validate little-endian BGRA stride buffer and convert to packed RGB888.
-
-    QNX Screen SCREEN_FORMAT_RGBA8888 readback on Q10/armle is stored in
-    little-endian BGRA byte order; the first byte of each pixel is blue, not
-    red.  Host conversion swaps R/B while dropping alpha and stride padding.
-    """
-    if not isinstance(data, (bytes, bytearray)):
-        raise ValueError("invalid raw BGRA payload type")
-    if not all(isinstance(v, int) for v in (width, height, stride)):
-        raise ValueError("invalid raw BGRA dimensions/stride")
-    if width < 1 or height < 1 or width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM:
-        raise ValueError("raw BGRA dimensions out of range: %dx%d" % (width, height))
-    if width * height > SCREENSHOT_MAX_PIXELS:
-        raise ValueError("raw BGRA pixel count exceeds limit")
-    if stride < width * 4 or stride > SCREENSHOT_MAX_BYTES:
-        raise ValueError("invalid raw BGRA stride: %d" % stride)
-    expected = stride * height
-    if expected > SCREENSHOT_MAX_BYTES:
-        raise ValueError("raw BGRA payload exceeds byte limit")
-    if len(data) != expected:
-        raise ValueError("raw BGRA payload size mismatch: got %d expected %d" %
-                         (len(data), expected))
-    rgb = bytearray(width * height * 3)
-    rowbytes = width * 4
-    rowlen = width * 3
-    for y in range(height):
-        row = data[y * stride:y * stride + rowbytes]
-        base = y * rowlen
-        rgb[base:base + rowlen:3] = row[2::4]
-        rgb[base + 1:base + rowlen:3] = row[1::4]
-        rgb[base + 2:base + rowlen:3] = row[0::4]
-    return bytes(rgb)
+    """Backward-compatible wrapper for little-endian BGRA stride buffers."""
+    return raw_pixels_to_rgb(data, width, height, stride, "BGRA", "RGBA8888")
 
 def _png_chunk(tag, payload):
     return (struct.pack(">I", len(payload)) + tag + payload
@@ -2909,7 +3024,13 @@ def _png_chunk(tag, payload):
 
 
 def encode_png_rgb(width, height, rgb):
-    if len(rgb) != width * height * 3:
+    if (isinstance(width, bool) or isinstance(height, bool)
+            or not isinstance(width, int) or not isinstance(height, int)
+            or width < 1 or height < 1
+            or width > SCREENSHOT_MAX_DIM or height > SCREENSHOT_MAX_DIM
+            or width * height > SCREENSHOT_MAX_PIXELS):
+        raise ValueError("RGB dimensions out of range: %r x %r" % (width, height))
+    if not isinstance(rgb, (bytes, bytearray)) or len(rgb) != width * height * 3:
         raise ValueError("RGB payload size mismatch")
     raw = bytearray()
     rowlen = width * 3
@@ -2924,8 +3045,473 @@ def encode_png_rgb(width, height, rgb):
             + _png_chunk(b"IEND", b""))
 
 
-def save_screenshot_artifact(run_dir, shot):
+def _atomic_write_bytes(dest, data):
+    dest = Path(dest)
+    if dest.exists():
+        raise FileExistsError("%s already exists" % dest.name)
+    tmp = dest.with_name(".%s.%s.tmp" % (dest.name, secrets.token_hex(4)))
+    try:
+        with open(tmp, "xb") as fh:
+            fh.write(data)
+        if dest.exists():
+            raise FileExistsError("%s already exists" % dest.name)
+        os.replace(str(tmp), str(dest))
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+
+def _parse_bool_option(value, name):
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in ("1", "true", "yes", "on"):
+        return True
+    if text in ("0", "false", "no", "off"):
+        return False
+    raise ValueError("%s must be a boolean (got %r)" % (name, value))
+
+
+def _parse_int_option(value, name, minimum, maximum):
+    if isinstance(value, bool):
+        raise ValueError("%s must be an integer (got %r)" % (name, value))
+    try:
+        number = int(value)
+    except Exception:
+        raise ValueError("%s must be an integer (got %r)" % (name, value))
+    if number < minimum or number > maximum:
+        raise ValueError("%s must be %d..%d (got %d)" % (
+            name, minimum, maximum, number))
+    return number
+
+
+def _parse_crop_value(raw):
+    if raw is None:
+        return None, None, None
+    text = str(raw).strip()
+    if not text or text.lower() == "none":
+        return None, None, None
+    parts = [part.strip() for part in text.split(",")]
+    if len(parts) != 4:
+        return None, text, "crop requires X,Y,W,H (4 integers); fallback to no crop"
+    try:
+        values = [int(part) for part in parts]
+    except Exception:
+        return None, text, "invalid crop integers; fallback to no crop"
+    return values, text, None
+
+
+def resolve_image_optimization_options(args=None, environ=None):
+    """Resolve provider/model-independent agent image optimization options.
+
+    CLI arguments override Q10CTL_IMAGE_* environment values, which override
+    conservative defaults.  Crop is optional and explicit only; invalid crop
+    syntax falls back to no crop rather than guessing from pixels.
+    """
+    env = os.environ if environ is None else environ
+
+    def choose(attr, env_name, default):
+        if args is not None:
+            value = getattr(args, attr, None)
+            if value is not None:
+                return value
+        raw = env.get(env_name)
+        if raw is None or raw == "":
+            return default
+        return raw
+
+    enabled = _parse_bool_option(
+        choose("image_optimize", "Q10CTL_IMAGE_OPTIMIZE",
+               IMAGE_OPTIMIZATION_DEFAULTS["enabled"]),
+        "image optimize")
+    fmt_raw = choose("image_format", "Q10CTL_IMAGE_FORMAT",
+                     IMAGE_OPTIMIZATION_DEFAULTS["format"])
+    fmt = str(fmt_raw).strip().lower()
+    if fmt not in IMAGE_OPTIMIZATION_FORMATS:
+        raise ValueError("unsupported agent image format: %r" % (fmt_raw,))
+    mode_raw = choose("image_mode", "Q10CTL_IMAGE_MODE",
+                      IMAGE_OPTIMIZATION_DEFAULTS["mode"])
+    mode = str(mode_raw).strip().lower()
+    if mode not in IMAGE_OPTIMIZATION_MODES:
+        raise ValueError("unsupported agent image mode: %r" % (mode_raw,))
+    quality = _parse_int_option(
+        choose("image_quality", "Q10CTL_IMAGE_QUALITY",
+               IMAGE_OPTIMIZATION_DEFAULTS["quality"]),
+        "image quality", IMAGE_OPTIMIZATION_QUALITY_MIN,
+        IMAGE_OPTIMIZATION_QUALITY_MAX)
+    method = _parse_int_option(
+        choose("image_method", "Q10CTL_IMAGE_METHOD",
+               IMAGE_OPTIMIZATION_DEFAULTS["method"]),
+        "image method", IMAGE_OPTIMIZATION_METHOD_MIN,
+        IMAGE_OPTIMIZATION_METHOD_MAX)
+    max_width = _parse_int_option(
+        choose("image_max_width", "Q10CTL_IMAGE_MAX_WIDTH",
+               IMAGE_OPTIMIZATION_DEFAULTS["max_width"]),
+        "image max width", 0, IMAGE_OPTIMIZATION_MAX_DIM)
+    max_height = _parse_int_option(
+        choose("image_max_height", "Q10CTL_IMAGE_MAX_HEIGHT",
+               IMAGE_OPTIMIZATION_DEFAULTS["max_height"]),
+        "image max height", 0, IMAGE_OPTIMIZATION_MAX_DIM)
+    crop_raw = choose("image_crop", "Q10CTL_IMAGE_CROP",
+                      IMAGE_OPTIMIZATION_DEFAULTS["crop"])
+    crop, crop_requested, crop_error = _parse_crop_value(crop_raw)
+    return {
+        "enabled": enabled,
+        "format": fmt,
+        "mode": mode,
+        "quality": quality,
+        "method": method,
+        "max_width": max_width,
+        "max_height": max_height,
+        "crop": crop,
+        "crop_requested": crop_requested,
+        "crop_error": crop_error,
+        "resampling": "lanczos",
+    }
+
+
+def image_optimization_config(args=None, environ=None):
+    try:
+        return resolve_image_optimization_options(args, environ)
+    except Exception as exc:
+        config = dict(IMAGE_OPTIMIZATION_DEFAULTS)
+        config.update({
+            "enabled": False,
+            "config_error": str(exc),
+            "crop_requested": None,
+            "crop_error": None,
+            "resampling": "lanczos",
+        })
+        return config
+
+
+def _load_pillow_image():
+    try:
+        from PIL import Image
+        return Image
+    except Exception as exc:
+        raise RuntimeError("Pillow image support unavailable: %s" % exc)
+
+
+def _optimization_params(option):
+    params = {
+        "enabled": bool(option.get("enabled", True)),
+        "format": option.get("format"),
+        "mode": option.get("mode"),
+        "quality": option.get("quality"),
+        "method": option.get("method"),
+        "max_width": option.get("max_width"),
+        "max_height": option.get("max_height"),
+        "resampling": option.get("resampling", "lanczos"),
+    }
+    if option.get("crop_requested") is not None:
+        params["crop_requested"] = option.get("crop_requested")
+    if option.get("config_error"):
+        params["config_error"] = option.get("config_error")
+    return params
+
+
+def _encode_optimized_image_bytes(image, option):
+    fmt = option.get("format", "webp")
+    mode = option.get("mode", "lossless")
+    buf = io.BytesIO()
+    if fmt == "webp":
+        if mode == "lossless":
+            image.save(buf, format="WEBP", lossless=True, quality=100,
+                       method=option.get("method", 4))
+        else:
+            image.save(buf, format="WEBP", lossless=False,
+                       quality=option.get("quality", 90),
+                       method=option.get("method", 4))
+    elif fmt == "png":
+        if mode != "lossless":
+            raise ValueError("PNG output requires lossless mode")
+        image.save(buf, format="PNG", optimize=True, compress_level=9)
+    elif fmt == "jpeg":
+        if mode != "lossy":
+            raise ValueError("JPEG output requires lossy mode")
+        image.save(buf, format="JPEG", quality=option.get("quality", 90),
+                   optimize=True, subsampling=0)
+    else:
+        raise ValueError("unsupported agent image format: %r" % fmt)
+    data = buf.getvalue()
+    if not data:
+        raise ValueError("optimizer produced empty output")
+    return data
+
+
+def _verify_optimized_image_bytes(Image, data, expected_size, expected_rgb,
+                                  lossless):
+    with Image.open(io.BytesIO(data)) as check:
+        check.load()
+        if check.size != expected_size:
+            raise ValueError("optimized image dimensions mismatch: got %r expected %r"
+                             % (check.size, expected_size))
+        if lossless:
+            if check.convert("RGB").tobytes() != expected_rgb:
+                raise ValueError("lossless optimized image pixels changed")
+
+
+def _pil_resample(Image):
+    resampling = getattr(Image, "Resampling", None)
+    if resampling is not None:
+        return getattr(resampling, "LANCZOS", resampling.BICUBIC)
+    return getattr(Image, "LANCZOS", 1)
+
+
+def optimize_screenshot_image(run_dir, source_file="screenshot.png",
+                              options=None, source_info=None):
+    """Create an independent optimized copy for Agent input.
+
+    Never overwrites the lossless original.  Any configuration/encoding/
+    verification failure returns a fallback result pointing to the original.
+    """
+    run_dir = Path(run_dir)
+    source_path = run_dir / source_file
+    option = options if isinstance(options, dict) else image_optimization_config()
+    source = dict(source_info or {})
+    source.setdefault("file", source_file)
+    source.setdefault("path", str(source_path.resolve()) if source_path.exists()
+                      else str(source_path))
+    if "bytes" not in source and source_path.is_file():
+        source["bytes"] = source_path.stat().st_size
+    if "sha256" not in source and source_path.is_file():
+        source["sha256"] = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    params = _optimization_params(option)
+    result = {
+        "status": "fallback",
+        "enabled": bool(option.get("enabled", True)),
+        "params": params,
+        "source": source,
+        "output": None,
+        "crop": None,
+        "resize": None,
+        "fallback": False,
+        "reason": None,
+        "timings_ms": {},
+    }
+    started = time.monotonic()
+    if option.get("config_error"):
+        result.update({
+            "status": "fallback",
+            "fallback": True,
+            "reason": "optimization configuration error: %s" % option["config_error"],
+            "timings_ms": {"total_ms": round((time.monotonic() - started) * 1000.0, 2)},
+        })
+        return result
+    if not option.get("enabled", True):
+        result.update({
+            "status": "disabled",
+            "fallback": False,
+            "reason": "optimization disabled by configuration",
+            "timings_ms": {"total_ms": round((time.monotonic() - started) * 1000.0, 2)},
+        })
+        return result
+
+    timings = {}
+    try:
+        if not source_path.is_file():
+            raise FileNotFoundError("source screenshot missing: %s" % source_path)
+        t_read = time.monotonic()
+        source_bytes = source_path.read_bytes()
+        timings["read_ms"] = round((time.monotonic() - t_read) * 1000.0, 2)
+        source.update({
+            "bytes": len(source_bytes),
+            "sha256": hashlib.sha256(source_bytes).hexdigest(),
+        })
+        result["source"] = source
+        Image = _load_pillow_image()
+        t_decode = time.monotonic()
+        with Image.open(io.BytesIO(source_bytes)) as pil:
+            pil.load()
+            source_format = pil.format
+            source_mode = pil.mode
+            original_size = pil.size
+            image = pil.convert("RGB")
+        timings["decode_ms"] = round((time.monotonic() - t_decode) * 1000.0, 2)
+        if (source.get("width") is not None
+                and (source.get("width"), source.get("height")) != original_size):
+            raise ValueError("source screenshot size mismatch: metadata %sx%s actual %sx%s"
+                             % (source.get("width"), source.get("height"),
+                                original_size[0], original_size[1]))
+        source.update({
+            "format": "png" if source_format == "PNG" else str(source_format).lower(),
+            "mode": source_mode,
+            "width": original_size[0],
+            "height": original_size[1],
+        })
+        result["source"] = source
+
+        t_transform = time.monotonic()
+        crop_info = {
+            "configured": option.get("crop_requested") is not None
+            or option.get("crop") is not None,
+            "requested": option.get("crop_requested"),
+            "applied": False,
+            "reason": "disabled (default)",
+        }
+        crop_values = option.get("crop")
+        if option.get("crop_error"):
+            crop_info["reason"] = option["crop_error"]
+        elif crop_values is not None:
+            try:
+                if (not isinstance(crop_values, (list, tuple))
+                        or len(crop_values) != 4
+                        or any(isinstance(v, bool) or not isinstance(v, int)
+                               for v in crop_values)):
+                    raise ValueError("crop must be X,Y,W,H integers")
+                x, y, cw, ch = crop_values
+                if (x < 0 or y < 0 or cw <= 0 or ch <= 0
+                        or x + cw > original_size[0]
+                        or y + ch > original_size[1]):
+                    raise ValueError(
+                        "crop [%d,%d,%d,%d] outside source %dx%d"
+                        % (x, y, cw, ch, original_size[0], original_size[1]))
+                image = image.crop((x, y, x + cw, y + ch))
+                crop_info.update({
+                    "applied": True,
+                    "x": x, "y": y, "width": cw, "height": ch,
+                    "source_width": original_size[0],
+                    "source_height": original_size[1],
+                    "reason": "explicit configuration",
+                })
+            except Exception as exc:
+                crop_info["reason"] = "%s; fallback to no crop" % exc
+        result["crop"] = crop_info
+
+        after_crop = image.size
+        max_width = int(option.get("max_width", 0) or 0)
+        max_height = int(option.get("max_height", 0) or 0)
+        scale = 1.0
+        if max_width > 0 or max_height > 0:
+            ratios = []
+            if max_width > 0:
+                ratios.append(float(max_width) / after_crop[0])
+            if max_height > 0:
+                ratios.append(float(max_height) / after_crop[1])
+            scale = min(1.0, min(ratios))
+        resampled = False
+        if scale < 1.0:
+            new_size = (max(1, int(after_crop[0] * scale)),
+                        max(1, int(after_crop[1] * scale)))
+            if max_width > 0:
+                new_size = (min(new_size[0], max_width), new_size[1])
+            if max_height > 0:
+                new_size = (new_size[0], min(new_size[1], max_height))
+            image = image.resize(new_size, _pil_resample(Image))
+            resampled = True
+        resize_info = {
+            "max_width": max_width,
+            "max_height": max_height,
+            "source_width": after_crop[0],
+            "source_height": after_crop[1],
+            "output_width": image.size[0],
+            "output_height": image.size[1],
+            "scale": round(scale, 6),
+            "resampled": resampled,
+        }
+        result["resize"] = resize_info
+        timings["transform_ms"] = round((time.monotonic() - t_transform) * 1000.0, 2)
+
+        t_encode = time.monotonic()
+        encoded = _encode_optimized_image_bytes(image, option)
+        timings["encode_ms"] = round((time.monotonic() - t_encode) * 1000.0, 2)
+        fmt = option.get("format", "webp")
+        mode = option.get("mode", "lossless")
+        lossless = (fmt == "png") or (fmt == "webp" and mode == "lossless")
+        t_verify = time.monotonic()
+        _verify_optimized_image_bytes(
+            Image, encoded, image.size,
+            image.tobytes() if lossless else None, lossless)
+        timings["verify_ms"] = round((time.monotonic() - t_verify) * 1000.0, 2)
+
+        out_file = "screenshot.optimized.%s" % IMAGE_OPTIMIZATION_FORMAT_EXT[fmt]
+        dest = run_dir / out_file
+        if dest.exists():
+            raise FileExistsError("%s already exists" % out_file)
+        t_write = time.monotonic()
+        _atomic_write_bytes(dest, encoded)
+        timings["write_ms"] = round((time.monotonic() - t_write) * 1000.0, 2)
+        timings["total_ms"] = round((time.monotonic() - started) * 1000.0, 2)
+        result.update({
+            "status": "ok",
+            "fallback": False,
+            "reason": None,
+            "output": {
+                "file": out_file,
+                "path": str(dest.resolve()),
+                "format": fmt,
+                "mode": mode,
+                "media_type": IMAGE_OPTIMIZATION_MEDIA_TYPE[fmt],
+                "width": image.size[0],
+                "height": image.size[1],
+                "bytes": len(encoded),
+                "sha256": hashlib.sha256(encoded).hexdigest(),
+                "lossless": lossless,
+                "source_bytes": len(source_bytes),
+                "size_ratio": round(len(encoded) / float(len(source_bytes)), 4),
+            },
+            "timings_ms": timings,
+        })
+        return result
+    except Exception as exc:
+        timings["total_ms"] = round((time.monotonic() - started) * 1000.0, 2)
+        result.update({
+            "status": "fallback",
+            "fallback": True,
+            "reason": "image optimization failed: %s" % exc,
+            "timings_ms": timings,
+        })
+        return result
+
+
+def _build_agent_image(run_dir, source_info, optimization):
+    run_dir = Path(run_dir)
+    if optimization.get("status") == "ok" and optimization.get("output"):
+        out = optimization["output"]
+        path = Path(out["path"])
+        return {
+            "file": out["file"],
+            "path": str(path),
+            "file_uri": path.as_uri(),
+            "format": out["format"],
+            "media_type": out["media_type"],
+            "width": out["width"],
+            "height": out["height"],
+            "bytes": out["bytes"],
+            "sha256": out["sha256"],
+            "status": "optimized",
+            "source": "optimized",
+            "fallback": False,
+            "recommended_tool": "read",
+        }
+    src = optimization.get("source") or source_info
+    path = (run_dir / source_info["file"]).resolve()
+    status = "fallback_original" if optimization.get("status") == "fallback" else "disabled_original"
+    return {
+        "file": source_info["file"],
+        "path": str(path),
+        "file_uri": path.as_uri(),
+        "format": "png",
+        "media_type": "image/png",
+        "width": source_info.get("width", src.get("width")),
+        "height": source_info.get("height", src.get("height")),
+        "bytes": source_info.get("bytes", src.get("bytes")),
+        "sha256": source_info.get("sha256", src.get("sha256")),
+        "status": status,
+        "source": "lossless_original",
+        "fallback": bool(optimization.get("fallback", False)),
+        "reason": optimization.get("reason"),
+        "recommended_tool": "read",
+    }
+
+
+def save_screenshot_artifact(run_dir, shot, optimization=None):
     captured_utc = utc_now()
+    run_dir = Path(run_dir)
     if not shot.get("ok"):
         meta = {
             "status": "failed",
@@ -2943,27 +3529,69 @@ def save_screenshot_artifact(run_dir, shot):
     host_started = time.monotonic()
     try:
         dm = shot.get("device_meta") or {}
-        if dm.get("format") != "RGBA8888":
-            raise ValueError("unexpected device pixel format: %r" % (dm.get("format"),))
-        if dm.get("pixel_order") != "BGRA":
-            raise ValueError("unexpected device pixel order: %r" % (dm.get("pixel_order"),))
-        width = dm.get("width")
-        height = dm.get("height")
-        stride = dm.get("stride")
         raw = shot.get("raw")
+        t_validate = time.monotonic()
+        info = validate_screenshot_metadata(dm, raw)
+        validate_ms = round((time.monotonic() - t_validate) * 1000.0, 2)
+        width = info["width"]
+        height = info["height"]
+        stride = info["stride"]
+        dest = run_dir / "screenshot.png"
+        if dest.exists():
+            raise RuntimeError("screenshot.png already exists")
         t_convert = time.monotonic()
-        rgb = bgra_raw_to_rgb(raw, width, height, stride)
+        rgb = _raw_to_rgb_with_info(raw, info)
         convert_ms = round((time.monotonic() - t_convert) * 1000.0, 2)
         t_png = time.monotonic()
         png = encode_png_rgb(width, height, rgb)
         png_ms = round((time.monotonic() - t_png) * 1000.0, 2)
-        dest = run_dir / "screenshot.png"
-        if dest.exists():
-            raise RuntimeError("screenshot.png already exists")
         t_write = time.monotonic()
-        dest.write_bytes(png)
+        _atomic_write_bytes(dest, png)
         write_ms = round((time.monotonic() - t_write) * 1000.0, 2)
+        png_sha = hashlib.sha256(png).hexdigest()
+        raw_bytes = bytes(raw)
+        raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+        source_info = {
+            "file": "screenshot.png",
+            "path": str(dest.resolve()),
+            "format": "png",
+            "width": width,
+            "height": height,
+            "bytes": len(png),
+            "sha256": png_sha,
+        }
+        opt_options = (optimization if isinstance(optimization, dict)
+                       else image_optimization_config())
+        t_opt = time.monotonic()
+        try:
+            opt_result = optimize_screenshot_image(
+                run_dir, "screenshot.png", opt_options, source_info=source_info)
+        except Exception as exc:
+            safe_opts = opt_options if isinstance(opt_options, dict) else {}
+            opt_result = {
+                "optimization_version": "1",
+                "status": "fallback",
+                "fallback": True,
+                "used_original": True,
+                "params": _optimization_params(safe_opts),
+                "source": dict(source_info),
+                "output": None,
+                "crop": {
+                    "requested": safe_opts.get("crop_requested"),
+                    "applied": False,
+                    "reason": "optimizer exception",
+                },
+                "resize": {
+                    "max_width": safe_opts.get("max_width"),
+                    "max_height": safe_opts.get("max_height"),
+                    "scale": 1.0,
+                },
+                "reason": "optimizer exception: %s" % exc,
+                "timings_ms": {},
+            }
+        optimize_ms = round((time.monotonic() - t_opt) * 1000.0, 2)
         host_total_ms = round((time.monotonic() - host_started) * 1000.0, 2)
+        agent_image = _build_agent_image(run_dir, source_info, opt_result)
         device_timings = {
             k: dm.get(k) for k in
             ("setup_ms", "read_ms", "copy_ms", "write_ms", "total_ms")
@@ -2972,6 +3600,8 @@ def save_screenshot_artifact(run_dir, shot):
         transport_overhead = None
         if isinstance(helper_ms, (int, float)) and isinstance(dm.get("total_ms"), (int, float)):
             transport_overhead = round(max(0.0, helper_ms - dm["total_ms"]), 2)
+        source_format = "raw %s %s stride streamed over SSH; Host stride-strip+%s->RGB+PNG" % (
+            info["format"], info["pixel_order"], info["pixel_order"])
         return {
             "status": "ok",
             "file": "screenshot.png",
@@ -2979,17 +3609,21 @@ def save_screenshot_artifact(run_dir, shot):
             "width": width,
             "height": height,
             "bytes": len(png),
-            "sha256": hashlib.sha256(png).hexdigest(),
+            "sha256": png_sha,
             "source": {
-                "format": "raw BGRA8888 stride streamed over SSH (QNX RGBA8888 little-endian); Host crop+BGRA->RGB+PNG",
-                "byte_order": "BGRA",
-                "bytes": len(raw),
-                "sha256": hashlib.sha256(raw).hexdigest(),
+                "format": source_format,
+                "byte_order": info["pixel_order"],
+                "bytes": len(raw_bytes),
+                "sha256": raw_sha,
                 "width": width,
                 "height": height,
                 "stride": stride,
                 "device_format": dm.get("format"),
                 "device_stride": dm.get("stride"),
+                "bytes_per_pixel": info["bytes_per_pixel"],
+                "row_bytes": info["row_bytes"],
+                "row_padding_bytes": info["row_padding_bytes"],
+                "pixel_count": info["pixel_count"],
             },
             "display_index": dm.get("display_index"),
             "display_count": dm.get("display_count"),
@@ -3004,15 +3638,20 @@ def save_screenshot_artifact(run_dir, shot):
                 "transport": {
                     "helper_ssh_session_ms": helper_ms,
                     "helper_non_device_ms": transport_overhead,
-                    "raw_bytes": len(raw),
+                    "raw_bytes": len(raw_bytes),
                 },
                 "host": {
+                    "validate_ms": validate_ms,
                     "convert_ms": convert_ms,
                     "png_ms": png_ms,
                     "write_ms": write_ms,
+                    "optimize_ms": optimize_ms,
                     "total_ms": host_total_ms,
                 },
             },
+            "optimization": opt_result,
+            "optimized": opt_result.get("output"),
+            "agent_image": agent_image,
         }
     except Exception as exc:
         return {
@@ -3918,6 +4557,12 @@ def print_human(result):
                 scr.get("file"), scr.get("width"), scr.get("height"), scr.get("bytes")))
             print("sha256:  %s" % scr.get("sha256"))
             print("method:  %s" % scr.get("method"))
+            ai = scr.get("agent_image") or {}
+            if ai:
+                print("agent image: %s (%s, %sx%s, %s bytes%s)" % (
+                    ai.get("file"), ai.get("media_type"), ai.get("width"),
+                    ai.get("height"), ai.get("bytes"),
+                    ", fallback to lossless original" if ai.get("fallback") else ""))
         elif scr.get("reason"):
             print("  " + scr["reason"])
         print("meta:    meta.json")
@@ -4034,6 +4679,12 @@ def print_human(result):
         if scr.get("status") == "ok":
             print("  file=%s %sx%s sha256=%s" % (
                 scr.get("file"), scr.get("width"), scr.get("height"), scr.get("sha256")))
+            ai = scr.get("agent_image") or {}
+            if ai:
+                print("  agent image=%s %sx%s %s bytes%s" % (
+                    ai.get("file"), ai.get("width"), ai.get("height"),
+                    ai.get("bytes"),
+                    " (fallback to lossless original)" if ai.get("fallback") else ""))
         elif scr.get("reason"):
             print("  " + scr["reason"])
         logs = result.get("logs") or {}
@@ -4118,11 +4769,19 @@ def _archive(args, kind, take_screenshot):
     screenshot = {"status": "skipped", "reason": "not requested"}
     if take_screenshot:
         shot = capture_root_screenshot(conn["host"])
-        screenshot = save_screenshot_artifact(run_dir, shot)
+        screenshot = save_screenshot_artifact(
+            run_dir, shot, image_optimization_config(args))
         if screenshot.get("status") == "ok":
             print("q10ctl: screenshot ok -> %s (%sx%s, sha256=%s)" % (
                 screenshot.get("file"), screenshot.get("width"),
                 screenshot.get("height"), screenshot.get("sha256")), file=sys.stderr)
+            ai = screenshot.get("agent_image") or {}
+            if ai:
+                print("q10ctl: agent image -> %s (%sx%s, %s bytes, %s)%s" % (
+                    ai.get("file"), ai.get("width"), ai.get("height"),
+                    ai.get("bytes"), ai.get("media_type"),
+                    " [fallback to lossless original]" if ai.get("fallback") else ""),
+                    file=sys.stderr)
         else:
             print("q10ctl: screenshot failed: %s" % screenshot.get("reason"),
                   file=sys.stderr)
@@ -4143,6 +4802,7 @@ def _archive(args, kind, take_screenshot):
         "connection": conn,
         "status": status,
         "screenshot": screenshot,
+        "agent_image": screenshot.get("agent_image"),
         "logs": logs,
     }
     _finish_run(run_dir, meta)
@@ -4156,6 +4816,7 @@ def _archive(args, kind, take_screenshot):
         "label": label,
         "run_dir": str(run_dir),
         "screenshot": screenshot,
+        "agent_image": screenshot.get("agent_image"),
         "logs": logs,
     }
     emit(result, args.json)
@@ -4183,7 +4844,15 @@ def cmd_screenshot(args):
             run_dir = TEST_RUNS_DIR / run_id
             run_dir.mkdir(parents=True, exist_ok=False)
             shot = capture_root_screenshot(conn["host"])
-            screenshot = save_screenshot_artifact(run_dir, shot)
+            screenshot = save_screenshot_artifact(
+                run_dir, shot, image_optimization_config(args))
+            ai = screenshot.get("agent_image") or {}
+            if screenshot.get("status") == "ok" and ai:
+                print("q10ctl: agent image -> %s (%sx%s, %s bytes, %s)%s" % (
+                    ai.get("file"), ai.get("width"), ai.get("height"),
+                    ai.get("bytes"), ai.get("media_type"),
+                    " [fallback to lossless original]" if ai.get("fallback") else ""),
+                    file=sys.stderr)
             command_total_ms = round((time.monotonic() - command_started) * 1000.0, 1)
             meta = {
                 "schema": SCHEMA,
@@ -4196,6 +4865,7 @@ def cmd_screenshot(args):
                 "connection": conn,
                 "screenshot_tool": SCREENSHOT_TOOL,
                 "screenshot": screenshot,
+                "agent_image": screenshot.get("agent_image"),
                 "command_total_ms": command_total_ms,
             }
             _finish_run(run_dir, meta)
@@ -4206,6 +4876,7 @@ def cmd_screenshot(args):
                 "label": label,
                 "run_dir": str(run_dir),
                 "screenshot": screenshot,
+                "agent_image": screenshot.get("agent_image"),
                 "connection": conn,
                 "command_total_ms": command_total_ms,
             }
@@ -6251,6 +6922,39 @@ def cmd_finalize(args):
             pass
 
 
+def add_image_optimization_arguments(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--image-optimize", dest="image_optimize", action="store_const",
+        const=True, default=None,
+        help="enable optimized Agent image copy (default; env Q10CTL_IMAGE_OPTIMIZE)")
+    group.add_argument(
+        "--no-image-optimize", dest="image_optimize", action="store_const",
+        const=False,
+        help="disable Agent image optimization; expose lossless screenshot.png")
+    parser.add_argument(
+        "--image-format", choices=IMAGE_OPTIMIZATION_FORMATS, default=None,
+        help="optimized image format webp/png/jpeg (default webp; env Q10CTL_IMAGE_FORMAT)")
+    parser.add_argument(
+        "--image-mode", choices=IMAGE_OPTIMIZATION_MODES, default=None,
+        help="optimized image mode lossless/lossy (default lossless; env Q10CTL_IMAGE_MODE)")
+    parser.add_argument(
+        "--image-quality", type=int, default=None,
+        help="lossy quality 1..100 (default 90; env Q10CTL_IMAGE_QUALITY)")
+    parser.add_argument(
+        "--image-method", type=int, default=None,
+        help="WebP compression effort 0..6 (default 4; env Q10CTL_IMAGE_METHOD)")
+    parser.add_argument(
+        "--image-max-width", type=int, default=None,
+        help="optional downscale bound in pixels; 0=off (default 0; env Q10CTL_IMAGE_MAX_WIDTH)")
+    parser.add_argument(
+        "--image-max-height", type=int, default=None,
+        help="optional downscale bound in pixels; 0=off (default 0; env Q10CTL_IMAGE_MAX_HEIGHT)")
+    parser.add_argument(
+        "--image-crop", default=None, metavar="X,Y,W,H",
+        help="optional explicit crop for optimized copy only; default off (env Q10CTL_IMAGE_CROP)")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="q10ctl",
@@ -6273,12 +6977,14 @@ def main(argv=None):
         action="store_true",
         help="skip the root libscreen screenshot and archive logs/status only",
     )
+    add_image_optimization_arguments(p_capture)
     p_capture.add_argument("--json", action="store_true", help="emit JSON")
     p_capture.set_defaults(func=cmd_capture)
 
     p_screenshot = sub.add_parser(
         "screenshot", help="capture the primary display via root libscreen (explicit authorization)")
     p_screenshot.add_argument("--label", required=True, help="run label, e.g. manual-home")
+    add_image_optimization_arguments(p_screenshot)
     p_screenshot.add_argument("--json", action="store_true", help="emit JSON")
     p_screenshot.set_defaults(func=cmd_screenshot)
 
@@ -6453,6 +7159,20 @@ def main(argv=None):
         print("q10ctl: error: --stability-wait must be 0..%.0f seconds" % FINAL_STABILITY_WAIT_MAX,
               file=sys.stderr)
         return 2
+    for attr, name, minimum, maximum in (
+            ("image_quality", "--image-quality", IMAGE_OPTIMIZATION_QUALITY_MIN,
+             IMAGE_OPTIMIZATION_QUALITY_MAX),
+            ("image_method", "--image-method", IMAGE_OPTIMIZATION_METHOD_MIN,
+             IMAGE_OPTIMIZATION_METHOD_MAX),
+            ("image_max_width", "--image-max-width", 0, IMAGE_OPTIMIZATION_MAX_DIM),
+            ("image_max_height", "--image-max-height", 0, IMAGE_OPTIMIZATION_MAX_DIM)):
+        value = getattr(args, attr, None)
+        if value is not None:
+            try:
+                _parse_int_option(value, name, minimum, maximum)
+            except ValueError as exc:
+                print("q10ctl: error: %s" % exc, file=sys.stderr)
+                return 2
     return args.func(args)
 
 

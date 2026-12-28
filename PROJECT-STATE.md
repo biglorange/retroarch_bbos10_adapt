@@ -7,13 +7,14 @@
 - 项目状态：**`PROJECT-CLOSED / MAINTENANCE-ONLY`**。
 - 最终验证基线：**M11 `FROZEN / COMPLETED`**；M12 最终归档与结项已完成。
 - 当前没有自动执行中的开发任务，不创建 M13；仅在用户明确授权的新维护任务中继续。
-- 最近维护任务：**2026-12-28 当前源码 dev BAR 构建、Q10 备份与安装核验 — `PASS`**（dev BAR `dev-gbecb35a` 安装成功，app/native assets cores 与本次构建逐字节一致，用户数据 376 项安装前后一致；无源码修改；报告见 §1.1）。
+- 最近维护任务：**2026-12-28 q10ctl Host 截图后处理与 Agent 图片优化 — `PASS WITH ISSUES`**（metadata-driven Host 校验/stride 处理/通道转换/无损 PNG、独立 lossless WebP Agent 副本与参数覆盖/回退、OpenCode `read` 实际收图验证；Q10 新采集/真机端到端按边界未重做 `NOT TESTED`，无 Provider 视觉 token 成本证据 `NOT VERIFIED`；报告见 §1.1，前序 dev BAR 安装记录保留）。
 - 最近核验的设备基线记录（2026-12-28 安装后，来源对应报告；本文件不替代实时只读查询）：当前 dev BAR `dev-gbecb35a`（`out/releases/build-20261228-224840/...bar`），app `/apps/.../native/RetroArch` `1922302953/1857176`，native assets cores `vmrp 3772287713/311782`、`nano 1992997825/2961850`；appdata `data/cores` 仍为 2026-12-27 dev 基线 `vmrp 430869504/311782`、`nano 1377884008/2961669`（BAR 安装保留 sandbox 数据）；实际 core options `<appdata>/data/core.dat` `2677866620/747`（SHA256 `9cfe1efe...`），`retroarch.cfg` `671725410/51449`，`retroarch-core-options.cfg` `2923845768/2959`，`content_history.lpl` `2495921414/8330`；376 项用户数据（373 saves + 3 配置/历史文件）安装前后一致。**锁屏配置（用户确认）**：图片解锁 + 自动锁定 2 分钟；有界 `keep-awake` 仅用于明确授权的自动化测试运行期，不修改持久设置。Q10 权限与安全边界唯一权威见 [`docs/operations/Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md)。
 
 ### 1.1 权威维护报告索引
 
 | 日期 | 报告 | 结果/主题 |
 |---|---|---|
+| 2026-12-28 | [`Q10-HOST-SCREENSHOT-IMAGE-OPTIMIZATION-20261228.md`](docs/archive/management/Q10-HOST-SCREENSHOT-IMAGE-OPTIMIZATION-20261228.md) | `PASS WITH ISSUES`：q10ctl 1.10 Host 截图 metadata 校验/转换、lossless 原图 + Agent WebP 优化、OpenCode `read` 实际收图；设备重采/token 成本未测 |
 | 2026-12-28 | [`Q10-DEV-BAR-INSTALL-20261228.md`](docs/archive/management/Q10-DEV-BAR-INSTALL-20261228.md) | `PASS`：当前源码 dev BAR 构建、Q10 安装前备份、安装与核验，无源码修改 |
 | 2026-12-27 | [`Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md`](docs/archive/management/Q10-JAVA-PRESENT-COMPATIBILITY-STABILITY-20261227.md) | `PASS WITH ISSUES`：Java 优化后生产核心跨标题兼容性/长 soak/生产核心验收，无源码修改 |
 | 2026-12-27 | [`Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md`](docs/archive/management/Q10-JAVA-PERFORMANCE-OPTIMIZATION-20261227.md) | `PASS WITH ISSUES`：Java HD RGB565 转换/直接 Canvas 呈递优化，Flash CPU 82.4%→40.8% 单核，像素一致 |
@@ -60,7 +61,7 @@
 - **统一日志**：RetroArch 提供 `log_to_file`（默认 `false`）/`log_dir`（BB10 QNX 默认 `<appdata>/logs`）与每次运行独立日志文件；MRP/Java Core 接入 `GET_LOG_INTERFACE`；Q10 运行时日志归档遵循 `Q10-DEVICE-OPERATIONS.md` §10。
 - **MRP 自动退出**：MRP Core 在退出最终黑帧后单次发送 `RETRO_ENVIRONMENT_SHUTDOWN`；Q10 真机 Phase 3 已由 `projects/retroarch` `c18ac95df` 归一化 dummy core 菜单栈，MRP/Java 核心退出及其他核心关闭内容均直达主菜单（不再落空 Quick Menu）。
 - **MRP 底部状态栏贴图异常**：**`ROOT CAUSE IDENTIFIED / GAME-EXTENSION DEFECT / CLOSED FOR INVESTIGATION`**；游戏扩展自身绘制缺少 `240×256` 视口裁剪，非 MRP 平台通用渲染缺陷，未修源码（报告 [`MRP-STALE-PIXELS-INVESTIGATION-20261225.md`](docs/archive/management/MRP-STALE-PIXELS-INVESTIGATION-20261225.md)）。
-- **Q10 工具能力摘要**：`q10ctl` 1.9 提供 `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`/`key`/`click`/`swipe`/`drag`/`multitouch`/`keep-awake`/`session`/`launch` 十四个命令；root libscreen 截图不触发/不需要系统 Allow；直接启动已验证；输入注入审计、限次、工具实现游戏无关；`keep-awake` 为有界运行期保持唤醒（含 Host `--background/--status/--stop`），`session` 自动保持唤醒/设备状态/中断清理/归档；无凭据上滑锁屏允许有限解锁（每锁屏事件最多 2 次），密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`（不再继续密码注入/虚拟键盘/其他提交方式）。完整边界见 [`Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md) 与 [`README-q10ctl.md`](tools/deploy/README-q10ctl.md)。
+- **Q10 工具能力摘要**：`q10ctl` 1.10 提供 `status`/`capture`/`collect-logs`/`live`/`finalize`/`screenshot`/`key`/`click`/`swipe`/`drag`/`multitouch`/`keep-awake`/`session`/`launch` 十四个命令；root libscreen 截图不触发/不需要系统 Allow；Host 按真实元数据校验宽高/stride/格式/通道顺序并去除行 padding、保留 lossless 全分辨率 PNG，默认另生成独立 lossless WebP Agent 副本（参数可配、失败回退原图），`agent_image.path`/`file_uri` 供 Agent 通过 OpenCode `read` 显式读取（OpenCode 不自动拦截附件）；直接启动已验证；输入注入审计、限次、工具实现游戏无关；`keep-awake` 为有界运行期保持唤醒（含 Host `--background/--status/--stop`），`session` 自动保持唤醒/设备状态/中断清理/归档；无凭据上滑锁屏允许有限解锁（每锁屏事件最多 2 次），密码锁屏自动解锁为 `BLOCKED — MANUAL INPUT REQUIRED`。完整边界见 [`Q10-DEVICE-OPERATIONS.md`](docs/operations/Q10-DEVICE-OPERATIONS.md) 与 [`README-q10ctl.md`](tools/deploy/README-q10ctl.md)。
 - `Q10_GT_2GIB_ROM_TEST=LEGACY_DEFERRED_NOT_REQUIRED`。
 
 ## 4. 正式发布基线（M11，唯一正式 BAR）
